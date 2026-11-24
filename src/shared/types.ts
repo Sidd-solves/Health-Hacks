@@ -6,8 +6,8 @@
  * Change it only through a pull request the other person approves.
  *
  * Core model: an append-only event log. Case state is computed by replaying
- * events up to a point in time, which gives time-travel, "what changed",
- * corrections and the audit trail.
+ * events CareThread had recorded up to a point in time (recordedAt), which
+ * gives time-travel, "what changed", corrections and the audit trail.
  */
 
 // ---------- Basics ----------
@@ -15,15 +15,16 @@
 export type ID = string;
 export type ISODate = string; // "2026-08-12" or full ISO timestamp
 
+export type Role = "clinician" | "coordinator" | "supervisor" | "patient" | "caregiver";
+
 /** Who or what produced a fact. AI output is never shown as a human decision. */
 export type Actor =
-  | { kind: "ai"; step: AIStep; model: string }
-  | { kind: "user"; userId: ID; role: Role }
+  | { kind: "ai"; step: AIStep; model: string; runId: ID }
+  | { kind: "user"; userId: ID; name: string; role: Role }
   | { kind: "system"; rule: string }
   | { kind: "patient"; patientId: ID }
+  | { kind: "caregiver"; name: string; patientId: ID }
   | { kind: "external"; system: string };
-
-export type Role = "clinician" | "coordinator" | "supervisor" | "patient" | "caregiver";
 
 /** The named AI responsibilities (spec §25). Each run is inspectable. */
 export type AIStep =
@@ -39,7 +40,7 @@ export type AIStep =
   | "find_barriers"
   | "prepare_action";
 
-/** Points at the exact text an AI statement came from. Powers click-to-source. */
+/** Points at the exact text a statement came from. Powers click-to-source. */
 export interface Citation {
   documentId: ID;
   start: number; // character offset in Document.text
@@ -67,6 +68,14 @@ export type UncertaintySource =
 /** How a statement should be labeled in the UI. */
 export type Provenance = "documented_fact" | "clinician_opinion" | "patient_reported" | "ai_interpretation";
 
+/** A recorded human (or documented) decision, kept separate from AI suggestions. */
+export interface Decision {
+  by: Actor;
+  at: ISODate;
+  note?: string;
+  citations: Citation[];
+}
+
 // ---------- Records ----------
 
 export type DocumentType =
@@ -74,7 +83,22 @@ export type DocumentType =
   | "referral" | "appointment" | "discharge" | "patient_message"
   | "correspondence" | "outside_record" | "fhir_resource";
 
-export type ProcessingStatus = "received" | "validating" | "needs_attention" | "extracting" | "ready" | "failed";
+export type ProcessingStatus =
+  | "received"
+  | "validating"
+  | "awaiting_confirmation" // a person checks patient, type, dates, source before it joins the case
+  | "needs_attention"
+  | "extracting"
+  | "ready"
+  | "failed";
+
+export interface DocumentIssue {
+  kind: "unreadable" | "incomplete" | "patient_match_uncertain" | "date_missing" | "author_missing"
+    | "source_missing" | "duplicate_suspected" | "embedded_instructions_ignored" | "other";
+  message: string; // plain words, shown in the UI
+  field?: keyof Document | string;
+  page?: number;
+}
 
 export interface Document {
   id: ID;
@@ -91,7 +115,8 @@ export interface Document {
   availableAt?: ISODate;
   receivedAt: ISODate;
   status: ProcessingStatus;
-  issues: string[]; // e.g. "Page 2 unreadable", "Date missing"
+  issues: DocumentIssue[];
+  confirmedBy?: Decision;
   amends?: ID; // this document corrects another
   fictional: true; // hackathon: every record is synthetic
 }
@@ -106,7 +131,7 @@ export interface Patient {
   id: ID;
   name: string;
   dob: ISODate;
-  careTeam: { userId: ID; name: string; role: Role }[];
+  careTeam: { userId: ID; name: string; role: Role; team?: string }[];
   caregivers: { name: string; scope: string[] }[];
 }
 
@@ -125,22 +150,39 @@ export interface Concern {
 
 export interface Order {
   id: ID;
+  kind?: "test" | "imaging" | "referral" | "consult";
   label: string;
   reason?: string; // undefined = "Reason not documented"
   concernIds: ID[];
   orderedAt?: ISODate;
   state: "requested" | "scheduled" | "attended" | "performed" | "resulted" | "reviewed" | "canceled" | "replaced";
+  replacedBy?: ID;
   citations: Citation[];
+}
+
+/** Needed for the false-completion catch: what an appointment was for, and whether it happened. */
+export interface Appointment {
+  id: ID;
+  documentId: ID;
+  scheduledFor?: ISODate;
+  status: "scheduled" | "attended" | "canceled" | "rescheduled" | "no_show" | "unknown";
+  purpose?: string; // undefined = "Purpose not documented"
+  department?: string;
+  relatedOrderIds: ID[];
+  citations: Citation[];
+  confidence: Confidence;
 }
 
 export interface Result {
   id: ID;
   orderId: ID | null;
+  orderMatch?: Confidence; // how sure the engine is about orderId
   documentId: ID;
   summary: string;
-  values?: { name: string; value: string; unit?: string; refRange?: string; collectedAt?: ISODate }[];
+  summaryCitations: Citation[];
+  values?: { name: string; value: string; unit?: string; refRange?: string; collectedAt?: ISODate; citation: Citation }[];
   clinicianInterpretation?: { text: string; author: string; citations: Citation[] };
-  reviewedBy?: { userId: ID; at: ISODate };
+  reviewedBy?: Decision; // reading a result is NOT closing its follow-up
 }
 
 export interface Finding {
@@ -152,7 +194,9 @@ export interface Finding {
   previouslyDocumented?: boolean;
   recommendation?: Recommendation;
   noFollowUpNeeded?: boolean; // report explicitly says none, so no task is created
+  alreadyAddressedBy?: Evidence;
   citations: Citation[];
+  confidence: Confidence;
 }
 
 export interface Recommendation {
@@ -162,9 +206,15 @@ export interface Recommendation {
   citations: Citation[];
 }
 
+export interface Duration {
+  value: number;
+  unit: "days" | "weeks" | "months" | "years";
+}
+
 export type Timing =
   | { kind: "date"; date: ISODate; derivation: string }
-  | { kind: "interval"; anchor: ISODate | null; months: number; derivation: string }
+  /** "6-12 weeks after the CT". anchor null = starting date unclear, ask for clarification. */
+  | { kind: "interval"; anchor: ISODate | null; anchorDescription?: string; min: Duration; max?: Duration; derivation: string }
   | { kind: "range"; from: ISODate; to: ISODate; derivation: string }
   | { kind: "conditional"; condition: string }
   | { kind: "unspecified" };
@@ -180,15 +230,19 @@ export type DueState = "upcoming" | "due" | "overdue" | "needs_clarification" | 
 export interface Task {
   id: ID;
   patientId: ID;
+  kind: "follow_up_recommendation" | "missing_result" | "result_review" | "clarification" | "barrier";
   title: string;
   recommendationOf?: ID; // Finding id
+  orderId?: ID; // for missing_result / result_review
   concernIds: ID[];
   outcome: TaskOutcome;
   due: { state: DueState; timing: Timing; why: string };
   owner: Ownership;
   barrierIds: ID[];
   evidence: Evidence[];
-  whyInList: string; // shown on worklist rows, inspectable priority
+  decision?: Decision; // deferred / declined / replaced by a documented decision
+  reviewAt?: ISODate; // a deferred task reappears here
+  whyInList: string; // inspectable priority reason
 }
 
 export interface Ownership {
@@ -196,12 +250,14 @@ export interface Ownership {
   userId?: ID;
   name?: string;
   team?: string;
-  transfer?: { from: string; to: string; requestedBy: string; acceptedBy?: string; at: ISODate };
+  suggestedBy?: Actor;
+  transfer?: { from: string; to: string; requestedBy: string; requestedAt: ISODate; acceptedBy?: string; acceptedAt?: ISODate };
 }
 
 export interface Evidence {
   documentId: ID;
   citations: Citation[];
+  provenance: Provenance; // patient-reported "done elsewhere" stays patient_reported
   supports: "completion" | "partial" | "against"; // "against" = e.g. unrelated appointment
   explanation: string; // "Appointment was for knee pain, not the chest CT"
 }
@@ -225,11 +281,13 @@ export interface Conflict {
   sideA: { documentId: ID; citation: Citation; date?: ISODate };
   sideB: { documentId: ID; citation: Citation; date?: ISODate };
   status: "unresolved" | "resolved" | "evidence_requested";
+  resolution?: Decision;
 }
 
 export interface ProposedAction {
   id: ID;
-  taskId: ID;
+  taskId?: ID;
+  targetId?: ID; // conflict or question the action is about
   kind: "request_result" | "message_clinic" | "clarify_recommendation" | "assign" | "agenda_item"
     | "review_conflict" | "patient_explanation" | "doc_checklist" | "record_barrier" | "confirm_ownership";
   what: string;
@@ -238,26 +296,55 @@ export interface ProposedAction {
   performer: string;
   needsApproval: boolean;
   draft?: string;
+  proposedBy: Actor;
+  decidedBy?: Decision;
   /** Draft is not sent, sent is not delivered, delivered is not read. */
-  state: "proposed" | "edited" | "approved" | "rejected" | "deferred" | "sent_simulated" | "delivered" | "acknowledged";
+  state: "proposed" | "edited" | "approved" | "rejected" | "deferred" | "sent" | "delivered" | "acknowledged";
+  delivery?: { system: string; at: ISODate; simulated: boolean };
 }
+
+export type ActionDecision =
+  | { decision: "approve" }
+  | { decision: "reject"; note?: string }
+  | { decision: "defer"; until: ISODate; note?: string }
+  | { decision: "edit"; draft: string };
 
 export interface ClarifyingQuestion {
   id: ID;
   question: string;
   wouldResolve: string;
-  answer?: { text: string; by: Actor; at: ISODate };
+  about: ID[];
+  askedOf?: Role;
+  answer?: { text: string; by: Actor; at: ISODate; provenance: Provenance };
 }
 
 // ---------- Event log ----------
 
+export type CaseEventType =
+  | "document.received" | "document.confirmed" | "document.amended" | "document.failed"
+  | "extraction.completed" | "extraction.corrected"
+  | "concern.added" | "concern.updated"
+  | "result.linked" | "result.reviewed"
+  | "finding.added"
+  | "task.created" | "task.outcome_changed" | "task.deadline_changed" | "task.reopened"
+  | "owner.suggested" | "owner.assigned" | "owner.acknowledged" | "owner.transfer_requested" | "owner.transfer_accepted"
+  | "barrier.recorded" | "barrier.updated"
+  | "edge.proposed" | "edge.accepted" | "edge.rejected"
+  | "conflict.detected" | "conflict.resolved"
+  | "action.proposed" | "action.decided" | "action.delivered" | "action.acknowledged"
+  | "question.asked" | "question.answered"
+  | "clinical.decision_recorded"
+  | "demo.clock_advanced" | "demo.reset";
+
 export interface CaseEvent {
   id: ID;
   patientId: ID;
-  at: ISODate;
+  type: CaseEventType;
+  recordedAt: ISODate; // when CareThread learned it. asOf filters on this.
+  effectiveAt?: ISODate; // when it happened clinically
   actor: Actor;
-  type: string; // "document.received", "task.outcome_changed", "relationship.accepted", ...
-  payload: unknown;
+  payload: Record<string, unknown>;
+  meaningful?: boolean; // shown in "What changed?"
   supersedes?: ID; // corrections point at what they replace, nothing is deleted
 }
 
@@ -269,6 +356,7 @@ export interface CaseState {
   documents: Document[];
   concerns: Concern[];
   orders: Order[];
+  appointments: Appointment[];
   results: Result[];
   findings: Finding[];
   tasks: Task[];
@@ -281,19 +369,26 @@ export interface CaseState {
 }
 
 export interface CaseEdge {
+  id: ID;
   from: ID;
   to: ID;
   kind: "investigates" | "result_of" | "recommended_by" | "depends_on" | "assigned_to"
     | "blocked_by" | "reviewed_in" | "completed_by" | "replaced_by";
+  citations: Citation[]; // answers "why is this connected?"
   confidence: Confidence;
   status: "proposed" | "accepted" | "rejected";
+  decidedBy?: Decision;
 }
 
 /** Real record of an AI step running. The "agents working" animation reads these. */
 export interface AIRun {
   id: ID;
+  patientId: ID;
   step: AIStep;
+  model: string; // honest model provenance
   trigger: string; // "document.received doc_12"
+  status: "running" | "succeeded" | "failed";
+  error?: string;
   startedAt: ISODate;
   finishedAt?: ISODate;
   inputDocumentIds: ID[];
@@ -301,7 +396,11 @@ export interface AIRun {
   needsHumanReview: boolean;
 }
 
-/** One row on the dashboard worklist. */
+export type WorklistCategory =
+  | "new_result" | "due_soon" | "overdue" | "unowned" | "transfer_pending" | "blocked"
+  | "conflict" | "evidence_to_verify" | "needs_review" | "resolved";
+
+/** One row on the dashboard worklist. A task can be in several categories at once. */
 export interface WorklistRow {
   taskId: ID;
   patientId: ID;
@@ -313,5 +412,13 @@ export interface WorklistRow {
   barrier?: string;
   lastChange: { text: string; at: ISODate };
   whyInList: string;
-  category: "new_result" | "due_soon" | "overdue" | "unowned" | "blocked" | "conflict" | "evidence_to_verify" | "resolved";
+  categories: WorklistCategory[];
+}
+
+/** What the patient/caregiver view gets. Filtered on the server: approved content only. */
+export interface PatientView {
+  patientId: ID;
+  nextSteps: { title: string; why: string; timing?: string; appointment?: { at: ISODate; where: string }; instructions?: string }[];
+  contact: { name: string; how: string };
+  documentsNeeded: string[];
 }

@@ -25,9 +25,9 @@ The full product spec is long; the owner of each area keeps it handy. The core d
 |---|---|---|---|
 | Sidd | `Sidd-solves` | **UI and frontend:** every screen, components, design system, motion, the case map, patient view. **Plus the user-facing AI and its routes:** the case assistant (Q&A with citations), drafting proposed actions and messages (`prepare_action`), plain-language and translated patient explanations, and the "What changed?" summary | `src/app/**` (except `src/app/api`), `src/components/**`, `src/ui/**`, `public/**`, `src/ai/**`, `src/app/api/assistant/**`, `src/app/api/drafts/**`, `src/app/api/changes/**` |
 | Friend | `StinkyIndian1` | **Engine and backend:** document import and checks, AI extraction steps (concerns, results, incidental findings, timing, barriers, owner), uncertainty and quality review, event log, completion, deadline and escalation rules, database, all other API routes, FHIR, MCP, evaluation, fictional demo data | `src/app/api/**` (except Sidd's routes), `src/engine/**`, `supabase/**`, `scripts/**`, `evals/**`, `data/**` |
+| Both | | The contract | `src/shared/**`, this file, `README.md`, `package.json` |
 
 How the two AI areas connect: Sidd's AI (`src/ai`) only **reads** case state through the engine's functions (`getCaseState`, `getEvents` in `src/engine`). It never writes events directly. When Sidd's AI proposes something (a drafted action, an assistant suggestion), it calls an engine function such as `proposeAction()` so the engine records it in the event log. Both areas share one model config and one Claude client in `src/shared/ai.ts`.
-| Both | | The contract | `src/shared/**`, this file, `README.md`, `package.json` |
 
 Rules:
 - **Stay in your folders.** If you need something in the other person's area, open an issue or leave a `TODO(@owner)` note and tell them. Don't edit their files.
@@ -47,7 +47,7 @@ Rules:
 
 - **Next.js 16 (App Router) + React 19 + TypeScript**, one app. This Next.js version has breaking changes; read `node_modules/next/dist/docs/` before relying on memory.
 - **Tailwind CSS v4** for styling, **Framer Motion** for animation, **React Flow** (`@xyflow/react`) for the case map, **Recharts** for charts. *(Frontend adds these as needed.)*
-- **Claude API** (`@anthropic-ai/sdk`) for AI extraction, using structured outputs. Default model `claude-sonnet-5-5` for extraction steps, `claude-opus-5-5` for hard reasoning steps. Model names live in one config file in `src/engine`.
+- **Claude API** (`@anthropic-ai/sdk`) for AI extraction, using structured outputs. Default model `claude-sonnet-5-5` for extraction steps, `claude-opus-5-5` for hard reasoning steps. Model names and the one shared Claude client live in `src/shared/ai.ts`. Every `AIRun` records the exact model used.
 - **Supabase Postgres** for storage: an append-only `events` table plus documents. *(Engine sets this up.)*
 - **FHIR**: read-only from a public sandbox, always labeled "Sandbox". **MCP** server exposing case tools, and an A2A agent card, if time allows.
 - Deploy on **Vercel**.
@@ -56,23 +56,35 @@ Rules:
 
 All under `src/app/api`. JSON in, JSON out, shapes from `src/shared/types.ts`.
 
+**Every POST carries `{ actor }` (who and which role).** The engine enforces permissions: for example, a coordinator can't verify clinical completion, and a patient never gets unapproved AI text. The demo role switcher sends a different actor; it doesn't bypass the check.
+
 | Route | Returns |
 |---|---|
-| `GET /api/worklist?owner=&category=&barrier=` | `WorklistRow[]` |
-| `GET /api/cases/:patientId?asOf=ISO` | `CaseState` (as known at `asOf`, default now) |
-| `GET /api/cases/:patientId/changes?since=ISO` | `CaseEvent[]` (meaningful changes only) |
+| `GET /api/patients` | `Patient[]` |
+| `GET /api/worklist?owner=&category=&barrier=&status=&source=` | `WorklistRow[]` |
+| `GET /api/cases/:patientId?asOf=ISO` | `CaseState` as CareThread knew it at `asOf` (filters on `recordedAt`), default now |
+| `GET /api/cases/:patientId/changes?since=ISO` | `CaseEvent[]` where `meaningful` is true |
 | `POST /api/documents` (upload or pasted text) | `Document` with processing status |
-| `GET /api/documents/:id` | `Document` (poll `status` until `ready`) |
-| `POST /api/actions/:id` `{ decision, draft? }` | updated `ProposedAction` |
+| `GET /api/documents/:id` | `Document` (poll `status`) |
+| `POST /api/documents/:id/confirm` `{ patientId, type, dates, source }` | `Document` joins the case |
+| `POST /api/results/:id/review` | updated `Result`. Reviewing a result never closes tasks by itself. |
 | `POST /api/tasks/:id/review` `{ outcome, note }` | updated `Task` |
-| `POST /api/edges/:from/:to` `{ status }` | updated `CaseEdge` |
+| `POST /api/tasks/:id/owner` `{ op: assign \| acknowledge \| transfer \| accept, to? }` | updated `Task` |
+| `POST /api/actions/:id` `ActionDecision` | updated `ProposedAction` |
+| `POST /api/edges/:id` `{ status }` | updated `CaseEdge` |
+| `POST /api/conflicts/:id` `{ status, note }` | updated `Conflict` |
+| `POST /api/barriers` `{ taskId, kind, note, citations? }` | new `Barrier` |
+| `POST /api/corrections` `{ targetId, field, value, note }` | `CaseEvent` that supersedes the old fact |
 | `POST /api/questions/:id` `{ answer }` | updated `ClarifyingQuestion` |
+| `GET /api/patient-view/:patientId` | `PatientView`, filtered on the server to approved content only |
 | `POST /api/assistant` `{ patientId, question }` (Sidd) | `{ answer, citations, proposedAction? }` |
 | `POST /api/drafts` `{ taskId, kind }` (Sidd) | `ProposedAction` with `draft` filled in |
 | `POST /api/drafts/patient-explanation` `{ taskId, language }` (Sidd) | `{ text, needsReview }` |
 | `GET /api/changes/:patientId/summary?since=ISO` (Sidd) | `{ text, citations }` plain-words summary of what changed |
 | `POST /api/demo/advance-clock` `{ days }` | Simulation only, labeled in the UI |
 | `POST /api/demo/inject` `{ fixtureId }` | Drops a fictional document in; runs the real pipeline |
+| `GET /api/demo/clock` | Current simulated date |
+| `POST /api/demo/reset` | Resets fictional data so the demo can be rehearsed |
 
 Add routes by updating this table in the same PR.
 
