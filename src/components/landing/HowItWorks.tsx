@@ -70,7 +70,7 @@ function Panel({ children, c }: { children: ReactNode; c: string }) {
 }
 
 /* ---------- Scene 1: documents fly in and get confirmed ---------- */
-function SceneIngest() {
+export function SceneIngest() {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = ref.current!;
@@ -130,7 +130,7 @@ function SceneIngest() {
 }
 
 /* ---------- Scene 2: the AI cites the exact passage ---------- */
-function SceneUnderstand() {
+export function SceneUnderstand() {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = ref.current!;
@@ -182,7 +182,7 @@ function SceneUnderstand() {
 }
 
 /* ---------- Scene 3: the gap lights up ---------- */
-function SceneGap() {
+export function SceneGap() {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = ref.current!;
@@ -236,7 +236,7 @@ function SceneGap() {
 }
 
 /* ---------- Scene 4: edit and approve an action ---------- */
-function SceneAct() {
+export function SceneAct() {
   const ref = useRef<HTMLDivElement>(null);
   const [approved, setApproved] = useState(false);
   useEffect(() => {
@@ -321,7 +321,7 @@ function SceneAct() {
 }
 
 /* ---------- Scene 5: completion sealed with evidence ---------- */
-function SceneProve() {
+export function SceneProve() {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = ref.current!;

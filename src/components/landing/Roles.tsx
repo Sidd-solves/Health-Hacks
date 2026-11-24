@@ -5,14 +5,14 @@ import { AlertTriangle, ArrowRightLeft, Car, Check, ClipboardCheck, Minus, FileS
 import { useEffect, useRef, useState } from "react";
 import { Reveal, SplitHeadline } from "./motion";
 
-const ROLES = [
+export const ROLES = [
   { id: "clin", label: "Clinician", icon: Stethoscope, c: "var(--violet)", line: "Read the result in context. Review, correct, override." },
   { id: "coord", label: "Coordinator", icon: ClipboardCheck, c: "var(--orange)", line: "Clear the practical blockers. Never sign off clinical calls." },
   { id: "sup", label: "Supervisor", icon: Shield, c: "var(--sky)", line: "Find stalled handoffs without opening every chart." },
   { id: "pat", label: "Patient", icon: HeartHandshake, c: "var(--emerald)", line: "Only approved next steps, in plain words. Calm by design." },
 ];
 
-function Clinician() {
+export function Clinician() {
   return (
     <div className="space-y-1.5">
       <div className="label">Results inbox</div>
@@ -37,7 +37,7 @@ function Clinician() {
   );
 }
 
-function Coordinator() {
+export function Coordinator() {
   return (
     <div className="space-y-1.5">
       <div className="label">Blocked work</div>
@@ -60,7 +60,7 @@ function Coordinator() {
   );
 }
 
-function Supervisor() {
+export function Supervisor() {
   const days = Array.from({ length: 35 }, (_, i) => [0, 2, 1, 3, 0, 4, 1, 2, 5, 1, 0, 3, 2, 6, 1, 0, 2, 4, 1, 3, 7, 2, 1, 0, 3, 5, 2, 1, 4, 2, 0, 1, 3, 2, 1][i]);
   return (
     <div>
@@ -80,7 +80,7 @@ function Supervisor() {
   );
 }
 
-function Patient() {
+export function Patient() {
   return (
     <div className="rounded-xl bg-white/[0.04] p-3.5">
       <div className="row text-[11px] text-ink-3">Your next step</div>
@@ -117,7 +117,7 @@ const ACTIONS: { t: string; allow: string[] }[] = [
   { t: "Upload an outside document", allow: ["clin", "coord", "pat"] },
 ];
 
-function Matrix({ role }: { role: string }) {
+export function Matrix({ role }: { role: string }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!ref.current) return;

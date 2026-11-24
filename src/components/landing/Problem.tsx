@@ -12,7 +12,7 @@ const SOURCES = {
   singh14: { label: "Singh, Meyer & Thomas, BMJ Qual Saf, 2014", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4145460" },
 };
 
-function Source({ s }: { s: keyof typeof SOURCES }) {
+export function Source({ s }: { s: keyof typeof SOURCES }) {
   return (
     <a href={SOURCES[s].url} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-1 text-[10.5px] text-ink-3 underline-offset-2 transition-colors hover:text-ink-2 hover:underline">
       <ExternalLink size={10} /> {SOURCES[s].label}
@@ -30,7 +30,7 @@ function Card({ children, className = "", c }: { children: React.ReactNode; clas
 }
 
 /** 29%: a ring that draws itself to 29, with the missing 71% glowing rose. */
-function RingStat() {
+export function RingStat() {
   const [ref, seen] = useInView<SVGSVGElement>(0.4);
   useEffect(() => {
     if (!seen || !ref.current) return;
@@ -51,7 +51,7 @@ function RingStat() {
 }
 
 /** The 65 patients from the study, one figure each. 19 light up green; the rest stay dim. */
-function PatientStrip() {
+export function PatientStrip() {
   const [ref, seen] = useInView<HTMLDivElement>(0.3);
   const got = new Set([2, 5, 9, 12, 15, 19, 22, 27, 30, 33, 37, 40, 44, 48, 51, 55, 58, 61, 63]);
   useEffect(() => {
@@ -78,7 +78,7 @@ function PatientStrip() {
 }
 
 /** 6.8% – 62%: a range bar that stretches across its spread. */
-function RangeBar() {
+export function RangeBar() {
   const [ref, seen] = useInView<HTMLDivElement>(0.4);
   useEffect(() => {
     if (!seen || !ref.current) return;
@@ -104,7 +104,7 @@ function RangeBar() {
 }
 
 /** Delivered, read, but no action: the alert sequence that ends in nothing. */
-function AlertSequence() {
+export function AlertSequence() {
   const [ref, seen] = useInView<HTMLDivElement>(0.5);
   useEffect(() => {
     if (!seen || !ref.current) return;
@@ -140,7 +140,7 @@ function AlertSequence() {
 }
 
 /** 100 dots, 5 light up rose: 5.08% of outpatient adults. */
-function DotGrid() {
+export function DotGrid() {
   const [ref, seen] = useInView<HTMLDivElement>(0.4);
   useEffect(() => {
     if (!seen || !ref.current) return;

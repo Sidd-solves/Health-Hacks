@@ -67,7 +67,7 @@ const EDGES: { a: string; b: string; t: string; uncertain?: boolean; bad?: boole
   { a: "task", b: "owner", t: "assigned to?", uncertain: true },
 ];
 
-function CaseMap() {
+export function CaseMap() {
   const ref = useRef<SVGSVGElement>(null);
   const [sel, setSel] = useState<string>("task");
   const [evidence, setEvidence] = useState(false);
@@ -192,7 +192,7 @@ const KNOWN: { m: number; t: string; c: string }[] = [
   { m: 6, t: "Patient: “no ride to the scan”", c: "var(--orange)" },
   { m: 7, t: "CT Oct 20: nodule stable", c: "var(--emerald)" },
 ];
-function TimeTravel() {
+export function TimeTravel() {
   const track = useRef<HTMLDivElement>(null);
   const knob = useRef<HTMLDivElement>(null);
   const [m, setM] = useState(8);
@@ -249,7 +249,7 @@ function TimeTravel() {
 }
 
 /* ---------------- Every claim cited ---------------- */
-function Cited() {
+export function Cited() {
   const [hover, setHover] = useState<number | null>(null);
   const claims = [
     { t: "A follow-up chest CT was recommended.", q: "Recommend follow-up chest CT in 6–12 months.", src: "CT report · Mar 9 · ¶3" },
@@ -283,7 +283,7 @@ function Cited() {
 }
 
 /* ---------------- Contradiction ---------------- */
-function Contradiction() {
+export function Contradiction() {
   const [ref, seen] = useInView<HTMLDivElement>(0.5);
   useEffect(() => {
     if (!seen || !ref.current) return;
@@ -319,7 +319,7 @@ function Contradiction() {
 }
 
 /* ---------------- False completion ---------------- */
-function FalseCompletion() {
+export function FalseCompletion() {
   const [ref, seen] = useInView<HTMLDivElement>(0.5);
   useEffect(() => {
     if (!seen || !ref.current) return;
@@ -348,7 +348,7 @@ function FalseCompletion() {
 }
 
 /* ---------------- Restraint ---------------- */
-function Restraint() {
+export function Restraint() {
   return (
     <div className="flex items-center gap-3">
       <div className="relative grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-emerald/10">
@@ -366,7 +366,7 @@ function Restraint() {
 
 /* ---------------- AI runs ---------------- */
 const RUNS = ["Validate input", "Extract concerns", "Find incidental", "Check completeness", "Assess uncertainty", "Review completion"];
-function AIRuns() {
+export function AIRuns() {
   const [i, setI] = useState(0);
   const [ref, seen] = useInView<HTMLDivElement>(0.4);
   useEffect(() => {
@@ -394,7 +394,7 @@ function AIRuns() {
 }
 
 /* ---------------- Amended report ---------------- */
-function Amended() {
+export function Amended() {
   const [amended, setAmended] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const flip = () => {
