@@ -8,8 +8,8 @@ An AI workspace that connects scattered medical records into one case, finds unf
 
 | | GitHub | Area |
 |---|---|---|
-| Sidd | [@Sidd-solves](https://github.com/Sidd-solves) | UI and frontend |
-| Teammate | [@StinkyIndian1](https://github.com/StinkyIndian1) | Engine, AI pipeline and backend |
+| Sidd | [@Sidd-solves](https://github.com/Sidd-solves) | UI, frontend, and the user-facing AI (assistant, drafts, explanations) |
+| Teammate | [@StinkyIndian1](https://github.com/StinkyIndian1) | Engine, AI extraction pipeline, rules and backend |
 
 ## Run it
 

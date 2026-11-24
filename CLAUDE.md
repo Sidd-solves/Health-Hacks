@@ -23,8 +23,10 @@ The full product spec is long; the owner of each area keeps it handy. The core d
 
 | Person | GitHub | Owns | Folders |
 |---|---|---|---|
-| Sidd | `Sidd-solves` | UI and frontend: every screen, components, design system, motion, the case map, patient view, assistant UI | `src/app/**` (except `src/app/api`), `src/components/**`, `src/ui/**`, `public/**` |
-| Friend | `StinkyIndian1` | Engine and backend: document import, AI extraction steps, event log, completion, deadline and escalation rules, database, API routes, FHIR, MCP, evaluation, fictional demo data | `src/app/api/**`, `src/engine/**`, `supabase/**`, `scripts/**`, `evals/**`, `data/**` |
+| Sidd | `Sidd-solves` | **UI and frontend:** every screen, components, design system, motion, the case map, patient view. **Plus the user-facing AI and its routes:** the case assistant (Q&A with citations), drafting proposed actions and messages (`prepare_action`), plain-language and translated patient explanations, and the "What changed?" summary | `src/app/**` (except `src/app/api`), `src/components/**`, `src/ui/**`, `public/**`, `src/ai/**`, `src/app/api/assistant/**`, `src/app/api/drafts/**`, `src/app/api/changes/**` |
+| Friend | `StinkyIndian1` | **Engine and backend:** document import and checks, AI extraction steps (concerns, results, incidental findings, timing, barriers, owner), uncertainty and quality review, event log, completion, deadline and escalation rules, database, all other API routes, FHIR, MCP, evaluation, fictional demo data | `src/app/api/**` (except Sidd's routes), `src/engine/**`, `supabase/**`, `scripts/**`, `evals/**`, `data/**` |
+
+How the two AI areas connect: Sidd's AI (`src/ai`) only **reads** case state through the engine's functions (`getCaseState`, `getEvents` in `src/engine`). It never writes events directly. When Sidd's AI proposes something (a drafted action, an assistant suggestion), it calls an engine function such as `proposeAction()` so the engine records it in the event log. Both areas share one model config and one Claude client in `src/shared/ai.ts`.
 | Both | | The contract | `src/shared/**`, this file, `README.md`, `package.json` |
 
 Rules:
@@ -36,7 +38,7 @@ Rules:
 ## Git workflow
 
 - `main` is protected by habit: no direct pushes. Everything goes through a PR.
-- Branches: `sidd/<feature>` and `engine/<feature>` (e.g. `sidd/worklist`, `engine/extraction`).
+- Branches: `sidd/<feature>` (UI and Sidd's AI) and `engine/<feature>` (e.g. `sidd/worklist`, `engine/extraction`).
 - Small PRs, merged often. Pull `main` before starting work each day.
 - The other person skims each PR before merge if it touches `src/shared`; otherwise the owner can merge their own PR once `npm run build` passes.
 - Never commit `.env*` files or API keys. Use `.env.example` for variable names.
@@ -65,7 +67,10 @@ All under `src/app/api`. JSON in, JSON out, shapes from `src/shared/types.ts`.
 | `POST /api/tasks/:id/review` `{ outcome, note }` | updated `Task` |
 | `POST /api/edges/:from/:to` `{ status }` | updated `CaseEdge` |
 | `POST /api/questions/:id` `{ answer }` | updated `ClarifyingQuestion` |
-| `POST /api/assistant` `{ patientId, question }` | `{ answer, citations, proposedAction? }` |
+| `POST /api/assistant` `{ patientId, question }` (Sidd) | `{ answer, citations, proposedAction? }` |
+| `POST /api/drafts` `{ taskId, kind }` (Sidd) | `ProposedAction` with `draft` filled in |
+| `POST /api/drafts/patient-explanation` `{ taskId, language }` (Sidd) | `{ text, needsReview }` |
+| `GET /api/changes/:patientId/summary?since=ISO` (Sidd) | `{ text, citations }` plain-words summary of what changed |
 | `POST /api/demo/advance-clock` `{ days }` | Simulation only, labeled in the UI |
 | `POST /api/demo/inject` `{ fixtureId }` | Drops a fictional document in; runs the real pipeline |
 
