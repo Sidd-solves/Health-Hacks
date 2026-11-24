@@ -58,13 +58,17 @@ All under `src/app/api`. JSON in, JSON out, shapes from `src/shared/types.ts`.
 
 **Every POST carries `{ actor }` (who and which role).** The engine enforces permissions: for example, a coordinator can't verify clinical completion, and a patient never gets unapproved AI text. The demo role switcher sends a different actor; it doesn't bypass the check.
 
+**GET requests** send the actor as a JSON header `x-carethread-actor` (needed for patient/caregiver views). Without it, reads default to a labeled demo clinician (the hackathon build has no login). POSTs may send `Idempotency-Key`; a retry returns the same result. Errors always look like `{ error: { code, message, details? } }` with 400/403/404/409/422/500.
+
 | Route | Returns |
 |---|---|
 | `GET /api/patients` | `Patient[]` |
 | `GET /api/worklist?owner=&category=&barrier=&status=&source=` | `WorklistRow[]` |
 | `GET /api/cases/:patientId?asOf=ISO` | `CaseState` as CareThread knew it at `asOf` (filters on `recordedAt`), default now |
 | `GET /api/cases/:patientId/changes?since=ISO` | `CaseEvent[]` where `meaningful` is true |
-| `POST /api/documents` (upload or pasted text) | `Document` with processing status |
+| `GET /api/cases/:patientId/versions?from=ISO&to=ISO` | `{ from, to, changes[] }`: what changed between two versions and which events caused it |
+| `POST /api/documents` (multipart upload or pasted `{ actor, text, ... }`) | `Document` (202, status `received`; validation runs after the response) |
+| `GET /api/documents?status=&patientId=` | `Document[]` intake inbox (not yet confirmed) |
 | `GET /api/documents/:id` | `Document` (poll `status`) |
 | `POST /api/documents/:id/confirm` `{ patientId, type, dates, source }` | `Document` joins the case |
 | `POST /api/results/:id/review` | updated `Result`. Reviewing a result never closes tasks by itself. |
@@ -74,6 +78,7 @@ All under `src/app/api`. JSON in, JSON out, shapes from `src/shared/types.ts`.
 | `POST /api/edges/:id` `{ status }` | updated `CaseEdge` |
 | `POST /api/conflicts/:id` `{ status, note }` | updated `Conflict` |
 | `POST /api/barriers` `{ taskId, kind, note, citations? }` | new `Barrier` |
+| `PATCH /api/barriers` `{ barrierId, status?, ownerName?, nextAction? }` | updated `Barrier` (never completes the follow-up) |
 | `POST /api/corrections` `{ targetId, field, value, note }` | `CaseEvent` that supersedes the old fact |
 | `POST /api/questions/:id` `{ answer }` | updated `ClarifyingQuestion` |
 | `GET /api/patient-view/:patientId` | `PatientView`, filtered on the server to approved content only |
@@ -84,7 +89,14 @@ All under `src/app/api`. JSON in, JSON out, shapes from `src/shared/types.ts`.
 | `POST /api/demo/advance-clock` `{ days }` | Simulation only, labeled in the UI |
 | `POST /api/demo/inject` `{ fixtureId }` | Drops a fictional document in; runs the real pipeline |
 | `GET /api/demo/clock` | Current simulated date |
-| `POST /api/demo/reset` | Resets fictional data so the demo can be rehearsed |
+| `POST /api/demo/reset` `{ cases?: string[] | "all" }` | Resets fictional data and re-seeds it through the real pipeline |
+| `GET /api/demo/inject` | Fixtures that can be injected |
+| `GET /api/evals` | Latest evaluation report (`evals/latest.json`) |
+| `GET /api/coverage` | Feature coverage checklist (`evals/coverage.json`) |
+| `GET /api/fhir/status` | FHIR sandbox status (`sandbox` or `unavailable`; never a hospital connection) |
+| `POST /api/fhir/import` `{ patientId, fhirPatientId }` | Pulls sandbox resources into the intake inbox (awaiting confirmation) |
+| `POST /api/mcp` | MCP server (JSON-RPC): `get_case`, `get_worklist`, `get_evidence`, `propose_action` |
+| `GET /api/a2a/agent-card` | A2A agent card |
 
 Add routes by updating this table in the same PR.
 
