@@ -1,0 +1,28 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+HARBOR POINT MEDICAL CENTER
+Department of Radiology - Lung Cancer Screening Program
+
+EXAM: CT CHEST LOW DOSE (LUNG CANCER SCREENING), BASELINE
+NAME: OYELARAN, FRANKLIN T.      MRN: FIC-604482      DOB: 04/25/1957
+EXAM DATE: 02/09/2026 08:30
+ORDERING: Gregory Albrecht, MD (shared decision-making visit 01/20/2026)
+RADIOLOGIST: Celeste Ivanova, MD
+
+HISTORY: 68M, current smoker, 40 pack-years. Asymptomatic. Baseline screening.
+COMPARISON: None.
+
+FINDINGS:
+Lungs: 11 mm solid nodule, right upper lobe, posterior segment (series 4, image 52), with mildly spiculated margins. Few scattered 2-3 mm solid nodules bilaterally. Moderate centrilobular emphysema, upper lobe predominant.
+Airways: Patent. Mild bronchial wall thickening.
+Mediastinum: No lymphadenopathy by size criteria. Moderate coronary artery calcification (LAD, RCA).
+Pleura: No effusion.
+Upper abdomen: Unremarkable.
+
+IMPRESSION:
+1. 11 mm spiculated solid RUL nodule. Lung-RADS 4A (suspicious). Recommend follow-up low-dose CT chest in 3 months; PET/CT may be considered as an alternative per clinical judgment.
+2. Emphysema.
+3. Moderate coronary artery calcification.
+
+Findings sent to the Lung Nodule Clinic per program protocol.
+Electronically signed: Celeste Ivanova, MD  02/09/2026 12:47

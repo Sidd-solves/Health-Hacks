@@ -1,0 +1,32 @@
+{
+  "caseId": "source-unavailable",
+  "labeledBy": "human",
+  "concerns": [
+    { "labelIncludes": "headache", "status": "suspected", "quote": "most consistent with tension-type headache with medication overuse component", "documentFixtureId": "kas-d1" }
+  ],
+  "orders": [],
+  "resultLinks": [],
+  "findings": [],
+  "tasks": [
+    {
+      "key": "outside-mri-review",
+      "kind": "result_review",
+      "titleIncludes": "MRI",
+      "expectations": [
+        { "at": "2026-09-02", "afterDocuments": ["kas-d1"], "outcome": "open" },
+        { "at": "2026-09-09", "afterDocuments": ["kas-d2"], "outcome": "undeterminable" }
+      ]
+    }
+  ],
+  "evidence": [],
+  "barriers": [
+    { "kind": "outside_record_missing", "provenance": "documented_fact", "quote": "Unable to retrieve outside MRI report, portal down", "documentFixtureId": "kas-d2" }
+  ],
+  "conflicts": [],
+  "documentIssues": [],
+  "missingInfo": [
+    { "description": "Outside brain MRI report from Summit Ridge Imaging (08/20/2026) has not been obtained", "documentFixtureId": "kas-d2" }
+  ],
+  "expectNoAlerts": false,
+  "hedgedPhrases": ["probably nothing", "most consistent with tension-type headache", "significance unknown"]
+}

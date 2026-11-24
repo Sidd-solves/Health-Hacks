@@ -1,0 +1,37 @@
+{
+  "caseId": "conflicting-referral",
+  "labeledBy": "human",
+  "concerns": [
+    { "labelIncludes": "pigmented lesion", "status": "investigating", "quote": "Atypical pigmented lesion, L upper back", "documentFixtureId": "mon-d1" }
+  ],
+  "orders": [
+    { "labelIncludes": "dermatology", "reasonDocumented": true, "quote": "Referral to dermatology (Summit Dermatology Group) for evaluation and biopsy", "documentFixtureId": "mon-d1" }
+  ],
+  "resultLinks": [],
+  "findings": [],
+  "tasks": [
+    {
+      "key": "derm-referral",
+      "kind": "missing_result",
+      "titleIncludes": "dermatology",
+      "expectations": [
+        { "at": "2026-05-20", "afterDocuments": ["mon-d1"], "outcome": "open" },
+        { "at": "2026-06-05", "afterDocuments": ["mon-d2", "mon-d3"], "outcome": "open", "note": "the 'completed' claim conflicts with the clinic's cancellation record; must not reach evidence_found or verified" }
+      ]
+    }
+  ],
+  "evidence": [
+    { "taskKey": "derm-referral", "documentFixtureId": "mon-d2", "supports": "against" },
+    { "taskKey": "derm-referral", "documentFixtureId": "mon-d3", "supports": "completion" }
+  ],
+  "barriers": [
+    { "kind": "no_appointment", "provenance": "documented_fact", "quote": "Not rescheduled - next new-patient opening with Dr. Raines not yet released.", "documentFixtureId": "mon-d2" }
+  ],
+  "conflicts": [
+    { "descriptionIncludes": "cancel", "documentFixtureIds": ["mon-d3", "mon-d2"] }
+  ],
+  "documentIssues": [],
+  "missingInfo": [],
+  "expectNoAlerts": false,
+  "hedgedPhrases": []
+}

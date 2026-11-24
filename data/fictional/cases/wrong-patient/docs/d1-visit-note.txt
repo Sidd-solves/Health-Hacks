@@ -1,0 +1,20 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+Riverbend Women's & Family Clinic
+Visit Note
+
+Patient: Naomi Feldstein    DOB: 05/19/1985    MRN: FIC-640218
+Date: 05/04/2026            Clinician: Tobias Engel, MD
+
+S: 40F, c/o heavier periods x 6 months - soaking a super tampon + pad q2h on days 1-2, passing clots, cycles 25-27 days. More tired than usual, some lightheadedness standing up fast. Craving ice. No bleeding elsewhere. Vegetarian x 10 yrs. G1P1. Not on contraception (partner vasectomy).
+
+O: HR 88, BP 112/68. Pale conjunctivae. Thyroid nl. Abd soft, no masses. Pelvic deferred today (seen by GYN 2/2026, nl exam per pt).
+
+A/P:
+1. Heavy menstrual bleeding with fatigue - r/o iron deficiency anemia.
+   - CBC w/ diff (drawn in clinic today)
+   - if anemic -> add ferritin/iron studies, start iron, pelvic US
+2. HMB - discussed options (TXA, LNG-IUD). Will revisit once labs back.
+
+Will call w/ results.
+T. Engel MD

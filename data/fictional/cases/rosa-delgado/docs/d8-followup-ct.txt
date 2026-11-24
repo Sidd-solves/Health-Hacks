@@ -1,0 +1,23 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+Lakeview Imaging Center
+DIAGNOSTIC IMAGING REPORT
+
+Patient: Rosa Delgado      DOB: 04/17/1968      MRN: FIC-204417
+Exam: CT CHEST WITHOUT CONTRAST (low dose)
+Exam date: 10/20/2026 13:05
+Order: ORD-91877   Referring: Amara Chen, MD
+Radiologist: Priya Raman, MD
+
+CLINICAL HISTORY: Follow-up of right upper lobe pulmonary nodule.
+
+COMPARISON: CT chest 03/09/2026.
+
+FINDINGS:
+Right upper lobe nodule measures 8 mm, unchanged compared with 03/09/2026. No new pulmonary nodules. Previously seen bronchial wall thickening has resolved. No consolidation or effusion. No lymphadenopathy.
+
+IMPRESSION:
+1. Stable 8 mm right upper lobe nodule compared with 03/09/2026.
+2. Resolution of previously seen bronchial wall thickening.
+
+Electronically signed by Priya Raman, MD on 10/20/2026 16:40

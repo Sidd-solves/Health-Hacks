@@ -1,0 +1,50 @@
+{
+  "caseId": "daniel-okafor",
+  "labeledBy": "human",
+  "concerns": [
+    { "labelIncludes": "cholelithiasis", "status": "investigating", "quote": "RUQ pain - r/o cholelithiasis.", "documentFixtureId": "okafor-d1" }
+  ],
+  "orders": [
+    { "labelIncludes": "ultrasound", "reasonDocumented": true, "quote": "RUQ ultrasound", "documentFixtureId": "okafor-d1" }
+  ],
+  "resultLinks": [
+    { "documentFixtureId": "okafor-d2", "orderLabelIncludes": "ultrasound" }
+  ],
+  "findings": [
+    {
+      "documentFixtureId": "okafor-d2",
+      "descriptionIncludes": "liver lesion",
+      "incidental": true,
+      "recommendation": {
+        "quote": "Recommend MRI liver with contrast in 3 months for confirmation.",
+        "timing": { "kind": "interval", "min": { "value": 3, "unit": "months" }, "window": ["2026-07-06", "2026-07-06"] }
+      }
+    },
+    {
+      "documentFixtureId": "okafor-d3",
+      "descriptionIncludes": "hemangioma",
+      "incidental": false,
+      "noFollowUpNeeded": true
+    }
+  ],
+  "tasks": [
+    {
+      "key": "liver-mri",
+      "kind": "follow_up_recommendation",
+      "titleIncludes": "MRI",
+      "expectations": [
+        { "at": "2026-07-16", "afterDocuments": ["okafor-d1", "okafor-d2", "okafor-d3", "okafor-d4"], "outcome": "evidence_found" },
+        { "at": "2026-07-16", "afterDocuments": [], "outcome": "verified", "note": "after the clinician verifies" }
+      ]
+    }
+  ],
+  "evidence": [
+    { "taskKey": "liver-mri", "documentFixtureId": "okafor-d3", "supports": "completion" }
+  ],
+  "barriers": [],
+  "conflicts": [],
+  "documentIssues": [],
+  "missingInfo": [],
+  "expectNoAlerts": true,
+  "hedgedPhrases": ["r/o cholelithiasis", "most likely a hemangioma"]
+}

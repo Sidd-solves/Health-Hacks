@@ -1,0 +1,14 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+Elm Park Women's Health - Patient Portal
+Message from: Lucia Ferreira
+To: Nadia Kowalczyk, MD
+Sent: 08/04/2026 7:18 PM
+Subject: follow up mammogram
+
+Hi Dr. K,
+
+Just letting you know I got my follow up mammogram done at St. Brigid's Hospital in Tucson while I was out there visiting my sister in July. They did the ultrasound too. The lady said it looked the same as before so I think it's fine?? I don't have a copy of the report, they said they would send it to you. Can you let me know if you got it.
+
+Thanks so much,
+Lucia

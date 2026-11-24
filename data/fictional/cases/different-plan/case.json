@@ -1,0 +1,33 @@
+{
+  "id": "different-plan",
+  "title": "Lung-RADS 4A nodule: pulmonologist replaces the 3-month CT with a PET-CT",
+  "scenarios": [11],
+  "split": "tuning",
+  "demoStartClock": "2026-03-20T15:00:00.000Z",
+  "patient": {
+    "id": "pat_franklin_oyelaran",
+    "name": "Franklin Oyelaran",
+    "dob": "1957-04-25",
+    "careTeam": [
+      { "userId": "usr_gregory_albrecht", "name": "Dr. Gregory Albrecht", "role": "clinician", "team": "Harbor Point Primary Care" },
+      { "userId": "usr_anjali_mehta_rhodes", "name": "Dr. Anjali Mehta-Rhodes", "role": "clinician", "team": "Harbor Point Pulmonary - Lung Nodule Clinic" },
+      { "userId": "usr_jordan_pike", "name": "Jordan Pike", "role": "coordinator", "team": "Care Coordination" }
+    ],
+    "caregivers": []
+  },
+  "documents": [
+    {
+      "fixtureId": "oye-d1", "file": "docs/d1-ldct.txt", "type": "imaging_report",
+      "title": "Low-dose CT chest, lung cancer screening (baseline)", "author": "Celeste Ivanova, MD", "organization": "Harbor Point Medical Center",
+      "occurredAt": "2026-02-09T08:30:00.000Z", "documentedAt": "2026-02-09T12:47:00.000Z", "availableAt": "2026-02-09T12:47:00.000Z",
+      "receivedAt": "2026-02-09T13:00:00.000Z", "sourceName": "Harbor Point Radiology (demo data)"
+    },
+    {
+      "fixtureId": "oye-d2", "file": "docs/d2-pulm-consult.txt", "type": "consult_note",
+      "title": "Pulmonology consult: Lung-RADS 4A nodule", "author": "Anjali Mehta-Rhodes, MD", "organization": "Harbor Point Pulmonary & Critical Care",
+      "occurredAt": "2026-02-24", "documentedAt": "2026-02-24", "availableAt": "2026-02-24",
+      "receivedAt": "2026-02-24T22:00:00.000Z", "sourceName": "Harbor Point EHR (demo data)"
+    }
+  ],
+  "notes": "Scenario 11. The screening CT recommends a 3-month LDCT. The pulmonologist documents a different plan (PET-CT directly instead of the interval CT). The interval-CT task must become 'replaced' (not open, not overdue on 05/09/2026). The PET-CT order is new work that has not resulted yet."
+}

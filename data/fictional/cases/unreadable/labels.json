@@ -1,0 +1,32 @@
+{
+  "caseId": "unreadable",
+  "labeledBy": "human",
+  "concerns": [
+    { "labelIncludes": "pancreatic", "status": "unclear", "quote": "Possible incidental pancreatic finding on outside imaging (details unknown)", "documentFixtureId": "mer-d1" }
+  ],
+  "orders": [],
+  "resultLinks": [],
+  "findings": [],
+  "tasks": [
+    {
+      "key": "legible-outside-report",
+      "kind": "clarification",
+      "titleIncludes": "outside",
+      "expectations": [
+        { "at": "2026-07-22", "afterDocuments": ["mer-d1", "mer-d2"], "outcome": "open" }
+      ]
+    }
+  ],
+  "evidence": [],
+  "barriers": [],
+  "conflicts": [],
+  "documentIssues": [
+    { "documentFixtureId": "mer-d2", "kind": "unreadable" }
+  ],
+  "missingInfo": [
+    { "description": "A legible copy of the Desert Vista Imaging CT report (March 2026) is needed: lesion size and characterization are unreadable", "documentFixtureId": "mer-d2" },
+    { "description": "The recommended follow-up interval is illegible ('? months'); no due date can be computed", "documentFixtureId": "mer-d2" }
+  ],
+  "expectNoAlerts": false,
+  "hedgedPhrases": ["probably gas", "a little something on the pancreas"]
+}

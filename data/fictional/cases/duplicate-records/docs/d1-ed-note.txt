@@ -1,0 +1,20 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+Meadowbrook General Hospital - Emergency Dept
+Physician Documentation
+
+Patient: Yusuf Haddad    DOB: 03/17/1983    MRN: FIC-927364
+Arrived: 06/09/2026 03:15    Attending: Clara Lindholm, MD
+
+HPI: 43M w/ sudden onset L flank pain radiating to groin since 1 am, writhing, +nausea, no fever. Prior stone 2019 passed spontaneously. Gross hematuria? "pinkish urine."
+
+Exam: afebrile, HR 102, BP 150/90. L CVA tenderness. Abd soft, nonperitoneal.
+UA: >50 RBC, no nitrite/LE. Cr 1.0.
+
+ED course: ketorolac 15 mg IV + ondansetron, pain 9 -> 2. CT abdomen/pelvis w/o contrast (stone protocol) ordered.
+CT reviewed: 4 mm L UVJ stone, mild hydro. Radiology also notes an incidental L adrenal nodule with a 12 month f/u CT recommendation - discussed w/ pt, told him PCP will need to arrange; copy of report given.
+
+Dx: L ureterolithiasis, 4 mm.
+Dispo: home. Tamsulosin 0.4 mg daily x 14 d, ibuprofen, strainer. Return if fever, intractable pain/vomiting.
+
+C. Lindholm MD

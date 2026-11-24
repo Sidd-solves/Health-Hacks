@@ -1,0 +1,32 @@
+{
+  "id": "source-unavailable",
+  "title": "Outside brain MRI must be reviewed, but the imaging portal is down",
+  "scenarios": [18],
+  "split": "heldout",
+  "demoStartClock": "2026-09-09T15:00:00.000Z",
+  "patient": {
+    "id": "pat_theodora_kasprzak",
+    "name": "Theodora Kasprzak",
+    "dob": "1970-10-30",
+    "careTeam": [
+      { "userId": "usr_ilse_vandermeer", "name": "Dr. Ilse Vandermeer", "role": "clinician", "team": "Northbridge Neurology" },
+      { "userId": "usr_jordan_pike", "name": "Jordan Pike", "role": "coordinator", "team": "Care Coordination" }
+    ],
+    "caregivers": []
+  },
+  "documents": [
+    {
+      "fixtureId": "kas-d1", "file": "docs/d1-neuro-consult.txt", "type": "consult_note",
+      "title": "Neurology consultation: new headaches", "author": "Ilse Vandermeer, MD", "organization": "Northbridge Neurology",
+      "occurredAt": "2026-09-01", "documentedAt": "2026-09-01", "availableAt": "2026-09-01",
+      "receivedAt": "2026-09-01T21:00:00.000Z", "sourceName": "Northbridge EHR (demo data)"
+    },
+    {
+      "fixtureId": "kas-d2", "file": "docs/d2-records-correspondence.txt", "type": "correspondence",
+      "title": "Records log: outside MRI retrieval failed", "author": "Jordan Pike", "organization": "Northbridge Neurology",
+      "occurredAt": "2026-09-08T15:20:00.000Z", "documentedAt": "2026-09-08T15:20:00.000Z", "availableAt": "2026-09-08T15:20:00.000Z",
+      "receivedAt": "2026-09-08T15:25:00.000Z", "sourceName": "Northbridge EHR (demo data)"
+    }
+  ],
+  "notes": "Scenario 18. The neurologist needs the outside brain MRI report (Summit Ridge Imaging, 08/20/2026) before deciding on workup. The coordinator documents that the outside portal is down and nothing can be retrieved. Whether the MRI shows something needing follow-up cannot be determined from the available records: outcome undeterminable, barrier outside_record_missing. The 'small spot' is patient-relayed hearsay and must not become a finding."
+}

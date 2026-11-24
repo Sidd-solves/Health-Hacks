@@ -1,0 +1,30 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+ST. AURELIA MEDICAL CENTER
+HOSPITAL MEDICINE - DISCHARGE SUMMARY
+
+Patient: FAIRBANKS, LIONEL J        MRN: FIC-480516        DOB: 09/02/1953
+Admit: 08/11/2026     Discharge: 08/14/2026
+Attending: Priyanka Sethi, MD (Hospitalist)
+PCP: Warren Holloway, MD - Kingsbridge Internal Medicine
+
+Admission diagnosis: Epigastric pain, lipase 2,140
+Discharge diagnoses:
+1. Acute gallstone pancreatitis, mild (resolved)
+2. Cholelithiasis - s/p laparoscopic cholecystectomy 08/13/2026 (Dr. Amos Gentry, Gen Surg)
+3. Indeterminate 3.1 cm hepatic lesion (segment 7), incidental
+4. HTN
+
+Hospital course:
+72M presented w/ 1 day epigastric pain radiating to back, vomiting. Lipase 2,140, ALT 210, T bili 2.1. RUQ US: cholelithiasis, CBD 6 mm. Managed w/ IVF, analgesia, bowel rest. LFTs downtrended. Lap chole 8/13 uncomplicated, IOC negative. Tolerating regular diet at discharge.
+CT A/P w/ contrast (8/11, to assess pancreatitis severity) incidentally showed a 3.1 cm arterially enhancing lesion in hepatic segment 7 with washout not well characterized on this single-phase-dominant study; radiology recommends dedicated multiphase liver MRI. AFP 4.8 (nl). No known cirrhosis; hepatitis B sAg and hepatitis C Ab negative 8/13.
+
+Discharge medications: no changes from home (amlodipine 10 mg daily). Oxycodone 5 mg q6h prn x 3 days.
+
+Follow-up / pending items:
+- Surgery clinic post-op check 08/27/2026 at 10:15 (scheduled)
+- Liver lesion: Recommend outpatient GI follow-up in 2 weeks for further evaluation of the liver lesion, including multiphase MRI liver. PCP to arrange.
+
+Condition at discharge: stable. Disposition: home with wife.
+Electronically signed: Priyanka Sethi, MD  08/14/2026 15:40
+cc: Warren Holloway, MD

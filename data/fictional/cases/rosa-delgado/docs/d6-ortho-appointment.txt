@@ -1,0 +1,15 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+APPOINTMENT RECORD
+Organization: Lakeview Orthopedics & Sports Medicine
+Patient: Rosa Delgado   DOB: 04/17/1968
+
+Appointment ID: APT-55102
+Date/time: 05/20/2026 10:30
+Department: Orthopedics
+Provider: Raj Patel, MD
+Visit type: New patient
+Reason for visit: Right knee pain, 2 months, worse on stairs
+Status: Attended (checked in 10:22, checked out 11:15)
+
+Visit summary: X-ray right knee obtained in clinic. Mild medial joint space narrowing. Plan: PT referral, NSAIDs as needed, f/u 8 weeks.

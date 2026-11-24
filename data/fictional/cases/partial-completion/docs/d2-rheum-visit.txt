@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+Clearwater Rheumatology
+Progress Note
+
+Patient: Ernesto Valdivia | DOB 01/12/1960 | MRN FIC-338107
+Date: 02/03/2026 | Nkechi Obi, MD
+
+RA, seropositive, dx 2017. On MTX 15 mg weekly + folic acid; HCQ stopped 2023 (retinal screening concern). Since Dec: dry cough, gets winded walking up the hill to his mailbox. No fever. Joint disease quiet - DAS28-CRP 2.4.
+
+HRCT 1/20 reviewed with pt (images + report): mild basilar ILD, NSIP-ish pattern. Discussed RA-ILD vs MTX pneumonitis.
+
+Exam: SpO2 96% RA at rest, 93% after walking hallway. Fine bibasilar velcro crackles. Synovitis: none.
+
+Plan:
+- Taper off MTX over 4 wks -> transition to abatacept (prior auth submitted)
+- Per radiology: repeat HRCT + full PFTs w/ DLCO in 3 months; front desk to schedule both for late April
+- Pulm referral for co-management (Dr. Fenwick) - pt prefers to wait until after repeat testing, will revisit
+- Pneumococcal + flu vaccines up to date
+
+E-signed Nkechi Obi, MD

@@ -1,0 +1,4605 @@
+{
+ "provenance": "Produced by the REAL engine (ingest, post-checks, rules, projector) driven by a HAND-WRITTEN test double instead of a model. AIRuns are labeled 'scripted-test-double (not a model)'. Fixture data, not live analysis.",
+ "fictional": true,
+ "generatedAt": "2026-11-24T22:46:24.861Z",
+ "patientId": "pat_daniel_okafor",
+ "snapshots": [
+  {
+   "label": "1. Ultrasound recommends MRI in 3 months (task upcoming)",
+   "asOf": "2026-04-07",
+   "state": {
+    "patient": {
+     "id": "pat_daniel_okafor",
+     "name": "Daniel Okafor",
+     "dob": "1979-11-02",
+     "careTeam": [
+      {
+       "userId": "usr_maria_alvarez",
+       "name": "Maria Alvarez, NP",
+       "role": "clinician",
+       "team": "Northgate Internal Medicine"
+      },
+      {
+       "userId": "usr_jordan_pike",
+       "name": "Jordan Pike",
+       "role": "coordinator",
+       "team": "Care Coordination"
+      }
+     ],
+     "caregivers": []
+    },
+    "asOf": "2026-04-07",
+    "summary": [
+     {
+      "text": "Documented concern: RUQ pain - r/o cholelithiasis. (being investigated).",
+      "provenance": "clinician_opinion",
+      "citations": [
+       {
+        "documentId": "doc_4bdc635dc90d4659",
+        "start": 484,
+        "end": 514,
+        "quote": "RUQ pain - r/o cholelithiasis."
+       }
+      ]
+     },
+     {
+      "text": "Requested: RUQ ultrasound (reason not documented).",
+      "provenance": "documented_fact",
+      "citations": [
+       {
+        "documentId": "doc_4bdc635dc90d4659",
+        "start": 521,
+        "end": 535,
+        "quote": "RUQ ultrasound"
+       },
+       {
+        "documentId": "doc_4bdc635dc90d4659",
+        "start": 484,
+        "end": 514,
+        "quote": "RUQ pain - r/o cholelithiasis."
+       }
+      ]
+     },
+     {
+      "text": "RUQ ultrasound result: No cholelithiasis or cholecystitis. 1.6 cm segment 6 liver lesion, likely hemangioma.",
+      "provenance": "documented_fact",
+      "citations": [
+       {
+        "documentId": "doc_f8f896eb939ece76",
+        "start": 710,
+        "end": 748,
+        "quote": "1. No cholelithiasis or cholecystitis."
+       },
+       {
+        "documentId": "doc_f8f896eb939ece76",
+        "start": 749,
+        "end": 865,
+        "quote": "2. 1.6 cm hyperechoic segment 6 liver lesion, likely hemangioma. MRI liver in 3 months recommended for confirmation."
+       }
+      ]
+     },
+     {
+      "text": "Separate finding: 1.6 cm hyperechoic liver lesion, segment 6, likely hemangioma. Report recommends: \"Recommend MRI liver with contrast in 3 months for confirmation.\"",
+      "provenance": "documented_fact",
+      "citations": [
+       {
+        "documentId": "doc_f8f896eb939ece76",
+        "start": 581,
+        "end": 644,
+        "quote": "Recommend MRI liver with contrast in 3 months for confirmation."
+       }
+      ]
+     },
+     {
+      "text": "Still unresolved: MRI liver with contrast in 3 months for confirmation (1.6 cm hyperechoic liver lesion, segment 6, likely hemangioma). No follow-up record that satisfies it is available in the connected sources.",
+      "provenance": "ai_interpretation",
+      "citations": [
+       {
+        "documentId": "doc_f8f896eb939ece76",
+        "start": 581,
+        "end": 644,
+        "quote": "Recommend MRI liver with contrast in 3 months for confirmation."
+       }
+      ]
+     }
+    ],
+    "documents": [
+     {
+      "id": "doc_4bdc635dc90d4659",
+      "patientId": "pat_daniel_okafor",
+      "type": "visit_note",
+      "title": "Progress note: RUQ discomfort",
+      "author": "Maria Alvarez, NP",
+      "organization": "Northgate Internal Medicine",
+      "source": {
+       "name": "Northgate EHR (demo data)",
+       "status": "demo_data",
+       "lastRefreshedAt": "2026-03-30T20:00:00.000Z"
+      },
+      "text": "FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT\n\nNorthgate Internal Medicine\nPROGRESS NOTE\nPt: Okafor, Daniel   DOB 11/02/1979\nDOS: 03/30/2026   Clinician: M. Alvarez, NP\n\nReason for visit: intermittent RUQ discomfort ~6 wks, worse after fatty meals.\n\n46M, otherwise healthy. Discomfort dull, non-radiating, 20-30 min after large meals. No fever, jaundice, weight loss. Alcohol 2-3 drinks/wk.\nExam: abd soft, mild RUQ tenderness, Murphy neg. No hepatomegaly.\n\nImpression: RUQ pain - r/o cholelithiasis.\nPlan: RUQ ultrasound. Low-fat diet trial. RTC after imaging.\n",
+      "occurredAt": "2026-03-30",
+      "documentedAt": "2026-03-30",
+      "availableAt": "2026-03-30",
+      "receivedAt": "2026-03-30T20:00:00.000Z",
+      "status": "ready",
+      "issues": [],
+      "confirmedBy": {
+       "by": {
+        "kind": "user",
+        "userId": "usr_demo_seed",
+        "name": "Demo seed (fictional history)",
+        "role": "coordinator"
+       },
+       "at": "2026-03-30T20:00:00.000Z",
+       "note": "Confirmed patient, type, dates and source",
+       "citations": []
+      },
+      "fictional": true
+     },
+     {
+      "id": "doc_f8f896eb939ece76",
+      "patientId": "pat_daniel_okafor",
+      "type": "imaging_report",
+      "title": "Ultrasound abdomen RUQ",
+      "author": "Helen Brandt, MD",
+      "organization": "Northgate Radiology",
+      "source": {
+       "name": "Northgate Radiology (demo data)",
+       "status": "demo_data",
+       "lastRefreshedAt": "2026-04-06T18:00:00.000Z"
+      },
+      "text": "FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT\n\nNorthgate Radiology\nULTRASOUND ABDOMEN, RIGHT UPPER QUADRANT\nPatient: Daniel Okafor   DOB: 11/02/1979\nExam date: 04/06/2026\nOrdering: Maria Alvarez, NP\nReading radiologist: Helen Brandt, MD\n\nIndication: RUQ pain, evaluate for cholelithiasis.\n\nFindings:\nGallbladder: Normal wall thickness. No gallstones or sludge. Sonographic Murphy sign negative.\nCommon bile duct: 4 mm, normal.\nLiver: Normal size and echotexture. There is a 1.6 cm well-circumscribed hyperechoic lesion in hepatic segment 6, most likely a hemangioma. Recommend MRI liver with contrast in 3 months for confirmation.\nPancreas/kidneys: Visualized portions unremarkable.\n\nImpression:\n1. No cholelithiasis or cholecystitis.\n2. 1.6 cm hyperechoic segment 6 liver lesion, likely hemangioma. MRI liver in 3 months recommended for confirmation.\n",
+      "occurredAt": "2026-04-06",
+      "documentedAt": "2026-04-06",
+      "availableAt": "2026-04-06",
+      "receivedAt": "2026-04-06T18:00:00.000Z",
+      "status": "ready",
+      "issues": [],
+      "confirmedBy": {
+       "by": {
+        "kind": "user",
+        "userId": "usr_demo_seed",
+        "name": "Demo seed (fictional history)",
+        "role": "coordinator"
+       },
+       "at": "2026-04-06T18:00:00.000Z",
+       "note": "Confirmed patient, type, dates and source",
+       "citations": []
+      },
+      "fictional": true
+     }
+    ],
+    "concerns": [
+     {
+      "id": "con_77ccda27b1704445",
+      "label": "RUQ pain - r/o cholelithiasis.",
+      "status": "investigating",
+      "provenance": "clinician_opinion",
+      "citations": [
+       {
+        "documentId": "doc_4bdc635dc90d4659",
+        "start": 484,
+        "end": 514,
+        "quote": "RUQ pain - r/o cholelithiasis."
+       }
+      ],
+      "confidence": {
+       "level": "medium",
+       "sources": [
+        "ambiguous_language"
+       ]
+      }
+     }
+    ],
+    "orders": [
+     {
+      "id": "ord_605cda185332fd0e",
+      "kind": "imaging",
+      "label": "RUQ ultrasound",
+      "concernIds": [
+       "con_77ccda27b1704445"
+      ],
+      "orderedAt": "2026-03-30",
+      "state": "resulted",
+      "citations": [
+       {
+        "documentId": "doc_4bdc635dc90d4659",
+        "start": 521,
+        "end": 535,
+        "quote": "RUQ ultrasound"
+       },
+       {
+        "documentId": "doc_4bdc635dc90d4659",
+        "start": 484,
+        "end": 514,
+        "quote": "RUQ pain - r/o cholelithiasis."
+       }
+      ]
+     }
+    ],
+    "appointments": [],
+    "results": [
+     {
+      "id": "res_ddf01effc83f8083",
+      "orderId": "ord_605cda185332fd0e",
+      "documentId": "doc_f8f896eb939ece76",
+      "summary": "No cholelithiasis or cholecystitis. 1.6 cm segment 6 liver lesion, likely hemangioma.",
+      "summaryCitations": [
+       {
+        "documentId": "doc_f8f896eb939ece76",
+        "start": 710,
+        "end": 748,
+        "quote": "1. No cholelithiasis or cholecystitis."
+       },
+       {
+        "documentId": "doc_f8f896eb939ece76",
+        "start": 749,
+        "end": 865,
+        "quote": "2. 1.6 cm hyperechoic segment 6 liver lesion, likely hemangioma. MRI liver in 3 months recommended for confirmation."
+       }
+      ],
+      "orderMatch": {
+       "level": "medium",
+       "sources": [
+        "uncertain_match"
+       ],
+       "wouldResolve": "A clinician confirming which order this result answers"
+      }
+     }
+    ],
+    "findings": [
+     {
+      "id": "fnd_0f819f68336dab00",
+      "resultId": "res_ddf01effc83f8083",
+      "description": "1.6 cm hyperechoic liver lesion, segment 6, likely hemangioma",
+      "incidental": true,
+      "recommendation": {
+       "text": "Recommend MRI liver with contrast in 3 months for confirmation.",
+       "timing": {
+        "kind": "interval",
+        "anchor": "2026-04-06",
+        "anchorDescription": "the Ultrasound abdomen RUQ",
+        "min": {
+         "value": 3,
+         "unit": "months"
+        },
+        "derivation": "Report says \"in 3 months\"."
+       },
+       "citations": [
+        {
+         "documentId": "doc_f8f896eb939ece76",
+         "start": 581,
+         "end": 644,
+         "quote": "Recommend MRI liver with contrast in 3 months for confirmation."
+        }
+       ]
+      },
+      "citations": [
+       {
+        "documentId": "doc_f8f896eb939ece76",
+        "start": 477,
+        "end": 580,
+        "quote": "There is a 1.6 cm well-circumscribed hyperechoic lesion in hepatic segment 6, most likely a hemangioma."
+       }
+      ],
+      "confidence": {
+       "level": "high",
+       "sources": []
+      }
+     }
+    ],
+    "tasks": [
+     {
+      "id": "task_c8c99956d30f99ff",
+      "patientId": "pat_daniel_okafor",
+      "kind": "follow_up_recommendation",
+      "title": "MRI liver with contrast in 3 months for confirmation (1.6 cm hyperechoic liver lesion, segment 6, likely hemangioma)",
+      "recommendationOf": "fnd_0f819f68336dab00",
+      "concernIds": [],
+      "outcome": "open",
+      "due": {
+       "state": "upcoming",
+       "timing": {
+        "kind": "interval",
+        "anchor": "2026-04-06",
+        "anchorDescription": "the Ultrasound abdomen RUQ",
+        "min": {
+         "value": 3,
+         "unit": "months"
+        },
+        "derivation": "Report says \"in 3 months\"."
+       },
+       "why": "3 months after the Ultrasound abdomen RUQ on Apr 6, 2026 = Jul 6, 2026. Window opens Jul 6, 2026."
+      },
+      "owner": {
+       "state": "suggested",
+       "userId": "usr_maria_alvarez",
+       "name": "Maria Alvarez, NP",
+       "team": "Northgate Internal Medicine",
+       "suggestedBy": {
+        "kind": "ai",
+        "step": "propose_owner",
+        "model": "scripted-test-double (not a model)",
+        "runId": "run_0e18d5ce09894576"
+       }
+      },
+      "barrierIds": [],
+      "evidence": [],
+      "whyInList": "No completion evidence in connected records; Owner not confirmed (suggested: Maria Alvarez, NP); New result not yet reviewed."
+     }
+    ],
+    "barriers": [],
+    "conflicts": [],
+    "actions": [],
+    "questions": [],
+    "edges": [
+     {
+      "id": "edge_510ef06dcbd3a512",
+      "from": "ord_605cda185332fd0e",
+      "to": "con_77ccda27b1704445",
+      "kind": "investigates",
+      "citations": [
+       {
+        "documentId": "doc_4bdc635dc90d4659",
+        "start": 484,
+        "end": 514,
+        "quote": "RUQ pain - r/o cholelithiasis."
+       }
+      ],
+      "confidence": {
+       "level": "high",
+       "sources": []
+      },
+      "status": "accepted"
+     },
+     {
+      "id": "edge_e9486647f48ec85f",
+      "from": "fnd_0f819f68336dab00",
+      "to": "res_ddf01effc83f8083",
+      "kind": "recommended_by",
+      "citations": [
+       {
+        "documentId": "doc_f8f896eb939ece76",
+        "start": 477,
+        "end": 580,
+        "quote": "There is a 1.6 cm well-circumscribed hyperechoic lesion in hepatic segment 6, most likely a hemangioma."
+       }
+      ],
+      "confidence": {
+       "level": "high",
+       "sources": []
+      },
+      "status": "accepted"
+     },
+     {
+      "id": "edge_7be1f642c28555df",
+      "from": "res_ddf01effc83f8083",
+      "to": "ord_605cda185332fd0e",
+      "kind": "result_of",
+      "citations": [
+       {
+        "documentId": "doc_f8f896eb939ece76",
+        "start": 710,
+        "end": 748,
+        "quote": "1. No cholelithiasis or cholecystitis."
+       },
+       {
+        "documentId": "doc_4bdc635dc90d4659",
+        "start": 521,
+        "end": 535,
+        "quote": "RUQ ultrasound"
+       }
+      ],
+      "confidence": {
+       "level": "medium",
+       "sources": [
+        "uncertain_match"
+       ],
+       "wouldResolve": "A clinician confirming which order this result answers"
+      },
+      "status": "proposed"
+     }
+    ],
+    "aiRuns": [
+     {
+      "id": "run_0ca2a17e422a4f23",
+      "patientId": "pat_daniel_okafor",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_4bdc635dc90d4659",
+      "status": "succeeded",
+      "startedAt": "2026-03-30T20:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_b7d698959db24169"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-30T20:00:00.000Z"
+     },
+     {
+      "id": "run_2b28623d20454fd7",
+      "patientId": "pat_daniel_okafor",
+      "step": "find_incidental",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_4bdc635dc90d4659",
+      "status": "succeeded",
+      "startedAt": "2026-03-30T20:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "findings": [],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-30T20:00:00.000Z"
+     },
+     {
+      "id": "run_96785fdde7664f86",
+      "patientId": "pat_daniel_okafor",
+      "step": "validate_input",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.received doc_4bdc635dc90d4659",
+      "status": "succeeded",
+      "startedAt": "2026-03-30T20:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "detected_type": "unknown",
+       "patient_name": "Daniel Okafor",
+       "patient_name_quote": null,
+       "patient_dob": "1979-11-02",
+       "patient_dob_quote": null,
+       "occurred": {
+        "date": null,
+        "quote": null
+       },
+       "documented": {
+        "date": null,
+        "quote": null
+       },
+       "available": {
+        "date": null,
+        "quote": null
+       },
+       "author": null,
+       "author_quote": null,
+       "organization": null,
+       "organization_quote": null,
+       "readability": "clear",
+       "unreadable_reason": null,
+       "incomplete": false,
+       "incomplete_reason": null,
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-30T20:00:00.000Z"
+     },
+     {
+      "id": "run_b7d698959db24169",
+      "patientId": "pat_daniel_okafor",
+      "step": "check_completeness",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_4bdc635dc90d4659",
+      "status": "succeeded",
+      "startedAt": "2026-03-30T20:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "missed": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-30T20:00:00.000Z"
+     },
+     {
+      "id": "run_d70201f81c904792",
+      "patientId": "pat_daniel_okafor",
+      "step": "extract_concerns",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_4bdc635dc90d4659",
+      "status": "succeeded",
+      "startedAt": "2026-03-30T20:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "concerns": [
+        {
+         "label": "Rule out cholelithiasis",
+         "status": "investigating",
+         "status_words": "r/o cholelithiasis",
+         "quote": "RUQ pain - r/o cholelithiasis.",
+         "confidence": {
+          "level": "high",
+          "uncertainty": [],
+          "would_resolve": null
+         }
+        }
+       ],
+       "orders": [
+        {
+         "label": "RUQ ultrasound",
+         "kind": "imaging",
+         "quote": "RUQ ultrasound",
+         "reason_quote": "RUQ pain - r/o cholelithiasis.",
+         "reason": "RUQ pain, rule out cholelithiasis",
+         "concern_labels": [
+          "Rule out cholelithiasis"
+         ],
+         "ordered_date": "2026-03-30",
+         "status_words": null,
+         "canceled_or_replaced": "no"
+        }
+       ],
+       "appointments": [],
+       "suggested_reasons": [],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-30T20:00:00.000Z"
+     },
+     {
+      "id": "run_0e18d5ce09894576",
+      "patientId": "pat_daniel_okafor",
+      "step": "propose_owner",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_f8f896eb939ece76",
+      "status": "succeeded",
+      "startedAt": "2026-04-06T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_f8f896eb939ece76",
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "user_id": "usr_maria_alvarez",
+       "team": null,
+       "reason": "Ordering clinician for the original study",
+       "quote": null
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-04-06T18:00:00.000Z"
+     },
+     {
+      "id": "run_3421bbaf2b294ac7",
+      "patientId": "pat_daniel_okafor",
+      "step": "contextualize_result",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_f8f896eb939ece76",
+      "status": "succeeded",
+      "startedAt": "2026-04-06T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_f8f896eb939ece76",
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "descriptor": {
+        "modality": "ultrasound",
+        "body_site": "right upper quadrant abdomen",
+        "laterality": "none",
+        "exam_date": "2026-04-06",
+        "exam_date_quote": "Exam date: 04/06/2026",
+        "order_reference": null,
+        "comparison_dates": [],
+        "is_amendment": false,
+        "amendment_quote": null
+       },
+       "summary": "No cholelithiasis or cholecystitis. 1.6 cm segment 6 liver lesion, likely hemangioma.",
+       "summary_quotes": [
+        "1. No cholelithiasis or cholecystitis.",
+        "2. 1.6 cm hyperechoic segment 6 liver lesion, likely hemangioma. MRI liver in 3 months recommended for confirmation."
+       ],
+       "values": [],
+       "clinician_interpretation": null,
+       "answers_concerns": [
+        {
+         "concern_label": "Rule out cholelithiasis",
+         "report_words": "1. No cholelithiasis or cholecystitis."
+        }
+       ],
+       "inconsistencies": [],
+       "confidence": {
+        "level": "high",
+        "uncertainty": [],
+        "would_resolve": null
+       },
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-04-06T18:00:00.000Z"
+     },
+     {
+      "id": "run_461b095c5ffc4bb7",
+      "patientId": "pat_daniel_okafor",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_f8f896eb939ece76",
+      "status": "succeeded",
+      "startedAt": "2026-04-06T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_f8f896eb939ece76"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_9b5355d1fe924aee"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-04-06T18:00:00.000Z"
+     },
+     {
+      "id": "run_9b5355d1fe924aee",
+      "patientId": "pat_daniel_okafor",
+      "step": "check_completeness",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_f8f896eb939ece76",
+      "status": "succeeded",
+      "startedAt": "2026-04-06T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_f8f896eb939ece76"
+      ],
+      "output": {
+       "missed": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-04-06T18:00:00.000Z"
+     },
+     {
+      "id": "run_e8e0128d1fcc4ff4",
+      "patientId": "pat_daniel_okafor",
+      "step": "find_incidental",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_f8f896eb939ece76",
+      "status": "succeeded",
+      "startedAt": "2026-04-06T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_f8f896eb939ece76"
+      ],
+      "output": {
+       "findings": [
+        {
+         "description": "1.6 cm hyperechoic liver lesion, segment 6, likely hemangioma",
+         "quote": "There is a 1.6 cm well-circumscribed hyperechoic lesion in hepatic segment 6, most likely a hemangioma.",
+         "location": "liver, segment 6",
+         "laterality": "none",
+         "incidental": true,
+         "previously_documented": null,
+         "no_follow_up_needed": false,
+         "no_follow_up_quote": null,
+         "recommendation": {
+          "text": "Recommend MRI liver with contrast in 3 months for confirmation.",
+          "modality": "MRI",
+          "body_site": "liver",
+          "timing": {
+           "kind": "interval",
+           "timing_words": "in 3 months",
+           "date": null,
+           "range_from": null,
+           "range_to": null,
+           "min_value": 3,
+           "max_value": null,
+           "unit": "months",
+           "anchor_words": null,
+           "condition": null
+          },
+          "conditions": []
+         },
+         "confidence": {
+          "level": "high",
+          "uncertainty": [],
+          "would_resolve": null
+         }
+        }
+       ],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-04-06T18:00:00.000Z"
+     },
+     {
+      "id": "run_fd80b839224a4e54",
+      "patientId": "pat_daniel_okafor",
+      "step": "validate_input",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.received doc_f8f896eb939ece76",
+      "status": "succeeded",
+      "startedAt": "2026-04-06T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_f8f896eb939ece76"
+      ],
+      "output": {
+       "detected_type": "unknown",
+       "patient_name": "Daniel Okafor",
+       "patient_name_quote": null,
+       "patient_dob": "1979-11-02",
+       "patient_dob_quote": null,
+       "occurred": {
+        "date": null,
+        "quote": null
+       },
+       "documented": {
+        "date": null,
+        "quote": null
+       },
+       "available": {
+        "date": null,
+        "quote": null
+       },
+       "author": null,
+       "author_quote": null,
+       "organization": null,
+       "organization_quote": null,
+       "readability": "clear",
+       "unreadable_reason": null,
+       "incomplete": false,
+       "incomplete_reason": null,
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-04-06T18:00:00.000Z"
+     }
+    ]
+   }
+  },
+  {
+   "label": "2. MRI done: completion evidence found",
+   "asOf": "2026-07-09",
+   "state": {
+    "patient": {
+     "id": "pat_daniel_okafor",
+     "name": "Daniel Okafor",
+     "dob": "1979-11-02",
+     "careTeam": [
+      {
+       "userId": "usr_maria_alvarez",
+       "name": "Maria Alvarez, NP",
+       "role": "clinician",
+       "team": "Northgate Internal Medicine"
+      },
+      {
+       "userId": "usr_jordan_pike",
+       "name": "Jordan Pike",
+       "role": "coordinator",
+       "team": "Care Coordination"
+      }
+     ],
+     "caregivers": []
+    },
+    "asOf": "2026-07-09",
+    "summary": [
+     {
+      "text": "Documented concern: RUQ pain - r/o cholelithiasis. (being investigated).",
+      "provenance": "clinician_opinion",
+      "citations": [
+       {
+        "documentId": "doc_4bdc635dc90d4659",
+        "start": 484,
+        "end": 514,
+        "quote": "RUQ pain - r/o cholelithiasis."
+       }
+      ]
+     },
+     {
+      "text": "Requested: RUQ ultrasound (reason not documented).",
+      "provenance": "documented_fact",
+      "citations": [
+       {
+        "documentId": "doc_4bdc635dc90d4659",
+        "start": 521,
+        "end": 535,
+        "quote": "RUQ ultrasound"
+       },
+       {
+        "documentId": "doc_4bdc635dc90d4659",
+        "start": 484,
+        "end": 514,
+        "quote": "RUQ pain - r/o cholelithiasis."
+       }
+      ]
+     },
+     {
+      "text": "RUQ ultrasound result: No cholelithiasis or cholecystitis. 1.6 cm segment 6 liver lesion, likely hemangioma.",
+      "provenance": "documented_fact",
+      "citations": [
+       {
+        "documentId": "doc_f8f896eb939ece76",
+        "start": 710,
+        "end": 748,
+        "quote": "1. No cholelithiasis or cholecystitis."
+       },
+       {
+        "documentId": "doc_f8f896eb939ece76",
+        "start": 749,
+        "end": 865,
+        "quote": "2. 1.6 cm hyperechoic segment 6 liver lesion, likely hemangioma. MRI liver in 3 months recommended for confirmation."
+       }
+      ]
+     },
+     {
+      "text": "Result: Segment 6 lesion is a typical benign hemangioma. No further imaging follow-up is recommended.",
+      "provenance": "documented_fact",
+      "citations": [
+       {
+        "documentId": "doc_7820754af9b5b948",
+        "start": 562,
+        "end": 667,
+        "quote": "Impression: Segment 6 lesion is a typical benign hemangioma. No further imaging follow-up is recommended."
+       }
+      ]
+     },
+     {
+      "text": "Separate finding: 1.6 cm hyperechoic liver lesion, segment 6, likely hemangioma. Report recommends: \"Recommend MRI liver with contrast in 3 months for confirmation.\"",
+      "provenance": "documented_fact",
+      "citations": [
+       {
+        "documentId": "doc_f8f896eb939ece76",
+        "start": 581,
+        "end": 644,
+        "quote": "Recommend MRI liver with contrast in 3 months for confirmation."
+       }
+      ]
+     },
+     {
+      "text": "Segment 6 benign hemangioma: the report states no further follow-up is needed.",
+      "provenance": "documented_fact",
+      "citations": [
+       {
+        "documentId": "doc_7820754af9b5b948",
+        "start": 574,
+        "end": 622,
+        "quote": "Segment 6 lesion is a typical benign hemangioma."
+       },
+       {
+        "documentId": "doc_7820754af9b5b948",
+        "start": 623,
+        "end": 667,
+        "quote": "No further imaging follow-up is recommended."
+       }
+      ]
+     },
+     {
+      "text": "Completion evidence found for: MRI liver with contrast in 3 months for confirmation (1.6 cm hyperechoic liver lesion, segment 6, likely hemangioma) (awaiting clinician review).",
+      "provenance": "ai_interpretation",
+      "citations": [
+       {
+        "documentId": "doc_7820754af9b5b948",
+        "start": 81,
+        "end": 116,
+        "quote": "MRI LIVER WITH AND WITHOUT CONTRAST"
+       },
+       {
+        "documentId": "doc_7820754af9b5b948",
+        "start": 574,
+        "end": 667,
+        "quote": "Segment 6 lesion is a typical benign hemangioma. No further imaging follow-up is recommended."
+       },
+       {
+        "documentId": "doc_f8f896eb939ece76",
+        "start": 581,
+        "end": 644,
+        "quote": "Recommend MRI liver with contrast in 3 months for confirmation."
+       }
+      ]
+     }
+    ],
+    "documents": [
+     {
+      "id": "doc_4bdc635dc90d4659",
+      "patientId": "pat_daniel_okafor",
+      "type": "visit_note",
+      "title": "Progress note: RUQ discomfort",
+      "author": "Maria Alvarez, NP",
+      "organization": "Northgate Internal Medicine",
+      "source": {
+       "name": "Northgate EHR (demo data)",
+       "status": "demo_data",
+       "lastRefreshedAt": "2026-03-30T20:00:00.000Z"
+      },
+      "text": "FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT\n\nNorthgate Internal Medicine\nPROGRESS NOTE\nPt: Okafor, Daniel   DOB 11/02/1979\nDOS: 03/30/2026   Clinician: M. Alvarez, NP\n\nReason for visit: intermittent RUQ discomfort ~6 wks, worse after fatty meals.\n\n46M, otherwise healthy. Discomfort dull, non-radiating, 20-30 min after large meals. No fever, jaundice, weight loss. Alcohol 2-3 drinks/wk.\nExam: abd soft, mild RUQ tenderness, Murphy neg. No hepatomegaly.\n\nImpression: RUQ pain - r/o cholelithiasis.\nPlan: RUQ ultrasound. Low-fat diet trial. RTC after imaging.\n",
+      "occurredAt": "2026-03-30",
+      "documentedAt": "2026-03-30",
+      "availableAt": "2026-03-30",
+      "receivedAt": "2026-03-30T20:00:00.000Z",
+      "status": "ready",
+      "issues": [],
+      "confirmedBy": {
+       "by": {
+        "kind": "user",
+        "userId": "usr_demo_seed",
+        "name": "Demo seed (fictional history)",
+        "role": "coordinator"
+       },
+       "at": "2026-03-30T20:00:00.000Z",
+       "note": "Confirmed patient, type, dates and source",
+       "citations": []
+      },
+      "fictional": true
+     },
+     {
+      "id": "doc_f8f896eb939ece76",
+      "patientId": "pat_daniel_okafor",
+      "type": "imaging_report",
+      "title": "Ultrasound abdomen RUQ",
+      "author": "Helen Brandt, MD",
+      "organization": "Northgate Radiology",
+      "source": {
+       "name": "Northgate Radiology (demo data)",
+       "status": "demo_data",
+       "lastRefreshedAt": "2026-04-06T18:00:00.000Z"
+      },
+      "text": "FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT\n\nNorthgate Radiology\nULTRASOUND ABDOMEN, RIGHT UPPER QUADRANT\nPatient: Daniel Okafor   DOB: 11/02/1979\nExam date: 04/06/2026\nOrdering: Maria Alvarez, NP\nReading radiologist: Helen Brandt, MD\n\nIndication: RUQ pain, evaluate for cholelithiasis.\n\nFindings:\nGallbladder: Normal wall thickness. No gallstones or sludge. Sonographic Murphy sign negative.\nCommon bile duct: 4 mm, normal.\nLiver: Normal size and echotexture. There is a 1.6 cm well-circumscribed hyperechoic lesion in hepatic segment 6, most likely a hemangioma. Recommend MRI liver with contrast in 3 months for confirmation.\nPancreas/kidneys: Visualized portions unremarkable.\n\nImpression:\n1. No cholelithiasis or cholecystitis.\n2. 1.6 cm hyperechoic segment 6 liver lesion, likely hemangioma. MRI liver in 3 months recommended for confirmation.\n",
+      "occurredAt": "2026-04-06",
+      "documentedAt": "2026-04-06",
+      "availableAt": "2026-04-06",
+      "receivedAt": "2026-04-06T18:00:00.000Z",
+      "status": "ready",
+      "issues": [],
+      "confirmedBy": {
+       "by": {
+        "kind": "user",
+        "userId": "usr_demo_seed",
+        "name": "Demo seed (fictional history)",
+        "role": "coordinator"
+       },
+       "at": "2026-04-06T18:00:00.000Z",
+       "note": "Confirmed patient, type, dates and source",
+       "citations": []
+      },
+      "fictional": true
+     },
+     {
+      "id": "doc_7820754af9b5b948",
+      "patientId": "pat_daniel_okafor",
+      "type": "imaging_report",
+      "title": "MRI liver with and without contrast",
+      "author": "Helen Brandt, MD",
+      "organization": "Northgate Radiology",
+      "source": {
+       "name": "Northgate Radiology (demo data)",
+       "status": "demo_data",
+       "lastRefreshedAt": "2026-07-08T19:00:00.000Z"
+      },
+      "text": "FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT\n\nNorthgate Radiology\nMRI LIVER WITH AND WITHOUT CONTRAST\nPatient: Daniel Okafor   DOB: 11/02/1979\nExam date: 07/08/2026\nOrdering: Maria Alvarez, NP\nRadiologist: Helen Brandt, MD\n\nIndication: Follow-up of segment 6 liver lesion seen on ultrasound 04/06/2026.\nComparison: US abdomen 04/06/2026.\n\nFindings: 1.6 cm T2 hyperintense lesion in segment 6 with peripheral nodular discontinuous enhancement and progressive centripetal fill-in on delayed phases. No other hepatic lesions. No biliary dilatation.\n\nImpression: Segment 6 lesion is a typical benign hemangioma. No further imaging follow-up is recommended.\n",
+      "occurredAt": "2026-07-08",
+      "documentedAt": "2026-07-08",
+      "availableAt": "2026-07-08",
+      "receivedAt": "2026-07-08T19:00:00.000Z",
+      "status": "ready",
+      "issues": [],
+      "confirmedBy": {
+       "by": {
+        "kind": "user",
+        "userId": "usr_demo_seed",
+        "name": "Demo seed (fictional history)",
+        "role": "coordinator"
+       },
+       "at": "2026-07-08T19:00:00.000Z",
+       "note": "Confirmed patient, type, dates and source",
+       "citations": []
+      },
+      "fictional": true
+     }
+    ],
+    "concerns": [
+     {
+      "id": "con_77ccda27b1704445",
+      "label": "RUQ pain - r/o cholelithiasis.",
+      "status": "investigating",
+      "provenance": "clinician_opinion",
+      "citations": [
+       {
+        "documentId": "doc_4bdc635dc90d4659",
+        "start": 484,
+        "end": 514,
+        "quote": "RUQ pain - r/o cholelithiasis."
+       }
+      ],
+      "confidence": {
+       "level": "medium",
+       "sources": [
+        "ambiguous_language"
+       ]
+      }
+     }
+    ],
+    "orders": [
+     {
+      "id": "ord_605cda185332fd0e",
+      "kind": "imaging",
+      "label": "RUQ ultrasound",
+      "concernIds": [
+       "con_77ccda27b1704445"
+      ],
+      "orderedAt": "2026-03-30",
+      "state": "resulted",
+      "citations": [
+       {
+        "documentId": "doc_4bdc635dc90d4659",
+        "start": 521,
+        "end": 535,
+        "quote": "RUQ ultrasound"
+       },
+       {
+        "documentId": "doc_4bdc635dc90d4659",
+        "start": 484,
+        "end": 514,
+        "quote": "RUQ pain - r/o cholelithiasis."
+       }
+      ]
+     }
+    ],
+    "appointments": [],
+    "results": [
+     {
+      "id": "res_ddf01effc83f8083",
+      "orderId": "ord_605cda185332fd0e",
+      "documentId": "doc_f8f896eb939ece76",
+      "summary": "No cholelithiasis or cholecystitis. 1.6 cm segment 6 liver lesion, likely hemangioma.",
+      "summaryCitations": [
+       {
+        "documentId": "doc_f8f896eb939ece76",
+        "start": 710,
+        "end": 748,
+        "quote": "1. No cholelithiasis or cholecystitis."
+       },
+       {
+        "documentId": "doc_f8f896eb939ece76",
+        "start": 749,
+        "end": 865,
+        "quote": "2. 1.6 cm hyperechoic segment 6 liver lesion, likely hemangioma. MRI liver in 3 months recommended for confirmation."
+       }
+      ],
+      "orderMatch": {
+       "level": "medium",
+       "sources": [
+        "uncertain_match"
+       ],
+       "wouldResolve": "A clinician confirming which order this result answers"
+      }
+     },
+     {
+      "id": "res_7755eb996abc22b2",
+      "orderId": null,
+      "documentId": "doc_7820754af9b5b948",
+      "summary": "Segment 6 lesion is a typical benign hemangioma. No further imaging follow-up is recommended.",
+      "summaryCitations": [
+       {
+        "documentId": "doc_7820754af9b5b948",
+        "start": 562,
+        "end": 667,
+        "quote": "Impression: Segment 6 lesion is a typical benign hemangioma. No further imaging follow-up is recommended."
+       }
+      ]
+     }
+    ],
+    "findings": [
+     {
+      "id": "fnd_0f819f68336dab00",
+      "resultId": "res_ddf01effc83f8083",
+      "description": "1.6 cm hyperechoic liver lesion, segment 6, likely hemangioma",
+      "incidental": true,
+      "recommendation": {
+       "text": "Recommend MRI liver with contrast in 3 months for confirmation.",
+       "timing": {
+        "kind": "interval",
+        "anchor": "2026-04-06",
+        "anchorDescription": "the Ultrasound abdomen RUQ",
+        "min": {
+         "value": 3,
+         "unit": "months"
+        },
+        "derivation": "Report says \"in 3 months\"."
+       },
+       "citations": [
+        {
+         "documentId": "doc_f8f896eb939ece76",
+         "start": 581,
+         "end": 644,
+         "quote": "Recommend MRI liver with contrast in 3 months for confirmation."
+        }
+       ]
+      },
+      "citations": [
+       {
+        "documentId": "doc_f8f896eb939ece76",
+        "start": 477,
+        "end": 580,
+        "quote": "There is a 1.6 cm well-circumscribed hyperechoic lesion in hepatic segment 6, most likely a hemangioma."
+       }
+      ],
+      "confidence": {
+       "level": "high",
+       "sources": []
+      }
+     },
+     {
+      "id": "fnd_e789bcc13bfcb6c3",
+      "resultId": "res_7755eb996abc22b2",
+      "description": "Segment 6 benign hemangioma",
+      "incidental": false,
+      "noFollowUpNeeded": true,
+      "citations": [
+       {
+        "documentId": "doc_7820754af9b5b948",
+        "start": 574,
+        "end": 622,
+        "quote": "Segment 6 lesion is a typical benign hemangioma."
+       },
+       {
+        "documentId": "doc_7820754af9b5b948",
+        "start": 623,
+        "end": 667,
+        "quote": "No further imaging follow-up is recommended."
+       }
+      ],
+      "confidence": {
+       "level": "high",
+       "sources": []
+      }
+     }
+    ],
+    "tasks": [
+     {
+      "id": "task_c8c99956d30f99ff",
+      "patientId": "pat_daniel_okafor",
+      "kind": "follow_up_recommendation",
+      "title": "MRI liver with contrast in 3 months for confirmation (1.6 cm hyperechoic liver lesion, segment 6, likely hemangioma)",
+      "recommendationOf": "fnd_0f819f68336dab00",
+      "concernIds": [],
+      "outcome": "evidence_found",
+      "due": {
+       "state": "due",
+       "timing": {
+        "kind": "interval",
+        "anchor": "2026-04-06",
+        "anchorDescription": "the Ultrasound abdomen RUQ",
+        "min": {
+         "value": 3,
+         "unit": "months"
+        },
+        "derivation": "Report says \"in 3 months\"."
+       },
+       "why": "3 months after the Ultrasound abdomen RUQ on Apr 6, 2026 = Jul 6, 2026. Target date Jul 6, 2026; CareThread reminder policy flags it overdue after Aug 5, 2026 (30-day grace, administrative only)."
+      },
+      "owner": {
+       "state": "suggested",
+       "userId": "usr_maria_alvarez",
+       "name": "Maria Alvarez, NP",
+       "team": "Northgate Internal Medicine",
+       "suggestedBy": {
+        "kind": "ai",
+        "step": "propose_owner",
+        "model": "scripted-test-double (not a model)",
+        "runId": "run_0e18d5ce09894576"
+       }
+      },
+      "barrierIds": [],
+      "evidence": [
+       {
+        "documentId": "doc_7820754af9b5b948",
+        "citations": [
+         {
+          "documentId": "doc_7820754af9b5b948",
+          "start": 81,
+          "end": 116,
+          "quote": "MRI LIVER WITH AND WITHOUT CONTRAST"
+         },
+         {
+          "documentId": "doc_7820754af9b5b948",
+          "start": 574,
+          "end": 667,
+          "quote": "Segment 6 lesion is a typical benign hemangioma. No further imaging follow-up is recommended."
+         }
+        ],
+        "provenance": "documented_fact",
+        "supports": "completion",
+        "explanation": "The recommended liver MRI was performed on 07/08/2026."
+       }
+      ],
+      "whyInList": "Due now: window Jul 6, 2026 to Jul 6, 2026; Completion evidence found; needs clinician verification; Owner not confirmed (suggested: Maria Alvarez, NP)."
+     }
+    ],
+    "barriers": [],
+    "conflicts": [],
+    "actions": [],
+    "questions": [],
+    "edges": [
+     {
+      "id": "edge_510ef06dcbd3a512",
+      "from": "ord_605cda185332fd0e",
+      "to": "con_77ccda27b1704445",
+      "kind": "investigates",
+      "citations": [
+       {
+        "documentId": "doc_4bdc635dc90d4659",
+        "start": 484,
+        "end": 514,
+        "quote": "RUQ pain - r/o cholelithiasis."
+       }
+      ],
+      "confidence": {
+       "level": "high",
+       "sources": []
+      },
+      "status": "accepted"
+     },
+     {
+      "id": "edge_e9486647f48ec85f",
+      "from": "fnd_0f819f68336dab00",
+      "to": "res_ddf01effc83f8083",
+      "kind": "recommended_by",
+      "citations": [
+       {
+        "documentId": "doc_f8f896eb939ece76",
+        "start": 477,
+        "end": 580,
+        "quote": "There is a 1.6 cm well-circumscribed hyperechoic lesion in hepatic segment 6, most likely a hemangioma."
+       }
+      ],
+      "confidence": {
+       "level": "high",
+       "sources": []
+      },
+      "status": "accepted"
+     },
+     {
+      "id": "edge_7be1f642c28555df",
+      "from": "res_ddf01effc83f8083",
+      "to": "ord_605cda185332fd0e",
+      "kind": "result_of",
+      "citations": [
+       {
+        "documentId": "doc_f8f896eb939ece76",
+        "start": 710,
+        "end": 748,
+        "quote": "1. No cholelithiasis or cholecystitis."
+       },
+       {
+        "documentId": "doc_4bdc635dc90d4659",
+        "start": 521,
+        "end": 535,
+        "quote": "RUQ ultrasound"
+       }
+      ],
+      "confidence": {
+       "level": "medium",
+       "sources": [
+        "uncertain_match"
+       ],
+       "wouldResolve": "A clinician confirming which order this result answers"
+      },
+      "status": "proposed"
+     },
+     {
+      "id": "edge_d63fd922f8d20f56",
+      "from": "fnd_e789bcc13bfcb6c3",
+      "to": "res_7755eb996abc22b2",
+      "kind": "recommended_by",
+      "citations": [
+       {
+        "documentId": "doc_7820754af9b5b948",
+        "start": 574,
+        "end": 622,
+        "quote": "Segment 6 lesion is a typical benign hemangioma."
+       }
+      ],
+      "confidence": {
+       "level": "high",
+       "sources": []
+      },
+      "status": "accepted"
+     },
+     {
+      "id": "edge_70465fe549c3a67b",
+      "from": "task_c8c99956d30f99ff",
+      "to": "doc_7820754af9b5b948",
+      "kind": "completed_by",
+      "citations": [
+       {
+        "documentId": "doc_7820754af9b5b948",
+        "start": 81,
+        "end": 116,
+        "quote": "MRI LIVER WITH AND WITHOUT CONTRAST"
+       },
+       {
+        "documentId": "doc_7820754af9b5b948",
+        "start": 574,
+        "end": 667,
+        "quote": "Segment 6 lesion is a typical benign hemangioma. No further imaging follow-up is recommended."
+       }
+      ],
+      "confidence": {
+       "level": "high",
+       "sources": []
+      },
+      "status": "proposed"
+     }
+    ],
+    "aiRuns": [
+     {
+      "id": "run_0ca2a17e422a4f23",
+      "patientId": "pat_daniel_okafor",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_4bdc635dc90d4659",
+      "status": "succeeded",
+      "startedAt": "2026-03-30T20:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_b7d698959db24169"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-30T20:00:00.000Z"
+     },
+     {
+      "id": "run_2b28623d20454fd7",
+      "patientId": "pat_daniel_okafor",
+      "step": "find_incidental",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_4bdc635dc90d4659",
+      "status": "succeeded",
+      "startedAt": "2026-03-30T20:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "findings": [],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-30T20:00:00.000Z"
+     },
+     {
+      "id": "run_96785fdde7664f86",
+      "patientId": "pat_daniel_okafor",
+      "step": "validate_input",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.received doc_4bdc635dc90d4659",
+      "status": "succeeded",
+      "startedAt": "2026-03-30T20:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "detected_type": "unknown",
+       "patient_name": "Daniel Okafor",
+       "patient_name_quote": null,
+       "patient_dob": "1979-11-02",
+       "patient_dob_quote": null,
+       "occurred": {
+        "date": null,
+        "quote": null
+       },
+       "documented": {
+        "date": null,
+        "quote": null
+       },
+       "available": {
+        "date": null,
+        "quote": null
+       },
+       "author": null,
+       "author_quote": null,
+       "organization": null,
+       "organization_quote": null,
+       "readability": "clear",
+       "unreadable_reason": null,
+       "incomplete": false,
+       "incomplete_reason": null,
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-30T20:00:00.000Z"
+     },
+     {
+      "id": "run_b7d698959db24169",
+      "patientId": "pat_daniel_okafor",
+      "step": "check_completeness",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_4bdc635dc90d4659",
+      "status": "succeeded",
+      "startedAt": "2026-03-30T20:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "missed": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-30T20:00:00.000Z"
+     },
+     {
+      "id": "run_d70201f81c904792",
+      "patientId": "pat_daniel_okafor",
+      "step": "extract_concerns",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_4bdc635dc90d4659",
+      "status": "succeeded",
+      "startedAt": "2026-03-30T20:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "concerns": [
+        {
+         "label": "Rule out cholelithiasis",
+         "status": "investigating",
+         "status_words": "r/o cholelithiasis",
+         "quote": "RUQ pain - r/o cholelithiasis.",
+         "confidence": {
+          "level": "high",
+          "uncertainty": [],
+          "would_resolve": null
+         }
+        }
+       ],
+       "orders": [
+        {
+         "label": "RUQ ultrasound",
+         "kind": "imaging",
+         "quote": "RUQ ultrasound",
+         "reason_quote": "RUQ pain - r/o cholelithiasis.",
+         "reason": "RUQ pain, rule out cholelithiasis",
+         "concern_labels": [
+          "Rule out cholelithiasis"
+         ],
+         "ordered_date": "2026-03-30",
+         "status_words": null,
+         "canceled_or_replaced": "no"
+        }
+       ],
+       "appointments": [],
+       "suggested_reasons": [],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-30T20:00:00.000Z"
+     },
+     {
+      "id": "run_0e18d5ce09894576",
+      "patientId": "pat_daniel_okafor",
+      "step": "propose_owner",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_f8f896eb939ece76",
+      "status": "succeeded",
+      "startedAt": "2026-04-06T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_f8f896eb939ece76",
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "user_id": "usr_maria_alvarez",
+       "team": null,
+       "reason": "Ordering clinician for the original study",
+       "quote": null
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-04-06T18:00:00.000Z"
+     },
+     {
+      "id": "run_3421bbaf2b294ac7",
+      "patientId": "pat_daniel_okafor",
+      "step": "contextualize_result",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_f8f896eb939ece76",
+      "status": "succeeded",
+      "startedAt": "2026-04-06T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_f8f896eb939ece76",
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "descriptor": {
+        "modality": "ultrasound",
+        "body_site": "right upper quadrant abdomen",
+        "laterality": "none",
+        "exam_date": "2026-04-06",
+        "exam_date_quote": "Exam date: 04/06/2026",
+        "order_reference": null,
+        "comparison_dates": [],
+        "is_amendment": false,
+        "amendment_quote": null
+       },
+       "summary": "No cholelithiasis or cholecystitis. 1.6 cm segment 6 liver lesion, likely hemangioma.",
+       "summary_quotes": [
+        "1. No cholelithiasis or cholecystitis.",
+        "2. 1.6 cm hyperechoic segment 6 liver lesion, likely hemangioma. MRI liver in 3 months recommended for confirmation."
+       ],
+       "values": [],
+       "clinician_interpretation": null,
+       "answers_concerns": [
+        {
+         "concern_label": "Rule out cholelithiasis",
+         "report_words": "1. No cholelithiasis or cholecystitis."
+        }
+       ],
+       "inconsistencies": [],
+       "confidence": {
+        "level": "high",
+        "uncertainty": [],
+        "would_resolve": null
+       },
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-04-06T18:00:00.000Z"
+     },
+     {
+      "id": "run_461b095c5ffc4bb7",
+      "patientId": "pat_daniel_okafor",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_f8f896eb939ece76",
+      "status": "succeeded",
+      "startedAt": "2026-04-06T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_f8f896eb939ece76"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_9b5355d1fe924aee"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-04-06T18:00:00.000Z"
+     },
+     {
+      "id": "run_9b5355d1fe924aee",
+      "patientId": "pat_daniel_okafor",
+      "step": "check_completeness",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_f8f896eb939ece76",
+      "status": "succeeded",
+      "startedAt": "2026-04-06T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_f8f896eb939ece76"
+      ],
+      "output": {
+       "missed": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-04-06T18:00:00.000Z"
+     },
+     {
+      "id": "run_e8e0128d1fcc4ff4",
+      "patientId": "pat_daniel_okafor",
+      "step": "find_incidental",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_f8f896eb939ece76",
+      "status": "succeeded",
+      "startedAt": "2026-04-06T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_f8f896eb939ece76"
+      ],
+      "output": {
+       "findings": [
+        {
+         "description": "1.6 cm hyperechoic liver lesion, segment 6, likely hemangioma",
+         "quote": "There is a 1.6 cm well-circumscribed hyperechoic lesion in hepatic segment 6, most likely a hemangioma.",
+         "location": "liver, segment 6",
+         "laterality": "none",
+         "incidental": true,
+         "previously_documented": null,
+         "no_follow_up_needed": false,
+         "no_follow_up_quote": null,
+         "recommendation": {
+          "text": "Recommend MRI liver with contrast in 3 months for confirmation.",
+          "modality": "MRI",
+          "body_site": "liver",
+          "timing": {
+           "kind": "interval",
+           "timing_words": "in 3 months",
+           "date": null,
+           "range_from": null,
+           "range_to": null,
+           "min_value": 3,
+           "max_value": null,
+           "unit": "months",
+           "anchor_words": null,
+           "condition": null
+          },
+          "conditions": []
+         },
+         "confidence": {
+          "level": "high",
+          "uncertainty": [],
+          "would_resolve": null
+         }
+        }
+       ],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-04-06T18:00:00.000Z"
+     },
+     {
+      "id": "run_fd80b839224a4e54",
+      "patientId": "pat_daniel_okafor",
+      "step": "validate_input",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.received doc_f8f896eb939ece76",
+      "status": "succeeded",
+      "startedAt": "2026-04-06T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_f8f896eb939ece76"
+      ],
+      "output": {
+       "detected_type": "unknown",
+       "patient_name": "Daniel Okafor",
+       "patient_name_quote": null,
+       "patient_dob": "1979-11-02",
+       "patient_dob_quote": null,
+       "occurred": {
+        "date": null,
+        "quote": null
+       },
+       "documented": {
+        "date": null,
+        "quote": null
+       },
+       "available": {
+        "date": null,
+        "quote": null
+       },
+       "author": null,
+       "author_quote": null,
+       "organization": null,
+       "organization_quote": null,
+       "readability": "clear",
+       "unreadable_reason": null,
+       "incomplete": false,
+       "incomplete_reason": null,
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-04-06T18:00:00.000Z"
+     },
+     {
+      "id": "run_062bd716004a48ee",
+      "patientId": "pat_daniel_okafor",
+      "step": "check_completeness",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_7820754af9b5b948",
+      "status": "succeeded",
+      "startedAt": "2026-07-08T19:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_7820754af9b5b948"
+      ],
+      "output": {
+       "missed": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-07-08T19:00:00.000Z"
+     },
+     {
+      "id": "run_433dd06ae4c84d54",
+      "patientId": "pat_daniel_okafor",
+      "step": "review_completion",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_7820754af9b5b948",
+      "status": "succeeded",
+      "startedAt": "2026-07-08T19:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_7820754af9b5b948"
+      ],
+      "output": {
+       "assessments": [
+        {
+         "task_id": "task_c8c99956d30f99ff",
+         "relation": "satisfies",
+         "quotes": [
+          "MRI LIVER WITH AND WITHOUT CONTRAST",
+          "Segment 6 lesion is a typical benign hemangioma. No further imaging follow-up is recommended."
+         ],
+         "explanation": "The recommended liver MRI was performed on 07/08/2026.",
+         "performed_date": "2026-07-08",
+         "review_date": null
+        }
+       ],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-07-08T19:00:00.000Z"
+     },
+     {
+      "id": "run_5dc2c29e91a6477a",
+      "patientId": "pat_daniel_okafor",
+      "step": "contextualize_result",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_7820754af9b5b948",
+      "status": "succeeded",
+      "startedAt": "2026-07-08T19:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_7820754af9b5b948",
+       "doc_4bdc635dc90d4659",
+       "doc_f8f896eb939ece76"
+      ],
+      "output": {
+       "descriptor": {
+        "modality": "MRI",
+        "body_site": "liver",
+        "laterality": "none",
+        "exam_date": "2026-07-08",
+        "exam_date_quote": "Exam date: 07/08/2026",
+        "order_reference": null,
+        "comparison_dates": [
+         "2026-04-06"
+        ],
+        "is_amendment": false,
+        "amendment_quote": null
+       },
+       "summary": "Segment 6 lesion is a typical benign hemangioma. No further imaging follow-up is recommended.",
+       "summary_quotes": [
+        "Impression: Segment 6 lesion is a typical benign hemangioma. No further imaging follow-up is recommended."
+       ],
+       "values": [],
+       "clinician_interpretation": null,
+       "answers_concerns": [],
+       "inconsistencies": [],
+       "confidence": {
+        "level": "high",
+        "uncertainty": [],
+        "would_resolve": null
+       },
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-07-08T19:00:00.000Z"
+     },
+     {
+      "id": "run_8195b4c12de34244",
+      "patientId": "pat_daniel_okafor",
+      "step": "find_incidental",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_7820754af9b5b948",
+      "status": "succeeded",
+      "startedAt": "2026-07-08T19:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_7820754af9b5b948"
+      ],
+      "output": {
+       "findings": [
+        {
+         "description": "Segment 6 benign hemangioma",
+         "quote": "Segment 6 lesion is a typical benign hemangioma.",
+         "location": "liver, segment 6",
+         "laterality": "none",
+         "incidental": false,
+         "previously_documented": true,
+         "no_follow_up_needed": true,
+         "no_follow_up_quote": "No further imaging follow-up is recommended.",
+         "recommendation": null,
+         "confidence": {
+          "level": "high",
+          "uncertainty": [],
+          "would_resolve": null
+         }
+        }
+       ],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-07-08T19:00:00.000Z"
+     },
+     {
+      "id": "run_a10c9ed46a774730",
+      "patientId": "pat_daniel_okafor",
+      "step": "validate_input",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.received doc_7820754af9b5b948",
+      "status": "succeeded",
+      "startedAt": "2026-07-08T19:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_7820754af9b5b948"
+      ],
+      "output": {
+       "detected_type": "unknown",
+       "patient_name": "Daniel Okafor",
+       "patient_name_quote": null,
+       "patient_dob": "1979-11-02",
+       "patient_dob_quote": null,
+       "occurred": {
+        "date": null,
+        "quote": null
+       },
+       "documented": {
+        "date": null,
+        "quote": null
+       },
+       "available": {
+        "date": null,
+        "quote": null
+       },
+       "author": null,
+       "author_quote": null,
+       "organization": null,
+       "organization_quote": null,
+       "readability": "clear",
+       "unreadable_reason": null,
+       "incomplete": false,
+       "incomplete_reason": null,
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-07-08T19:00:00.000Z"
+     },
+     {
+      "id": "run_c957a052c53048dd",
+      "patientId": "pat_daniel_okafor",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_7820754af9b5b948",
+      "status": "succeeded",
+      "startedAt": "2026-07-08T19:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_7820754af9b5b948"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_062bd716004a48ee"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-07-08T19:00:00.000Z"
+     }
+    ]
+   }
+  },
+  {
+   "label": "3. Clinician documented review: verified, no alert",
+   "asOf": "2026-07-16",
+   "state": {
+    "patient": {
+     "id": "pat_daniel_okafor",
+     "name": "Daniel Okafor",
+     "dob": "1979-11-02",
+     "careTeam": [
+      {
+       "userId": "usr_maria_alvarez",
+       "name": "Maria Alvarez, NP",
+       "role": "clinician",
+       "team": "Northgate Internal Medicine"
+      },
+      {
+       "userId": "usr_jordan_pike",
+       "name": "Jordan Pike",
+       "role": "coordinator",
+       "team": "Care Coordination"
+      }
+     ],
+     "caregivers": []
+    },
+    "asOf": "2026-07-16",
+    "summary": [
+     {
+      "text": "Documented concern: RUQ pain - r/o cholelithiasis. (being investigated).",
+      "provenance": "clinician_opinion",
+      "citations": [
+       {
+        "documentId": "doc_4bdc635dc90d4659",
+        "start": 484,
+        "end": 514,
+        "quote": "RUQ pain - r/o cholelithiasis."
+       }
+      ]
+     },
+     {
+      "text": "Requested: RUQ ultrasound (reason not documented).",
+      "provenance": "documented_fact",
+      "citations": [
+       {
+        "documentId": "doc_4bdc635dc90d4659",
+        "start": 521,
+        "end": 535,
+        "quote": "RUQ ultrasound"
+       },
+       {
+        "documentId": "doc_4bdc635dc90d4659",
+        "start": 484,
+        "end": 514,
+        "quote": "RUQ pain - r/o cholelithiasis."
+       }
+      ]
+     },
+     {
+      "text": "RUQ ultrasound result: No cholelithiasis or cholecystitis. 1.6 cm segment 6 liver lesion, likely hemangioma.",
+      "provenance": "documented_fact",
+      "citations": [
+       {
+        "documentId": "doc_f8f896eb939ece76",
+        "start": 710,
+        "end": 748,
+        "quote": "1. No cholelithiasis or cholecystitis."
+       },
+       {
+        "documentId": "doc_f8f896eb939ece76",
+        "start": 749,
+        "end": 865,
+        "quote": "2. 1.6 cm hyperechoic segment 6 liver lesion, likely hemangioma. MRI liver in 3 months recommended for confirmation."
+       }
+      ]
+     },
+     {
+      "text": "Result: Segment 6 lesion is a typical benign hemangioma. No further imaging follow-up is recommended.",
+      "provenance": "documented_fact",
+      "citations": [
+       {
+        "documentId": "doc_7820754af9b5b948",
+        "start": 562,
+        "end": 667,
+        "quote": "Impression: Segment 6 lesion is a typical benign hemangioma. No further imaging follow-up is recommended."
+       }
+      ]
+     },
+     {
+      "text": "Separate finding: 1.6 cm hyperechoic liver lesion, segment 6, likely hemangioma. Report recommends: \"Recommend MRI liver with contrast in 3 months for confirmation.\"",
+      "provenance": "documented_fact",
+      "citations": [
+       {
+        "documentId": "doc_f8f896eb939ece76",
+        "start": 581,
+        "end": 644,
+        "quote": "Recommend MRI liver with contrast in 3 months for confirmation."
+       }
+      ]
+     },
+     {
+      "text": "Segment 6 benign hemangioma: the report states no further follow-up is needed.",
+      "provenance": "documented_fact",
+      "citations": [
+       {
+        "documentId": "doc_7820754af9b5b948",
+        "start": 574,
+        "end": 622,
+        "quote": "Segment 6 lesion is a typical benign hemangioma."
+       },
+       {
+        "documentId": "doc_7820754af9b5b948",
+        "start": 623,
+        "end": 667,
+        "quote": "No further imaging follow-up is recommended."
+       }
+      ]
+     },
+     {
+      "text": "Completed and verified: MRI liver with contrast in 3 months for confirmation (1.6 cm hyperechoic liver lesion, segment 6, likely hemangioma).",
+      "provenance": "documented_fact",
+      "citations": [
+       {
+        "documentId": "doc_7820754af9b5b948",
+        "start": 81,
+        "end": 116,
+        "quote": "MRI LIVER WITH AND WITHOUT CONTRAST"
+       },
+       {
+        "documentId": "doc_7820754af9b5b948",
+        "start": 574,
+        "end": 667,
+        "quote": "Segment 6 lesion is a typical benign hemangioma. No further imaging follow-up is recommended."
+       },
+       {
+        "documentId": "doc_e637423e70649c65",
+        "start": 196,
+        "end": 241,
+        "quote": "Reviewed MRI liver 7/8 with patient by phone."
+       },
+       {
+        "documentId": "doc_e637423e70649c65",
+        "start": 351,
+        "end": 400,
+        "quote": "No further follow-up needed for the liver lesion."
+       },
+       {
+        "documentId": "doc_e637423e70649c65",
+        "start": 196,
+        "end": 241,
+        "quote": "Reviewed MRI liver 7/8 with patient by phone."
+       },
+       {
+        "documentId": "doc_e637423e70649c65",
+        "start": 351,
+        "end": 400,
+        "quote": "No further follow-up needed for the liver lesion."
+       }
+      ]
+     }
+    ],
+    "documents": [
+     {
+      "id": "doc_4bdc635dc90d4659",
+      "patientId": "pat_daniel_okafor",
+      "type": "visit_note",
+      "title": "Progress note: RUQ discomfort",
+      "author": "Maria Alvarez, NP",
+      "organization": "Northgate Internal Medicine",
+      "source": {
+       "name": "Northgate EHR (demo data)",
+       "status": "demo_data",
+       "lastRefreshedAt": "2026-03-30T20:00:00.000Z"
+      },
+      "text": "FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT\n\nNorthgate Internal Medicine\nPROGRESS NOTE\nPt: Okafor, Daniel   DOB 11/02/1979\nDOS: 03/30/2026   Clinician: M. Alvarez, NP\n\nReason for visit: intermittent RUQ discomfort ~6 wks, worse after fatty meals.\n\n46M, otherwise healthy. Discomfort dull, non-radiating, 20-30 min after large meals. No fever, jaundice, weight loss. Alcohol 2-3 drinks/wk.\nExam: abd soft, mild RUQ tenderness, Murphy neg. No hepatomegaly.\n\nImpression: RUQ pain - r/o cholelithiasis.\nPlan: RUQ ultrasound. Low-fat diet trial. RTC after imaging.\n",
+      "occurredAt": "2026-03-30",
+      "documentedAt": "2026-03-30",
+      "availableAt": "2026-03-30",
+      "receivedAt": "2026-03-30T20:00:00.000Z",
+      "status": "ready",
+      "issues": [],
+      "confirmedBy": {
+       "by": {
+        "kind": "user",
+        "userId": "usr_demo_seed",
+        "name": "Demo seed (fictional history)",
+        "role": "coordinator"
+       },
+       "at": "2026-03-30T20:00:00.000Z",
+       "note": "Confirmed patient, type, dates and source",
+       "citations": []
+      },
+      "fictional": true
+     },
+     {
+      "id": "doc_f8f896eb939ece76",
+      "patientId": "pat_daniel_okafor",
+      "type": "imaging_report",
+      "title": "Ultrasound abdomen RUQ",
+      "author": "Helen Brandt, MD",
+      "organization": "Northgate Radiology",
+      "source": {
+       "name": "Northgate Radiology (demo data)",
+       "status": "demo_data",
+       "lastRefreshedAt": "2026-04-06T18:00:00.000Z"
+      },
+      "text": "FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT\n\nNorthgate Radiology\nULTRASOUND ABDOMEN, RIGHT UPPER QUADRANT\nPatient: Daniel Okafor   DOB: 11/02/1979\nExam date: 04/06/2026\nOrdering: Maria Alvarez, NP\nReading radiologist: Helen Brandt, MD\n\nIndication: RUQ pain, evaluate for cholelithiasis.\n\nFindings:\nGallbladder: Normal wall thickness. No gallstones or sludge. Sonographic Murphy sign negative.\nCommon bile duct: 4 mm, normal.\nLiver: Normal size and echotexture. There is a 1.6 cm well-circumscribed hyperechoic lesion in hepatic segment 6, most likely a hemangioma. Recommend MRI liver with contrast in 3 months for confirmation.\nPancreas/kidneys: Visualized portions unremarkable.\n\nImpression:\n1. No cholelithiasis or cholecystitis.\n2. 1.6 cm hyperechoic segment 6 liver lesion, likely hemangioma. MRI liver in 3 months recommended for confirmation.\n",
+      "occurredAt": "2026-04-06",
+      "documentedAt": "2026-04-06",
+      "availableAt": "2026-04-06",
+      "receivedAt": "2026-04-06T18:00:00.000Z",
+      "status": "ready",
+      "issues": [],
+      "confirmedBy": {
+       "by": {
+        "kind": "user",
+        "userId": "usr_demo_seed",
+        "name": "Demo seed (fictional history)",
+        "role": "coordinator"
+       },
+       "at": "2026-04-06T18:00:00.000Z",
+       "note": "Confirmed patient, type, dates and source",
+       "citations": []
+      },
+      "fictional": true
+     },
+     {
+      "id": "doc_7820754af9b5b948",
+      "patientId": "pat_daniel_okafor",
+      "type": "imaging_report",
+      "title": "MRI liver with and without contrast",
+      "author": "Helen Brandt, MD",
+      "organization": "Northgate Radiology",
+      "source": {
+       "name": "Northgate Radiology (demo data)",
+       "status": "demo_data",
+       "lastRefreshedAt": "2026-07-08T19:00:00.000Z"
+      },
+      "text": "FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT\n\nNorthgate Radiology\nMRI LIVER WITH AND WITHOUT CONTRAST\nPatient: Daniel Okafor   DOB: 11/02/1979\nExam date: 07/08/2026\nOrdering: Maria Alvarez, NP\nRadiologist: Helen Brandt, MD\n\nIndication: Follow-up of segment 6 liver lesion seen on ultrasound 04/06/2026.\nComparison: US abdomen 04/06/2026.\n\nFindings: 1.6 cm T2 hyperintense lesion in segment 6 with peripheral nodular discontinuous enhancement and progressive centripetal fill-in on delayed phases. No other hepatic lesions. No biliary dilatation.\n\nImpression: Segment 6 lesion is a typical benign hemangioma. No further imaging follow-up is recommended.\n",
+      "occurredAt": "2026-07-08",
+      "documentedAt": "2026-07-08",
+      "availableAt": "2026-07-08",
+      "receivedAt": "2026-07-08T19:00:00.000Z",
+      "status": "ready",
+      "issues": [],
+      "confirmedBy": {
+       "by": {
+        "kind": "user",
+        "userId": "usr_demo_seed",
+        "name": "Demo seed (fictional history)",
+        "role": "coordinator"
+       },
+       "at": "2026-07-08T19:00:00.000Z",
+       "note": "Confirmed patient, type, dates and source",
+       "citations": []
+      },
+      "fictional": true
+     },
+     {
+      "id": "doc_e637423e70649c65",
+      "patientId": "pat_daniel_okafor",
+      "type": "visit_note",
+      "title": "Results note: MRI liver reviewed",
+      "author": "Maria Alvarez, NP",
+      "organization": "Northgate Internal Medicine",
+      "source": {
+       "name": "Northgate EHR (demo data)",
+       "status": "demo_data",
+       "lastRefreshedAt": "2026-07-15T21:00:00.000Z"
+      },
+      "text": "FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT\n\nNorthgate Internal Medicine\nTELEPHONE / RESULTS NOTE\nPt: Okafor, Daniel   DOB 11/02/1979\nDate: 07/15/2026   Clinician: M. Alvarez, NP\n\nReviewed MRI liver 7/8 with patient by phone. Benign hemangioma confirmed; radiology recommends no further imaging. Patient reassured, questions answered. No further follow-up needed for the liver lesion. RUQ symptoms resolved on low-fat diet.\n",
+      "occurredAt": "2026-07-15",
+      "documentedAt": "2026-07-15",
+      "availableAt": "2026-07-15",
+      "receivedAt": "2026-07-15T21:00:00.000Z",
+      "status": "ready",
+      "issues": [],
+      "confirmedBy": {
+       "by": {
+        "kind": "user",
+        "userId": "usr_demo_seed",
+        "name": "Demo seed (fictional history)",
+        "role": "coordinator"
+       },
+       "at": "2026-07-15T21:00:00.000Z",
+       "note": "Confirmed patient, type, dates and source",
+       "citations": []
+      },
+      "fictional": true
+     }
+    ],
+    "concerns": [
+     {
+      "id": "con_77ccda27b1704445",
+      "label": "RUQ pain - r/o cholelithiasis.",
+      "status": "investigating",
+      "provenance": "clinician_opinion",
+      "citations": [
+       {
+        "documentId": "doc_4bdc635dc90d4659",
+        "start": 484,
+        "end": 514,
+        "quote": "RUQ pain - r/o cholelithiasis."
+       }
+      ],
+      "confidence": {
+       "level": "medium",
+       "sources": [
+        "ambiguous_language"
+       ]
+      }
+     }
+    ],
+    "orders": [
+     {
+      "id": "ord_605cda185332fd0e",
+      "kind": "imaging",
+      "label": "RUQ ultrasound",
+      "concernIds": [
+       "con_77ccda27b1704445"
+      ],
+      "orderedAt": "2026-03-30",
+      "state": "resulted",
+      "citations": [
+       {
+        "documentId": "doc_4bdc635dc90d4659",
+        "start": 521,
+        "end": 535,
+        "quote": "RUQ ultrasound"
+       },
+       {
+        "documentId": "doc_4bdc635dc90d4659",
+        "start": 484,
+        "end": 514,
+        "quote": "RUQ pain - r/o cholelithiasis."
+       }
+      ]
+     }
+    ],
+    "appointments": [],
+    "results": [
+     {
+      "id": "res_ddf01effc83f8083",
+      "orderId": "ord_605cda185332fd0e",
+      "documentId": "doc_f8f896eb939ece76",
+      "summary": "No cholelithiasis or cholecystitis. 1.6 cm segment 6 liver lesion, likely hemangioma.",
+      "summaryCitations": [
+       {
+        "documentId": "doc_f8f896eb939ece76",
+        "start": 710,
+        "end": 748,
+        "quote": "1. No cholelithiasis or cholecystitis."
+       },
+       {
+        "documentId": "doc_f8f896eb939ece76",
+        "start": 749,
+        "end": 865,
+        "quote": "2. 1.6 cm hyperechoic segment 6 liver lesion, likely hemangioma. MRI liver in 3 months recommended for confirmation."
+       }
+      ],
+      "orderMatch": {
+       "level": "medium",
+       "sources": [
+        "uncertain_match"
+       ],
+       "wouldResolve": "A clinician confirming which order this result answers"
+      }
+     },
+     {
+      "id": "res_7755eb996abc22b2",
+      "orderId": null,
+      "documentId": "doc_7820754af9b5b948",
+      "summary": "Segment 6 lesion is a typical benign hemangioma. No further imaging follow-up is recommended.",
+      "summaryCitations": [
+       {
+        "documentId": "doc_7820754af9b5b948",
+        "start": 562,
+        "end": 667,
+        "quote": "Impression: Segment 6 lesion is a typical benign hemangioma. No further imaging follow-up is recommended."
+       }
+      ]
+     }
+    ],
+    "findings": [
+     {
+      "id": "fnd_0f819f68336dab00",
+      "resultId": "res_ddf01effc83f8083",
+      "description": "1.6 cm hyperechoic liver lesion, segment 6, likely hemangioma",
+      "incidental": true,
+      "recommendation": {
+       "text": "Recommend MRI liver with contrast in 3 months for confirmation.",
+       "timing": {
+        "kind": "interval",
+        "anchor": "2026-04-06",
+        "anchorDescription": "the Ultrasound abdomen RUQ",
+        "min": {
+         "value": 3,
+         "unit": "months"
+        },
+        "derivation": "Report says \"in 3 months\"."
+       },
+       "citations": [
+        {
+         "documentId": "doc_f8f896eb939ece76",
+         "start": 581,
+         "end": 644,
+         "quote": "Recommend MRI liver with contrast in 3 months for confirmation."
+        }
+       ]
+      },
+      "citations": [
+       {
+        "documentId": "doc_f8f896eb939ece76",
+        "start": 477,
+        "end": 580,
+        "quote": "There is a 1.6 cm well-circumscribed hyperechoic lesion in hepatic segment 6, most likely a hemangioma."
+       }
+      ],
+      "confidence": {
+       "level": "high",
+       "sources": []
+      }
+     },
+     {
+      "id": "fnd_e789bcc13bfcb6c3",
+      "resultId": "res_7755eb996abc22b2",
+      "description": "Segment 6 benign hemangioma",
+      "incidental": false,
+      "noFollowUpNeeded": true,
+      "citations": [
+       {
+        "documentId": "doc_7820754af9b5b948",
+        "start": 574,
+        "end": 622,
+        "quote": "Segment 6 lesion is a typical benign hemangioma."
+       },
+       {
+        "documentId": "doc_7820754af9b5b948",
+        "start": 623,
+        "end": 667,
+        "quote": "No further imaging follow-up is recommended."
+       }
+      ],
+      "confidence": {
+       "level": "high",
+       "sources": []
+      }
+     }
+    ],
+    "tasks": [
+     {
+      "id": "task_c8c99956d30f99ff",
+      "patientId": "pat_daniel_okafor",
+      "kind": "follow_up_recommendation",
+      "title": "MRI liver with contrast in 3 months for confirmation (1.6 cm hyperechoic liver lesion, segment 6, likely hemangioma)",
+      "recommendationOf": "fnd_0f819f68336dab00",
+      "concernIds": [],
+      "outcome": "verified",
+      "due": {
+       "state": "none",
+       "timing": {
+        "kind": "interval",
+        "anchor": "2026-04-06",
+        "anchorDescription": "the Ultrasound abdomen RUQ",
+        "min": {
+         "value": 3,
+         "unit": "months"
+        },
+        "derivation": "Report says \"in 3 months\"."
+       },
+       "why": "Completed and verified by a clinician; no further reminders."
+      },
+      "owner": {
+       "state": "suggested",
+       "userId": "usr_maria_alvarez",
+       "name": "Maria Alvarez, NP",
+       "team": "Northgate Internal Medicine",
+       "suggestedBy": {
+        "kind": "ai",
+        "step": "propose_owner",
+        "model": "scripted-test-double (not a model)",
+        "runId": "run_0e18d5ce09894576"
+       }
+      },
+      "barrierIds": [],
+      "evidence": [
+       {
+        "documentId": "doc_7820754af9b5b948",
+        "citations": [
+         {
+          "documentId": "doc_7820754af9b5b948",
+          "start": 81,
+          "end": 116,
+          "quote": "MRI LIVER WITH AND WITHOUT CONTRAST"
+         },
+         {
+          "documentId": "doc_7820754af9b5b948",
+          "start": 574,
+          "end": 667,
+          "quote": "Segment 6 lesion is a typical benign hemangioma. No further imaging follow-up is recommended."
+         }
+        ],
+        "provenance": "documented_fact",
+        "supports": "completion",
+        "explanation": "The recommended liver MRI was performed on 07/08/2026."
+       },
+       {
+        "documentId": "doc_e637423e70649c65",
+        "citations": [
+         {
+          "documentId": "doc_e637423e70649c65",
+          "start": 196,
+          "end": 241,
+          "quote": "Reviewed MRI liver 7/8 with patient by phone."
+         },
+         {
+          "documentId": "doc_e637423e70649c65",
+          "start": 351,
+          "end": 400,
+          "quote": "No further follow-up needed for the liver lesion."
+         }
+        ],
+        "provenance": "documented_fact",
+        "supports": "completion",
+        "explanation": "The clinician documented reviewing the MRI and that no further follow-up is needed."
+       }
+      ],
+      "whyInList": "Completed and verified.",
+      "decision": {
+       "by": {
+        "kind": "external",
+        "system": "Northgate Internal Medicine (Maria Alvarez, NP)"
+       },
+       "at": "2026-07-15",
+       "note": "The clinician documented reviewing the MRI and that no further follow-up is needed.",
+       "citations": [
+        {
+         "documentId": "doc_e637423e70649c65",
+         "start": 196,
+         "end": 241,
+         "quote": "Reviewed MRI liver 7/8 with patient by phone."
+        },
+        {
+         "documentId": "doc_e637423e70649c65",
+         "start": 351,
+         "end": 400,
+         "quote": "No further follow-up needed for the liver lesion."
+        }
+       ]
+      }
+     }
+    ],
+    "barriers": [],
+    "conflicts": [],
+    "actions": [],
+    "questions": [],
+    "edges": [
+     {
+      "id": "edge_510ef06dcbd3a512",
+      "from": "ord_605cda185332fd0e",
+      "to": "con_77ccda27b1704445",
+      "kind": "investigates",
+      "citations": [
+       {
+        "documentId": "doc_4bdc635dc90d4659",
+        "start": 484,
+        "end": 514,
+        "quote": "RUQ pain - r/o cholelithiasis."
+       }
+      ],
+      "confidence": {
+       "level": "high",
+       "sources": []
+      },
+      "status": "accepted"
+     },
+     {
+      "id": "edge_e9486647f48ec85f",
+      "from": "fnd_0f819f68336dab00",
+      "to": "res_ddf01effc83f8083",
+      "kind": "recommended_by",
+      "citations": [
+       {
+        "documentId": "doc_f8f896eb939ece76",
+        "start": 477,
+        "end": 580,
+        "quote": "There is a 1.6 cm well-circumscribed hyperechoic lesion in hepatic segment 6, most likely a hemangioma."
+       }
+      ],
+      "confidence": {
+       "level": "high",
+       "sources": []
+      },
+      "status": "accepted"
+     },
+     {
+      "id": "edge_7be1f642c28555df",
+      "from": "res_ddf01effc83f8083",
+      "to": "ord_605cda185332fd0e",
+      "kind": "result_of",
+      "citations": [
+       {
+        "documentId": "doc_f8f896eb939ece76",
+        "start": 710,
+        "end": 748,
+        "quote": "1. No cholelithiasis or cholecystitis."
+       },
+       {
+        "documentId": "doc_4bdc635dc90d4659",
+        "start": 521,
+        "end": 535,
+        "quote": "RUQ ultrasound"
+       }
+      ],
+      "confidence": {
+       "level": "medium",
+       "sources": [
+        "uncertain_match"
+       ],
+       "wouldResolve": "A clinician confirming which order this result answers"
+      },
+      "status": "proposed"
+     },
+     {
+      "id": "edge_d63fd922f8d20f56",
+      "from": "fnd_e789bcc13bfcb6c3",
+      "to": "res_7755eb996abc22b2",
+      "kind": "recommended_by",
+      "citations": [
+       {
+        "documentId": "doc_7820754af9b5b948",
+        "start": 574,
+        "end": 622,
+        "quote": "Segment 6 lesion is a typical benign hemangioma."
+       }
+      ],
+      "confidence": {
+       "level": "high",
+       "sources": []
+      },
+      "status": "accepted"
+     },
+     {
+      "id": "edge_70465fe549c3a67b",
+      "from": "task_c8c99956d30f99ff",
+      "to": "doc_7820754af9b5b948",
+      "kind": "completed_by",
+      "citations": [
+       {
+        "documentId": "doc_7820754af9b5b948",
+        "start": 81,
+        "end": 116,
+        "quote": "MRI LIVER WITH AND WITHOUT CONTRAST"
+       },
+       {
+        "documentId": "doc_7820754af9b5b948",
+        "start": 574,
+        "end": 667,
+        "quote": "Segment 6 lesion is a typical benign hemangioma. No further imaging follow-up is recommended."
+       }
+      ],
+      "confidence": {
+       "level": "high",
+       "sources": []
+      },
+      "status": "proposed"
+     }
+    ],
+    "aiRuns": [
+     {
+      "id": "run_0ca2a17e422a4f23",
+      "patientId": "pat_daniel_okafor",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_4bdc635dc90d4659",
+      "status": "succeeded",
+      "startedAt": "2026-03-30T20:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_b7d698959db24169"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-30T20:00:00.000Z"
+     },
+     {
+      "id": "run_2b28623d20454fd7",
+      "patientId": "pat_daniel_okafor",
+      "step": "find_incidental",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_4bdc635dc90d4659",
+      "status": "succeeded",
+      "startedAt": "2026-03-30T20:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "findings": [],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-30T20:00:00.000Z"
+     },
+     {
+      "id": "run_96785fdde7664f86",
+      "patientId": "pat_daniel_okafor",
+      "step": "validate_input",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.received doc_4bdc635dc90d4659",
+      "status": "succeeded",
+      "startedAt": "2026-03-30T20:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "detected_type": "unknown",
+       "patient_name": "Daniel Okafor",
+       "patient_name_quote": null,
+       "patient_dob": "1979-11-02",
+       "patient_dob_quote": null,
+       "occurred": {
+        "date": null,
+        "quote": null
+       },
+       "documented": {
+        "date": null,
+        "quote": null
+       },
+       "available": {
+        "date": null,
+        "quote": null
+       },
+       "author": null,
+       "author_quote": null,
+       "organization": null,
+       "organization_quote": null,
+       "readability": "clear",
+       "unreadable_reason": null,
+       "incomplete": false,
+       "incomplete_reason": null,
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-30T20:00:00.000Z"
+     },
+     {
+      "id": "run_b7d698959db24169",
+      "patientId": "pat_daniel_okafor",
+      "step": "check_completeness",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_4bdc635dc90d4659",
+      "status": "succeeded",
+      "startedAt": "2026-03-30T20:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "missed": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-30T20:00:00.000Z"
+     },
+     {
+      "id": "run_d70201f81c904792",
+      "patientId": "pat_daniel_okafor",
+      "step": "extract_concerns",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_4bdc635dc90d4659",
+      "status": "succeeded",
+      "startedAt": "2026-03-30T20:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "concerns": [
+        {
+         "label": "Rule out cholelithiasis",
+         "status": "investigating",
+         "status_words": "r/o cholelithiasis",
+         "quote": "RUQ pain - r/o cholelithiasis.",
+         "confidence": {
+          "level": "high",
+          "uncertainty": [],
+          "would_resolve": null
+         }
+        }
+       ],
+       "orders": [
+        {
+         "label": "RUQ ultrasound",
+         "kind": "imaging",
+         "quote": "RUQ ultrasound",
+         "reason_quote": "RUQ pain - r/o cholelithiasis.",
+         "reason": "RUQ pain, rule out cholelithiasis",
+         "concern_labels": [
+          "Rule out cholelithiasis"
+         ],
+         "ordered_date": "2026-03-30",
+         "status_words": null,
+         "canceled_or_replaced": "no"
+        }
+       ],
+       "appointments": [],
+       "suggested_reasons": [],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-30T20:00:00.000Z"
+     },
+     {
+      "id": "run_0e18d5ce09894576",
+      "patientId": "pat_daniel_okafor",
+      "step": "propose_owner",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_f8f896eb939ece76",
+      "status": "succeeded",
+      "startedAt": "2026-04-06T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_f8f896eb939ece76",
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "user_id": "usr_maria_alvarez",
+       "team": null,
+       "reason": "Ordering clinician for the original study",
+       "quote": null
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-04-06T18:00:00.000Z"
+     },
+     {
+      "id": "run_3421bbaf2b294ac7",
+      "patientId": "pat_daniel_okafor",
+      "step": "contextualize_result",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_f8f896eb939ece76",
+      "status": "succeeded",
+      "startedAt": "2026-04-06T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_f8f896eb939ece76",
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "descriptor": {
+        "modality": "ultrasound",
+        "body_site": "right upper quadrant abdomen",
+        "laterality": "none",
+        "exam_date": "2026-04-06",
+        "exam_date_quote": "Exam date: 04/06/2026",
+        "order_reference": null,
+        "comparison_dates": [],
+        "is_amendment": false,
+        "amendment_quote": null
+       },
+       "summary": "No cholelithiasis or cholecystitis. 1.6 cm segment 6 liver lesion, likely hemangioma.",
+       "summary_quotes": [
+        "1. No cholelithiasis or cholecystitis.",
+        "2. 1.6 cm hyperechoic segment 6 liver lesion, likely hemangioma. MRI liver in 3 months recommended for confirmation."
+       ],
+       "values": [],
+       "clinician_interpretation": null,
+       "answers_concerns": [
+        {
+         "concern_label": "Rule out cholelithiasis",
+         "report_words": "1. No cholelithiasis or cholecystitis."
+        }
+       ],
+       "inconsistencies": [],
+       "confidence": {
+        "level": "high",
+        "uncertainty": [],
+        "would_resolve": null
+       },
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-04-06T18:00:00.000Z"
+     },
+     {
+      "id": "run_461b095c5ffc4bb7",
+      "patientId": "pat_daniel_okafor",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_f8f896eb939ece76",
+      "status": "succeeded",
+      "startedAt": "2026-04-06T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_f8f896eb939ece76"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_9b5355d1fe924aee"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-04-06T18:00:00.000Z"
+     },
+     {
+      "id": "run_9b5355d1fe924aee",
+      "patientId": "pat_daniel_okafor",
+      "step": "check_completeness",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_f8f896eb939ece76",
+      "status": "succeeded",
+      "startedAt": "2026-04-06T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_f8f896eb939ece76"
+      ],
+      "output": {
+       "missed": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-04-06T18:00:00.000Z"
+     },
+     {
+      "id": "run_e8e0128d1fcc4ff4",
+      "patientId": "pat_daniel_okafor",
+      "step": "find_incidental",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_f8f896eb939ece76",
+      "status": "succeeded",
+      "startedAt": "2026-04-06T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_f8f896eb939ece76"
+      ],
+      "output": {
+       "findings": [
+        {
+         "description": "1.6 cm hyperechoic liver lesion, segment 6, likely hemangioma",
+         "quote": "There is a 1.6 cm well-circumscribed hyperechoic lesion in hepatic segment 6, most likely a hemangioma.",
+         "location": "liver, segment 6",
+         "laterality": "none",
+         "incidental": true,
+         "previously_documented": null,
+         "no_follow_up_needed": false,
+         "no_follow_up_quote": null,
+         "recommendation": {
+          "text": "Recommend MRI liver with contrast in 3 months for confirmation.",
+          "modality": "MRI",
+          "body_site": "liver",
+          "timing": {
+           "kind": "interval",
+           "timing_words": "in 3 months",
+           "date": null,
+           "range_from": null,
+           "range_to": null,
+           "min_value": 3,
+           "max_value": null,
+           "unit": "months",
+           "anchor_words": null,
+           "condition": null
+          },
+          "conditions": []
+         },
+         "confidence": {
+          "level": "high",
+          "uncertainty": [],
+          "would_resolve": null
+         }
+        }
+       ],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-04-06T18:00:00.000Z"
+     },
+     {
+      "id": "run_fd80b839224a4e54",
+      "patientId": "pat_daniel_okafor",
+      "step": "validate_input",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.received doc_f8f896eb939ece76",
+      "status": "succeeded",
+      "startedAt": "2026-04-06T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_f8f896eb939ece76"
+      ],
+      "output": {
+       "detected_type": "unknown",
+       "patient_name": "Daniel Okafor",
+       "patient_name_quote": null,
+       "patient_dob": "1979-11-02",
+       "patient_dob_quote": null,
+       "occurred": {
+        "date": null,
+        "quote": null
+       },
+       "documented": {
+        "date": null,
+        "quote": null
+       },
+       "available": {
+        "date": null,
+        "quote": null
+       },
+       "author": null,
+       "author_quote": null,
+       "organization": null,
+       "organization_quote": null,
+       "readability": "clear",
+       "unreadable_reason": null,
+       "incomplete": false,
+       "incomplete_reason": null,
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-04-06T18:00:00.000Z"
+     },
+     {
+      "id": "run_062bd716004a48ee",
+      "patientId": "pat_daniel_okafor",
+      "step": "check_completeness",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_7820754af9b5b948",
+      "status": "succeeded",
+      "startedAt": "2026-07-08T19:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_7820754af9b5b948"
+      ],
+      "output": {
+       "missed": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-07-08T19:00:00.000Z"
+     },
+     {
+      "id": "run_433dd06ae4c84d54",
+      "patientId": "pat_daniel_okafor",
+      "step": "review_completion",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_7820754af9b5b948",
+      "status": "succeeded",
+      "startedAt": "2026-07-08T19:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_7820754af9b5b948"
+      ],
+      "output": {
+       "assessments": [
+        {
+         "task_id": "task_c8c99956d30f99ff",
+         "relation": "satisfies",
+         "quotes": [
+          "MRI LIVER WITH AND WITHOUT CONTRAST",
+          "Segment 6 lesion is a typical benign hemangioma. No further imaging follow-up is recommended."
+         ],
+         "explanation": "The recommended liver MRI was performed on 07/08/2026.",
+         "performed_date": "2026-07-08",
+         "review_date": null
+        }
+       ],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-07-08T19:00:00.000Z"
+     },
+     {
+      "id": "run_5dc2c29e91a6477a",
+      "patientId": "pat_daniel_okafor",
+      "step": "contextualize_result",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_7820754af9b5b948",
+      "status": "succeeded",
+      "startedAt": "2026-07-08T19:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_7820754af9b5b948",
+       "doc_4bdc635dc90d4659",
+       "doc_f8f896eb939ece76"
+      ],
+      "output": {
+       "descriptor": {
+        "modality": "MRI",
+        "body_site": "liver",
+        "laterality": "none",
+        "exam_date": "2026-07-08",
+        "exam_date_quote": "Exam date: 07/08/2026",
+        "order_reference": null,
+        "comparison_dates": [
+         "2026-04-06"
+        ],
+        "is_amendment": false,
+        "amendment_quote": null
+       },
+       "summary": "Segment 6 lesion is a typical benign hemangioma. No further imaging follow-up is recommended.",
+       "summary_quotes": [
+        "Impression: Segment 6 lesion is a typical benign hemangioma. No further imaging follow-up is recommended."
+       ],
+       "values": [],
+       "clinician_interpretation": null,
+       "answers_concerns": [],
+       "inconsistencies": [],
+       "confidence": {
+        "level": "high",
+        "uncertainty": [],
+        "would_resolve": null
+       },
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-07-08T19:00:00.000Z"
+     },
+     {
+      "id": "run_8195b4c12de34244",
+      "patientId": "pat_daniel_okafor",
+      "step": "find_incidental",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_7820754af9b5b948",
+      "status": "succeeded",
+      "startedAt": "2026-07-08T19:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_7820754af9b5b948"
+      ],
+      "output": {
+       "findings": [
+        {
+         "description": "Segment 6 benign hemangioma",
+         "quote": "Segment 6 lesion is a typical benign hemangioma.",
+         "location": "liver, segment 6",
+         "laterality": "none",
+         "incidental": false,
+         "previously_documented": true,
+         "no_follow_up_needed": true,
+         "no_follow_up_quote": "No further imaging follow-up is recommended.",
+         "recommendation": null,
+         "confidence": {
+          "level": "high",
+          "uncertainty": [],
+          "would_resolve": null
+         }
+        }
+       ],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-07-08T19:00:00.000Z"
+     },
+     {
+      "id": "run_a10c9ed46a774730",
+      "patientId": "pat_daniel_okafor",
+      "step": "validate_input",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.received doc_7820754af9b5b948",
+      "status": "succeeded",
+      "startedAt": "2026-07-08T19:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_7820754af9b5b948"
+      ],
+      "output": {
+       "detected_type": "unknown",
+       "patient_name": "Daniel Okafor",
+       "patient_name_quote": null,
+       "patient_dob": "1979-11-02",
+       "patient_dob_quote": null,
+       "occurred": {
+        "date": null,
+        "quote": null
+       },
+       "documented": {
+        "date": null,
+        "quote": null
+       },
+       "available": {
+        "date": null,
+        "quote": null
+       },
+       "author": null,
+       "author_quote": null,
+       "organization": null,
+       "organization_quote": null,
+       "readability": "clear",
+       "unreadable_reason": null,
+       "incomplete": false,
+       "incomplete_reason": null,
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-07-08T19:00:00.000Z"
+     },
+     {
+      "id": "run_c957a052c53048dd",
+      "patientId": "pat_daniel_okafor",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_7820754af9b5b948",
+      "status": "succeeded",
+      "startedAt": "2026-07-08T19:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_7820754af9b5b948"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_062bd716004a48ee"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-07-08T19:00:00.000Z"
+     },
+     {
+      "id": "run_11cc3848defa4a93",
+      "patientId": "pat_daniel_okafor",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_e637423e70649c65",
+      "status": "succeeded",
+      "startedAt": "2026-07-15T21:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_e637423e70649c65"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_57ea7546fdec4d0a"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-07-15T21:00:00.000Z"
+     },
+     {
+      "id": "run_38aff7be81804645",
+      "patientId": "pat_daniel_okafor",
+      "step": "find_incidental",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_e637423e70649c65",
+      "status": "succeeded",
+      "startedAt": "2026-07-15T21:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_e637423e70649c65"
+      ],
+      "output": {
+       "findings": [],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-07-15T21:00:00.000Z"
+     },
+     {
+      "id": "run_4d4f4b67ff56424d",
+      "patientId": "pat_daniel_okafor",
+      "step": "review_completion",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_e637423e70649c65",
+      "status": "succeeded",
+      "startedAt": "2026-07-15T21:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_e637423e70649c65"
+      ],
+      "output": {
+       "assessments": [
+        {
+         "task_id": "task_c8c99956d30f99ff",
+         "relation": "clinician_reviewed_complete",
+         "quotes": [
+          "Reviewed MRI liver 7/8 with patient by phone.",
+          "No further follow-up needed for the liver lesion."
+         ],
+         "explanation": "The clinician documented reviewing the MRI and that no further follow-up is needed.",
+         "performed_date": "2026-07-15",
+         "review_date": null
+        }
+       ],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-07-15T21:00:00.000Z"
+     },
+     {
+      "id": "run_57ea7546fdec4d0a",
+      "patientId": "pat_daniel_okafor",
+      "step": "check_completeness",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_e637423e70649c65",
+      "status": "succeeded",
+      "startedAt": "2026-07-15T21:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_e637423e70649c65"
+      ],
+      "output": {
+       "missed": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-07-15T21:00:00.000Z"
+     },
+     {
+      "id": "run_7e94d711c95a4c01",
+      "patientId": "pat_daniel_okafor",
+      "step": "validate_input",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.received doc_e637423e70649c65",
+      "status": "succeeded",
+      "startedAt": "2026-07-15T21:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_e637423e70649c65"
+      ],
+      "output": {
+       "detected_type": "unknown",
+       "patient_name": "Daniel Okafor",
+       "patient_name_quote": null,
+       "patient_dob": "1979-11-02",
+       "patient_dob_quote": null,
+       "occurred": {
+        "date": null,
+        "quote": null
+       },
+       "documented": {
+        "date": null,
+        "quote": null
+       },
+       "available": {
+        "date": null,
+        "quote": null
+       },
+       "author": null,
+       "author_quote": null,
+       "organization": null,
+       "organization_quote": null,
+       "readability": "clear",
+       "unreadable_reason": null,
+       "incomplete": false,
+       "incomplete_reason": null,
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-07-15T21:00:00.000Z"
+     },
+     {
+      "id": "run_8def28dbf7864cd1",
+      "patientId": "pat_daniel_okafor",
+      "step": "find_barriers",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_e637423e70649c65",
+      "status": "succeeded",
+      "startedAt": "2026-07-15T21:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_e637423e70649c65"
+      ],
+      "output": {
+       "barriers": [],
+       "patient_says_already_done": [],
+       "patient_questions": [],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-07-15T21:00:00.000Z"
+     },
+     {
+      "id": "run_b74d13f24ce643dc",
+      "patientId": "pat_daniel_okafor",
+      "step": "extract_concerns",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_e637423e70649c65",
+      "status": "succeeded",
+      "startedAt": "2026-07-15T21:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_e637423e70649c65"
+      ],
+      "output": {
+       "concerns": [],
+       "orders": [],
+       "appointments": [],
+       "suggested_reasons": [],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-07-15T21:00:00.000Z"
+     }
+    ]
+   }
+  },
+  {
+   "label": "4. Demo start: nothing to do (restraint)",
+   "asOf": "2026-10-21T15:00:00.000Z",
+   "state": {
+    "patient": {
+     "id": "pat_daniel_okafor",
+     "name": "Daniel Okafor",
+     "dob": "1979-11-02",
+     "careTeam": [
+      {
+       "userId": "usr_maria_alvarez",
+       "name": "Maria Alvarez, NP",
+       "role": "clinician",
+       "team": "Northgate Internal Medicine"
+      },
+      {
+       "userId": "usr_jordan_pike",
+       "name": "Jordan Pike",
+       "role": "coordinator",
+       "team": "Care Coordination"
+      }
+     ],
+     "caregivers": []
+    },
+    "asOf": "2026-10-21T15:00:00.000Z",
+    "summary": [
+     {
+      "text": "Documented concern: RUQ pain - r/o cholelithiasis. (being investigated).",
+      "provenance": "clinician_opinion",
+      "citations": [
+       {
+        "documentId": "doc_4bdc635dc90d4659",
+        "start": 484,
+        "end": 514,
+        "quote": "RUQ pain - r/o cholelithiasis."
+       }
+      ]
+     },
+     {
+      "text": "Requested: RUQ ultrasound (reason not documented).",
+      "provenance": "documented_fact",
+      "citations": [
+       {
+        "documentId": "doc_4bdc635dc90d4659",
+        "start": 521,
+        "end": 535,
+        "quote": "RUQ ultrasound"
+       },
+       {
+        "documentId": "doc_4bdc635dc90d4659",
+        "start": 484,
+        "end": 514,
+        "quote": "RUQ pain - r/o cholelithiasis."
+       }
+      ]
+     },
+     {
+      "text": "RUQ ultrasound result: No cholelithiasis or cholecystitis. 1.6 cm segment 6 liver lesion, likely hemangioma.",
+      "provenance": "documented_fact",
+      "citations": [
+       {
+        "documentId": "doc_f8f896eb939ece76",
+        "start": 710,
+        "end": 748,
+        "quote": "1. No cholelithiasis or cholecystitis."
+       },
+       {
+        "documentId": "doc_f8f896eb939ece76",
+        "start": 749,
+        "end": 865,
+        "quote": "2. 1.6 cm hyperechoic segment 6 liver lesion, likely hemangioma. MRI liver in 3 months recommended for confirmation."
+       }
+      ]
+     },
+     {
+      "text": "Result: Segment 6 lesion is a typical benign hemangioma. No further imaging follow-up is recommended.",
+      "provenance": "documented_fact",
+      "citations": [
+       {
+        "documentId": "doc_7820754af9b5b948",
+        "start": 562,
+        "end": 667,
+        "quote": "Impression: Segment 6 lesion is a typical benign hemangioma. No further imaging follow-up is recommended."
+       }
+      ]
+     },
+     {
+      "text": "Separate finding: 1.6 cm hyperechoic liver lesion, segment 6, likely hemangioma. Report recommends: \"Recommend MRI liver with contrast in 3 months for confirmation.\"",
+      "provenance": "documented_fact",
+      "citations": [
+       {
+        "documentId": "doc_f8f896eb939ece76",
+        "start": 581,
+        "end": 644,
+        "quote": "Recommend MRI liver with contrast in 3 months for confirmation."
+       }
+      ]
+     },
+     {
+      "text": "Segment 6 benign hemangioma: the report states no further follow-up is needed.",
+      "provenance": "documented_fact",
+      "citations": [
+       {
+        "documentId": "doc_7820754af9b5b948",
+        "start": 574,
+        "end": 622,
+        "quote": "Segment 6 lesion is a typical benign hemangioma."
+       },
+       {
+        "documentId": "doc_7820754af9b5b948",
+        "start": 623,
+        "end": 667,
+        "quote": "No further imaging follow-up is recommended."
+       }
+      ]
+     },
+     {
+      "text": "Completed and verified: MRI liver with contrast in 3 months for confirmation (1.6 cm hyperechoic liver lesion, segment 6, likely hemangioma).",
+      "provenance": "documented_fact",
+      "citations": [
+       {
+        "documentId": "doc_7820754af9b5b948",
+        "start": 81,
+        "end": 116,
+        "quote": "MRI LIVER WITH AND WITHOUT CONTRAST"
+       },
+       {
+        "documentId": "doc_7820754af9b5b948",
+        "start": 574,
+        "end": 667,
+        "quote": "Segment 6 lesion is a typical benign hemangioma. No further imaging follow-up is recommended."
+       },
+       {
+        "documentId": "doc_e637423e70649c65",
+        "start": 196,
+        "end": 241,
+        "quote": "Reviewed MRI liver 7/8 with patient by phone."
+       },
+       {
+        "documentId": "doc_e637423e70649c65",
+        "start": 351,
+        "end": 400,
+        "quote": "No further follow-up needed for the liver lesion."
+       },
+       {
+        "documentId": "doc_e637423e70649c65",
+        "start": 196,
+        "end": 241,
+        "quote": "Reviewed MRI liver 7/8 with patient by phone."
+       },
+       {
+        "documentId": "doc_e637423e70649c65",
+        "start": 351,
+        "end": 400,
+        "quote": "No further follow-up needed for the liver lesion."
+       }
+      ]
+     }
+    ],
+    "documents": [
+     {
+      "id": "doc_4bdc635dc90d4659",
+      "patientId": "pat_daniel_okafor",
+      "type": "visit_note",
+      "title": "Progress note: RUQ discomfort",
+      "author": "Maria Alvarez, NP",
+      "organization": "Northgate Internal Medicine",
+      "source": {
+       "name": "Northgate EHR (demo data)",
+       "status": "demo_data",
+       "lastRefreshedAt": "2026-03-30T20:00:00.000Z"
+      },
+      "text": "FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT\n\nNorthgate Internal Medicine\nPROGRESS NOTE\nPt: Okafor, Daniel   DOB 11/02/1979\nDOS: 03/30/2026   Clinician: M. Alvarez, NP\n\nReason for visit: intermittent RUQ discomfort ~6 wks, worse after fatty meals.\n\n46M, otherwise healthy. Discomfort dull, non-radiating, 20-30 min after large meals. No fever, jaundice, weight loss. Alcohol 2-3 drinks/wk.\nExam: abd soft, mild RUQ tenderness, Murphy neg. No hepatomegaly.\n\nImpression: RUQ pain - r/o cholelithiasis.\nPlan: RUQ ultrasound. Low-fat diet trial. RTC after imaging.\n",
+      "occurredAt": "2026-03-30",
+      "documentedAt": "2026-03-30",
+      "availableAt": "2026-03-30",
+      "receivedAt": "2026-03-30T20:00:00.000Z",
+      "status": "ready",
+      "issues": [],
+      "confirmedBy": {
+       "by": {
+        "kind": "user",
+        "userId": "usr_demo_seed",
+        "name": "Demo seed (fictional history)",
+        "role": "coordinator"
+       },
+       "at": "2026-03-30T20:00:00.000Z",
+       "note": "Confirmed patient, type, dates and source",
+       "citations": []
+      },
+      "fictional": true
+     },
+     {
+      "id": "doc_f8f896eb939ece76",
+      "patientId": "pat_daniel_okafor",
+      "type": "imaging_report",
+      "title": "Ultrasound abdomen RUQ",
+      "author": "Helen Brandt, MD",
+      "organization": "Northgate Radiology",
+      "source": {
+       "name": "Northgate Radiology (demo data)",
+       "status": "demo_data",
+       "lastRefreshedAt": "2026-04-06T18:00:00.000Z"
+      },
+      "text": "FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT\n\nNorthgate Radiology\nULTRASOUND ABDOMEN, RIGHT UPPER QUADRANT\nPatient: Daniel Okafor   DOB: 11/02/1979\nExam date: 04/06/2026\nOrdering: Maria Alvarez, NP\nReading radiologist: Helen Brandt, MD\n\nIndication: RUQ pain, evaluate for cholelithiasis.\n\nFindings:\nGallbladder: Normal wall thickness. No gallstones or sludge. Sonographic Murphy sign negative.\nCommon bile duct: 4 mm, normal.\nLiver: Normal size and echotexture. There is a 1.6 cm well-circumscribed hyperechoic lesion in hepatic segment 6, most likely a hemangioma. Recommend MRI liver with contrast in 3 months for confirmation.\nPancreas/kidneys: Visualized portions unremarkable.\n\nImpression:\n1. No cholelithiasis or cholecystitis.\n2. 1.6 cm hyperechoic segment 6 liver lesion, likely hemangioma. MRI liver in 3 months recommended for confirmation.\n",
+      "occurredAt": "2026-04-06",
+      "documentedAt": "2026-04-06",
+      "availableAt": "2026-04-06",
+      "receivedAt": "2026-04-06T18:00:00.000Z",
+      "status": "ready",
+      "issues": [],
+      "confirmedBy": {
+       "by": {
+        "kind": "user",
+        "userId": "usr_demo_seed",
+        "name": "Demo seed (fictional history)",
+        "role": "coordinator"
+       },
+       "at": "2026-04-06T18:00:00.000Z",
+       "note": "Confirmed patient, type, dates and source",
+       "citations": []
+      },
+      "fictional": true
+     },
+     {
+      "id": "doc_7820754af9b5b948",
+      "patientId": "pat_daniel_okafor",
+      "type": "imaging_report",
+      "title": "MRI liver with and without contrast",
+      "author": "Helen Brandt, MD",
+      "organization": "Northgate Radiology",
+      "source": {
+       "name": "Northgate Radiology (demo data)",
+       "status": "demo_data",
+       "lastRefreshedAt": "2026-07-08T19:00:00.000Z"
+      },
+      "text": "FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT\n\nNorthgate Radiology\nMRI LIVER WITH AND WITHOUT CONTRAST\nPatient: Daniel Okafor   DOB: 11/02/1979\nExam date: 07/08/2026\nOrdering: Maria Alvarez, NP\nRadiologist: Helen Brandt, MD\n\nIndication: Follow-up of segment 6 liver lesion seen on ultrasound 04/06/2026.\nComparison: US abdomen 04/06/2026.\n\nFindings: 1.6 cm T2 hyperintense lesion in segment 6 with peripheral nodular discontinuous enhancement and progressive centripetal fill-in on delayed phases. No other hepatic lesions. No biliary dilatation.\n\nImpression: Segment 6 lesion is a typical benign hemangioma. No further imaging follow-up is recommended.\n",
+      "occurredAt": "2026-07-08",
+      "documentedAt": "2026-07-08",
+      "availableAt": "2026-07-08",
+      "receivedAt": "2026-07-08T19:00:00.000Z",
+      "status": "ready",
+      "issues": [],
+      "confirmedBy": {
+       "by": {
+        "kind": "user",
+        "userId": "usr_demo_seed",
+        "name": "Demo seed (fictional history)",
+        "role": "coordinator"
+       },
+       "at": "2026-07-08T19:00:00.000Z",
+       "note": "Confirmed patient, type, dates and source",
+       "citations": []
+      },
+      "fictional": true
+     },
+     {
+      "id": "doc_e637423e70649c65",
+      "patientId": "pat_daniel_okafor",
+      "type": "visit_note",
+      "title": "Results note: MRI liver reviewed",
+      "author": "Maria Alvarez, NP",
+      "organization": "Northgate Internal Medicine",
+      "source": {
+       "name": "Northgate EHR (demo data)",
+       "status": "demo_data",
+       "lastRefreshedAt": "2026-07-15T21:00:00.000Z"
+      },
+      "text": "FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT\n\nNorthgate Internal Medicine\nTELEPHONE / RESULTS NOTE\nPt: Okafor, Daniel   DOB 11/02/1979\nDate: 07/15/2026   Clinician: M. Alvarez, NP\n\nReviewed MRI liver 7/8 with patient by phone. Benign hemangioma confirmed; radiology recommends no further imaging. Patient reassured, questions answered. No further follow-up needed for the liver lesion. RUQ symptoms resolved on low-fat diet.\n",
+      "occurredAt": "2026-07-15",
+      "documentedAt": "2026-07-15",
+      "availableAt": "2026-07-15",
+      "receivedAt": "2026-07-15T21:00:00.000Z",
+      "status": "ready",
+      "issues": [],
+      "confirmedBy": {
+       "by": {
+        "kind": "user",
+        "userId": "usr_demo_seed",
+        "name": "Demo seed (fictional history)",
+        "role": "coordinator"
+       },
+       "at": "2026-07-15T21:00:00.000Z",
+       "note": "Confirmed patient, type, dates and source",
+       "citations": []
+      },
+      "fictional": true
+     }
+    ],
+    "concerns": [
+     {
+      "id": "con_77ccda27b1704445",
+      "label": "RUQ pain - r/o cholelithiasis.",
+      "status": "investigating",
+      "provenance": "clinician_opinion",
+      "citations": [
+       {
+        "documentId": "doc_4bdc635dc90d4659",
+        "start": 484,
+        "end": 514,
+        "quote": "RUQ pain - r/o cholelithiasis."
+       }
+      ],
+      "confidence": {
+       "level": "medium",
+       "sources": [
+        "ambiguous_language"
+       ]
+      }
+     }
+    ],
+    "orders": [
+     {
+      "id": "ord_605cda185332fd0e",
+      "kind": "imaging",
+      "label": "RUQ ultrasound",
+      "concernIds": [
+       "con_77ccda27b1704445"
+      ],
+      "orderedAt": "2026-03-30",
+      "state": "resulted",
+      "citations": [
+       {
+        "documentId": "doc_4bdc635dc90d4659",
+        "start": 521,
+        "end": 535,
+        "quote": "RUQ ultrasound"
+       },
+       {
+        "documentId": "doc_4bdc635dc90d4659",
+        "start": 484,
+        "end": 514,
+        "quote": "RUQ pain - r/o cholelithiasis."
+       }
+      ]
+     }
+    ],
+    "appointments": [],
+    "results": [
+     {
+      "id": "res_ddf01effc83f8083",
+      "orderId": "ord_605cda185332fd0e",
+      "documentId": "doc_f8f896eb939ece76",
+      "summary": "No cholelithiasis or cholecystitis. 1.6 cm segment 6 liver lesion, likely hemangioma.",
+      "summaryCitations": [
+       {
+        "documentId": "doc_f8f896eb939ece76",
+        "start": 710,
+        "end": 748,
+        "quote": "1. No cholelithiasis or cholecystitis."
+       },
+       {
+        "documentId": "doc_f8f896eb939ece76",
+        "start": 749,
+        "end": 865,
+        "quote": "2. 1.6 cm hyperechoic segment 6 liver lesion, likely hemangioma. MRI liver in 3 months recommended for confirmation."
+       }
+      ],
+      "orderMatch": {
+       "level": "medium",
+       "sources": [
+        "uncertain_match"
+       ],
+       "wouldResolve": "A clinician confirming which order this result answers"
+      }
+     },
+     {
+      "id": "res_7755eb996abc22b2",
+      "orderId": null,
+      "documentId": "doc_7820754af9b5b948",
+      "summary": "Segment 6 lesion is a typical benign hemangioma. No further imaging follow-up is recommended.",
+      "summaryCitations": [
+       {
+        "documentId": "doc_7820754af9b5b948",
+        "start": 562,
+        "end": 667,
+        "quote": "Impression: Segment 6 lesion is a typical benign hemangioma. No further imaging follow-up is recommended."
+       }
+      ]
+     }
+    ],
+    "findings": [
+     {
+      "id": "fnd_0f819f68336dab00",
+      "resultId": "res_ddf01effc83f8083",
+      "description": "1.6 cm hyperechoic liver lesion, segment 6, likely hemangioma",
+      "incidental": true,
+      "recommendation": {
+       "text": "Recommend MRI liver with contrast in 3 months for confirmation.",
+       "timing": {
+        "kind": "interval",
+        "anchor": "2026-04-06",
+        "anchorDescription": "the Ultrasound abdomen RUQ",
+        "min": {
+         "value": 3,
+         "unit": "months"
+        },
+        "derivation": "Report says \"in 3 months\"."
+       },
+       "citations": [
+        {
+         "documentId": "doc_f8f896eb939ece76",
+         "start": 581,
+         "end": 644,
+         "quote": "Recommend MRI liver with contrast in 3 months for confirmation."
+        }
+       ]
+      },
+      "citations": [
+       {
+        "documentId": "doc_f8f896eb939ece76",
+        "start": 477,
+        "end": 580,
+        "quote": "There is a 1.6 cm well-circumscribed hyperechoic lesion in hepatic segment 6, most likely a hemangioma."
+       }
+      ],
+      "confidence": {
+       "level": "high",
+       "sources": []
+      }
+     },
+     {
+      "id": "fnd_e789bcc13bfcb6c3",
+      "resultId": "res_7755eb996abc22b2",
+      "description": "Segment 6 benign hemangioma",
+      "incidental": false,
+      "noFollowUpNeeded": true,
+      "citations": [
+       {
+        "documentId": "doc_7820754af9b5b948",
+        "start": 574,
+        "end": 622,
+        "quote": "Segment 6 lesion is a typical benign hemangioma."
+       },
+       {
+        "documentId": "doc_7820754af9b5b948",
+        "start": 623,
+        "end": 667,
+        "quote": "No further imaging follow-up is recommended."
+       }
+      ],
+      "confidence": {
+       "level": "high",
+       "sources": []
+      }
+     }
+    ],
+    "tasks": [
+     {
+      "id": "task_c8c99956d30f99ff",
+      "patientId": "pat_daniel_okafor",
+      "kind": "follow_up_recommendation",
+      "title": "MRI liver with contrast in 3 months for confirmation (1.6 cm hyperechoic liver lesion, segment 6, likely hemangioma)",
+      "recommendationOf": "fnd_0f819f68336dab00",
+      "concernIds": [],
+      "outcome": "verified",
+      "due": {
+       "state": "none",
+       "timing": {
+        "kind": "interval",
+        "anchor": "2026-04-06",
+        "anchorDescription": "the Ultrasound abdomen RUQ",
+        "min": {
+         "value": 3,
+         "unit": "months"
+        },
+        "derivation": "Report says \"in 3 months\"."
+       },
+       "why": "Completed and verified by a clinician; no further reminders."
+      },
+      "owner": {
+       "state": "suggested",
+       "userId": "usr_maria_alvarez",
+       "name": "Maria Alvarez, NP",
+       "team": "Northgate Internal Medicine",
+       "suggestedBy": {
+        "kind": "ai",
+        "step": "propose_owner",
+        "model": "scripted-test-double (not a model)",
+        "runId": "run_0e18d5ce09894576"
+       }
+      },
+      "barrierIds": [],
+      "evidence": [
+       {
+        "documentId": "doc_7820754af9b5b948",
+        "citations": [
+         {
+          "documentId": "doc_7820754af9b5b948",
+          "start": 81,
+          "end": 116,
+          "quote": "MRI LIVER WITH AND WITHOUT CONTRAST"
+         },
+         {
+          "documentId": "doc_7820754af9b5b948",
+          "start": 574,
+          "end": 667,
+          "quote": "Segment 6 lesion is a typical benign hemangioma. No further imaging follow-up is recommended."
+         }
+        ],
+        "provenance": "documented_fact",
+        "supports": "completion",
+        "explanation": "The recommended liver MRI was performed on 07/08/2026."
+       },
+       {
+        "documentId": "doc_e637423e70649c65",
+        "citations": [
+         {
+          "documentId": "doc_e637423e70649c65",
+          "start": 196,
+          "end": 241,
+          "quote": "Reviewed MRI liver 7/8 with patient by phone."
+         },
+         {
+          "documentId": "doc_e637423e70649c65",
+          "start": 351,
+          "end": 400,
+          "quote": "No further follow-up needed for the liver lesion."
+         }
+        ],
+        "provenance": "documented_fact",
+        "supports": "completion",
+        "explanation": "The clinician documented reviewing the MRI and that no further follow-up is needed."
+       }
+      ],
+      "whyInList": "Completed and verified.",
+      "decision": {
+       "by": {
+        "kind": "external",
+        "system": "Northgate Internal Medicine (Maria Alvarez, NP)"
+       },
+       "at": "2026-07-15",
+       "note": "The clinician documented reviewing the MRI and that no further follow-up is needed.",
+       "citations": [
+        {
+         "documentId": "doc_e637423e70649c65",
+         "start": 196,
+         "end": 241,
+         "quote": "Reviewed MRI liver 7/8 with patient by phone."
+        },
+        {
+         "documentId": "doc_e637423e70649c65",
+         "start": 351,
+         "end": 400,
+         "quote": "No further follow-up needed for the liver lesion."
+        }
+       ]
+      }
+     }
+    ],
+    "barriers": [],
+    "conflicts": [],
+    "actions": [],
+    "questions": [],
+    "edges": [
+     {
+      "id": "edge_510ef06dcbd3a512",
+      "from": "ord_605cda185332fd0e",
+      "to": "con_77ccda27b1704445",
+      "kind": "investigates",
+      "citations": [
+       {
+        "documentId": "doc_4bdc635dc90d4659",
+        "start": 484,
+        "end": 514,
+        "quote": "RUQ pain - r/o cholelithiasis."
+       }
+      ],
+      "confidence": {
+       "level": "high",
+       "sources": []
+      },
+      "status": "accepted"
+     },
+     {
+      "id": "edge_e9486647f48ec85f",
+      "from": "fnd_0f819f68336dab00",
+      "to": "res_ddf01effc83f8083",
+      "kind": "recommended_by",
+      "citations": [
+       {
+        "documentId": "doc_f8f896eb939ece76",
+        "start": 477,
+        "end": 580,
+        "quote": "There is a 1.6 cm well-circumscribed hyperechoic lesion in hepatic segment 6, most likely a hemangioma."
+       }
+      ],
+      "confidence": {
+       "level": "high",
+       "sources": []
+      },
+      "status": "accepted"
+     },
+     {
+      "id": "edge_7be1f642c28555df",
+      "from": "res_ddf01effc83f8083",
+      "to": "ord_605cda185332fd0e",
+      "kind": "result_of",
+      "citations": [
+       {
+        "documentId": "doc_f8f896eb939ece76",
+        "start": 710,
+        "end": 748,
+        "quote": "1. No cholelithiasis or cholecystitis."
+       },
+       {
+        "documentId": "doc_4bdc635dc90d4659",
+        "start": 521,
+        "end": 535,
+        "quote": "RUQ ultrasound"
+       }
+      ],
+      "confidence": {
+       "level": "medium",
+       "sources": [
+        "uncertain_match"
+       ],
+       "wouldResolve": "A clinician confirming which order this result answers"
+      },
+      "status": "proposed"
+     },
+     {
+      "id": "edge_d63fd922f8d20f56",
+      "from": "fnd_e789bcc13bfcb6c3",
+      "to": "res_7755eb996abc22b2",
+      "kind": "recommended_by",
+      "citations": [
+       {
+        "documentId": "doc_7820754af9b5b948",
+        "start": 574,
+        "end": 622,
+        "quote": "Segment 6 lesion is a typical benign hemangioma."
+       }
+      ],
+      "confidence": {
+       "level": "high",
+       "sources": []
+      },
+      "status": "accepted"
+     },
+     {
+      "id": "edge_70465fe549c3a67b",
+      "from": "task_c8c99956d30f99ff",
+      "to": "doc_7820754af9b5b948",
+      "kind": "completed_by",
+      "citations": [
+       {
+        "documentId": "doc_7820754af9b5b948",
+        "start": 81,
+        "end": 116,
+        "quote": "MRI LIVER WITH AND WITHOUT CONTRAST"
+       },
+       {
+        "documentId": "doc_7820754af9b5b948",
+        "start": 574,
+        "end": 667,
+        "quote": "Segment 6 lesion is a typical benign hemangioma. No further imaging follow-up is recommended."
+       }
+      ],
+      "confidence": {
+       "level": "high",
+       "sources": []
+      },
+      "status": "proposed"
+     }
+    ],
+    "aiRuns": [
+     {
+      "id": "run_0ca2a17e422a4f23",
+      "patientId": "pat_daniel_okafor",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_4bdc635dc90d4659",
+      "status": "succeeded",
+      "startedAt": "2026-03-30T20:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_b7d698959db24169"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-30T20:00:00.000Z"
+     },
+     {
+      "id": "run_2b28623d20454fd7",
+      "patientId": "pat_daniel_okafor",
+      "step": "find_incidental",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_4bdc635dc90d4659",
+      "status": "succeeded",
+      "startedAt": "2026-03-30T20:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "findings": [],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-30T20:00:00.000Z"
+     },
+     {
+      "id": "run_96785fdde7664f86",
+      "patientId": "pat_daniel_okafor",
+      "step": "validate_input",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.received doc_4bdc635dc90d4659",
+      "status": "succeeded",
+      "startedAt": "2026-03-30T20:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "detected_type": "unknown",
+       "patient_name": "Daniel Okafor",
+       "patient_name_quote": null,
+       "patient_dob": "1979-11-02",
+       "patient_dob_quote": null,
+       "occurred": {
+        "date": null,
+        "quote": null
+       },
+       "documented": {
+        "date": null,
+        "quote": null
+       },
+       "available": {
+        "date": null,
+        "quote": null
+       },
+       "author": null,
+       "author_quote": null,
+       "organization": null,
+       "organization_quote": null,
+       "readability": "clear",
+       "unreadable_reason": null,
+       "incomplete": false,
+       "incomplete_reason": null,
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-30T20:00:00.000Z"
+     },
+     {
+      "id": "run_b7d698959db24169",
+      "patientId": "pat_daniel_okafor",
+      "step": "check_completeness",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_4bdc635dc90d4659",
+      "status": "succeeded",
+      "startedAt": "2026-03-30T20:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "missed": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-30T20:00:00.000Z"
+     },
+     {
+      "id": "run_d70201f81c904792",
+      "patientId": "pat_daniel_okafor",
+      "step": "extract_concerns",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_4bdc635dc90d4659",
+      "status": "succeeded",
+      "startedAt": "2026-03-30T20:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "concerns": [
+        {
+         "label": "Rule out cholelithiasis",
+         "status": "investigating",
+         "status_words": "r/o cholelithiasis",
+         "quote": "RUQ pain - r/o cholelithiasis.",
+         "confidence": {
+          "level": "high",
+          "uncertainty": [],
+          "would_resolve": null
+         }
+        }
+       ],
+       "orders": [
+        {
+         "label": "RUQ ultrasound",
+         "kind": "imaging",
+         "quote": "RUQ ultrasound",
+         "reason_quote": "RUQ pain - r/o cholelithiasis.",
+         "reason": "RUQ pain, rule out cholelithiasis",
+         "concern_labels": [
+          "Rule out cholelithiasis"
+         ],
+         "ordered_date": "2026-03-30",
+         "status_words": null,
+         "canceled_or_replaced": "no"
+        }
+       ],
+       "appointments": [],
+       "suggested_reasons": [],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-30T20:00:00.000Z"
+     },
+     {
+      "id": "run_0e18d5ce09894576",
+      "patientId": "pat_daniel_okafor",
+      "step": "propose_owner",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_f8f896eb939ece76",
+      "status": "succeeded",
+      "startedAt": "2026-04-06T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_f8f896eb939ece76",
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "user_id": "usr_maria_alvarez",
+       "team": null,
+       "reason": "Ordering clinician for the original study",
+       "quote": null
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-04-06T18:00:00.000Z"
+     },
+     {
+      "id": "run_3421bbaf2b294ac7",
+      "patientId": "pat_daniel_okafor",
+      "step": "contextualize_result",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_f8f896eb939ece76",
+      "status": "succeeded",
+      "startedAt": "2026-04-06T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_f8f896eb939ece76",
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "descriptor": {
+        "modality": "ultrasound",
+        "body_site": "right upper quadrant abdomen",
+        "laterality": "none",
+        "exam_date": "2026-04-06",
+        "exam_date_quote": "Exam date: 04/06/2026",
+        "order_reference": null,
+        "comparison_dates": [],
+        "is_amendment": false,
+        "amendment_quote": null
+       },
+       "summary": "No cholelithiasis or cholecystitis. 1.6 cm segment 6 liver lesion, likely hemangioma.",
+       "summary_quotes": [
+        "1. No cholelithiasis or cholecystitis.",
+        "2. 1.6 cm hyperechoic segment 6 liver lesion, likely hemangioma. MRI liver in 3 months recommended for confirmation."
+       ],
+       "values": [],
+       "clinician_interpretation": null,
+       "answers_concerns": [
+        {
+         "concern_label": "Rule out cholelithiasis",
+         "report_words": "1. No cholelithiasis or cholecystitis."
+        }
+       ],
+       "inconsistencies": [],
+       "confidence": {
+        "level": "high",
+        "uncertainty": [],
+        "would_resolve": null
+       },
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-04-06T18:00:00.000Z"
+     },
+     {
+      "id": "run_461b095c5ffc4bb7",
+      "patientId": "pat_daniel_okafor",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_f8f896eb939ece76",
+      "status": "succeeded",
+      "startedAt": "2026-04-06T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_f8f896eb939ece76"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_9b5355d1fe924aee"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-04-06T18:00:00.000Z"
+     },
+     {
+      "id": "run_9b5355d1fe924aee",
+      "patientId": "pat_daniel_okafor",
+      "step": "check_completeness",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_f8f896eb939ece76",
+      "status": "succeeded",
+      "startedAt": "2026-04-06T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_f8f896eb939ece76"
+      ],
+      "output": {
+       "missed": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-04-06T18:00:00.000Z"
+     },
+     {
+      "id": "run_e8e0128d1fcc4ff4",
+      "patientId": "pat_daniel_okafor",
+      "step": "find_incidental",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_f8f896eb939ece76",
+      "status": "succeeded",
+      "startedAt": "2026-04-06T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_f8f896eb939ece76"
+      ],
+      "output": {
+       "findings": [
+        {
+         "description": "1.6 cm hyperechoic liver lesion, segment 6, likely hemangioma",
+         "quote": "There is a 1.6 cm well-circumscribed hyperechoic lesion in hepatic segment 6, most likely a hemangioma.",
+         "location": "liver, segment 6",
+         "laterality": "none",
+         "incidental": true,
+         "previously_documented": null,
+         "no_follow_up_needed": false,
+         "no_follow_up_quote": null,
+         "recommendation": {
+          "text": "Recommend MRI liver with contrast in 3 months for confirmation.",
+          "modality": "MRI",
+          "body_site": "liver",
+          "timing": {
+           "kind": "interval",
+           "timing_words": "in 3 months",
+           "date": null,
+           "range_from": null,
+           "range_to": null,
+           "min_value": 3,
+           "max_value": null,
+           "unit": "months",
+           "anchor_words": null,
+           "condition": null
+          },
+          "conditions": []
+         },
+         "confidence": {
+          "level": "high",
+          "uncertainty": [],
+          "would_resolve": null
+         }
+        }
+       ],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-04-06T18:00:00.000Z"
+     },
+     {
+      "id": "run_fd80b839224a4e54",
+      "patientId": "pat_daniel_okafor",
+      "step": "validate_input",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.received doc_f8f896eb939ece76",
+      "status": "succeeded",
+      "startedAt": "2026-04-06T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_f8f896eb939ece76"
+      ],
+      "output": {
+       "detected_type": "unknown",
+       "patient_name": "Daniel Okafor",
+       "patient_name_quote": null,
+       "patient_dob": "1979-11-02",
+       "patient_dob_quote": null,
+       "occurred": {
+        "date": null,
+        "quote": null
+       },
+       "documented": {
+        "date": null,
+        "quote": null
+       },
+       "available": {
+        "date": null,
+        "quote": null
+       },
+       "author": null,
+       "author_quote": null,
+       "organization": null,
+       "organization_quote": null,
+       "readability": "clear",
+       "unreadable_reason": null,
+       "incomplete": false,
+       "incomplete_reason": null,
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-04-06T18:00:00.000Z"
+     },
+     {
+      "id": "run_062bd716004a48ee",
+      "patientId": "pat_daniel_okafor",
+      "step": "check_completeness",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_7820754af9b5b948",
+      "status": "succeeded",
+      "startedAt": "2026-07-08T19:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_7820754af9b5b948"
+      ],
+      "output": {
+       "missed": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-07-08T19:00:00.000Z"
+     },
+     {
+      "id": "run_433dd06ae4c84d54",
+      "patientId": "pat_daniel_okafor",
+      "step": "review_completion",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_7820754af9b5b948",
+      "status": "succeeded",
+      "startedAt": "2026-07-08T19:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_7820754af9b5b948"
+      ],
+      "output": {
+       "assessments": [
+        {
+         "task_id": "task_c8c99956d30f99ff",
+         "relation": "satisfies",
+         "quotes": [
+          "MRI LIVER WITH AND WITHOUT CONTRAST",
+          "Segment 6 lesion is a typical benign hemangioma. No further imaging follow-up is recommended."
+         ],
+         "explanation": "The recommended liver MRI was performed on 07/08/2026.",
+         "performed_date": "2026-07-08",
+         "review_date": null
+        }
+       ],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-07-08T19:00:00.000Z"
+     },
+     {
+      "id": "run_5dc2c29e91a6477a",
+      "patientId": "pat_daniel_okafor",
+      "step": "contextualize_result",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_7820754af9b5b948",
+      "status": "succeeded",
+      "startedAt": "2026-07-08T19:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_7820754af9b5b948",
+       "doc_4bdc635dc90d4659",
+       "doc_f8f896eb939ece76"
+      ],
+      "output": {
+       "descriptor": {
+        "modality": "MRI",
+        "body_site": "liver",
+        "laterality": "none",
+        "exam_date": "2026-07-08",
+        "exam_date_quote": "Exam date: 07/08/2026",
+        "order_reference": null,
+        "comparison_dates": [
+         "2026-04-06"
+        ],
+        "is_amendment": false,
+        "amendment_quote": null
+       },
+       "summary": "Segment 6 lesion is a typical benign hemangioma. No further imaging follow-up is recommended.",
+       "summary_quotes": [
+        "Impression: Segment 6 lesion is a typical benign hemangioma. No further imaging follow-up is recommended."
+       ],
+       "values": [],
+       "clinician_interpretation": null,
+       "answers_concerns": [],
+       "inconsistencies": [],
+       "confidence": {
+        "level": "high",
+        "uncertainty": [],
+        "would_resolve": null
+       },
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-07-08T19:00:00.000Z"
+     },
+     {
+      "id": "run_8195b4c12de34244",
+      "patientId": "pat_daniel_okafor",
+      "step": "find_incidental",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_7820754af9b5b948",
+      "status": "succeeded",
+      "startedAt": "2026-07-08T19:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_7820754af9b5b948"
+      ],
+      "output": {
+       "findings": [
+        {
+         "description": "Segment 6 benign hemangioma",
+         "quote": "Segment 6 lesion is a typical benign hemangioma.",
+         "location": "liver, segment 6",
+         "laterality": "none",
+         "incidental": false,
+         "previously_documented": true,
+         "no_follow_up_needed": true,
+         "no_follow_up_quote": "No further imaging follow-up is recommended.",
+         "recommendation": null,
+         "confidence": {
+          "level": "high",
+          "uncertainty": [],
+          "would_resolve": null
+         }
+        }
+       ],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-07-08T19:00:00.000Z"
+     },
+     {
+      "id": "run_a10c9ed46a774730",
+      "patientId": "pat_daniel_okafor",
+      "step": "validate_input",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.received doc_7820754af9b5b948",
+      "status": "succeeded",
+      "startedAt": "2026-07-08T19:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_7820754af9b5b948"
+      ],
+      "output": {
+       "detected_type": "unknown",
+       "patient_name": "Daniel Okafor",
+       "patient_name_quote": null,
+       "patient_dob": "1979-11-02",
+       "patient_dob_quote": null,
+       "occurred": {
+        "date": null,
+        "quote": null
+       },
+       "documented": {
+        "date": null,
+        "quote": null
+       },
+       "available": {
+        "date": null,
+        "quote": null
+       },
+       "author": null,
+       "author_quote": null,
+       "organization": null,
+       "organization_quote": null,
+       "readability": "clear",
+       "unreadable_reason": null,
+       "incomplete": false,
+       "incomplete_reason": null,
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-07-08T19:00:00.000Z"
+     },
+     {
+      "id": "run_c957a052c53048dd",
+      "patientId": "pat_daniel_okafor",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_7820754af9b5b948",
+      "status": "succeeded",
+      "startedAt": "2026-07-08T19:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_7820754af9b5b948"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_062bd716004a48ee"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-07-08T19:00:00.000Z"
+     },
+     {
+      "id": "run_11cc3848defa4a93",
+      "patientId": "pat_daniel_okafor",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_e637423e70649c65",
+      "status": "succeeded",
+      "startedAt": "2026-07-15T21:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_e637423e70649c65"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_57ea7546fdec4d0a"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-07-15T21:00:00.000Z"
+     },
+     {
+      "id": "run_38aff7be81804645",
+      "patientId": "pat_daniel_okafor",
+      "step": "find_incidental",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_e637423e70649c65",
+      "status": "succeeded",
+      "startedAt": "2026-07-15T21:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_e637423e70649c65"
+      ],
+      "output": {
+       "findings": [],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-07-15T21:00:00.000Z"
+     },
+     {
+      "id": "run_4d4f4b67ff56424d",
+      "patientId": "pat_daniel_okafor",
+      "step": "review_completion",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_e637423e70649c65",
+      "status": "succeeded",
+      "startedAt": "2026-07-15T21:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_e637423e70649c65"
+      ],
+      "output": {
+       "assessments": [
+        {
+         "task_id": "task_c8c99956d30f99ff",
+         "relation": "clinician_reviewed_complete",
+         "quotes": [
+          "Reviewed MRI liver 7/8 with patient by phone.",
+          "No further follow-up needed for the liver lesion."
+         ],
+         "explanation": "The clinician documented reviewing the MRI and that no further follow-up is needed.",
+         "performed_date": "2026-07-15",
+         "review_date": null
+        }
+       ],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-07-15T21:00:00.000Z"
+     },
+     {
+      "id": "run_57ea7546fdec4d0a",
+      "patientId": "pat_daniel_okafor",
+      "step": "check_completeness",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_e637423e70649c65",
+      "status": "succeeded",
+      "startedAt": "2026-07-15T21:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_e637423e70649c65"
+      ],
+      "output": {
+       "missed": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-07-15T21:00:00.000Z"
+     },
+     {
+      "id": "run_7e94d711c95a4c01",
+      "patientId": "pat_daniel_okafor",
+      "step": "validate_input",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.received doc_e637423e70649c65",
+      "status": "succeeded",
+      "startedAt": "2026-07-15T21:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_e637423e70649c65"
+      ],
+      "output": {
+       "detected_type": "unknown",
+       "patient_name": "Daniel Okafor",
+       "patient_name_quote": null,
+       "patient_dob": "1979-11-02",
+       "patient_dob_quote": null,
+       "occurred": {
+        "date": null,
+        "quote": null
+       },
+       "documented": {
+        "date": null,
+        "quote": null
+       },
+       "available": {
+        "date": null,
+        "quote": null
+       },
+       "author": null,
+       "author_quote": null,
+       "organization": null,
+       "organization_quote": null,
+       "readability": "clear",
+       "unreadable_reason": null,
+       "incomplete": false,
+       "incomplete_reason": null,
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-07-15T21:00:00.000Z"
+     },
+     {
+      "id": "run_8def28dbf7864cd1",
+      "patientId": "pat_daniel_okafor",
+      "step": "find_barriers",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_e637423e70649c65",
+      "status": "succeeded",
+      "startedAt": "2026-07-15T21:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_e637423e70649c65"
+      ],
+      "output": {
+       "barriers": [],
+       "patient_says_already_done": [],
+       "patient_questions": [],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-07-15T21:00:00.000Z"
+     },
+     {
+      "id": "run_b74d13f24ce643dc",
+      "patientId": "pat_daniel_okafor",
+      "step": "extract_concerns",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_e637423e70649c65",
+      "status": "succeeded",
+      "startedAt": "2026-07-15T21:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_e637423e70649c65"
+      ],
+      "output": {
+       "concerns": [],
+       "orders": [],
+       "appointments": [],
+       "suggested_reasons": [],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-07-15T21:00:00.000Z"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+  "caseId": "missing-test",
+  "labeledBy": "human",
+  "concerns": [
+    { "labelIncludes": "fatigue", "status": "investigating", "quote": "rule out thyroid/metabolic cause", "documentFixtureId": "lin-d1" }
+  ],
+  "orders": [
+    { "labelIncludes": "TSH", "reasonDocumented": true, "quote": "Labs: TSH, CMP, fasting lipid panel", "documentFixtureId": "lin-d1" },
+    { "labelIncludes": "CMP", "reasonDocumented": true, "quote": "Labs: TSH, CMP, fasting lipid panel", "documentFixtureId": "lin-d1" },
+    { "labelIncludes": "lipid", "reasonDocumented": true, "quote": "Labs: TSH, CMP, fasting lipid panel", "documentFixtureId": "lin-d1" }
+  ],
+  "resultLinks": [
+    { "documentFixtureId": "lin-d2", "orderLabelIncludes": "TSH" },
+    { "documentFixtureId": "lin-d2", "orderLabelIncludes": "CMP" }
+  ],
+  "findings": [],
+  "tasks": [
+    {
+      "key": "lipid-missing",
+      "kind": "missing_result",
+      "titleIncludes": "lipid",
+      "expectations": [
+        { "at": "2026-06-08", "afterDocuments": ["lin-d1", "lin-d2"], "outcome": "open" },
+        { "at": "2026-06-15", "afterDocuments": ["lin-d3"], "outcome": "open" }
+      ]
+    }
+  ],
+  "evidence": [],
+  "barriers": [],
+  "conflicts": [],
+  "documentIssues": [],
+  "missingInfo": [],
+  "expectNoAlerts": false,
+  "hedgedPhrases": ["most likely shift-work sleep disruption"]
+}

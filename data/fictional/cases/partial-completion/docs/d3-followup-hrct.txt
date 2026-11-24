@@ -1,0 +1,22 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+CLEARWATER IMAGING ASSOCIATES
+
+HIGH-RESOLUTION CT CHEST WITHOUT CONTRAST (with prone and expiratory images)
+
+Pt name: VALDIVIA, ERNESTO        DOB: 01/12/1960        MRN: FIC-338107
+Date of exam: 04/27/2026
+Referring: Nkechi Obi, MD (Rheumatology)
+Radiologist: Hiroshi Bellamy, MD
+
+Clinical: RA-associated ILD, 3-month follow-up. Methotrexate discontinued 03/2026.
+
+Comparison: HRCT 01/20/2026.
+
+Findings:
+Subpleural reticulation and ground-glass opacity at both lung bases are unchanged in extent. Minimal traction bronchiolectasis right lower lobe, unchanged. No honeycombing. No new opacity. Subcarinal node now 8 mm (previously 10 mm).
+
+Impression:
+Stable mild basilar fibrotic interstitial lung abnormality (NSIP pattern) compared with 01/20/2026. No radiographic progression.
+
+Signed: H. Bellamy MD  04/27/2026 12:05

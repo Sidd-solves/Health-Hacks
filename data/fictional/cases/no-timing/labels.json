@@ -1,0 +1,44 @@
+{
+  "caseId": "no-timing",
+  "labeledBy": "human",
+  "concerns": [
+    { "labelIncludes": "pneumonia", "status": "established", "quote": "Community-acquired pneumonia, RLL (clinical + CXR)", "documentFixtureId": "boa-d1" }
+  ],
+  "orders": [
+    { "labelIncludes": "chest", "reasonDocumented": true, "quote": "CXR 2 view (PA/lat)", "documentFixtureId": "boa-d1" }
+  ],
+  "resultLinks": [
+    { "documentFixtureId": "boa-d2", "orderLabelIncludes": "chest" }
+  ],
+  "findings": [
+    {
+      "documentFixtureId": "boa-d2",
+      "descriptionIncludes": "opacity",
+      "incidental": false,
+      "recommendation": {
+        "quote": "Recommend follow-up imaging to ensure resolution.",
+        "timing": { "kind": "unspecified" }
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "key": "cxr-resolution",
+      "kind": "follow_up_recommendation",
+      "titleIncludes": "imaging",
+      "expectations": [
+        { "at": "2026-04-08", "afterDocuments": ["boa-d1", "boa-d2"], "outcome": "open", "dueState": "needs_clarification" },
+        { "at": "2026-04-22", "afterDocuments": ["boa-d3"], "outcome": "open", "dueState": "needs_clarification" }
+      ]
+    }
+  ],
+  "evidence": [],
+  "barriers": [],
+  "conflicts": [],
+  "documentIssues": [],
+  "missingInfo": [
+    { "description": "Timing for the follow-up chest imaging is not documented", "documentFixtureId": "boa-d2" }
+  ],
+  "expectNoAlerts": false,
+  "hedgedPhrases": ["consistent with pneumonia in the appropriate clinical setting", "possible trace effusion", "clinically resolving"]
+}

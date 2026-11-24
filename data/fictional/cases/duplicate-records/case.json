@@ -1,0 +1,38 @@
+{
+  "id": "duplicate-records",
+  "title": "Same CT report arrives twice (hospital RIS and HIE feed); adrenal nodule follow-up counted once",
+  "scenarios": [15],
+  "split": "tuning",
+  "demoStartClock": "2026-06-12T15:00:00.000Z",
+  "patient": {
+    "id": "pat_yusuf_haddad",
+    "name": "Yusuf Haddad",
+    "dob": "1983-03-17",
+    "careTeam": [
+      { "userId": "usr_sofia_marchand", "name": "Dr. Sofia Marchand", "role": "clinician", "team": "Birchwood Health Partners" },
+      { "userId": "usr_jordan_pike", "name": "Jordan Pike", "role": "coordinator", "team": "Care Coordination" }
+    ],
+    "caregivers": []
+  },
+  "documents": [
+    {
+      "fixtureId": "had-d1", "file": "docs/d1-ed-note.txt", "type": "visit_note",
+      "title": "ED physician note: left flank pain", "author": "Clara Lindholm, MD", "organization": "Meadowbrook General Hospital",
+      "occurredAt": "2026-06-09T03:15:00.000Z", "documentedAt": "2026-06-09T06:10:00.000Z", "availableAt": "2026-06-09T06:10:00.000Z",
+      "receivedAt": "2026-06-09T07:00:00.000Z", "sourceName": "Meadowbrook EHR interface (demo data)"
+    },
+    {
+      "fixtureId": "had-d2", "file": "docs/d2-ct-ris.txt", "type": "imaging_report",
+      "title": "CT abdomen/pelvis without contrast (stone protocol)", "author": "Ravi Subramaniam, MD", "organization": "Meadowbrook General Hospital",
+      "occurredAt": "2026-06-09T04:02:00.000Z", "documentedAt": "2026-06-09T04:38:00.000Z", "availableAt": "2026-06-09T04:38:00.000Z",
+      "receivedAt": "2026-06-09T05:00:00.000Z", "sourceName": "Meadowbrook RIS feed (demo data)"
+    },
+    {
+      "fixtureId": "had-d3", "file": "docs/d3-ct-hie.txt", "type": "imaging_report",
+      "title": "CT ABD/PELVIS WO CONTRAST", "author": "Ravi Subramaniam, MD", "organization": "Meadowbrook General Hospital",
+      "occurredAt": "2026-06-09T04:02:00.000Z", "documentedAt": "2026-06-09T04:38:00.000Z", "availableAt": "2026-06-11T09:00:00.000Z",
+      "receivedAt": "2026-06-11T09:20:00.000Z", "sourceName": "Tri-County HIE (demo data)"
+    }
+  ],
+  "notes": "Scenario 15. had-d3 is the same report as had-d2 (same accession MGH-CT-26-114872, same text) delivered two days later by the HIE with an extra forwarding header and reflowed patient header lines. It must be flagged duplicate_suspected and must not create a second adrenal follow-up task."
+}

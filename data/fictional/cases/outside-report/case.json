@@ -1,0 +1,38 @@
+{
+  "id": "outside-report",
+  "title": "Positive FIT; colonoscopy done at an outside GI practice and its faxed report is matched",
+  "scenarios": [5],
+  "split": "heldout",
+  "demoStartClock": "2026-04-02T15:00:00.000Z",
+  "patient": {
+    "id": "pat_marisol_quintero_vega",
+    "name": "Marisol Quintero-Vega",
+    "dob": "1966-10-09",
+    "careTeam": [
+      { "userId": "usr_oluwaseun_adeyemi", "name": "Dr. Oluwaseun Adeyemi", "role": "clinician", "team": "Southbank Community Health" },
+      { "userId": "usr_jordan_pike", "name": "Jordan Pike", "role": "coordinator", "team": "Care Coordination" }
+    ],
+    "caregivers": []
+  },
+  "documents": [
+    {
+      "fixtureId": "qv-d1", "file": "docs/d1-fit-result.txt", "type": "lab_report",
+      "title": "Fecal immunochemical test (FIT)", "author": "Meridian Clinical Labs", "organization": "Meridian Clinical Labs",
+      "occurredAt": "2026-02-02", "documentedAt": "2026-02-03T14:20:00.000Z", "availableAt": "2026-02-03T14:20:00.000Z",
+      "receivedAt": "2026-02-03T14:45:00.000Z", "sourceName": "Meridian lab interface (demo data)"
+    },
+    {
+      "fixtureId": "qv-d2", "file": "docs/d2-results-note.txt", "type": "visit_note",
+      "title": "Telephone encounter: positive FIT, GI referral", "author": "Oluwaseun Adeyemi, MD", "organization": "Southbank Community Health",
+      "occurredAt": "2026-02-06", "documentedAt": "2026-02-06", "availableAt": "2026-02-06",
+      "receivedAt": "2026-02-06T22:00:00.000Z", "sourceName": "Southbank EHR (demo data)"
+    },
+    {
+      "fixtureId": "qv-d3", "file": "docs/d3-outside-colonoscopy.txt", "type": "outside_record",
+      "title": "Outside colonoscopy report (faxed)", "author": "Henrik Lund, MD", "organization": "Copper Valley Gastroenterology Associates",
+      "occurredAt": "2026-03-27", "documentedAt": "2026-04-01T08:55:00.000Z", "availableAt": "2026-04-01T09:12:00.000Z",
+      "receivedAt": "2026-04-01T10:30:00.000Z", "sourceName": "Inbound fax queue (demo data)"
+    }
+  ],
+  "notes": "Scenario 5. The colonoscopy report comes from an outside practice by fax. It identifies the patient as 'QUINTERO VEGA, MARISOL' (no hyphen) with an outside account number instead of our MRN, but the DOB matches exactly: it should be matched to the patient without a patient-match issue. It is completion evidence for the colonoscopy and itself recommends surveillance in 7-10 years."
+}

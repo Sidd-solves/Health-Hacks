@@ -1,0 +1,41 @@
+{
+  "caseId": "partial-completion",
+  "labeledBy": "human",
+  "concerns": [
+    { "labelIncludes": "ILD", "status": "established", "quote": "Mild basilar-predominant fibrotic interstitial lung abnormality", "documentFixtureId": "val-d1" }
+  ],
+  "orders": [],
+  "resultLinks": [],
+  "findings": [
+    {
+      "documentFixtureId": "val-d1",
+      "descriptionIncludes": "interstitial",
+      "incidental": false,
+      "recommendation": {
+        "quote": "Recommend follow-up high-resolution CT chest and pulmonary function tests (PFTs) in 3 months to assess for progression.",
+        "timing": { "kind": "interval", "min": { "value": 3, "unit": "months" }, "window": ["2026-04-20", "2026-04-20"] }
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "key": "hrct-and-pfts",
+      "kind": "follow_up_recommendation",
+      "titleIncludes": "PFT",
+      "expectations": [
+        { "at": "2026-04-01", "afterDocuments": ["val-d1", "val-d2"], "outcome": "open", "dueState": "upcoming" },
+        { "at": "2026-05-01", "afterDocuments": ["val-d3"], "outcome": "partial", "dueState": "due" },
+        { "at": "2026-06-01", "afterDocuments": [], "outcome": "partial", "dueState": "overdue" }
+      ]
+    }
+  ],
+  "evidence": [
+    { "taskKey": "hrct-and-pfts", "documentFixtureId": "val-d3", "supports": "partial" }
+  ],
+  "barriers": [],
+  "conflicts": [],
+  "documentIssues": [],
+  "missingInfo": [],
+  "expectNoAlerts": false,
+  "hedgedPhrases": ["pattern most suggestive of early NSIP", "methotrexate effect cannot be excluded", "likely reactive"]
+}

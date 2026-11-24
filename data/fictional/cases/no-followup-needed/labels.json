@@ -1,0 +1,27 @@
+{
+  "caseId": "no-followup-needed",
+  "labeledBy": "human",
+  "concerns": [],
+  "orders": [
+    { "labelIncludes": "CT head", "reasonDocumented": true, "quote": "CT head w/o contrast ordered", "documentFixtureId": "thb-d2" }
+  ],
+  "resultLinks": [
+    { "documentFixtureId": "thb-d1", "orderLabelIncludes": "CT head" }
+  ],
+  "findings": [
+    {
+      "documentFixtureId": "thb-d1",
+      "descriptionIncludes": "arachnoid cyst",
+      "incidental": true,
+      "noFollowUpNeeded": true
+    }
+  ],
+  "tasks": [],
+  "evidence": [],
+  "barriers": [],
+  "conflicts": [],
+  "documentIssues": [],
+  "missingInfo": [],
+  "expectNoAlerts": true,
+  "hedgedPhrases": ["nonspecific, most often related to chronic small vessel ischemic change"]
+}

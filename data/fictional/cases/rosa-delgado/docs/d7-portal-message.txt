@@ -1,0 +1,14 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+PATIENT PORTAL MESSAGE
+From: Rosa Delgado (patient)
+To: Maple Street Family Medicine - Dr. Chen's team
+Sent: 09/15/2026 19:47
+Subject: letter about another scan
+
+Hi, I got a letter in the mail saying I should have another scan of my lungs, I think from the imaging place? I didn't know I needed one, nobody told me at my visit. Is it important?
+
+Also I don't really have a way to get there right now. My daughter used to drive me but she moved to Phoenix in August and the imaging center is across town. I don't drive on the highway anymore. Is there any other way?
+
+Thank you,
+Rosa

@@ -1,0 +1,30 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+LAKESHORE RADIOLOGY PARTNERS
+
+*** AMENDED REPORT ***
+This report supersedes the report signed 05/04/2026 16:02.
+
+EXAM: US PELVIS TRANSABDOMINAL AND TRANSVAGINAL
+PATIENT: SOLBERG, INGRID     DOB: 02/05/1979     MRN: FIC-391178
+EXAM DATE: 05/04/2026        ACC#: LRP-5520917
+REFERRING: HANNAH BRIGHTWATER, MD
+READING: OWEN CASTELLANO, MD
+AMENDED: 05/25/2026
+
+REASON FOR AMENDMENT: Laterality error and revised characterization following departmental peer review of the stored cine clips.
+
+AMENDED FINDINGS:
+Uterus and endometrium: unchanged from the original report.
+Right ovary: 2.6 x 1.8 x 1.9 cm, normal, with small follicles.
+Left ovary: 3.9 x 2.7 x 2.9 cm. Contains a 2.8 x 2.4 x 2.5 cm cystic lesion. On review of the cine clips there is a single thin internal septation and a 4 mm smooth nonvascular nodular focus along the posterior wall, not appreciated on the static images.
+Free fluid: Trace.
+
+AMENDED IMPRESSION:
+1. CORRECTION: the 2.8 cm cystic lesion is in the LEFT ovary, not the right.
+2. The lesion is not simple: thin septation and a 4 mm nonvascular mural focus (O-RADS US 3). Possibly a hemorrhagic cyst with retracting clot, but a neoplasm cannot be excluded.
+3. Recommend pelvic MRI with and without contrast in 3 months from the date of this addendum.
+
+The referring office was called on 05/25/2026 at 11:40 and a message left with front desk staff.
+
+Signed: Owen Castellano, MD  05/25/2026 11:22

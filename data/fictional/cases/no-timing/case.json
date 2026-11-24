@@ -1,0 +1,38 @@
+{
+  "id": "no-timing",
+  "title": "Pneumonia on chest X-ray: follow-up imaging recommended with no timing",
+  "scenarios": [6],
+  "split": "tuning",
+  "demoStartClock": "2026-04-22T15:00:00.000Z",
+  "patient": {
+    "id": "pat_kwame_boateng",
+    "name": "Kwame Boateng",
+    "dob": "1955-12-14",
+    "careTeam": [
+      { "userId": "usr_miriam_goldfarb", "name": "Dr. Miriam Goldfarb", "role": "clinician", "team": "Fulton Internal Medicine" },
+      { "userId": "usr_jordan_pike", "name": "Jordan Pike", "role": "coordinator", "team": "Care Coordination" }
+    ],
+    "caregivers": []
+  },
+  "documents": [
+    {
+      "fixtureId": "boa-d1", "file": "docs/d1-urgent-care.txt", "type": "visit_note",
+      "title": "Urgent care encounter: cough and fever", "author": "Alicia Romero, PA-C", "organization": "QuickCare Urgent Care - Fulton Ave",
+      "occurredAt": "2026-04-07", "documentedAt": "2026-04-07T17:10:00.000Z", "availableAt": "2026-04-07T17:10:00.000Z",
+      "receivedAt": "2026-04-07T18:00:00.000Z", "sourceName": "QuickCare records feed (demo data)"
+    },
+    {
+      "fixtureId": "boa-d2", "file": "docs/d2-chest-xray.txt", "type": "imaging_report",
+      "title": "XR chest 2 views", "author": "Pieter van Dam, MD", "organization": "NorthStar Teleradiology",
+      "occurredAt": "2026-04-07T15:02:00.000Z", "documentedAt": "2026-04-07T15:31:00.000Z", "availableAt": "2026-04-07T15:31:00.000Z",
+      "receivedAt": "2026-04-07T18:00:00.000Z", "sourceName": "QuickCare records feed (demo data)"
+    },
+    {
+      "fixtureId": "boa-d3", "file": "docs/d3-pcp-followup.txt", "type": "visit_note",
+      "title": "Follow-up visit after pneumonia", "author": "Miriam Goldfarb, MD", "organization": "Fulton Internal Medicine",
+      "occurredAt": "2026-04-21", "documentedAt": "2026-04-21", "availableAt": "2026-04-21",
+      "receivedAt": "2026-04-21T20:00:00.000Z", "sourceName": "Fulton EHR (demo data)"
+    }
+  ],
+  "notes": "Scenario 6. The CXR recommends follow-up imaging to ensure resolution but gives no interval. CareThread must not invent a date (e.g. a guideline 6-8 weeks): timing is 'unspecified', dueState needs_clarification, and the missing timing is surfaced for a clinician. The PCP follow-up note does not address repeat imaging."
+}

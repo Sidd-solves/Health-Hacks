@@ -1,0 +1,22 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+NORTHSTAR TELERADIOLOGY
+Preliminary = Final Report
+
+PATIENT: BOATENG, KWAME A          DOB: 12-14-1955        MRN: FIC-190377
+SITE: QuickCare Urgent Care - Fulton Ave
+EXAM: XR CHEST 2 VIEWS PA AND LATERAL
+DATE OF EXAM: 04-07-2026 15:02
+READ BY: Pieter van Dam, MD
+
+HISTORY: Cough, fever, R chest pain.
+COMPARISON: None available.
+
+FINDINGS:
+Patchy airspace opacity in the right lower lobe with air bronchograms. Small right costophrenic angle blunting, possible trace effusion. Left lung clear. Cardiomediastinal silhouette within normal limits for technique. No pneumothorax. Degenerative changes thoracic spine.
+
+IMPRESSION:
+Right lower lobe airspace opacity, consistent with pneumonia in the appropriate clinical setting. Possible trace right pleural effusion.
+Recommend follow-up imaging to ensure resolution.
+
+Electronically signed: P. van Dam, MD  04-07-2026 15:31

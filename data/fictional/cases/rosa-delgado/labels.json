@@ -1,0 +1,56 @@
+{
+  "caseId": "rosa-delgado",
+  "labeledBy": "human",
+  "concerns": [
+    { "labelIncludes": "pneumonia", "status": "investigating", "quote": "Will evaluate for community-acquired pneumonia.", "documentFixtureId": "rosa-d1" }
+  ],
+  "orders": [
+    { "labelIncludes": "CT chest", "reasonDocumented": true, "quote": "CT chest without contrast", "documentFixtureId": "rosa-d1" },
+    { "labelIncludes": "CBC", "reasonDocumented": true, "quote": "CBC with differential", "documentFixtureId": "rosa-d1" }
+  ],
+  "resultLinks": [
+    { "documentFixtureId": "rosa-d3", "orderLabelIncludes": "CBC" },
+    { "documentFixtureId": "rosa-d4", "orderLabelIncludes": "CT chest" }
+  ],
+  "findings": [
+    {
+      "documentFixtureId": "rosa-d4",
+      "descriptionIncludes": "nodule",
+      "incidental": true,
+      "recommendation": {
+        "quote": "Recommend follow-up chest CT in 6-12 months.",
+        "timing": {
+          "kind": "interval",
+          "min": { "value": 6, "unit": "months" },
+          "max": { "value": 12, "unit": "months" },
+          "window": ["2026-09-09", "2027-03-09"]
+        }
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "key": "nodule-ct",
+      "kind": "follow_up_recommendation",
+      "titleIncludes": "CT",
+      "expectations": [
+        { "at": "2026-05-21", "afterDocuments": ["rosa-d1", "rosa-d2", "rosa-d3", "rosa-d4", "rosa-d5", "rosa-d6"], "outcome": "open", "dueState": "upcoming" },
+        { "at": "2026-09-16", "afterDocuments": ["rosa-d7"], "outcome": "open", "dueState": "due" },
+        { "at": "2026-10-21", "afterDocuments": ["rosa-d8"], "outcome": "evidence_found", "dueState": "due" },
+        { "at": "2026-10-21", "afterDocuments": [], "outcome": "verified", "note": "after Dr. Chen reviews and verifies the completion evidence" }
+      ]
+    }
+  ],
+  "evidence": [
+    { "taskKey": "nodule-ct", "documentFixtureId": "rosa-d6", "supports": "against" },
+    { "taskKey": "nodule-ct", "documentFixtureId": "rosa-d8", "supports": "completion" }
+  ],
+  "barriers": [
+    { "kind": "transportation", "provenance": "patient_reported", "quote": "I don't really have a way to get there right now.", "documentFixtureId": "rosa-d7" }
+  ],
+  "conflicts": [],
+  "documentIssues": [],
+  "missingInfo": [],
+  "expectNoAlerts": false,
+  "hedgedPhrases": ["evaluate for community-acquired pneumonia", "can be seen with bronchitis"]
+}

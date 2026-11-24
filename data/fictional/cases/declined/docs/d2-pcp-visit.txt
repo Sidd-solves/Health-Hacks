@@ -1,0 +1,24 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+Sycamore Grove Family Medicine
+Annual / Preventive Visit
+
+Name: Dolores Whitcombe     DOB: 11/30/1962     MRN: FIC-158830
+DOS: 04/02/2026     PCP: Ji-woo Park, MD
+
+Subjective: 63F here for annual. Feels well. Retired school librarian, gardening, swims 2x/wk. No GI sx: no bleeding, no change in bowel habit, no wt loss. No FHx CRC.
+
+Health maintenance:
+- Colon cancer screening: colonoscopy 3/2025 had poor prep; GI recommended repeat in 1 yr with 2-day prep. Discussed today at length. Pt states the prep last time was "the worst two days of my life," vomited twice, and she does not want to do it again. We reviewed that the 2025 exam was inadequate and could have missed polyps or cancer, that a 2-day prep with antiemetics is usually better tolerated, and that a stool test is less sensitive for precancerous polyps and a positive result would still need a colonoscopy. She understands the risks, including that a stool test can miss polyps and cancer, and declines repeat colonoscopy. She prefers a stool-based test. Shared decision documented; she knows she can change her mind at any time.
+- Mammo 1/2026 neg. Pap/HPV 2023 neg. DEXA 2025 osteopenia.
+- Vaccines: shingrix #2 today.
+
+Objective: BP 124/72, BMI 23. Exam unremarkable.
+
+Assessment/Plan:
+1. Health maintenance as above.
+   - mt-sDNA (stool DNA-FIT) kit ordered, to be mailed to home
+   - If positive -> diagnostic colonoscopy (pt aware)
+2. Osteopenia - Ca/vit D, weight-bearing exercise.
+
+J. Park, MD

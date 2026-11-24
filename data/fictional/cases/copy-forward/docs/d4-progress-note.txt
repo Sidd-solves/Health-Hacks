@@ -1,0 +1,27 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+Fernwood Internal Medicine
+Progress Note
+
+Patient: Graham Pellerin    DOB: 06/06/1958    MRN: FIC-114703
+DOS: 08/12/2026    Provider: Rosalind Achebe, MD
+
+Chief complaint: R knee pain, BP check
+
+HPI: 68M w/ R knee pain x 2 months, worse on stairs and after gardening. No swelling, no locking. Took naproxen OTC w/ some relief. BP at home 130s/80s.
+
+PROBLEM LIST:
+1. Essential hypertension - on amlodipine 5 mg
+2. GERD / small hiatal hernia - omeprazole prn
+3. Hyperlipidemia - diet controlled, LDL 128 (01/2026)
+4. Lung nodule, RML 6 mm (09/2025) - recommend follow-up CT in 6 months
+5. Osteoarthritis R knee - new
+
+Exam: BP 134/82. R knee: mild crepitus, medial joint line tenderness, no effusion, full ROM, stable ligaments.
+
+A/P:
+- R knee OA, likely medial compartment: home quad-strengthening handout; topical diclofenac; limit oral NSAIDs given BP. X-ray if not improving.
+- HTN at goal-ish, continue amlodipine.
+
+RTC 3 months.
+R. Achebe MD
