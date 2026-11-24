@@ -39,6 +39,7 @@ export default function Driver() {
     let raf = 0;
     const frame = (time: number) => {
       lenis.raf(time);
+      W.vel += ((W.calm ? 0 : lenis.velocity) - W.vel) * 0.12;
       const vh = window.innerHeight;
 
       // chapter progress
@@ -59,7 +60,8 @@ export default function Driver() {
           const vis = clamp(Math.min(vh - r.top, r.bottom) / (vh * 0.55));
           // phones stack text over the world, so they need a darker scene behind it
           const base = Number(el.dataset.dim) || 0.72;
-          dimTarget = Math.max(dimTarget, vis * (W.mobile ? Math.max(base, 0.62) : base));
+          const stacked = W.mobile || (CHAPTERS[i].id === "how" && window.innerWidth < 1280);
+          dimTarget = Math.max(dimTarget, vis * (stacked ? Math.max(base, 0.62) : base));
         }
       });
       // before the first chapter reaches the top, S counts up from 0 smoothly

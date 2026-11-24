@@ -23,7 +23,8 @@ void main() {
   vec4 mv = modelViewMatrix * vec4(p, 1.0);
   gl_Position = projectionMatrix * mv;
   float tw = 0.75 + 0.25 * sin(uTime * 2.0 + aRnd.x * 60.0) * (1.0 - uStill);
-  gl_PointSize = uSize * uPix * (0.55 + aRnd.x * 0.9) * tw / -mv.z;
+  // capped: particles that drift near the lens stay dust instead of swelling into bokeh discs
+  gl_PointSize = min(uSize * uPix * (0.55 + aRnd.x * 0.9) * tw / -mv.z, 5.5 * uPix);
   vCol = mix(uColA, uColB, m) * mix(uBrA, uBrB, m);
   vA = 0.5 + aRnd.y * 0.5;
 }`;

@@ -119,9 +119,9 @@ export default function Engine() {
       [4.08, "journey", COLOR.ice],
       [4.5, "halo", COLOR.test],
       [8.85, "halo", COLOR.verified],
-      [9.15, "journey", COLOR.ice],
-      [9.25, "journey", COLOR.ice],
-      [9.6, "cta", "#8fdcff"],
+      [9.05, "journey", COLOR.ice],
+      [9.12, "journey", COLOR.ice],
+      [9.42, "cta", "#8fdcff"],
     ];
     const pGeo = new THREE.BufferGeometry();
     const aFrom = new THREE.BufferAttribute(cloud.slice(), 3);
@@ -457,7 +457,7 @@ export default function Engine() {
       const proof = ch("proof");
       const cta = ch("cta");
       let roll = 0;
-      let fov = W.mobile ? 62 : 50;
+      let fov = (W.mobile ? 62 : 50) + Math.min(1, Math.abs(W.vel) / 60) * 5 * motion;
 
       if (S < 1) {
         camPos.set(0, lerp(0.8, -0.9, smooth(0.25, 0.8, hook)), lerp(18, 9.5, smooth(0.15, 0.85, hook)));
@@ -587,7 +587,8 @@ export default function Engine() {
           lit = smooth(0.25, 0.5, proof);
         }
         // during reading chapters the cards step back
-        const readDim = S > 5.05 && S < 7 ? 0.22 : S > 7.7 && S < 8 ? 0.5 : 1;
+        // while reading, the records step back; in How it works the dial is the star, so they nearly vanish
+        const readDim = S > 5.05 && S < 6 ? 0.07 : S >= 6 && S < 7 ? 0.22 : S > 7.7 && S < 8 ? 0.5 : 1;
         u.uOpacity.value = op * readDim;
         u.uLitMix.value = lit;
         u.uGlow.value = lit * (i === 5 && S < 4.2 ? 0.8 + Math.sin(time * 6) * 0.3 : 0.45);
@@ -615,21 +616,26 @@ export default function Engine() {
       const how = ch("how");
       ringMat.uniforms.uAssemble.value = smooth(0.25, 0.85, rev);
       ringMat.uniforms.uTime.value = time;
-      ringMat.uniforms.uOpacity.value = band(S, 4.1, 4.3, 9.1, 9.4);
+      // under the stacked (narrow) How-it-works layout the ring would sit behind text, so it fades way down
+      const stackedHow = window.innerWidth < 1280 && S > 5.05 && S < 6 ? 1 - smooth(5.05, 5.15, S) * (1 - smooth(5.9, 6, S)) * 0.8 : 1;
+      ringMat.uniforms.uOpacity.value = band(S, 4.1, 4.3, 9.1, 9.4) * stackedHow;
       const fillHow = S < 6 ? smooth(0.04, 0.96, how) : 1;
       const proofFill = smooth(0.12, 0.6, proof);
       ringMat.uniforms.uFill.value = S < 5 ? 0 : S < 7 ? fillHow : Math.max(0.0, proofFill * 1.0001);
       ringMat.uniforms.uMono.value = S > 7 ? 1 : 0;
       ring.visible = S > 4 && S < 9.5;
       ring.rotation.z = S > 6 && S < 7 ? time * 0.03 : 0;
-      guideMat.opacity = band(S, 4.3, 4.6, 9.0, 9.3) * 0.5;
+      guideMat.opacity = band(S, 4.3, 4.6, 9.0, 9.3) * 0.5 * stackedHow;
       guides.forEach((g, i) => (g.rotation.z = time * (i ? -0.05 : 0.04)));
       const coreAmt = band(S, 4.2, 4.7, 9.0, 9.3) * (0.6 + 0.4 * Math.sin(time * 1.5)) + (S > 7 && S < 8 ? band(proof, 0.55, 0.6, 0.64, 0.75) * 1.6 : 0);
-      core.scale.setScalar(0.01 + coreAmt * (S < 5 ? 2.6 : S > 7 ? 3 : 4.2));
+      core.scale.setScalar(0.01 + coreAmt * (S < 5 ? 2.6 : S > 7 ? 3 : 4.2) * stackedHow);
       core.material.color.set(S > 7 ? COLOR.verified : COLOR.test);
 
       // ---------- lens ----------
       lens.uniforms.uTime.value = time;
+      // the lens splits wider when you scroll hard, then settles
+      const speed = Math.min(1, Math.abs(W.vel) / 60);
+      lens.uniforms.uAberr.value = (W.mobile ? 0.012 : 0.022) + speed * 0.05;
       lens.uniforms.uDim.value = W.dim;
       lens.uniforms.uFlash.value = W.flash * 0.85;
       bloom.strength = 0.7 + W.flash * 1.2;

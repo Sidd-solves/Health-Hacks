@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Cursor from "./Cursor";
 import Driver from "./Driver";
 import { Callouts, Hud, Loader } from "./Overlay";
 import Story from "./Story";
@@ -17,6 +18,7 @@ export default function World() {
       <Callouts />
       <Hud />
       <Loader />
+      <Cursor />
     </>
   );
 }

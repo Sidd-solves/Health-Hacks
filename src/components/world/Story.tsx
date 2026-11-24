@@ -248,9 +248,9 @@ function How() {
   const s = STEPS[step];
   const Scene = s.Scene;
   return (
-    <section data-ch="how" data-dim="0.18" className="relative lg:h-[640vh]">
+    <section data-ch="how" data-dim="0.18" className="relative xl:h-[640vh]">
       {/* desktop: pinned, the 3D dial fills as you read */}
-      <div className="sticky top-0 hidden h-[100svh] lg:block">
+      <div className="sticky top-0 hidden h-[100svh] xl:block">
         <div className="absolute left-12 top-1/2 w-[300px] -translate-y-1/2 xl:left-16">
           <Kicker color={COLOR.concern}>CH 06 · HOW IT WORKS</Kicker>
           <div className="mt-6 space-y-1">
@@ -283,16 +283,17 @@ function How() {
             <Scene />
           </div>
         </DialCenter>
-        <div className="absolute right-12 top-1/2 w-[220px] -translate-y-1/2 text-right xl:right-20">
-          <div className="text-[120px] font-semibold leading-none tracking-[-0.06em]" style={{ color: s.c, textShadow: `0 0 60px ${s.c}66` }}>
+        {/* sits left of the chapter rail (which owns the right ~170px), so the two never collide */}
+        <div className="absolute right-[184px] top-1/2 w-[200px] -translate-y-1/2 text-right xl:right-[210px]">
+          <div className="text-[clamp(72px,7.5vw,120px)] font-semibold leading-none tracking-[-0.06em]" style={{ color: s.c, textShadow: `0 0 60px ${s.c}66` }}>
             0{step + 1}
           </div>
           <div className={`${MONO} mt-2 text-[#7c87b3]`}>OF 05 · THE DIAL FILLS AS YOU READ</div>
         </div>
       </div>
 
-      {/* mobile + tablet: stacked */}
-      <div className="px-5 py-[14vh] lg:hidden">
+      {/* phones, tablets and small laptops: stacked (the dial needs ≥1280px of width) */}
+      <div className="mx-auto max-w-[720px] px-5 py-[14vh] xl:hidden">
         <Kicker color={COLOR.concern}>CH 06 · HOW IT WORKS</Kicker>
         <div className="mt-10 space-y-16">
           {STEPS.map((x, i) => (

@@ -15,11 +15,21 @@ function fmt(ms: number) {
   return `${MONTHS[d.getUTCMonth()]} ${String(d.getUTCDate()).padStart(2, "0")} · ${d.getUTCFullYear()}`;
 }
 
+const LOAD_TILES = [
+  { t: "VISIT NOTE", d: "MAR 02", c: "#a08cff" },
+  { t: "CT ORDER", d: "MAR 02", c: "#4cc9ff" },
+  { t: "CBC", d: "MAR 04", c: "#2de2c3" },
+  { t: "CT REPORT", d: "MAR 09", c: "#ffb547" },
+  { t: "ORTHO", d: "MAY 20", c: "#ff5c7a" },
+  { t: "PORTAL MSG", d: "SEP 15", c: "#ff8a3d" },
+];
+
 /* ---------------- Loader: part of the story, not a spinner ---------------- */
 export function Loader() {
   const root = useRef<HTMLDivElement>(null);
   const num = useRef<HTMLSpanElement>(null);
   const line = useRef<HTMLSpanElement>(null);
+  const tiles = useRef<(HTMLDivElement | null)[]>([]);
   const [gone, setGone] = useState(false);
   useEffect(() => {
     const start = performance.now();
@@ -44,10 +54,34 @@ export function Loader() {
           .map((c, i) => (i < n || c === " " ? c : GLYPHS[(Math.random() * GLYPHS.length) | 0]))
           .join("");
       }
+      // each record lights up in its meaning colour as the count passes it
+      tiles.current.forEach((t, i) => {
+        if (!t) return;
+        const on = v >= (i + 1) * 15;
+        if (t.dataset.on === String(on)) return;
+        t.dataset.on = String(on);
+        t.style.borderColor = on ? LOAD_TILES[i].c : "rgba(160,180,255,0.14)";
+        t.style.color = on ? LOAD_TILES[i].c : "#4a5679";
+        t.style.boxShadow = on ? `0 0 24px -6px ${LOAD_TILES[i].c}` : "none";
+        if (on) animate(t, { scale: [0.92, 1], duration: 500, ease: "outBack(3)" });
+      });
       if (v >= 99.9 && el > 1.4) {
         const r = root.current!;
+        // the six records slide together into one case, then the curtain lifts
+        const row = r.querySelector<HTMLElement>(".ld-row")!;
+        const cx = row.getBoundingClientRect().width / 2;
         createTimeline()
-          .add(r.querySelectorAll(".ld-fade"), { opacity: [1, 0], translateY: [0, -16], duration: 500, delay: stagger(60), ease: "inQuad" })
+          .add(tiles.current.filter(Boolean) as HTMLElement[], {
+            translateX: (el: unknown) => {
+              const b = (el as HTMLElement).offsetLeft + (el as HTMLElement).offsetWidth / 2;
+              return cx - b;
+            },
+            rotate: stagger([-8, 8]),
+            duration: 700,
+            ease: "inOutQuart",
+          })
+          .add(r.querySelector(".ld-one")!, { opacity: [0, 1], scale: [0.6, 1], duration: 500, ease: "outBack(2)" }, "-=200")
+          .add(r.querySelectorAll(".ld-fade"), { opacity: [1, 0], translateY: [0, -16], duration: 500, delay: stagger(60), ease: "inQuad" }, "+=250")
           .add(r, { clipPath: ["inset(0 0 0% 0)", "inset(0 0 100% 0)"], duration: 900, ease: "inOutQuart" }, "-=150")
           .then(() => setGone(true));
         return;
@@ -63,6 +97,24 @@ export function Loader() {
       <div className="ld-fade flex justify-between font-mono text-[11px] tracking-[0.2em] text-[#7c87b3]">
         <span>CARETHREAD</span>
         <span>FICTIONAL CASE · ROSA D.</span>
+      </div>
+      <div className="ld-fade relative mx-auto w-full max-w-[760px]">
+        <div className="ld-row relative flex justify-between gap-2">
+          {LOAD_TILES.map((t, i) => (
+            <div
+              key={t.t}
+              ref={(n) => void (tiles.current[i] = n)}
+              className="flex h-[58px] flex-1 flex-col justify-between rounded-[8px] border px-2 py-1.5 font-mono text-[8.5px] tracking-[0.12em] transition-colors duration-300 sm:h-[74px] sm:text-[9.5px]"
+              style={{ borderColor: "rgba(160,180,255,0.14)", color: "#4a5679", background: "rgba(10,15,34,0.85)" }}
+            >
+              <span>{t.d}</span>
+              <span className="font-sans text-[10px] font-semibold tracking-[0.04em] sm:text-[12px]">{t.t}</span>
+            </div>
+          ))}
+          <div className="ld-one pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#4cc9ff] bg-[#04060c] px-3 py-1 font-mono text-[10px] tracking-[0.2em] text-[#4cc9ff] opacity-0 shadow-[0_0_30px_rgba(76,201,255,.5)]">
+            ONE CASE
+          </div>
+        </div>
       </div>
       <div className="ld-fade">
         <div className="font-mono text-[11px] tracking-[0.18em] text-[#9fb4d8]">
@@ -130,6 +182,23 @@ export function Hud() {
   useEffect(() => {
     if (!chip.current) return;
     animate(chip.current.querySelectorAll("span"), { opacity: [0, 1], translateY: [8, 0], delay: stagger(40), duration: 500, ease: "outExpo" });
+    // the title resolves out of random glyphs, left to right
+    const el = chip.current.querySelector<HTMLElement>("[data-title]");
+    if (!el) return;
+    const final = CHAPTERS[ch].title.toUpperCase();
+    const start = performance.now();
+    let raf = 0;
+    const tick = () => {
+      const p = Math.min(1, (performance.now() - start) / 520);
+      const n = Math.floor(p * final.length);
+      el.textContent = final
+        .split("")
+        .map((c, i) => (i < n || c === " " ? c : GLYPHS[(Math.random() * GLYPHS.length) | 0]))
+        .join("");
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
   }, [ch]);
 
   const c = CHAPTERS[ch];
@@ -147,7 +216,7 @@ export function Hud() {
         <span ref={chip} key={ch} className="hidden items-center gap-2 sm:flex">
           <span className="text-[#4a5679]">/</span>
           <span style={{ color: c.color }}>CH {c.n}</span>
-          <span className="text-[#c7d0ea]">{c.title.toUpperCase()}</span>
+          <span data-title className="text-[#c7d0ea]">{c.title.toUpperCase()}</span>
         </span>
       </div>
       {/* top-right: the case clock */}
@@ -242,7 +311,9 @@ export function Callouts() {
         const right = a.x >= window.innerWidth / 2; // always point away from the centre, toward empty space
         const mob = window.innerWidth < 768;
         const lx = mob ? 0 : right ? 150 : -150;
-        const ly = mob ? 120 : -110;
+        // the closer the record, the bigger it is on screen, so the label lifts further away from it
+        const lift = Math.max(110, 820 / Math.max(1, a.d ?? 8));
+        const ly = mob ? Math.max(120, lift * 0.8) : -lift;
         el.style.transform = `translate3d(${a.x}px, ${a.y}px, 0)`;
         const line = el.querySelector<SVGLineElement>("line")!;
         line.setAttribute("x2", String(lx * v));

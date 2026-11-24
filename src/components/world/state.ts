@@ -25,6 +25,8 @@ export const W = {
   mobile: false,
   /** screen-space positions of 3D anchors for HTML callouts, keyed by name */
   anchors: {} as Record<string, { x: number; y: number; visible: boolean; d?: number }>,
+  /** smoothed scroll velocity (px/frame), drives lens and camera reactions */
+  vel: 0,
   /** records passed in the tunnel, for the live counter */
   passed: 0,
   ready: false,

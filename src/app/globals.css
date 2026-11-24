@@ -217,3 +217,17 @@ body {
 .glass.solid {
   background: linear-gradient(180deg, rgba(14, 20, 46, 0.86), rgba(8, 12, 30, 0.82));
 }
+
+/* custom cursor (mouse/trackpad only; the component adds .ct-cursor) */
+.ct-cursor,
+.ct-cursor * {
+  cursor: none !important;
+}
+.ct-ring[data-mode="link"] {
+  background: rgba(238, 242, 255, 0.1);
+  border-color: rgba(238, 242, 255, 0.85);
+}
+.ct-ring[data-mode="drag"] {
+  background: rgba(238, 242, 255, 0.92);
+  border-color: transparent;
+}
