@@ -1,0 +1,261 @@
+/**
+ * extract_concerns: from notes, orders and appointment records, extract the
+ * documented clinical concerns (with the document's own status words), the
+ * orders/referrals with their documented reasons, and appointments (what they
+ * were for and whether they happened). Missing reason -> undefined; a plausible
+ * reason may be offered ONLY as a separate ai_interpretation suggestion.
+ */
+import { z } from "zod";
+import type { Appointment, Concern, Order } from "@/shared/types";
+import { MODELS } from "@/shared/ai";
+import { stableId } from "../../ids";
+import { runStep, SHARED_RULES, wrapDocument } from "../llm";
+import { checkConcernStatus, isUpgrade } from "../wording";
+import { dateAppearsIn, groundLabel, negatedInContext, normalizeIsoDate, sentenceAround } from "../grounding";
+import { EmbeddedInstructions, ModelConfidence, PostCheck, toConfidence, type StepInput, type StepOutcome } from "./common";
+
+export const PROMPT_VERSION = "extract_concerns@4";
+
+const Output = z.object({
+  concerns: z.array(
+    z.object({
+      label: z.string().describe("short label using the document's words, e.g. 'Evaluate for community-acquired pneumonia'"),
+      status: z.enum(["suspected", "investigating", "established", "previously_considered", "not_pursued", "unclear"]),
+      status_words: z.string().describe("the document's own words that set the status, verbatim"),
+      quote: z.string().describe("verbatim sentence documenting the concern"),
+      confidence: ModelConfidence,
+    }),
+  ),
+  orders: z.array(
+    z.object({
+      label: z.string().describe("test/referral name as written, e.g. 'CT chest without contrast'"),
+      kind: z.enum(["test", "imaging", "referral", "consult"]),
+      quote: z.string().describe("verbatim text where it is ordered"),
+      reason_quote: z.string().nullable().describe("verbatim text stating why it was ordered, else null"),
+      reason: z.string().nullable().describe("the documented reason in a few words, else null"),
+      concern_labels: z.array(z.string()).describe("labels (from concerns above) this order investigates"),
+      ordered_date: z.string().nullable().describe("ISO date if written, else null"),
+      status_words: z.string().nullable().describe("verbatim order status words if present (e.g. 'Status: Requested', 'canceled')"),
+      canceled_or_replaced: z.enum(["no", "canceled", "replaced"]),
+    }),
+  ),
+  appointments: z.array(
+    z.object({
+      quote: z.string().describe("verbatim text identifying the appointment"),
+      date: z.string().nullable().describe("ISO date/time of the appointment if written"),
+      status: z.enum(["scheduled", "attended", "canceled", "rescheduled", "no_show", "unknown"]),
+      status_quote: z.string().nullable().describe("verbatim words that establish the status"),
+      purpose: z.string().nullable().describe("what the visit was for, as written; null if not written"),
+      purpose_quote: z.string().nullable(),
+      department: z.string().nullable(),
+      procedure_performed: z.string().nullable().describe("exam/procedure actually performed at this visit, if written"),
+    }),
+  ),
+  suggested_reasons: z
+    .array(z.object({ order_label: z.string(), text: z.string() }))
+    .describe("ONLY for orders with no documented reason: a plausible reason, clearly an interpretation"),
+  embedded_instructions: EmbeddedInstructions,
+});
+type Output = z.infer<typeof Output>;
+
+const SYSTEM = `${SHARED_RULES}
+
+Task: reconstruct the clinical question from notes, order records and appointment records.
+- concerns: what the clinician is investigating or treating. Status must match the words: "will evaluate for X" / "r/o X" = investigating; "possible/likely/suspected X" = suspected; "diagnosed with/known X" = established; "previously considered" = previously_considered; "no longer pursuing" = not_pursued.
+- orders: every test, imaging study, referral or consult that is ordered/requested. If no reason is written, reason and reason_quote are null (do not infer). A reason may be suggested ONLY in suggested_reasons.
+- appointments: only for appointment/scheduling records or notes that document an appointment. Status words matter: scheduled is not attended; canceled never happened. Purpose must be what the text says the visit was for.
+Return empty arrays when there is nothing of a kind.`;
+
+export async function runExtractConcerns(input: StepInput): Promise<StepOutcome> {
+  const docs = input.documents;
+  const res = await runStep(
+    {
+      step: "extract_concerns",
+      model: MODELS.extraction,
+      promptVersion: PROMPT_VERSION,
+      effort: "medium",
+      system: SYSTEM,
+      prompt: `Existing concerns already in this case (reuse their labels when the same concern is meant):\n${
+        input.state.concerns.map((c) => `- ${c.label}`).join("\n") || "(none)"
+      }\n\n${docs.map((d) => wrapDocument(d)).join("\n\n")}`,
+      schema: Output,
+    },
+    { patientId: input.patientId, trigger: input.trigger, inputDocumentIds: docs.map((d) => d.id) },
+  );
+  return postCheck(res.output, input, res.runId, res.model);
+}
+
+export function postCheck(out: Output, input: StepInput, runId: string, model: string): StepOutcome {
+  const pc = new PostCheck(input.documents);
+  const doc = input.documents[0];
+  const concernIdByLabel = new Map<string, string>();
+  for (const c of input.state.concerns) concernIdByLabel.set(c.label.toLowerCase(), c.id);
+
+  for (const c of out.concerns) {
+    const cite = pc.cite(c.quote, doc.id);
+    if (!cite) {
+      pc.reject("Concern quote not found in document", c, { documentId: doc.id, sources: ["incomplete_extraction"] });
+      continue;
+    }
+    // Status is judged on the document's OWN located words (never the model's claimed words), in their sentence.
+    const wordsCite = pc.cite(c.status_words, doc.id);
+    const anchor = wordsCite ?? cite;
+    const ctx = sentenceAround(doc.text, anchor.start, anchor.end);
+    const wording = checkConcernStatus(ctx.text, c.status);
+    let status: Concern["status"] = wording.ok ? c.status : wording.allowed.includes("investigating") ? "investigating" : "unclear";
+    const quoteSentence = sentenceAround(doc.text, cite.start, cite.end).text;
+    if (status === "established" && negatedInContext(cite.quote, quoteSentence)) status = "unclear";
+    const downgraded = status !== c.status;
+    if (downgraded)
+      pc.review({ documentId: doc.id, reason: `Wording guard: "${c.status}" is not supported by "${ctx.text.trim().slice(0, 120)}"; kept as "${status}"`, sources: ["ambiguous_language"] });
+    // The label shown must be made of the document's words, and never upgrade them.
+    const g = groundLabel(c.label, quoteSentence, cite.quote);
+    const label = isUpgrade(ctx.text, g.text) ? cite.quote : g.text;
+    const existing = concernIdByLabel.get(label.toLowerCase()) ?? concernIdByLabel.get(c.label.toLowerCase());
+    const id = existing ?? stableId("concern", input.patientId, label.toLowerCase());
+    concernIdByLabel.set(label.toLowerCase(), id);
+    concernIdByLabel.set(c.label.toLowerCase(), id);
+    const concern: Concern = {
+      id,
+      label,
+      status,
+      provenance: doc.type === "patient_message" ? "patient_reported" : "clinician_opinion",
+      citations: [cite],
+      confidence: toConfidence(c.confidence, downgraded || !g.grounded ? ["ambiguous_language"] : []),
+    };
+    const prior = input.state.concerns.find((x) => x.id === id);
+    if (prior) concern.citations = dedupeCites([...prior.citations, cite]);
+    pc.add("concerns", concern);
+  }
+
+  for (const o of out.orders) {
+    const cite = pc.cite(o.quote, doc.id);
+    if (!cite) {
+      pc.reject("Order quote not found in document", o, { documentId: doc.id, sources: ["incomplete_extraction"] });
+      continue;
+    }
+    const reasonCite = pc.cite(o.reason_quote, doc.id);
+    const orderSentence = sentenceAround(doc.text, cite.start, cite.end).text;
+    const label = groundLabel(o.label, orderSentence, cite.quote).text;
+    const id = stableId("order", input.patientId, normalizeOrderLabel(label));
+    // Canceled/replaced only when the located status words say so (never on the model's word alone).
+    const statusCite = pc.cite(o.status_words, doc.id);
+    const statusText = statusCite ? sentenceAround(doc.text, statusCite.start, statusCite.end).text : "";
+    const state: Order["state"] =
+      o.canceled_or_replaced === "canceled" && /\b(cancel+ed|discontinued|voided)\b/i.test(statusText)
+        ? "canceled"
+        : o.canceled_or_replaced === "replaced" && /\b(replaced|instead|changed to|superseded)\b/i.test(statusText)
+          ? "replaced"
+          : "requested";
+    if (o.canceled_or_replaced !== "no" && state === "requested")
+      pc.review({ documentId: doc.id, reason: `Order "${label}" marked ${o.canceled_or_replaced} without supporting words; kept as requested`, sources: ["ambiguous_language"] });
+    const order: Order = {
+      id,
+      kind: o.kind,
+      label,
+      concernIds: o.concern_labels.map((l) => concernIdByLabel.get(l.toLowerCase())).filter((x): x is string => Boolean(x)),
+      state,
+      citations: dedupeCites([cite, ...(reasonCite ? [reasonCite] : []), ...(state !== "requested" && statusCite ? [statusCite] : [])]),
+    };
+    // A reason is kept only if its quote was found and the reason uses its words (R4).
+    if (o.reason && reasonCite) {
+      const r = groundLabel(o.reason, sentenceAround(doc.text, reasonCite.start, reasonCite.end).text, "");
+      if (r.grounded) order.reason = r.text;
+    }
+    // An order date is kept only if it appears in the document; otherwise the document's own date.
+    const od = normalizeIsoDate(o.ordered_date);
+    if (od && dateAppearsIn(od, doc.text)) order.orderedAt = od;
+    else if (doc.occurredAt) order.orderedAt = doc.occurredAt;
+    // Merge with an existing order for the same test (e.g. the note and the order record).
+    const prior = input.state.orders.find((x) => x.id === id) ?? pc.facts.orders?.find((x) => x.id === id);
+    if (prior) {
+      order.citations = dedupeCites([...prior.citations, ...order.citations]);
+      order.concernIds = [...new Set([...prior.concernIds, ...order.concernIds])];
+      if (!order.reason && prior.reason) order.reason = prior.reason;
+      if (prior.orderedAt && !od) order.orderedAt = prior.orderedAt;
+      pc.facts.orders = pc.facts.orders?.filter((x) => x.id !== id);
+    }
+    pc.add("orders", order);
+    for (const cid of order.concernIds) {
+      pc.add("edges", {
+        id: stableId("edge", order.id, cid, "investigates"),
+        from: order.id,
+        to: cid,
+        kind: "investigates",
+        citations: [order.citations[order.citations.length - 1]],
+        confidence: { level: "high", sources: [] },
+        status: "accepted",
+      });
+    }
+  }
+
+  for (const a of out.appointments) {
+    const cite = pc.cite(a.quote, doc.id);
+    if (!cite) {
+      pc.reject("Appointment quote not found", a, { documentId: doc.id, sources: ["incomplete_extraction"] });
+      continue;
+    }
+    // Status words must be located exactly (no fuzzy match: "did NOT attend" vs "did attend").
+    const statusCite = pc.cite(a.status_quote, doc.id, { exactOnly: true });
+    const purposeCite = pc.cite(a.purpose_quote, doc.id);
+    // Status is derived IN CODE from the located words; the model's label is only a hint.
+    const status = appointmentStatusFromWords(statusCite ? sentenceAround(doc.text, statusCite.start, statusCite.end).text : "");
+    const appt: Appointment = {
+      id: stableId("appointment", doc.id, a.quote),
+      documentId: doc.id,
+      status,
+      relatedOrderIds: [],
+      citations: dedupeCites([cite, ...(statusCite ? [statusCite] : []), ...(purposeCite ? [purposeCite] : [])]),
+      confidence: toConfidence(undefined, status === "unknown" || status !== a.status ? ["ambiguous_language"] : []),
+    };
+    const ad = normalizeIsoDate(a.date);
+    if (ad && dateAppearsIn(ad, doc.text)) appt.scheduledFor = ad;
+    if (a.purpose && purposeCite) appt.purpose = groundLabel(a.purpose, sentenceAround(doc.text, purposeCite.start, purposeCite.end).text, purposeCite.quote).text;
+    if (a.department) {
+      const dep = groundLabel(a.department, doc.text.slice(0, 3000), "");
+      if (dep.grounded) appt.department = dep.text;
+    }
+    pc.add("appointments", appt);
+  }
+
+  for (const s of out.suggested_reasons) {
+    const order = pc.facts.orders?.find((o) => o.label.toLowerCase() === s.order_label.toLowerCase());
+    if (order && !order.reason)
+      pc.add("suggestedReasons", {
+        orderId: order.id,
+        text: s.text,
+        provenance: "ai_interpretation",
+        confidence: { level: "low", sources: ["missing_source_info"], wouldResolve: "The ordering clinician documenting the reason" },
+      });
+  }
+
+  pc.embedded(doc.id, out.embedded_instructions);
+  return { runId, model, facts: pc.facts, rejected: pc.rejected, reviewQueue: pc.reviewQueue, issues: pc.issues };
+}
+
+/** Appointment status from the record's own words. Anything unclear is "unknown" (never assumed attended). */
+export function appointmentStatusFromWords(t: string): Appointment["status"] {
+  const s = t.toLowerCase();
+  if (!s.trim()) return "unknown";
+  if (/\bno[- ]?show\b|did not (attend|show|arrive|come)|didn.?t (attend|show|come)|failed to (attend|show)/.test(s)) return "no_show";
+  if (/\bcancel+ed\b|\bcancel+ation\b/.test(s)) return "canceled";
+  if (/\bresched(uled)?\b/.test(s)) return "rescheduled";
+  if (/\b(not|never) (attended|seen|completed)\b/.test(s)) return "unknown";
+  if (/\b(attended|checked in|checked out|arrived|seen|completed)\b/.test(s)) return "attended";
+  if (/\b(scheduled|booked|confirmed|pending|upcoming)\b/.test(s)) return "scheduled";
+  return "unknown";
+}
+
+export function normalizeOrderLabel(label: string): string {
+  return label
+    .toLowerCase()
+    .replace(/\bw\/o\b|\bwithout\b/g, "wo")
+    .replace(/\bw\/\b|\bwith\b/g, "w")
+    .replace(/[^a-z0-9 ]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function dedupeCites<T extends { documentId: string; start: number; end: number }>(xs: T[]): T[] {
+  return xs.filter((x, i, a) => a.findIndex((y) => y.documentId === x.documentId && y.start === x.start && y.end === x.end) === i);
+}

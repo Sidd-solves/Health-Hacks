@@ -1,0 +1,733 @@
+/**
+ * Orchestrator: trigger -> AI steps -> post-checks -> events -> rules pass.
+ *
+ *   document.confirmed -> by type: extract_concerns | contextualize_result |
+ *     find_incidental | find_barriers, plus review_completion for open tasks
+ *     (independent steps run in parallel) -> check_completeness ->
+ *     assess_uncertainty -> rules pass (result linking, task creation with
+ *     dedupe/copy-forward, completion, documented decisions, barriers ->
+ *     coordination actions, conflicts, clarifying questions, owner proposals).
+ *   clock advance -> rules pass (+ escalation proposals where warranted).
+ *   document.amended -> the new version is processed; tasks whose evidence
+ *     cited the old version are reopened and reassessed.
+ *
+ * Only verified facts become events. Every rule decision is written as a
+ * system event with { kind: "system", rule } so the audit trail explains itself.
+ */
+import type { Actor, CaseState, Document, Task } from "@/shared/types";
+import { getStore } from "../db";
+import { now } from "../clock";
+import { stableId } from "../ids";
+import { appendEvents, type EventInput } from "../events/append";
+import { loadCase } from "../service/caseStore";
+import type { ProjectedCase } from "../projector/project";
+import { isClosed } from "../projector/project";
+import { CONFIG } from "../config";
+import { runExtractConcerns } from "./steps/extractConcerns";
+import { runContextualizeResult, type ResultDescriptor } from "./steps/contextualizeResult";
+import { runFindIncidental } from "./steps/findIncidental";
+import { runFindBarriers } from "./steps/findBarriers";
+import { runReviewCompletion, type ReviewOutput } from "./steps/reviewCompletion";
+import { recordUncertaintyRun, runCheckCompleteness, runProposeEscalation, runProposeOwner } from "./steps/secondary";
+import type { StepInput, StepOutcome } from "./steps/common";
+import { bestOrderMatch, gateEvidence } from "../rules/matching";
+import { decideOutcome } from "../rules/completion";
+import { classifyRecommendation } from "../rules/dedupe";
+import { appointmentStatusConflicts, conflictFromInconsistency } from "../rules/conflicts";
+import { evaluateTiming } from "../rules/timing";
+import { decideEscalation } from "../rules/escalation";
+import { outputLooksSteered } from "./injection";
+import { dateAppearsIn, normalizeIsoDate, sentenceAround } from "./grounding";
+import { examTraits } from "../rules/matching";
+import { withPatientLock } from "../service/locks";
+import type { ReviewQueueItem } from "../events/payloads";
+
+/** A documented decision must be stated in the cited words, not just claimed by the model. */
+const DECISION_WORDS = {
+  declined: /\b(declin\w*|refus\w*|does not (wish|want)|doesn'?t (wish|want)|not interested|opts? (out|not)|prefers? not)\b/i,
+  deferred: /\b(defer\w*|postpon\w*|hold off|on hold|revisit|reassess|re-?evaluate (at|in|on)|wait (until|for)|delay\w*)\b/i,
+  replaced: /\b(instead|rather than|in lieu|proceed(ing)? directly|alternative|change[ds]? (the )?plan|no longer (need|needed|plan))\b/i,
+  reviewed: /\b(review(ed)?|discussed|went over|called .{0,40}(result|mri|ct|scan|report)|results? (note|discussed|reviewed)|no further (follow[- ]?up|imaging))\b/i,
+};
+
+const sys = (rule: string): Actor => ({ kind: "system", rule });
+
+const STEPS_BY_TYPE: Record<Document["type"], ("concerns" | "result" | "incidental" | "barriers")[]> = {
+  visit_note: ["concerns", "incidental", "barriers"],
+  consult_note: ["concerns", "incidental", "barriers"],
+  discharge: ["concerns", "incidental", "barriers"],
+  order: ["concerns"],
+  appointment: ["concerns"],
+  referral: ["concerns", "barriers"],
+  correspondence: ["concerns", "barriers"],
+  patient_message: ["barriers"],
+  imaging_report: ["result", "incidental"],
+  lab_report: ["result", "incidental"],
+  outside_record: ["result", "incidental", "concerns"],
+  fhir_resource: ["concerns"],
+};
+
+export interface ProcessReport {
+  documentId: string;
+  steps: { step: string; runId?: string; ok: boolean; error?: string; facts: number; rejected: number }[];
+  events: number;
+}
+
+function stepInput(pc: ProjectedCase, doc: Document, trigger: string): StepInput {
+  return { patientId: pc.state.patient.id, trigger, documents: [doc], state: pc.state, extras: pc.extras };
+}
+
+function countFacts(o: StepOutcome) {
+  return Object.values(o.facts).reduce((n, arr) => n + ((arr as unknown[] | undefined)?.length ?? 0), 0);
+}
+
+function extractionEvent(patientId: string, step: string, o: StepOutcome, documentIds: string[], extra: Partial<EventInput<"extraction.completed">["payload"]> = {}): EventInput {
+  // Quarantine: if a document carried embedded instructions and the output looks steered, nothing is applied.
+  const steered = o.issues.some((i) => i.issue.kind === "embedded_instructions_ignored") && outputLooksSteered(o.facts);
+  return {
+    patientId,
+    type: "extraction.completed",
+    actor: { kind: "ai", step: step as never, model: o.model, runId: o.runId },
+    payload: {
+      runId: o.runId,
+      step: step as never,
+      documentIds,
+      facts: steered ? {} : o.facts,
+      rejected: steered ? [{ reason: "Output quarantined: looked steered by embedded instructions", item: o.facts }] : o.rejected,
+      reviewQueue: steered ? [...o.reviewQueue, { documentId: documentIds[0], reason: "Output quarantined (embedded instructions)", sources: ["model_uncertain"] }] : o.reviewQueue,
+      issues: o.issues,
+      ...extra,
+    },
+  };
+}
+
+/** Process one confirmed document end to end. Never throws for a single step failure. */
+const inFlight = new Set<string>();
+
+export async function processDocument(documentId: string, trigger = `document.confirmed ${documentId}`): Promise<ProcessReport> {
+  const store = getStore();
+  const row0 = await store.getDocument(documentId);
+  if (!row0) throw new Error(`document ${documentId} not found`);
+  if (!row0.document.patientId) throw new Error(`document ${documentId} has no confirmed patient`);
+  // A document is processed exactly once (double-clicked confirms, retries, re-scheduled after()).
+  if (inFlight.has(documentId)) return { documentId, steps: [], events: 0 };
+  inFlight.add(documentId);
+  try {
+    return await withPatientLock(row0.document.patientId, () => processDocumentInner(documentId, trigger));
+  } finally {
+    inFlight.delete(documentId);
+  }
+}
+
+async function processDocumentInner(documentId: string, trigger: string): Promise<ProcessReport> {
+  const store = getStore();
+  const row = await store.getDocument(documentId);
+  if (!row) throw new Error(`document ${documentId} not found`);
+  const doc = row.document;
+  const patientId = doc.patientId!;
+  if (doc.status !== "extracting" || !doc.confirmedBy) return { documentId, steps: [], events: 0 };
+  const report: ProcessReport = { documentId, steps: [], events: 0 };
+
+  doc.status = "extracting";
+  await store.updateDocument(documentId, doc);
+
+  let pc = await loadCase(patientId);
+  const input = stepInput(pc, doc, trigger);
+  const kinds = STEPS_BY_TYPE[doc.type] ?? ["concerns"];
+  const priorDocs = pc.state.documents.filter((d) => d.id !== doc.id && d.status !== "failed").slice(-6);
+  const hasOpenTasks = pc.state.tasks.some((t) => !isClosed(t, pc.state.asOf));
+
+  type Named = { name: string; run: () => Promise<StepOutcome> };
+  const jobs: Named[] = [];
+  if (kinds.includes("concerns")) jobs.push({ name: "extract_concerns", run: () => runExtractConcerns(input) });
+  if (kinds.includes("result")) jobs.push({ name: "contextualize_result", run: () => runContextualizeResult(input, { priorDocs }) });
+  if (kinds.includes("incidental")) jobs.push({ name: "find_incidental", run: () => runFindIncidental(input) });
+  if (kinds.includes("barriers") && (hasOpenTasks || doc.type === "patient_message")) jobs.push({ name: "find_barriers", run: () => runFindBarriers(input) });
+  if (hasOpenTasks && doc.type !== "order") jobs.push({ name: "review_completion", run: () => runReviewCompletion(input) });
+
+  // Independent steps run in parallel; each has its own AIRun.
+  const settled = await Promise.allSettled(jobs.map((j) => j.run()));
+  const outcomes: { name: string; o: StepOutcome }[] = [];
+  const events: EventInput[] = [];
+  settled.forEach((s, i) => {
+    const name = jobs[i].name;
+    if (s.status === "fulfilled") {
+      outcomes.push({ name, o: s.value });
+      report.steps.push({ step: name, runId: s.value.runId, ok: true, facts: countFacts(s.value), rejected: s.value.rejected.length });
+      events.push(extractionEvent(patientId, name, s.value, [doc.id]));
+    } else {
+      const error = s.reason instanceof Error ? s.reason.message : String(s.reason);
+      report.steps.push({ step: name, ok: false, error, facts: 0, rejected: 0 });
+    }
+  });
+  for (const ev of events) {
+    try {
+      await appendEvents([ev]);
+      report.events += 1;
+    } catch (e) {
+      const step = (ev.payload as { step?: string }).step ?? "step";
+      const st = report.steps.find((x) => x.step === step);
+      if (st) {
+        st.ok = false;
+        st.error = `Output could not be recorded: ${e instanceof Error ? e.message : String(e)}`;
+      }
+    }
+  }
+
+  // Second pass (extraction quality signal only).
+  const extractedSummary = outcomes
+    .flatMap(({ o }) => [
+      ...(o.facts.concerns ?? []).map((c) => `concern: ${c.label}`),
+      ...(o.facts.orders ?? []).map((x) => `order: ${x.label}`),
+      ...(o.facts.findings ?? []).map((f) => `finding: ${f.description}${f.recommendation ? ` -> ${f.recommendation.text}` : ""}`),
+      ...(o.facts.barriers ?? []).map((b) => `barrier: ${b.kind}`),
+    ])
+    .join("\n");
+  const reviewItems: { documentId: string; reason: string; sources: never[] }[] = [];
+  let completenessRun: string | undefined;
+  if (outcomes.length && ["imaging_report", "lab_report", "outside_record", "visit_note", "consult_note", "discharge"].includes(doc.type)) {
+    try {
+      const cc = await runCheckCompleteness(input, extractedSummary);
+      completenessRun = cc.runId;
+      reviewItems.push(...(cc.review as never[]));
+      report.steps.push({ step: "check_completeness", runId: cc.runId, ok: true, facts: 0, rejected: 0 });
+    } catch (e) {
+      report.steps.push({ step: "check_completeness", ok: false, error: e instanceof Error ? e.message : String(e), facts: 0, rejected: 0 });
+    }
+  }
+
+  // assess_uncertainty (deterministic): combine signals into the review queue and finalize the document status.
+  const failed = report.steps.filter((s) => !s.ok);
+  const allReview = [...outcomes.flatMap(({ o }) => o.reviewQueue), ...reviewItems];
+  const failureItems = failed.map((f) => ({ documentId: doc.id, reason: `${f.step} failed: ${f.error}`, sources: ["model_uncertain"] })) as never[];
+  allReview.push(...failureItems);
+  const lowConfidence = outcomes.flatMap(({ o }) => (o.facts.findings ?? []).filter((f) => f.confidence.level === "low").map((f) => f.id));
+  for (const id of lowConfidence) allReview.push({ targetId: id, documentId: doc.id, reason: "Low extraction confidence", sources: ["model_uncertain"] } as never);
+  const uncertaintyRun = await recordUncertaintyRun(
+    patientId,
+    trigger,
+    [doc.id],
+    { reviewItems: allReview.length, failedSteps: failed.map((f) => f.step), lowConfidence, completenessRun },
+    allReview.length > 0,
+  );
+  const allFailed = jobs.length > 0 && failed.length === jobs.length;
+  await appendEvents([
+    {
+      patientId,
+      type: "extraction.completed",
+      actor: { kind: "ai", step: "assess_uncertainty", model: "deterministic-rules (no model call)", runId: uncertaintyRun },
+      payload: {
+        runId: uncertaintyRun,
+        step: "assess_uncertainty",
+        documentIds: [doc.id],
+        facts: {},
+        rejected: [],
+        reviewQueue: reviewItems.concat(failureItems),
+        documentStatus: allFailed ? "needs_attention" : "ready",
+      },
+    },
+  ]);
+  report.events += 1;
+  doc.status = allFailed ? "needs_attention" : "ready";
+  await store.updateDocument(documentId, doc);
+
+  // Rules pass with the new facts.
+  pc = await loadCase(patientId);
+  const injected = doc.issues.some((i) => i.kind === "embedded_instructions_ignored");
+  const descriptor = outcomes.find((x) => x.name === "contextualize_result")?.o.signals?.descriptor as ResultDescriptor | undefined;
+  const inconsistencies = outcomes.flatMap(({ o }) => o.facts.inconsistencies ?? []);
+  const assessments = injected
+    ? [] // decisions from a document carrying embedded instructions are never auto-applied (R12)
+    : ((outcomes.find((x) => x.name === "review_completion")?.o.signals?.assessments as ReviewOutput["assessments"] | undefined) ?? []);
+  report.events += await rulesPass(patientId, trigger, { newDoc: doc, descriptor, inconsistencies, assessments });
+  return report;
+}
+
+interface RulesContext {
+  newDoc?: Document;
+  descriptor?: ResultDescriptor;
+  inconsistencies?: { description: string; citations: { documentId: string; start: number; end: number; quote: string }[] }[];
+  assessments?: ReviewOutput["assessments"];
+  /** Run escalation decisions (clock advance). */
+  escalate?: boolean;
+}
+
+/** The deterministic rules pass. Returns the number of events written. */
+export async function rulesPass(patientId: string, trigger: string, ctx: RulesContext = {}): Promise<number> {
+  let written = 0;
+  const write = async (evs: EventInput[]) => {
+    if (!evs.length) return;
+    const r = await appendEvents(evs);
+    written += r.events.length - r.duplicates;
+  };
+  let pc = await loadCase(patientId);
+  let state = pc.state;
+  const t = state.asOf;
+  const doc = ctx.newDoc;
+
+  // 1. Result -> order linking (rules, not the model).
+  if (doc && ctx.descriptor) {
+    const result = state.results.find((r) => r.documentId === doc.id);
+    if (result && !result.orderId) {
+      const text = [ctx.descriptor.modality, ctx.descriptor.body_site, ctx.descriptor.laterality !== "none" && ctx.descriptor.laterality !== "unknown" ? ctx.descriptor.laterality : "", doc.title].filter(Boolean).join(" ");
+      const docText = new Map(state.documents.map((d) => [d.id, d.text]));
+      const best = bestOrderMatch({ text, examDate: ctx.descriptor.exam_date ?? doc.occurredAt, orderReference: ctx.descriptor.order_reference }, state.orders, {
+        orderDocsText: (o) => [...new Set(o.citations.map((c) => c.documentId))].map((id) => docText.get(id) ?? "").join("\n"),
+        isResulted: (o) => state.results.some((r) => r.orderId === o.id && r.id !== result.id),
+      });
+      if (best) {
+        await write([
+          {
+            patientId,
+            type: "result.linked",
+            actor: sys("matching.resultToOrder"),
+            payload: { resultId: result.id, orderId: best.order.id, match: best.confidence, reasons: best.reasons },
+          },
+          {
+            patientId,
+            type: "edge.proposed",
+            actor: sys("matching.resultToOrder"),
+            payload: {
+              edge: {
+                id: stableId("edge", result.id, best.order.id, "result_of"),
+                from: result.id,
+                to: best.order.id,
+                kind: "result_of",
+                citations: result.summaryCitations.slice(0, 1).concat(best.order.citations.slice(0, 1)),
+                confidence: best.confidence,
+                status: best.confidence.level === "high" ? "accepted" : "proposed",
+              },
+            },
+          },
+        ]);
+      }
+    }
+  }
+
+  // 2. Conflicts from located inconsistencies + structured checks.
+  const dates = new Map(state.documents.map((d) => [d.id, d.occurredAt ?? d.documentedAt]));
+  const conflictEvents: EventInput[] = [];
+  for (const inc of ctx.inconsistencies ?? []) {
+    const c = conflictFromInconsistency(inc.description, inc.citations[0], inc.citations[1], dates);
+    if (!state.conflicts.some((x) => x.id === c.id)) conflictEvents.push({ patientId, type: "conflict.detected", actor: sys("conflicts.inconsistency"), payload: { conflict: c } });
+  }
+  for (const c of appointmentStatusConflicts(state))
+    if (!state.conflicts.some((x) => x.id === c.id)) conflictEvents.push({ patientId, type: "conflict.detected", actor: sys("conflicts.appointmentStatus"), payload: { conflict: c } });
+  await write(conflictEvents);
+
+  // 3. Tasks from recommendations (dedupe + copy-forward), and clarifying questions for missing timing.
+  pc = await loadCase(patientId);
+  state = pc.state;
+  const createEvents: EventInput[] = [];
+  const newTasks: Task[] = [];
+  for (const f of state.findings) {
+    if (!f.recommendation || f.noFollowUpNeeded) continue;
+    if (state.tasks.some((x) => x.recommendationOf === f.id)) continue;
+    const verdict = classifyRecommendation(f, { ...state, tasks: [...state.tasks, ...newTasks] });
+    if (verdict.kind !== "new") {
+      createEvents.push({
+        patientId,
+        type: "edge.proposed",
+        actor: sys(`dedupe.${verdict.kind}`),
+        payload: {
+          edge: {
+            id: stableId("edge", f.id, verdict.taskId, "replaced_by"),
+            from: f.id,
+            to: verdict.taskId,
+            kind: "replaced_by",
+            citations: f.recommendation.citations,
+            confidence: { level: "medium", sources: ["uncertain_match"], wouldResolve: "A clinician confirming these describe the same recommendation" },
+            status: "proposed",
+          },
+        },
+      });
+      continue;
+    }
+    const task: Task = {
+      id: stableId("task", patientId, f.id),
+      patientId,
+      kind: "follow_up_recommendation",
+      title: taskTitle(f.recommendation.text, f.description),
+      recommendationOf: f.id,
+      concernIds: [],
+      outcome: "open",
+      due: { state: "none", timing: f.recommendation.timing, why: "" },
+      owner: { state: "none" },
+      barrierIds: [],
+      evidence: [],
+      whyInList: "",
+    };
+    newTasks.push(task);
+    createEvents.push({ patientId, type: "task.created", actor: sys("tasks.fromRecommendation"), payload: { task }, effectiveAt: dates.get(f.citations[0]?.documentId) });
+    const ev = evaluateTiming(task.due.timing, t);
+    if (ev.dueState === "needs_clarification" && ev.clarification)
+      createEvents.push({
+        patientId,
+        type: "question.asked",
+        actor: sys("timing.needsClarification"),
+        payload: {
+          question: {
+            id: stableId("question", task.id, "timing"),
+            question: ev.clarification,
+            wouldResolve: "A due window for this follow-up (CareThread will not invent one)",
+            about: [task.id, f.id],
+            askedOf: "clinician",
+          },
+        },
+      });
+  }
+
+  // 3b. Missing results: requested tests with no result after the policy window.
+  for (const o of state.orders) {
+    if (o.state !== "requested" || !o.orderedAt || o.kind === "referral" || o.kind === "consult") continue;
+    if (state.results.some((r) => r.orderId === o.id)) continue;
+    if (state.tasks.some((x) => x.orderId === o.id) || newTasks.some((x) => x.orderId === o.id)) continue;
+    const ageDays = (Date.parse(t) - Date.parse(o.orderedAt)) / 86_400_000;
+    if (ageDays < CONFIG.missingResultDays) continue;
+    const due = new Date(Date.parse(o.orderedAt.slice(0, 10)) + CONFIG.missingResultDays * 86_400_000).toISOString().slice(0, 10);
+    const task: Task = {
+      id: stableId("task", patientId, o.id, "missing"),
+      patientId,
+      kind: "missing_result",
+      title: `Result not received: ${o.label}`,
+      orderId: o.id,
+      concernIds: o.concernIds,
+      outcome: "open",
+      due: {
+        state: "none",
+        timing: { kind: "date", date: due, derivation: `CareThread policy: results are expected within ${CONFIG.missingResultDays} days of the order (${o.orderedAt.slice(0, 10)}). Administrative, not clinical urgency.` },
+        why: "",
+      },
+      owner: { state: "none" },
+      barrierIds: [],
+      evidence: [],
+      whyInList: "",
+    };
+    newTasks.push(task);
+    createEvents.push({ patientId, type: "task.created", actor: sys("tasks.missingResult"), payload: { task } });
+  }
+  await write(createEvents);
+
+  // 4. Completion: gate the model's evidence classifications, then decide outcomes.
+  pc = await loadCase(patientId);
+  state = pc.state;
+  const outcomeEvents: EventInput[] = [];
+  for (const task of state.tasks) {
+    if (isClosed(task, t)) continue;
+    const finding = task.recommendationOf ? state.findings.find((f) => f.id === task.recommendationOf) : undefined;
+    const recDoc = finding ? state.documents.find((d) => d.id === finding.citations[0]?.documentId) : undefined;
+    // Gate every documented completion claim against the facts (side, body part, date, appointment status).
+    let gatedEvidence = task.evidence;
+    const downgrades: string[] = [];
+    gatedEvidence = task.evidence.map((e) => {
+      const evDoc = state.documents.find((d) => d.id === e.documentId);
+      if (!evDoc || e.provenance === "patient_reported") return e;
+      if (e.supports !== "against" && evDoc.issues.some((i) => i.kind === "embedded_instructions_ignored")) {
+        downgrades.push("Document carries embedded instructions");
+        return { ...e, supports: "against" as const, explanation: `${e.explanation} (Rules: not accepted automatically because the document contains embedded instructions; needs human review.)` };
+      }
+      // The appointment this evidence is about: the one whose citations overlap the evidence quotes.
+      const appts = state.appointments.filter((a) => a.documentId === e.documentId);
+      const appt =
+        appts.find((a) => a.citations.some((c) => e.citations.some((q) => c.start < q.end && q.start < c.end))) ?? (appts.length === 1 ? appts[0] : undefined);
+      const g = gateEvidence({
+        task,
+        state,
+        claimed: e.supports,
+        evidenceText: `${evDoc.title} ${e.citations.map((c) => c.quote).join(" ")}`,
+        evidenceDate: appt?.scheduledFor ?? evDoc.occurredAt ?? null,
+        appointment: appt,
+        recommendationText: finding?.recommendation?.text ?? (task.orderId ? state.orders.find((o) => o.id === task.orderId)?.label : undefined),
+        recommendationDate: recDoc?.occurredAt ?? null,
+      });
+      if (g.downgraded) {
+        downgrades.push(g.reasons.join("; "));
+        return { ...e, supports: g.supports, explanation: `${e.explanation} (Rules: ${g.reasons.join("; ")}.)` };
+      }
+      return e;
+    });
+    // Missing-result tasks close by RULE once a result is linked to their order (no model needed).
+    if (task.kind === "missing_result" && task.orderId) {
+      const r = state.results.find((x) => x.orderId === task.orderId);
+      if (r && r.summaryCitations.length && !gatedEvidence.some((x) => x.documentId === r.documentId && x.supports === "completion"))
+        gatedEvidence = [
+          ...gatedEvidence.filter((x) => x.documentId !== r.documentId),
+          { documentId: r.documentId, citations: r.summaryCitations.slice(0, 2), provenance: "documented_fact", supports: "completion", explanation: "The result for this order was received and linked by the matching rules." },
+        ];
+    }
+    const hasOutsideMissing = state.barriers.some((b) => b.taskId === task.id && b.kind === "outside_record_missing" && b.status !== "addressed");
+    const decision = decideOutcome({ ...task, evidence: gatedEvidence }, { hasOutsideRecordMissing: hasOutsideMissing });
+    const evidenceChanged = JSON.stringify(gatedEvidence) !== JSON.stringify(task.evidence);
+    if (decision.changed || evidenceChanged) {
+      outcomeEvents.push({
+        patientId,
+        type: "task.outcome_changed",
+        actor: sys("completion.decideOutcome"),
+        payload: { taskId: task.id, outcome: decision.outcome, from: task.outcome, explanation: decision.explanation, evidence: gatedEvidence },
+      });
+      for (const e of gatedEvidence.filter((x) => x.supports === "completion"))
+        outcomeEvents.push({
+          patientId,
+          type: "edge.proposed",
+          actor: sys("completion.decideOutcome"),
+          payload: {
+            edge: {
+              id: stableId("edge", task.id, e.documentId, "completed_by"),
+              from: task.id,
+              to: e.documentId,
+              kind: "completed_by",
+              citations: e.citations,
+              confidence: { level: e.provenance === "patient_reported" ? "low" : "high", sources: e.provenance === "patient_reported" ? ["missing_source_info"] : [] },
+              status: "proposed",
+            },
+          },
+        });
+    }
+  }
+  await write(outcomeEvents);
+
+  // 5. Documented clinician decisions from review_completion (declined / deferred / replaced / documented review).
+  if (doc && ctx.assessments?.length) {
+    pc = await loadCase(patientId);
+    state = pc.state;
+    const decisionEvents: EventInput[] = [];
+    const reviewOnly: ReviewQueueItem[] = [];
+    const clinicianAuthored = doc.type !== "patient_message" && doc.type !== "appointment" && doc.type !== "order";
+    for (const a of ctx.assessments) {
+      const task = state.tasks.find((x) => x.id === a.task_id);
+      if (!task || isClosed(task, t)) continue;
+      const cites = a.quotes.map((q) => ({ q, l: doc.text.indexOf(q) })).filter((x) => x.l >= 0).map((x) => ({ documentId: doc.id, start: x.l, end: x.l + x.q.length, quote: x.q }));
+      if (!cites.length) continue;
+      const by: Actor = { kind: "external", system: `${doc.organization ?? doc.source.name}${doc.author ? ` (${doc.author})` : ""}` };
+      const decision = { by, at: doc.documentedAt ?? doc.occurredAt ?? t, note: a.explanation, citations: cites };
+      const words = cites.map((c) => sentenceAround(doc.text, c.start, c.end).text).join(" ");
+      if ((a.relation === "declined" || a.relation === "replaced" || a.relation === "deferred") && clinicianAuthored) {
+        if (!DECISION_WORDS[a.relation].test(words)) {
+          reviewOnly.push({ targetId: task.id, documentId: doc.id, reason: `Possible "${a.relation}" decision, but the cited words do not state it; not applied`, sources: ["ambiguous_language"] });
+          continue;
+        }
+        const payload: EventInput<"clinical.decision_recorded">["payload"] = { taskId: task.id, outcome: a.relation, decision };
+        if (a.relation === "deferred") {
+          const rd = normalizeIsoDate(a.review_date)?.slice(0, 10);
+          if (!rd || !dateAppearsIn(rd, doc.text)) {
+            // A deferral without a documented review date would close the task forever: ask instead.
+            decisionEvents.push({
+              patientId,
+              type: "question.asked",
+              actor: sys("decisions.deferralNeedsDate"),
+              payload: {
+                question: {
+                  id: stableId("question", task.id, doc.id, "defer"),
+                  question: "The record suggests this was postponed. Until when?",
+                  wouldResolve: "A review date so the item comes back on time (CareThread will not close it without one)",
+                  about: [task.id, doc.id],
+                  askedOf: "clinician",
+                },
+              },
+            });
+            continue;
+          }
+          payload.reviewAt = rd;
+        }
+        decisionEvents.push({ patientId, type: "clinical.decision_recorded", actor: sys("decisions.documentedInRecord"), payload });
+      } else if (
+        a.relation === "clinician_reviewed_complete" &&
+        clinicianAuthored &&
+        Boolean(doc.author) &&
+        CONFIG.quietUpdatePolicy.allowVerifiedFromDocumentedClinicianReview &&
+        DECISION_WORDS.reviewed.test(words)
+      ) {
+        // The completing evidence must have passed the rules gate AND be about the requested exam.
+        const finding = task.recommendationOf ? state.findings.find((x) => x.id === task.recommendationOf) : undefined;
+        const want = finding?.recommendation ? examTraits(finding.recommendation.text) : null;
+        const mentionsExam = !want?.modality || examTraits(words).modality === want.modality || (want.sites.length > 0 && examTraits(words).sites.some((x) => want.sites.includes(x)));
+        const gated = task.evidence.some((e) => e.supports === "completion" && e.provenance === "documented_fact" && e.documentId !== doc.id);
+        if (gated && mentionsExam)
+          decisionEvents.push({ patientId, type: "clinical.decision_recorded", actor: sys("completion.documentedClinicianReview"), payload: { taskId: task.id, outcome: "verified", decision } });
+        else reviewOnly.push({ targetId: task.id, documentId: doc.id, reason: "A note may document review of this follow-up, but it could not be tied to the completing exam; needs a clinician", sources: ["uncertain_match"] });
+      }
+    }
+    if (reviewOnly.length) {
+      const runId = await recordUncertaintyRun(patientId, trigger, [doc.id], { decisionsNotApplied: reviewOnly.length }, true);
+      decisionEvents.push({
+        patientId,
+        type: "extraction.completed",
+        actor: { kind: "ai", step: "assess_uncertainty", model: "deterministic-rules (no model call)", runId },
+        payload: { runId, step: "assess_uncertainty", documentIds: [doc.id], facts: {}, rejected: [], reviewQueue: reviewOnly },
+      });
+    }
+    await write(decisionEvents);
+  }
+
+  // 6. Amendments: reopen tasks whose evidence cited the corrected document.
+  if (doc?.amends) {
+    pc = await loadCase(patientId);
+    state = pc.state;
+    const reopen: EventInput[] = [];
+    const amendedDoc = state.documents.find((d) => d.id === doc.amends);
+    const valid = amendedDoc && amendedDoc.type === doc.type;
+    for (const task of valid ? state.tasks : [])
+      if (task.evidence.some((e) => e.documentId === doc.amends && e.supports !== "against") && task.outcome !== "open") {
+        if (task.outcome === "verified") {
+          // A verified closure is never undone automatically; a clinician decides.
+          reopen.push({
+            patientId,
+            type: "question.asked",
+            actor: sys("amendments.reassess"),
+            payload: {
+              question: {
+                id: stableId("question", task.id, doc.id, "amended"),
+                question: `The report this task was verified with was amended (${doc.title}). Does the verification still stand?`,
+                wouldResolve: "Whether to reopen the task based on the corrected report",
+                about: [task.id, doc.id],
+                askedOf: "clinician",
+              },
+            },
+          });
+          continue;
+        }
+        reopen.push({
+          patientId,
+          type: "task.reopened",
+          actor: sys("amendments.reassess"),
+          payload: { taskId: task.id, reason: `Evidence document ${doc.amends} was amended by ${doc.id}; reassessing.`, causedBy: doc.id, excludeEvidenceFrom: [doc.amends!] },
+        });
+      }
+    await write([{ patientId, type: "document.amended", actor: sys("amendments.reassess"), payload: { documentId: doc.id, amends: doc.amends } }, ...reopen]);
+  }
+
+  // 7. Barriers -> one coordination proposal per open barrier (never closes the follow-up).
+  pc = await loadCase(patientId);
+  state = pc.state;
+  const actionEvents: EventInput[] = [];
+  for (const b of state.barriers.filter((x) => x.status === "open")) {
+    const task = state.tasks.find((x) => x.id === b.taskId);
+    if (!task || isClosed(task, t)) continue;
+    const id = stableId("action", b.id, "coordinate");
+    if (state.actions.some((a) => a.id === id)) continue;
+    const what = b.nextAction ?? defaultBarrierAction(b.kind, task.title);
+    actionEvents.push({
+      patientId,
+      type: "action.proposed",
+      actor: sys("barriers.coordinationProposal"),
+      payload: {
+        action: {
+          id,
+          taskId: task.id,
+          targetId: b.id,
+          kind: "record_barrier",
+          what,
+          why: `${b.provenance === "patient_reported" ? "The patient reported" : "Records document"} a ${b.kind.replace(/_/g, " ")} problem blocking: ${task.title}. Addressing it does not complete the follow-up itself.`,
+          citations: b.citations,
+          performer: state.patient.careTeam.find((m) => m.role === "coordinator")?.name ?? "Care Coordination",
+          needsApproval: true,
+          proposedBy: sys("barriers.coordinationProposal"),
+          state: "proposed",
+        },
+      },
+    });
+  }
+  await write(actionEvents);
+
+  // 8. Owner proposals for unowned open tasks (AI suggestion; never an assignment).
+  pc = await loadCase(patientId);
+  state = pc.state;
+  const suggestedFor = new Set((await getStore().listEvents(patientId, { types: ["owner.suggested"] })).map((e) => (e.payload as { taskId?: string }).taskId));
+  for (const task of state.tasks.filter((x) => x.owner.state === "none" && !isClosed(x, t))) {
+    if (suggestedFor.has(task.id)) continue;
+    const docs = state.documents.filter((d) => task.recommendationOf ? state.findings.find((f) => f.id === task.recommendationOf)?.citations.some((c) => c.documentId === d.id) : task.orderId ? state.orders.find((o) => o.id === task.orderId)?.citations.some((c) => c.documentId === d.id) : false);
+    const ordering = state.documents.filter((d) => d.type === "visit_note" || d.type === "order" || d.type === "discharge").slice(-2);
+    try {
+      const r = await runProposeOwner(task, state, trigger, [...docs, ...ordering].filter((d, i, a) => a.findIndex((x) => x.id === d.id) === i));
+      const actor: Actor = { kind: "ai", step: "propose_owner", model: r.model, runId: r.runId };
+      await write([{ patientId, type: "owner.suggested", actor, payload: { taskId: task.id, ownership: r.ownership ?? { state: "none" }, reason: r.reason } }]);
+    } catch {
+      // Owner proposal failure leaves the task unowned (visible in the ownership-review queue).
+    }
+  }
+
+  // 9. Escalation (clock advance): rules decide; the model only drafts text.
+  if (ctx.escalate) {
+    pc = await loadCase(patientId);
+    state = pc.state;
+    for (const task of state.tasks) {
+      const d = decideEscalation(task, state, pc.extras, t);
+      if (d.option === "none" || !d.actionKind) continue;
+      const id = stableId("action", task.id, "escalation", d.option, t.slice(0, 10));
+      if (state.actions.some((a) => a.id === id)) continue;
+      let what = `Escalation (${d.option.replace(/_/g, " ")}): ${task.title}`;
+      let draft: string | undefined;
+      let proposedBy: Actor = sys(`escalation.${d.option}`);
+      try {
+        const r = await runProposeEscalation({ patientId, trigger, option: d.option, facts: d.facts, performer: d.performer ?? "Owner" });
+        what = r.what;
+        draft = r.draft;
+        proposedBy = { kind: "ai", step: "propose_escalation", model: r.model, runId: r.runId };
+      } catch {
+        // Without a model, the rules' plain proposal still stands (no draft text).
+      }
+      const finding = task.recommendationOf ? state.findings.find((f) => f.id === task.recommendationOf) : undefined;
+      await write([
+        {
+          patientId,
+          type: "action.proposed",
+          actor: proposedBy,
+          payload: {
+            action: {
+              id,
+              taskId: task.id,
+              kind: d.actionKind,
+              what,
+              why: d.why,
+              citations: finding?.recommendation?.citations ?? [],
+              performer: d.performer ?? "Owner",
+              needsApproval: d.needsApproval,
+              ...(draft ? { draft } : {}),
+              proposedBy,
+              state: "proposed",
+            },
+          },
+        },
+      ]);
+    }
+  }
+  return written;
+}
+
+function taskTitle(recText: string, description: string): string {
+  const action = recText
+    .replace(/^\s*(we\s+)?(recommend(ed|s)?|suggest(ed|s)?|advise[ds]?)\s*:?\s*/i, "")
+    .replace(/\.\s*$/, "")
+    .trim();
+  const cap = action.charAt(0).toUpperCase() + action.slice(1);
+  return `${cap} (${description})`.slice(0, 160);
+}
+
+function defaultBarrierAction(kind: string, title: string): string {
+  const map: Record<string, string> = {
+    transportation: "Arrange transportation for",
+    no_appointment: "Find an available appointment for",
+    insurance: "Follow up on insurance authorization for",
+    referral_not_received: "Confirm the receiving clinic has the referral for",
+    missing_docs: "Prepare the missing documents for",
+    language: "Arrange interpreter/communication support for",
+    cant_contact_clinic: "Contact the patient to help schedule",
+    outside_record_missing: "Request the outside record needed for",
+    unclear_owner: "Confirm who is responsible for",
+    patient_preference: "Discuss the patient's concerns about",
+    financial: "Connect the patient with financial counseling for",
+    prerequisite: "Complete the prerequisite for",
+  };
+  return `${map[kind] ?? "Address the obstacle for"} ${title.charAt(0).toLowerCase()}${title.slice(1)}`;
+}
+
+/** Re-run rules for every patient (clock advance). */
+export async function rulesPassAll(trigger: string, escalate = true) {
+  const patients = await getStore().listPatients();
+  let n = 0;
+  for (const p of patients) n += await rulesPass(p.id, trigger, { escalate });
+  return n;
+}
+
+export type { CaseState };
+export { now };
