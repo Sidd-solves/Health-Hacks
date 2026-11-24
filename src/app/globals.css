@@ -1,26 +1,219 @@
 @import "tailwindcss";
 
+/* ============================================================
+   CareThread design tokens
+   Every color has ONE meaning, used the same way everywhere:
+   violet = concern · sky = test/order · teal = result
+   amber = unfinished follow-up · orange = barrier
+   emerald = verified/complete · rose = missed (problems only)
+   ============================================================ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --night: #060914;
+  --night-2: #0a1024;
+  --night-3: #111a38;
+  --ink: #eef2ff;
+  --ink-2: #b9c2e6;
+  --ink-3: #7c87b3;
+  --line: rgba(160, 180, 255, 0.12);
+  --line-2: rgba(160, 180, 255, 0.22);
+  --glass: rgba(16, 24, 56, 0.55);
+
+  --violet: #a08cff;
+  --sky: #4cc9ff;
+  --teal: #2de2c3;
+  --amber: #ffb547;
+  --orange: #ff8a3d;
+  --emerald: #3be48b;
+  --rose: #ff5c7a;
+  --pink: #ff7ad9;
+
+  --brand: linear-gradient(100deg, #2de2c3 0%, #4cc9ff 45%, #a08cff 100%);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-night: var(--night);
+  --color-night-2: var(--night-2);
+  --color-night-3: var(--night-3);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-violet: var(--violet);
+  --color-sky: var(--sky);
+  --color-teal: var(--teal);
+  --color-amber: var(--amber);
+  --color-orange: var(--orange);
+  --color-emerald: var(--emerald);
+  --color-rose: var(--rose);
+  --color-pink: var(--pink);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-serif);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background: var(--night);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(1200px 700px at 85% -10%, rgba(160, 140, 255, 0.16), transparent 60%),
+    radial-gradient(900px 600px at -10% 20%, rgba(45, 226, 195, 0.10), transparent 60%),
+    var(--night);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(76, 201, 255, 0.35);
+  color: #fff;
+}
+
+/* ---------- type ---------- */
+.serif {
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.mono {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+}
+.label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.text-brand {
+  background: var(--brand);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+@keyframes shimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ---------- surfaces ---------- */
+.glass {
+  background: linear-gradient(180deg, rgba(22, 32, 72, 0.62), rgba(10, 16, 40, 0.55));
+  border: 1px solid var(--line);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+.tint {
+  background: color-mix(in oklab, var(--c, var(--sky)) 12%, transparent);
+  border: 1px solid color-mix(in oklab, var(--c, var(--sky)) 30%, transparent);
+}
+.glow {
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--c, var(--sky)) 30%, transparent),
+    0 10px 40px -12px color-mix(in oklab, var(--c, var(--sky)) 55%, transparent);
+}
+
+/* Card with a light beam that travels around its border */
+.beam {
+  position: relative;
+  isolation: isolate;
+}
+.beam::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from var(--a, 0deg), transparent 0 70%, var(--c, var(--sky)) 85%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: beam 5s linear infinite;
+  z-index: -1;
+  pointer-events: none;
+}
+@property --a {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes beam {
+  to { --a: 360deg; }
+}
+
+/* Spotlight that follows the cursor (set --mx/--my in JS) */
+.spot {
+  background-image: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in oklab, var(--c, var(--sky)) 14%, transparent),
+    transparent 60%
+  );
+}
+
+.pulse-dot {
+  position: relative;
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--c, var(--emerald));
+}
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  animation: ping 1.8s var(--ease-out) infinite;
+}
+@keyframes ping {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(3.2); opacity: 0; }
+}
+
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+}
+
+/* Elements animated in by JS start hidden; without JS they still show */
+[data-reveal] {
+  opacity: 0;
+}
+@media (scripting: none) {
+  [data-reveal] { opacity: 1; }
+}
+
+.marquee {
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .text-brand { animation-duration: 20s; }
+  .beam::before { animation-duration: 16s; }
+}
+
+/* denser glass for chrome that sits over busy content (the header) */
+.glass.solid {
+  background: linear-gradient(180deg, rgba(14, 20, 46, 0.86), rgba(8, 12, 30, 0.82));
 }
