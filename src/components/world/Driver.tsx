@@ -57,7 +57,9 @@ export default function Driver() {
         // content chapters dim the scene while they're on screen
         if (CHAPTERS[i].content) {
           const vis = clamp(Math.min(vh - r.top, r.bottom) / (vh * 0.55));
-          dimTarget = Math.max(dimTarget, vis * (Number(el.dataset.dim) || 0.72));
+          // phones stack text over the world, so they need a darker scene behind it
+          const base = Number(el.dataset.dim) || 0.72;
+          dimTarget = Math.max(dimTarget, vis * (W.mobile ? Math.max(base, 0.62) : base));
         }
       });
       // before the first chapter reaches the top, S counts up from 0 smoothly

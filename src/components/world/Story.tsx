@@ -49,7 +49,7 @@ function Hook() {
         </p>
       </Beat>
 
-      <Beat ch="hook" at={[0.32, 0.4, 0.62, 0.7]} className="absolute right-5 top-1/2 w-[min(360px,80vw)] -translate-y-1/2 sm:right-14">
+      <Beat ch="hook" at={[0.32, 0.4, 0.62, 0.7]} className="absolute inset-x-5 bottom-[9%] sm:inset-x-auto sm:bottom-auto sm:right-14 sm:top-1/2 sm:w-[360px] sm:-translate-y-1/2">
         <div className={`${MONO} text-[#ffb547]`}>MAR 09 · CT CHEST · PARAGRAPH THREE</div>
         <p className="mt-3 text-[clamp(22px,2.4vw,32px)] font-semibold leading-[1.15] tracking-tight text-[#eef2ff]">
           The pneumonia question gets answered. Something else gets found.

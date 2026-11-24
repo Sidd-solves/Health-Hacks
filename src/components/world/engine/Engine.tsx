@@ -154,7 +154,6 @@ export default function Engine() {
     points.frustumCulled = false;
     scene.add(points);
     let seqKey = "";
-    (window as unknown as { __dbg?: object }).__dbg = { bloom, lens, points };
 
     // ---------------- the report + shards ----------------
     const RW = 3.6;
@@ -304,6 +303,13 @@ export default function Engine() {
       const tParam = (1 + i * 2) / (threadPts.length - 1);
       return lens_[Math.round(tParam * 2000)] / total;
     });
+    // arc-length u → z, so the drawing tip can be kept a fixed distance ahead of the camera
+    const uZ: number[] = [];
+    for (let i = 0; i <= 400; i++) uZ.push(threadCurve.getPointAt(i / 400).z);
+    const uAheadOf = (z: number) => {
+      for (let i = 0; i <= 400; i++) if (uZ[i] < z) return i / 400;
+      return 1;
+    };
     const threadMat = new THREE.ShaderMaterial({
       vertexShader: SH.threadVS,
       fragmentShader: SH.threadFS,
@@ -328,7 +334,7 @@ export default function Engine() {
 
     // sparks at the two frayed ends of the break
     const glow = glowTexture();
-    const sparkMat = new THREE.SpriteMaterial({ map: glow, color: col(COLOR.missed), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+    const sparkMat = new THREE.SpriteMaterial({ map: glow, color: col(COLOR.missed), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: false });
     const sparks = [threadMat.uniforms.uGapA.value, threadMat.uniforms.uGapB.value].map((u: number) => {
       const s = new THREE.Sprite(sparkMat.clone());
       s.position.copy(threadCurve.getPointAt(u));
@@ -589,12 +595,13 @@ export default function Engine() {
 
       // ---------- thread ----------
       threadMat.uniforms.uTime.value = time;
-      threadMat.uniforms.uDraw.value = smooth(0.04, 0.92, unr) * 1.02;
+      threadMat.uniforms.uDraw.value = S < 3 ? 0 : S >= 4 ? 1.02 : Math.max(0, uAheadOf(camera.position.z - 9) * smooth(0.02, 0.08, unr));
       threadMat.uniforms.uOpacity.value = band(S, 3.0, 3.08, 4.15, 4.4);
       thread.visible = S > 2.95 && S < 4.5;
       const sparkOn = S > 3 && S < 4.3 && threadMat.uniforms.uDraw.value > threadMat.uniforms.uGapA.value;
       sparks.forEach((s, i) => {
-        const f = sparkOn ? (0.9 + Math.abs(Math.sin(time * 7 + i * 2)) * 0.9 + (Math.random() > 0.93 ? 0.9 : 0)) * motion + 0.4 : 0.001;
+        // fixed on-screen size: a crackle, not a ball, however close the camera gets
+        const f = sparkOn ? (0.022 + Math.abs(Math.sin(time * 7 + i * 2)) * 0.02 + (Math.random() > 0.93 ? 0.02 : 0)) * (0.6 + 0.4 * motion) : 0.0001;
         s.scale.setScalar(f);
         s.material.opacity = sparkOn ? 0.9 : 0;
       });
@@ -617,8 +624,8 @@ export default function Engine() {
       ring.rotation.z = S > 6 && S < 7 ? time * 0.03 : 0;
       guideMat.opacity = band(S, 4.3, 4.6, 9.0, 9.3) * 0.5;
       guides.forEach((g, i) => (g.rotation.z = time * (i ? -0.05 : 0.04)));
-      const coreAmt = band(S, 4.2, 4.7, 9.0, 9.3) * (0.6 + 0.4 * Math.sin(time * 1.5)) + (S > 7 && S < 8 ? band(proof, 0.55, 0.62, 0.7, 0.9) * 3 : 0);
-      core.scale.setScalar(0.01 + coreAmt * (S < 5 ? 2.6 : 4.2));
+      const coreAmt = band(S, 4.2, 4.7, 9.0, 9.3) * (0.6 + 0.4 * Math.sin(time * 1.5)) + (S > 7 && S < 8 ? band(proof, 0.55, 0.6, 0.64, 0.75) * 1.6 : 0);
+      core.scale.setScalar(0.01 + coreAmt * (S < 5 ? 2.6 : S > 7 ? 3 : 4.2));
       core.material.color.set(S > 7 ? COLOR.verified : COLOR.test);
 
       // ---------- lens ----------
@@ -633,8 +640,7 @@ export default function Engine() {
         W.anchors["c" + i] = { x: (tmp.x * 0.5 + 0.5) * window.innerWidth, y: (-tmp.y * 0.5 + 0.5) * window.innerHeight, visible: tmp.z < 1 && Math.abs(tmp.x) < 1.1 && Math.abs(tmp.y) < 1.1, d: camera.position.z - m.position.z };
       });
 
-      if ((window as unknown as { __nopost?: boolean }).__nopost) renderer.render(scene, camera);
-      else composer.render();
+      composer.render();
     };
     frame();
 

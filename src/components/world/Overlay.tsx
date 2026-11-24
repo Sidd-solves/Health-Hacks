@@ -219,13 +219,23 @@ export function Callouts() {
     let raf = 0;
     const tick = () => {
       const t = W.t.unravel;
+      // only the nearest record ahead gets a callout, so two never stack
+      let best = -1;
+      let bestD = Infinity;
+      CALLOUTS.forEach((c, i) => {
+        const a = W.anchors["c" + c.card];
+        if (a?.visible && a.d !== undefined && a.d > 3.4 && a.d < 15 && a.d < bestD) {
+          bestD = a.d;
+          best = i;
+        }
+      });
       CALLOUTS.forEach((c, i) => {
         const el = refs.current[i];
         if (!el) return;
         const a = W.anchors["c" + c.card];
         // shown while its record is 4–15 units ahead of the camera, so it rides with the fly-by
         const d = a?.d ?? -1;
-        const v = a?.visible && t > 0.02 && t < 1 ? band(d, 3.4, 5.2, 12, 15) : 0;
+        const v = i === best && a?.visible && t > 0.02 && t < 1 ? band(d, 3.4, 5.2, 12, 15) : 0;
         el.style.opacity = String(v);
         el.style.visibility = v < 0.01 ? "hidden" : "visible";
         if (!a || v < 0.01) return;

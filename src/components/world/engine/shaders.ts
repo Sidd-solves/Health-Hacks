@@ -233,7 +233,8 @@ void main() {
   // dim for reading
   col *= 1.0 - uDim;
   // transition flash
-  col = mix(col, vec3(0.93, 0.96, 1.0), uFlash);
+  // squared: sRGB output turns even a 1% linear white into visible grey, so the tail must vanish
+  col = mix(col, vec3(0.93, 0.96, 1.0), uFlash * uFlash);
   gl_FragColor = vec4(col, 1.0);
 }`;
 
