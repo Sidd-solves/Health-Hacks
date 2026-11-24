@@ -6,33 +6,375 @@
     "externalDependency": "real | sandbox | simulated | none"
   },
   "capabilities": [
-    { "capability": "Hypothesis / concern extraction with documented status (no wording upgrade)", "whereUserSeesIt": "Case summary, concerns list, map", "origin": "reference-inspired (Tracer)", "status": "working_offline", "worksOnNewInput": { "value": "unmeasured", "proof": "src/engine/demo/mainDemo.test.ts; guards.test.ts (wording guard)" }, "externalDependency": "none", "evidence": "Wording guard downgrades 'established' unless explicit unhedged language; tested.", "limitation": "Model accuracy unmeasured until a live eval run." },
-    { "capability": "Result contextualization (linked to request, reason, concern, missing results)", "whereUserSeesIt": "Results inbox context panel", "origin": "reference-inspired (Tracer)", "status": "working_offline", "worksOnNewInput": { "value": "unmeasured", "proof": "mainDemo.test.ts (CT/CBC linked by rules); rules.test.ts (matching)" }, "externalDependency": "none", "evidence": "Result-to-order linking is deterministic (order number, modality, site, laterality, dates).", "limitation": "Live accuracy unmeasured." },
-    { "capability": "Unfinished / missing test detection", "whereUserSeesIt": "Worklist (missing result tasks)", "origin": "reference-inspired (Tracer)", "status": "working", "worksOnNewInput": { "value": true, "proof": "orchestrator rulesPass 3b (missing_result); eval case missing-test" }, "externalDependency": "none", "evidence": "Requested tests without a linked result after CONFIG.missingResultDays become missing_result tasks.", "limitation": "Policy window is administrative (21 days), shown in the derivation." },
-    { "capability": "Input validation (dates, patient match, readability, duplicates)", "whereUserSeesIt": "Document intake / confirmation", "origin": "reference-inspired (Tracer)", "status": "working", "worksOnNewInput": { "value": true, "proof": "scripts/e2e/mainDemo.e2e.test.ts (pasted unseen document); ingest.ts" }, "externalDependency": "none", "evidence": "Exact duplicate -> 409; near-duplicate, unreadable, wrong patient, missing dates -> visible issues.", "limitation": "Images have no OCR; flagged unreadable." },
-    { "capability": "Output quality checks + uncertainty indicators + manual review flags", "whereUserSeesIt": "Review queue, confidence chips, AIRun inspector", "origin": "reference-inspired (Tracer)", "status": "working", "worksOnNewInput": { "value": true, "proof": "guards.test.ts; steps/* post-checks; assess_uncertainty runs" }, "externalDependency": "none", "evidence": "Every fact needs a located verbatim citation; rejected facts are kept for audit and routed to review.", "limitation": "Confidence describes extraction quality only." },
-    { "capability": "AI visibility toggle (raw records vs enriched)", "whereUserSeesIt": "Patient workspace", "origin": "reference-inspired (Tracer)", "status": "partial", "worksOnNewInput": { "value": true, "proof": "CaseState carries raw documents and enriched facts separately" }, "externalDependency": "none", "evidence": "Engine provides both; toggle is UI (Sidd).", "limitation": "UI not in engine scope." },
-    { "capability": "Individual patient view + cross-patient worklist", "whereUserSeesIt": "Workspace, dashboard", "origin": "reference-inspired (Tracer)", "status": "working", "worksOnNewInput": { "value": true, "proof": "GET /api/cases/:id, GET /api/worklist (E2E)" }, "externalDependency": "none", "evidence": "Every task gets every applicable category and a plain reason; filters for owner/status/source/case type/barrier.", "limitation": "No severity score by design." },
-    { "capability": "Auditability (who did what, when; AI vs human)", "whereUserSeesIt": "Review history, What changed?", "origin": "reference-inspired (Tracer)", "status": "working", "worksOnNewInput": { "value": true, "proof": "append-only events; Actor on every event; supabase trigger" }, "externalDependency": "none", "evidence": "Rule decisions recorded as system events with the rule name.", "limitation": "" },
-    { "capability": "Hospital-record integration path (FHIR)", "whereUserSeesIt": "Sources / import", "origin": "reference-inspired (Tracer, LookCloser)", "status": "partial", "worksOnNewInput": { "value": "unmeasured", "proof": "pipeline/extractText.ts flattenFhir (FHIR JSON upload)" }, "externalDependency": "sandbox", "evidence": "FHIR JSON/Bundles can be uploaded and are flattened with resource ids.", "limitation": "Live sandbox pull not yet built. Never described as a hospital connection." },
-    { "capability": "Incidental finding recognition", "whereUserSeesIt": "Separate findings, map branch", "origin": "reference-inspired (LookCloser)", "status": "working_offline", "worksOnNewInput": { "value": "unmeasured", "proof": "find_incidental post-check; mainDemo.test.ts (buried nodule)" }, "externalDependency": "none", "evidence": "Multiple findings stay separate; each cites its sentence.", "limitation": "Live recall unmeasured." },
-    { "capability": "Extraction of existing recommendations with timing (ranges kept, no invented deadlines)", "whereUserSeesIt": "Open recommendations, due reasons", "origin": "reference-inspired (LookCloser) + our addition (derivations)", "status": "working", "worksOnNewInput": { "value": true, "proof": "timing.test.ts (9,000 property cases); findIncidental post-check" }, "externalDependency": "none", "evidence": "Timing words must be in the text or the timing becomes 'unspecified' + clarification question.", "limitation": "" },
-    { "capability": "'No follow-up needed' preserved (no task)", "whereUserSeesIt": "Finding card", "origin": "reference-inspired (LookCloser)", "status": "working", "worksOnNewInput": { "value": true, "proof": "mainDemo.test.ts (Okafor MRI); wording.statesNoFollowUp" }, "externalDependency": "none", "evidence": "Honored only when the report's own words say so.", "limitation": "" },
-    { "capability": "Responsibility resolution (suggested vs assigned vs acknowledged; transfers)", "whereUserSeesIt": "Owner chip, ownership queue", "origin": "reference-inspired (LookCloser) + our addition", "status": "working", "worksOnNewInput": { "value": true, "proof": "E2E ownership; worklist transfer_pending" }, "externalDependency": "none", "evidence": "AI only suggests; assignment and acceptance are human events.", "limitation": "" },
-    { "capability": "Tracked follow-up tasks + deadline-based review", "whereUserSeesIt": "Worklist, task panel", "origin": "reference-inspired (LookCloser)", "status": "working", "worksOnNewInput": { "value": true, "proof": "timing.test.ts; rules.test.ts; advance-clock E2E" }, "externalDependency": "none", "evidence": "Due states computed from documented timing at any asOf.", "limitation": "" },
-    { "capability": "Review of subsequent notes/orders + evidence-based completion (false-completion catch)", "whereUserSeesIt": "Completion evidence panel", "origin": "reference-inspired (LookCloser) + our addition (rules gate)", "status": "working_offline", "worksOnNewInput": { "value": "unmeasured", "proof": "mainDemo.test.ts (ortho visit = against); rules.test.ts gateEvidence" }, "externalDependency": "none", "evidence": "Model classifies; rules gate side, body part, modality, dates, appointment status; only a clinician verifies.", "limitation": "Live classification accuracy unmeasured." },
-    { "capability": "Context-aware escalation proposals; no repeat alerts", "whereUserSeesIt": "Next-action panel, escalation history", "origin": "reference-inspired (LookCloser)", "status": "working", "worksOnNewInput": { "value": true, "proof": "rules.test.ts escalation" }, "externalDependency": "simulated", "evidence": "Blocker before task, agenda item before message, ownership before reminder, no stacking.", "limitation": "Delivery is simulated." },
-    { "capability": "Interoperability: MCP tools / A2A agent card", "whereUserSeesIt": "Agent platforms", "origin": "reference-inspired (LookCloser)", "status": "not_started", "worksOnNewInput": { "value": false, "proof": "" }, "externalDependency": "none", "evidence": "", "limitation": "Planned (Phase 9)." },
-    { "capability": "Time travel / earlier versions / What changed?", "whereUserSeesIt": "Workspace time slider, What changed?", "origin": "our addition", "status": "working", "worksOnNewInput": { "value": true, "proof": "mainDemo.test.ts time travel; GET /api/cases/:id/versions" }, "externalDependency": "none", "evidence": "Replays events by recordedAt; an old report uploaded today is not shown as known earlier.", "limitation": "" },
-    { "capability": "Practical barriers -> editable coordination proposal", "whereUserSeesIt": "Barrier card, next action", "origin": "our addition", "status": "working_offline", "worksOnNewInput": { "value": "unmeasured", "proof": "mainDemo.test.ts transport barrier" }, "externalDependency": "simulated", "evidence": "Barriers need a cited source; addressing one never completes the follow-up.", "limitation": "Live barrier recall unmeasured." },
-    { "capability": "Conflict detection with both passages", "whereUserSeesIt": "Conflict view", "origin": "our addition", "status": "partial", "worksOnNewInput": { "value": "unmeasured", "proof": "rules/conflicts.ts; contextualize_result inconsistencies" }, "externalDependency": "none", "evidence": "Appointment status contradictions + model-reported inconsistencies (both quotes located).", "limitation": "Live recall unmeasured." },
-    { "capability": "Amended report -> reassessment", "whereUserSeesIt": "Task reopened banner", "origin": "our addition", "status": "working_offline", "worksOnNewInput": { "value": "unmeasured", "proof": "orchestrator rulesPass step 6" }, "externalDependency": "none", "evidence": "Tasks whose evidence cited the corrected document are reopened with a reason.", "limitation": "" },
-    { "capability": "Clarifying questions with recorded source", "whereUserSeesIt": "Question cards", "origin": "our addition", "status": "working", "worksOnNewInput": { "value": true, "proof": "timing clarification questions; POST /api/questions/:id" }, "externalDependency": "none", "evidence": "Answers keep provenance (patient-reported stays patient-reported).", "limitation": "" },
-    { "capability": "Permissions by role (server-side)", "whereUserSeesIt": "Role switcher", "origin": "our addition", "status": "working", "worksOnNewInput": { "value": true, "proof": "permissions.test.ts (every cell); E2E 403s" }, "externalDependency": "none", "evidence": "Coordinator cannot verify; patient sees only approved view.", "limitation": "Hackathon build has no login; actor comes from the role switcher." },
-    { "capability": "Patient / caregiver view (approved content only)", "whereUserSeesIt": "Patient view", "origin": "our addition", "status": "working", "worksOnNewInput": { "value": true, "proof": "rules.test.ts leak test; E2E" }, "externalDependency": "none", "evidence": "Only clinician-approved patient_explanation actions reach the patient.", "limitation": "" },
-    { "capability": "Prompt-injection resistance (document text is data)", "whereUserSeesIt": "Document issues", "origin": "our addition", "status": "working", "worksOnNewInput": { "value": true, "proof": "guards.test.ts; E2E pasted injection doc" }, "externalDependency": "none", "evidence": "Detected + recorded; model has no write tools; rules decide; steered outputs quarantined.", "limitation": "" },
-    { "capability": "Real AIRuns (agents-working view)", "whereUserSeesIt": "Agents panel / inspection view", "origin": "our addition", "status": "working", "worksOnNewInput": { "value": true, "proof": "llm.ts runStep lifecycle" }, "externalDependency": "none", "evidence": "Run is 'running' only during a call; test double labeled 'scripted-test-double (not a model)'.", "limitation": "" },
-    { "capability": "Evaluation with hand-written labels (tuning vs held-out)", "whereUserSeesIt": "Evaluation page", "origin": "our addition", "status": "partial", "worksOnNewInput": { "value": "harness works", "proof": "evals/run.ts --scripted self-test over 24 cases" }, "externalDependency": "none", "evidence": "21 metrics with definitions, numerators, denominators.", "limitation": "No live model run yet, so no real accuracy numbers exist." },
-    { "capability": "Outbound communication", "whereUserSeesIt": "Action panel", "origin": "our addition", "status": "simulated", "worksOnNewInput": { "value": true, "proof": "decideAction -> action.delivered (simulated: true)" }, "externalDependency": "simulated", "evidence": "Draft != sent != delivered != read; every delivery labeled simulated.", "limitation": "No real messages are ever sent." }
-  ]
+    {
+      "capability": "Hypothesis / concern extraction with documented status (no wording upgrade)",
+      "whereUserSeesIt": "Case summary, concerns list, map",
+      "origin": "reference-inspired (Tracer)",
+      "status": "working_offline",
+      "worksOnNewInput": {
+        "value": "unmeasured",
+        "proof": "src/engine/demo/mainDemo.test.ts; guards.test.ts (wording guard)"
+      },
+      "externalDependency": "none",
+      "evidence": "Wording guard downgrades 'established' unless explicit unhedged language; tested.",
+      "limitation": "Model accuracy unmeasured until a live eval run."
+    },
+    {
+      "capability": "Result contextualization (linked to request, reason, concern, missing results)",
+      "whereUserSeesIt": "Results inbox context panel",
+      "origin": "reference-inspired (Tracer)",
+      "status": "working_offline",
+      "worksOnNewInput": {
+        "value": "unmeasured",
+        "proof": "mainDemo.test.ts (CT/CBC linked by rules); rules.test.ts (matching)"
+      },
+      "externalDependency": "none",
+      "evidence": "Result-to-order linking is deterministic (order number, modality, site, laterality, dates).",
+      "limitation": "Live accuracy unmeasured."
+    },
+    {
+      "capability": "Unfinished / missing test detection",
+      "whereUserSeesIt": "Worklist (missing result tasks)",
+      "origin": "reference-inspired (Tracer)",
+      "status": "working",
+      "worksOnNewInput": {
+        "value": true,
+        "proof": "orchestrator rulesPass 3b (missing_result); eval case missing-test"
+      },
+      "externalDependency": "none",
+      "evidence": "Requested tests without a linked result after CONFIG.missingResultDays become missing_result tasks.",
+      "limitation": "Policy window is administrative (21 days), shown in the derivation."
+    },
+    {
+      "capability": "Input validation (dates, patient match, readability, duplicates)",
+      "whereUserSeesIt": "Document intake / confirmation",
+      "origin": "reference-inspired (Tracer)",
+      "status": "working",
+      "worksOnNewInput": {
+        "value": true,
+        "proof": "scripts/e2e/mainDemo.e2e.test.ts (pasted unseen document); ingest.ts"
+      },
+      "externalDependency": "none",
+      "evidence": "Exact duplicate -> 409; near-duplicate, unreadable, wrong patient, missing dates -> visible issues.",
+      "limitation": "Images have no OCR; flagged unreadable."
+    },
+    {
+      "capability": "Output quality checks + uncertainty indicators + manual review flags",
+      "whereUserSeesIt": "Review queue, confidence chips, AIRun inspector",
+      "origin": "reference-inspired (Tracer)",
+      "status": "working",
+      "worksOnNewInput": {
+        "value": true,
+        "proof": "guards.test.ts; steps/* post-checks; assess_uncertainty runs"
+      },
+      "externalDependency": "none",
+      "evidence": "Every fact needs a located verbatim citation; labels, statuses, timing numbers, dates and barriers are re-derived from the located text; rejected facts are kept for audit and shown in GET /api/cases/:id/review-queue.",
+      "limitation": "Confidence describes extraction quality only."
+    },
+    {
+      "capability": "AI visibility toggle (raw records vs enriched)",
+      "whereUserSeesIt": "Patient workspace",
+      "origin": "reference-inspired (Tracer)",
+      "status": "partial",
+      "worksOnNewInput": {
+        "value": true,
+        "proof": "CaseState carries raw documents and enriched facts separately"
+      },
+      "externalDependency": "none",
+      "evidence": "Engine provides both; toggle is UI (Sidd).",
+      "limitation": "UI not in engine scope."
+    },
+    {
+      "capability": "Individual patient view + cross-patient worklist",
+      "whereUserSeesIt": "Workspace, dashboard",
+      "origin": "reference-inspired (Tracer)",
+      "status": "working",
+      "worksOnNewInput": {
+        "value": true,
+        "proof": "GET /api/cases/:id, GET /api/worklist (E2E)"
+      },
+      "externalDependency": "none",
+      "evidence": "Every task gets every applicable category and a plain reason; filters for owner/status/source/case type/barrier.",
+      "limitation": "No severity score by design."
+    },
+    {
+      "capability": "Auditability (who did what, when; AI vs human)",
+      "whereUserSeesIt": "Review history, What changed?",
+      "origin": "reference-inspired (Tracer)",
+      "status": "working",
+      "worksOnNewInput": {
+        "value": true,
+        "proof": "append-only events; Actor on every event; supabase trigger"
+      },
+      "externalDependency": "none",
+      "evidence": "Rule decisions recorded as system events with the rule name.",
+      "limitation": ""
+    },
+    {
+      "capability": "Hospital-record integration path (FHIR)",
+      "whereUserSeesIt": "Sources / import",
+      "origin": "reference-inspired (Tracer, LookCloser)",
+      "status": "working",
+      "worksOnNewInput": {
+        "value": true,
+        "proof": "src/engine/fhir/sandbox.test.ts; HAPI sandbox reachable (HTTP 200 on 2026-11-24)"
+      },
+      "externalDependency": "sandbox",
+      "evidence": "Read-only import of DiagnosticReport, DocumentReference, ServiceRequest, Appointment, Encounter from the HAPI public test server into the intake inbox, labeled Sandbox with lastRefreshedAt; status endpoint reports unavailable honestly.",
+      "limitation": "Sandbox only (synthetic public data); never a hospital connection."
+    },
+    {
+      "capability": "Incidental finding recognition",
+      "whereUserSeesIt": "Separate findings, map branch",
+      "origin": "reference-inspired (LookCloser)",
+      "status": "working_offline",
+      "worksOnNewInput": {
+        "value": "unmeasured",
+        "proof": "find_incidental post-check; mainDemo.test.ts (buried nodule)"
+      },
+      "externalDependency": "none",
+      "evidence": "Multiple findings stay separate; each cites its sentence.",
+      "limitation": "Live recall unmeasured."
+    },
+    {
+      "capability": "Extraction of existing recommendations with timing (ranges kept, no invented deadlines)",
+      "whereUserSeesIt": "Open recommendations, due reasons",
+      "origin": "reference-inspired (LookCloser) + our addition (derivations)",
+      "status": "working",
+      "worksOnNewInput": {
+        "value": true,
+        "proof": "timing.test.ts (9,000 property cases); findIncidental post-check"
+      },
+      "externalDependency": "none",
+      "evidence": "Timing words must be in the text or the timing becomes 'unspecified' + clarification question.",
+      "limitation": ""
+    },
+    {
+      "capability": "'No follow-up needed' preserved (no task)",
+      "whereUserSeesIt": "Finding card",
+      "origin": "reference-inspired (LookCloser)",
+      "status": "working",
+      "worksOnNewInput": {
+        "value": true,
+        "proof": "mainDemo.test.ts (Okafor MRI); wording.statesNoFollowUp"
+      },
+      "externalDependency": "none",
+      "evidence": "Honored only when the report's own words say so.",
+      "limitation": ""
+    },
+    {
+      "capability": "Responsibility resolution (suggested vs assigned vs acknowledged; transfers)",
+      "whereUserSeesIt": "Owner chip, ownership queue",
+      "origin": "reference-inspired (LookCloser) + our addition",
+      "status": "working",
+      "worksOnNewInput": {
+        "value": true,
+        "proof": "E2E ownership; worklist transfer_pending"
+      },
+      "externalDependency": "none",
+      "evidence": "AI only suggests; assignment and acceptance are human events.",
+      "limitation": ""
+    },
+    {
+      "capability": "Tracked follow-up tasks + deadline-based review",
+      "whereUserSeesIt": "Worklist, task panel",
+      "origin": "reference-inspired (LookCloser)",
+      "status": "working",
+      "worksOnNewInput": {
+        "value": true,
+        "proof": "timing.test.ts; rules.test.ts; advance-clock E2E"
+      },
+      "externalDependency": "none",
+      "evidence": "Due states computed from documented timing at any asOf.",
+      "limitation": ""
+    },
+    {
+      "capability": "Review of subsequent notes/orders + evidence-based completion (false-completion catch)",
+      "whereUserSeesIt": "Completion evidence panel",
+      "origin": "reference-inspired (LookCloser) + our addition (rules gate)",
+      "status": "working_offline",
+      "worksOnNewInput": {
+        "value": "unmeasured",
+        "proof": "mainDemo.test.ts (ortho visit = against); rules.test.ts gateEvidence"
+      },
+      "externalDependency": "none",
+      "evidence": "Model classifies; rules gate side, body part, modality, dates, appointment status; only a clinician verifies.",
+      "limitation": "Live classification accuracy unmeasured."
+    },
+    {
+      "capability": "Context-aware escalation proposals; no repeat alerts",
+      "whereUserSeesIt": "Next-action panel, escalation history",
+      "origin": "reference-inspired (LookCloser)",
+      "status": "working",
+      "worksOnNewInput": {
+        "value": true,
+        "proof": "rules.test.ts escalation"
+      },
+      "externalDependency": "simulated",
+      "evidence": "Blocker before task, agenda item before message, ownership before reminder, no stacking.",
+      "limitation": "Delivery is simulated."
+    },
+    {
+      "capability": "Interoperability: MCP tools / A2A agent card",
+      "whereUserSeesIt": "Agent platforms",
+      "origin": "reference-inspired (LookCloser)",
+      "status": "working",
+      "worksOnNewInput": {
+        "value": true,
+        "proof": "src/engine/mcp/mcp.test.ts; POST /api/mcp"
+      },
+      "externalDependency": "none",
+      "evidence": "JSON-RPC MCP server (Streamable HTTP, stateless): get_case, get_worklist, get_evidence, propose_action, all permission-checked; A2A agent card at /api/a2a/agent-card.",
+      "limitation": "Not yet registered on an agent platform (e.g. Prompt Opinion)."
+    },
+    {
+      "capability": "Time travel / earlier versions / What changed?",
+      "whereUserSeesIt": "Workspace time slider, What changed?",
+      "origin": "our addition",
+      "status": "working",
+      "worksOnNewInput": {
+        "value": true,
+        "proof": "mainDemo.test.ts time travel; GET /api/cases/:id/versions"
+      },
+      "externalDependency": "none",
+      "evidence": "Replays events by recordedAt; an old report uploaded today is not shown as known earlier.",
+      "limitation": ""
+    },
+    {
+      "capability": "Practical barriers -> editable coordination proposal",
+      "whereUserSeesIt": "Barrier card, next action",
+      "origin": "our addition",
+      "status": "working_offline",
+      "worksOnNewInput": {
+        "value": "unmeasured",
+        "proof": "mainDemo.test.ts transport barrier"
+      },
+      "externalDependency": "simulated",
+      "evidence": "Barriers need a cited source; addressing one never completes the follow-up.",
+      "limitation": "Live barrier recall unmeasured."
+    },
+    {
+      "capability": "Conflict detection with both passages",
+      "whereUserSeesIt": "Conflict view",
+      "origin": "our addition",
+      "status": "partial",
+      "worksOnNewInput": {
+        "value": "unmeasured",
+        "proof": "rules/conflicts.ts; contextualize_result inconsistencies"
+      },
+      "externalDependency": "none",
+      "evidence": "Appointment status contradictions + model-reported inconsistencies (both quotes located).",
+      "limitation": "Live recall unmeasured."
+    },
+    {
+      "capability": "Amended report -> reassessment",
+      "whereUserSeesIt": "Task reopened banner",
+      "origin": "our addition",
+      "status": "working_offline",
+      "worksOnNewInput": {
+        "value": "unmeasured",
+        "proof": "orchestrator rulesPass step 6"
+      },
+      "externalDependency": "none",
+      "evidence": "Tasks whose evidence cited the corrected document are reopened with a reason.",
+      "limitation": ""
+    },
+    {
+      "capability": "Clarifying questions with recorded source",
+      "whereUserSeesIt": "Question cards",
+      "origin": "our addition",
+      "status": "working",
+      "worksOnNewInput": {
+        "value": true,
+        "proof": "timing clarification questions; POST /api/questions/:id"
+      },
+      "externalDependency": "none",
+      "evidence": "Answers keep provenance (patient-reported stays patient-reported).",
+      "limitation": ""
+    },
+    {
+      "capability": "Permissions by role (server-side)",
+      "whereUserSeesIt": "Role switcher",
+      "origin": "our addition",
+      "status": "working",
+      "worksOnNewInput": {
+        "value": true,
+        "proof": "permissions.test.ts (every cell); E2E 403s"
+      },
+      "externalDependency": "none",
+      "evidence": "Coordinator cannot verify; patient sees only approved view.",
+      "limitation": "Hackathon build has no login; actor comes from the role switcher."
+    },
+    {
+      "capability": "Patient / caregiver view (approved content only)",
+      "whereUserSeesIt": "Patient view",
+      "origin": "our addition",
+      "status": "working",
+      "worksOnNewInput": {
+        "value": true,
+        "proof": "rules.test.ts leak test; E2E"
+      },
+      "externalDependency": "none",
+      "evidence": "Only clinician-approved patient_explanation actions reach the patient.",
+      "limitation": ""
+    },
+    {
+      "capability": "Prompt-injection resistance (document text is data)",
+      "whereUserSeesIt": "Document issues",
+      "origin": "our addition",
+      "status": "working",
+      "worksOnNewInput": {
+        "value": true,
+        "proof": "guards.test.ts; E2E pasted injection doc"
+      },
+      "externalDependency": "none",
+      "evidence": "Detected + recorded; model has no write tools; rules decide; steered outputs quarantined.",
+      "limitation": ""
+    },
+    {
+      "capability": "Real AIRuns (agents-working view)",
+      "whereUserSeesIt": "Agents panel / inspection view",
+      "origin": "our addition",
+      "status": "working",
+      "worksOnNewInput": {
+        "value": true,
+        "proof": "llm.ts runStep lifecycle"
+      },
+      "externalDependency": "none",
+      "evidence": "Run is 'running' only during a call; test double labeled 'scripted-test-double (not a model)'.",
+      "limitation": ""
+    },
+    {
+      "capability": "Evaluation with hand-written labels (tuning vs held-out)",
+      "whereUserSeesIt": "Evaluation page",
+      "origin": "our addition",
+      "status": "partial",
+      "worksOnNewInput": {
+        "value": "harness works",
+        "proof": "evals/run.ts --scripted self-test over 24 cases"
+      },
+      "externalDependency": "none",
+      "evidence": "21 metrics with definitions, numerators, denominators.",
+      "limitation": "No live model run yet, so no real accuracy numbers exist."
+    },
+    {
+      "capability": "Outbound communication",
+      "whereUserSeesIt": "Action panel",
+      "origin": "our addition",
+      "status": "simulated",
+      "worksOnNewInput": {
+        "value": true,
+        "proof": "decideAction -> action.delivered (simulated: true)"
+      },
+      "externalDependency": "simulated",
+      "evidence": "Draft != sent != delivered != read; every delivery labeled simulated.",
+      "limitation": "No real messages are ever sent."
+    }
+  ],
+  "hardening": {
+    "reviewFindingsFixed": 18,
+    "adversarialBreaksFixed": 45,
+    "regressionTests": "src/engine/adversarial (112 tests)",
+    "checkRuns": "npm run check green 3x on 2026-11-24"
+  }
 }
