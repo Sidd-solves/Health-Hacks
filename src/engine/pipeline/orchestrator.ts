@@ -37,8 +37,8 @@ import { appointmentStatusConflicts, conflictFromInconsistency } from "../rules/
 import { evaluateTiming } from "../rules/timing";
 import { decideEscalation } from "../rules/escalation";
 import { outputLooksSteered } from "./injection";
-import { dateAppearsIn, normalizeIsoDate, sentenceAround } from "./grounding";
-import { examTraits } from "../rules/matching";
+import { dateAppearsIn, negatedMatch, normalizeIsoDate, sentenceAround } from "./grounding";
+import { examTraits, orderNumberNear } from "../rules/matching";
 import { withPatientLock } from "../service/locks";
 import type { ReviewQueueItem } from "../events/payloads";
 
@@ -113,7 +113,7 @@ export async function processDocument(documentId: string, trigger = `document.co
   if (inFlight.has(documentId)) return { documentId, steps: [], events: 0 };
   inFlight.add(documentId);
   try {
-    return await withPatientLock(row0.document.patientId, () => processDocumentInner(documentId, trigger));
+    return await processDocumentInner(documentId, trigger);
   } finally {
     inFlight.delete(documentId);
   }
@@ -254,6 +254,10 @@ interface RulesContext {
 
 /** The deterministic rules pass. Returns the number of events written. */
 export async function rulesPass(patientId: string, trigger: string, ctx: RulesContext = {}): Promise<number> {
+  return withPatientLock(patientId, () => rulesPassInner(patientId, trigger, ctx));
+}
+
+async function rulesPassInner(patientId: string, trigger: string, ctx: RulesContext): Promise<number> {
   let written = 0;
   const write = async (evs: EventInput[]) => {
     if (!evs.length) return;
@@ -272,7 +276,7 @@ export async function rulesPass(patientId: string, trigger: string, ctx: RulesCo
       const text = [ctx.descriptor.modality, ctx.descriptor.body_site, ctx.descriptor.laterality !== "none" && ctx.descriptor.laterality !== "unknown" ? ctx.descriptor.laterality : "", doc.title].filter(Boolean).join(" ");
       const docText = new Map(state.documents.map((d) => [d.id, d.text]));
       const best = bestOrderMatch({ text, examDate: ctx.descriptor.exam_date ?? doc.occurredAt, orderReference: ctx.descriptor.order_reference }, state.orders, {
-        orderDocsText: (o) => [...new Set(o.citations.map((c) => c.documentId))].map((id) => docText.get(id) ?? "").join("\n"),
+        orderNumbers: (o) => o.citations.map((c) => orderNumberNear(docText.get(c.documentId) ?? "", c)).filter((x): x is string => Boolean(x)),
         isResulted: (o) => state.results.some((r) => r.orderId === o.id && r.id !== result.id),
       });
       if (best) {
@@ -449,7 +453,9 @@ export async function rulesPass(patientId: string, trigger: string, ctx: RulesCo
     // Missing-result tasks close by RULE once a result is linked to their order (no model needed).
     if (task.kind === "missing_result" && task.orderId) {
       const r = state.results.find((x) => x.orderId === task.orderId);
-      if (r && r.summaryCitations.length && !gatedEvidence.some((x) => x.documentId === r.documentId && x.supports === "completion"))
+      const accepted = r && state.edges.some((e) => e.kind === "result_of" && e.from === r.id && e.to === task.orderId && e.status === "accepted");
+      const rejected = r && pc.extras.excludedEvidence[task.id]?.includes(r.documentId);
+      if (r && accepted && !rejected && r.summaryCitations.length && !gatedEvidence.some((x) => x.documentId === r.documentId && x.supports === "completion"))
         gatedEvidence = [
           ...gatedEvidence.filter((x) => x.documentId !== r.documentId),
           { documentId: r.documentId, citations: r.summaryCitations.slice(0, 2), provenance: "documented_fact", supports: "completion", explanation: "The result for this order was received and linked by the matching rules." },
@@ -502,14 +508,14 @@ export async function rulesPass(patientId: string, trigger: string, ctx: RulesCo
       const decision = { by, at: doc.documentedAt ?? doc.occurredAt ?? t, note: a.explanation, citations: cites };
       const words = cites.map((c) => sentenceAround(doc.text, c.start, c.end).text).join(" ");
       if ((a.relation === "declined" || a.relation === "replaced" || a.relation === "deferred") && clinicianAuthored) {
-        if (!DECISION_WORDS[a.relation].test(words)) {
+        if (!DECISION_WORDS[a.relation].test(words) || negatedMatch(DECISION_WORDS[a.relation], words)) {
           reviewOnly.push({ targetId: task.id, documentId: doc.id, reason: `Possible "${a.relation}" decision, but the cited words do not state it; not applied`, sources: ["ambiguous_language"] });
           continue;
         }
         const payload: EventInput<"clinical.decision_recorded">["payload"] = { taskId: task.id, outcome: a.relation, decision };
         if (a.relation === "deferred") {
           const rd = normalizeIsoDate(a.review_date)?.slice(0, 10);
-          if (!rd || !dateAppearsIn(rd, doc.text)) {
+          if (!rd || !dateAppearsIn(rd, words)) {
             // A deferral without a documented review date would close the task forever: ask instead.
             decisionEvents.push({
               patientId,

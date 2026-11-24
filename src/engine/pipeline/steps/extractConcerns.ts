@@ -9,6 +9,7 @@ import { z } from "zod";
 import type { Appointment, Concern, Order } from "@/shared/types";
 import { MODELS } from "@/shared/ai";
 import { stableId } from "../../ids";
+import { examTraits } from "../../rules/matching";
 import { runStep, SHARED_RULES, wrapDocument } from "../llm";
 import { checkConcernStatus, isUpgrade } from "../wording";
 import { dateAppearsIn, groundLabel, negatedInContext, normalizeIsoDate, sentenceAround } from "../grounding";
@@ -77,6 +78,8 @@ export async function runExtractConcerns(input: StepInput): Promise<StepOutcome>
       system: SYSTEM,
       prompt: `Existing concerns already in this case (reuse their labels when the same concern is meant):\n${
         input.state.concerns.map((c) => `- ${c.label}`).join("\n") || "(none)"
+      }\n\nExisting orders already in this case (reuse their labels when the same test is meant):\n${
+        input.state.orders.map((o) => `- ${o.label}`).join("\n") || "(none)"
       }\n\n${docs.map((d) => wrapDocument(d)).join("\n\n")}`,
       schema: Output,
     },
@@ -137,7 +140,7 @@ export function postCheck(out: Output, input: StepInput, runId: string, model: s
     const reasonCite = pc.cite(o.reason_quote, doc.id);
     const orderSentence = sentenceAround(doc.text, cite.start, cite.end).text;
     const label = groundLabel(o.label, orderSentence, cite.quote).text;
-    const id = stableId("order", input.patientId, normalizeOrderLabel(label));
+    const id = stableId("order", input.patientId, orderKey(label));
     // Canceled/replaced only when the located status words say so (never on the model's word alone).
     const statusCite = pc.cite(o.status_words, doc.id);
     const statusText = statusCite ? sentenceAround(doc.text, statusCite.start, statusCite.end).text : "";
@@ -196,8 +199,9 @@ export function postCheck(out: Output, input: StepInput, runId: string, model: s
       continue;
     }
     // Status words must be located exactly (no fuzzy match: "did NOT attend" vs "did attend").
-    const statusCite = pc.cite(a.status_quote, doc.id, { exactOnly: true });
-    const purposeCite = pc.cite(a.purpose_quote, doc.id);
+    const near = { start: cite.start - 400, end: cite.end + 600 };
+    const statusCite = pc.cite(a.status_quote, doc.id, { exactOnly: true, within: near });
+    const purposeCite = pc.cite(a.purpose_quote, doc.id, { within: near });
     // Status is derived IN CODE from the located words; the model's label is only a hint.
     const status = appointmentStatusFromWords(statusCite ? sentenceAround(doc.text, statusCite.start, statusCite.end).text : "");
     const appt: Appointment = {
@@ -235,15 +239,40 @@ export function postCheck(out: Output, input: StepInput, runId: string, model: s
 
 /** Appointment status from the record's own words. Anything unclear is "unknown" (never assumed attended). */
 export function appointmentStatusFromWords(t: string): Appointment["status"] {
-  const s = t.toLowerCase();
+  const s = t.toLowerCase().replace(/\s+/g, " ");
   if (!s.trim()) return "unknown";
-  if (/\bno[- ]?show\b|did not (attend|show|arrive|come)|didn.?t (attend|show|come)|failed to (attend|show)/.test(s)) return "no_show";
+  // 1. An explicit "Status: X" value wins.
+  const field = /\bstatus\s*[:=-]\s*([a-z][a-z -]*)/.exec(s)?.[1]?.trim() ?? "";
+  const fromValue = (v: string): Appointment["status"] | null => {
+    if (/^(no[- ]?show|lwbs|left without being seen|did not (attend|show))/.test(v)) return "no_show";
+    if (/^cancel/.test(v)) return "canceled";
+    if (/^resched/.test(v)) return "rescheduled";
+    if (/^(attended|completed|checked[- ]?(in|out)|arrived|kept|showed|seen|visit completed)\b/.test(v)) return "attended";
+    if (/^(scheduled|booked|confirmed|pending|upcoming|pre-?registered)\b/.test(v)) return "scheduled";
+    return null;
+  };
+  const v = field ? fromValue(field) : null;
+  if (v) return v;
+  // 2. Otherwise read the phrasing, future/negative first.
+  if (/\bno[- ]?show\b|\blwbs\b|left without being seen|did not (attend|show|arrive|come)|didn.?t (attend|show|come)|failed to (attend|show)/.test(s)) return "no_show";
   if (/\bcancel+ed\b|\bcancel+ation\b/.test(s)) return "canceled";
   if (/\bresched(uled)?\b/.test(s)) return "rescheduled";
-  if (/\b(not|never) (attended|seen|completed)\b/.test(s)) return "unknown";
-  if (/\b(attended|checked in|checked out|arrived|seen|completed)\b/.test(s)) return "attended";
-  if (/\b(scheduled|booked|confirmed|pending|upcoming)\b/.test(s)) return "scheduled";
+  if (/\b(to be|will be|yet to be|not yet|awaiting|pending)\s+(seen|completed|checked|done|performed)\b/.test(s)) return "scheduled";
+  if (/\b(not|never) (attended|seen|completed|checked)\b/.test(s)) return "unknown";
+  if (/\b(visit|appointment|exam|procedure) (was )?completed\b|\b(attended|checked[- ]in|checked[- ]out|arrived|kept|showed up|was seen)\b/.test(s)) return "attended";
+  if (/\b(scheduled|booked|confirmed|upcoming)\b/.test(s)) return "scheduled";
   return "unknown";
+}
+
+/**
+ * Order identity: imaging/procedures are keyed on modality + body sites + side
+ * ("Chest CT w/o contrast" == "CT CHEST WITHOUT CONTRAST"); labs and anything
+ * without a recognizable modality on the normalized label.
+ */
+export function orderKey(label: string): string {
+  const t = examTraits(label);
+  if (t.modality && t.modality !== "lab" && t.sites.length) return `${t.modality}|${[...t.sites].sort().join(",")}|${t.laterality ?? ""}`;
+  return normalizeOrderLabel(label);
 }
 
 export function normalizeOrderLabel(label: string): string {

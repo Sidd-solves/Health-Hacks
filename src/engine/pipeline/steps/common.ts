@@ -76,11 +76,25 @@ export class PostCheck {
   }
 
   /** Cite a verbatim quote in a specific document (or the first document that contains it). */
-  cite(quote: string | null | undefined, documentId?: string, opts: { exactOnly?: boolean } = {}): Citation | null {
+  cite(
+    quote: string | null | undefined,
+    documentId?: string,
+    opts: { exactOnly?: boolean; within?: { start: number; end: number }; hint?: number } = {},
+  ): Citation | null {
     if (!quote) return null;
     const candidates = documentId ? [this.docs.get(documentId)].filter(Boolean) : [...this.docs.values()];
     for (const d of candidates as Document[]) {
-      const l = locateQuote(d.id, d.text, quote, opts);
+      // Prefer the occurrence inside the expected span (e.g. the recommendation's own sentence).
+      if (opts.within) {
+        const s = Math.max(0, opts.within.start);
+        const e = Math.min(d.text.length, opts.within.end);
+        const inner = locateQuote(d.id, d.text.slice(s, e), quote, { exactOnly: opts.exactOnly });
+        if (inner) {
+          const c = inner.citation;
+          return { documentId: d.id, start: c.start + s, end: c.end + s, quote: d.text.slice(c.start + s, c.end + s) };
+        }
+      }
+      const l = locateQuote(d.id, d.text, quote, { exactOnly: opts.exactOnly, hint: opts.hint ?? opts.within?.start });
       if (l) return l.citation;
     }
     return null;

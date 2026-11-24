@@ -157,7 +157,8 @@ export function postCheck(
       pc.reject("Inconsistency quotes not both found", inc);
       continue;
     }
-    pc.add("inconsistencies", { description: inc.description, citations: [a, b] });
+    const desc = groundLabel(inc.description, `${a.quote} ${b.quote}`, "These records appear to disagree; see both passages.");
+    pc.add("inconsistencies", { description: isUpgrade(`${a.quote} ${b.quote}`, desc.text) ? "These records appear to disagree; see both passages." : desc.text, citations: [a, b] });
   }
 
   const concernLinks = out.answers_concerns

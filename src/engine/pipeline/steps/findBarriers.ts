@@ -18,17 +18,17 @@ import { sentenceAround } from "../grounding";
  * Names, addresses and demographics never imply a barrier.
  */
 export const BARRIER_WORDS: Record<string, RegExp> = {
-  no_appointment: /\b(no|not any|none) (appointments?|openings?|slots?|availability)\b|\bnext available\b|\bbooked (up|out)\b|\bwait ?list\b|\bnot until\b/i,
-  referral_not_received: /\breferral\b.*\b(not|never|hasn'?t|haven'?t) (been )?(received|arrived|sent)\b|\b(no|never) (got|received) (the|a|my)? ?referral\b|\bdon'?t have (the|a|my) referral\b/i,
+  no_appointment: /\b(earliest|first available|fully booked|no openings|can'?t get (an )?appointment|months? out|wait(ing)? list)\b|\b(no|not any|none) (appointments?|openings?|slots?|availability)\b|\bnext available\b|\bbooked (up|out)\b|\bwait ?list\b|\bnot until\b/i,
+  referral_not_received: /\bno referral (on file|received)\b|\breferral (is )?(missing|lost|not on file)\b|\breferral\b.*\b(not|never|hasn'?t|haven'?t) (been )?(received|arrived|sent)\b|\b(no|never) (got|received) (the|a|my)? ?referral\b|\bdon'?t have (the|a|my) referral\b/i,
   missing_docs: /\b(missing|need|needs|required|lost|don'?t have)\b.*\b(form|paperwork|documents?|records?|card|letter|order)\b/i,
-  insurance: /\b(insurance|prior auth|authori[sz]ation|pre-?auth|coverage|denied|copay|deductible|payer)\b/i,
-  transportation: /\b(ride|drive|driving|car|bus|transport|transportation|get there|taxi|uber|lyft|across town|no way to)\b/i,
-  language: /\b(interpreter|translator|translation|speak[s]? (only|little)|(spanish|english|mandarin|arabic|vietnamese|language)\b)/i,
-  cant_contact_clinic: /\b(can'?t|cannot|couldn'?t|unable to|no one|nobody)\b.*\b(reach|call|contact|get through|answer|call(ed)? back)\b/i,
-  patient_preference: /\b(prefer|don'?t want|do not want|worried|scared|afraid|anxious|not comfortable|declin|hesitant|concern)/i,
-  financial: /\b(afford|cost|money|bill|expensive|pay|payment|financial|income|job)\b/i,
+  insurance: /\b(won'?t cover|not covered|my plan|out of network|insurance|prior auth|authori[sz]ation|pre-?auth|coverage|denied|copay|deductible|payer)\b/i,
+  transportation: /\b(can'?t take me|take me|get to|too far|far away|no transportation|ride|drive|driving|car|bus|transport|transportation|get there|taxi|uber|lyft|across town|no way to)\b/i,
+  language: /\b(habla|español|solo habla|only speaks|doesn'?t speak|interpreter|translator|translation|speak[s]? (only|little)|(spanish|english|mandarin|arabic|vietnamese|language)\b)/i,
+  cant_contact_clinic: /\b(nobody|no one) (picks? up|answers?|called back)\b|\bnever heard back\b|\bno call ?back\b|\b(can'?t|cannot|couldn'?t|unable to|no one|nobody)\b.*\b(reach|call|contact|get through|answer|call(ed)? back)\b/i,
+  patient_preference: /\b(rather wait|wait and see|not ready|don'?t think i need|prefer|don'?t want|do not want|worried|scared|afraid|anxious|not comfortable|declin|hesitant|concern)/i,
+  financial: /\b(pricey|can'?t afford|too much money|afford|cost|money|bill|expensive|pay|payment|financial|income|job)\b/i,
   unclear_owner: /\b(who (is|will)|not (our|my) (job|responsibility)|should be handled by|responsible|to arrange|which team|not sure who)\b/i,
-  outside_record_missing: /\b(outside|other (hospital|facility|clinic)|records?|report|portal|retrieve|images?)\b.*\b(not|never|unable|missing|unavailable|down|pending|haven'?t)\b|\b(unable to|can'?t|cannot) (retrieve|obtain|get|access)\b/i,
+  outside_record_missing: /\bhasn'?t sent|haven'?t sent|not (been )?sent|never sent|still waiting (for|on) (the )?(images|report|records)\b|\b(outside|other (hospital|facility|clinic)|records?|report|portal|retrieve|images?)\b.*\b(not|never|unable|missing|unavailable|down|pending|haven'?t)\b|\b(unable to|can'?t|cannot) (retrieve|obtain|get|access)\b/i,
   prerequisite: /\b(before|first|prior to|until|need[s]? to|must|requires?|pending)\b/i,
 };
 
@@ -104,8 +104,19 @@ export function postCheck(out: Output, input: StepInput, runId: string, model: s
       continue;
     }
     const sentence = sentenceAround(doc.text, cite.start, cite.end).text + " " + cite.quote;
-    if (!BARRIER_WORDS[b.kind]?.test(sentence)) {
-      pc.reject(`Cited words do not state a ${b.kind.replace(/_/g, " ")} barrier`, b, { documentId: doc.id, sources: ["ambiguous_language"] });
+    // Words that clearly state this kind of obstacle make it an open barrier; otherwise it is kept,
+    // cited, as an obstacle TO INVESTIGATE (never dropped, never asserted).
+    const stated = BARRIER_WORDS[b.kind]?.test(sentence) ?? false;
+    if (!stated) {
+      // R14: words that don't state the obstacle (e.g. a name line) never become a barrier; a person checks.
+      pc.review({ documentId: doc.id, reason: `Possible ${b.kind.replace(/_/g, " ")} obstacle not stated in the cited words ("${cite.quote.slice(0, 100)}")`, sources: ["ambiguous_language"] });
+      pc.add("questions", {
+        id: stableId("question", doc.id, "barrier-check", b.kind, cite.start),
+        question: `Is there a ${b.kind.replace(/_/g, " ")} obstacle? The record does not say so directly: "${cite.quote.slice(0, 120)}"`,
+        wouldResolve: "Whether to record an obstacle (CareThread does not infer obstacles)",
+        about: [b.task_id && openTaskIds.has(b.task_id) ? b.task_id : doc.id],
+        askedOf: "coordinator",
+      });
       continue;
     }
     const patientVoice = b.speaker === "patient" || b.speaker === "caregiver" || doc.type === "patient_message";

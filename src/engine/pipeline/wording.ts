@@ -84,6 +84,10 @@ export function isUpgrade(sourceWords: string, claim: string): boolean {
 
 /** "No follow-up needed" language (R8). */
 export const NO_FOLLOW_UP = [
+  /\bfollow[- ]?up (imaging )?(is )?not (needed|necessary|required|recommended|indicated)\b/i,
+  /\bno (additional|further|dedicated) (imaging|follow[- ]?up|evaluation|workup)( imaging)? (is )?(needed|necessary|required|recommended|indicated)\b/i,
+  /\bdoes not require (any )?(further|additional)? ?(imaging|follow[- ]?up|evaluation)\b/i,
+  /\bno (imaging )?surveillance (is )?(needed|recommended|required)\b/i,
   /\bno (further |additional )?(imaging )?follow[- ]?up (imaging )?(is )?(needed|necessary|required|recommended|indicated)\b/i,
   /\bno further (imaging|workup|evaluation) (is )?(needed|necessary|required|recommended|indicated)\b/i,
   /\bdoes not require (further )?follow[- ]?up\b/i,

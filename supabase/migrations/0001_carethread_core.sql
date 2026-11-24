@@ -65,6 +65,7 @@ create table if not exists public.ai_runs (
   status text not null check (status in ('running', 'succeeded', 'failed')),
   error text null,
   started_at timestamptz not null,
+  wall_started_at timestamptz null, -- real time (the demo clock may be frozen)
   finished_at timestamptz null,
   input_document_ids text[] not null default '{}',
   output jsonb null,

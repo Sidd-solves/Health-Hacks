@@ -28,6 +28,8 @@ export interface DocumentRow {
 /** Internal AI run row: the contract AIRun plus accounting fields. */
 export interface AIRunRow extends AIRun {
   promptVersion: string;
+  /** Real wall-clock start (the demo clock may be frozen). */
+  wallStartedAt?: string;
   inputTokens?: number;
   outputTokens?: number;
   latencyMs?: number;

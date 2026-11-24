@@ -56,6 +56,8 @@ export interface CaseExtras {
   deferredActions: Record<string, string>;
   /** Actions a person rejected, with when (escalation cooldown). */
   rejectedActions: Record<string, string>;
+  /** Task id -> evidence document ids a person (or an amendment) rejected; rules never re-add them. */
+  excludedEvidence: Record<string, string[]>;
 }
 
 export interface ProjectedCase {
@@ -68,6 +70,8 @@ export interface ProjectInput {
   events: StoredEvent[];
   runs: AIRunRow[];
   asOf: string;
+  /** Real wall-clock time (for detecting runs that never finished); omitted in pure tests. */
+  wallNow?: string;
 }
 
 type Entity = { id: string } & Record<string, unknown>;
@@ -150,6 +154,15 @@ export function project(input: ProjectInput): ProjectedCase {
     notifications: [],
     deferredActions: {},
     rejectedActions: {},
+    excludedEvidence: {},
+  };
+  const exclude = (taskId: string, docIds: string[]) => {
+    extras.excludedEvidence[taskId] = [...new Set([...(extras.excludedEvidence[taskId] ?? []), ...docIds])];
+  };
+  /** A later human edit of a field wins over an older correction of the same field. */
+  const dropCorrections = (targetId: string, fields: string[]) => {
+    for (let i = corrections.length - 1; i >= 0; i--)
+      if (corrections[i].targetId === targetId && fields.some((f) => corrections[i].field === f || corrections[i].field.startsWith(`${f}.`))) corrections.splice(i, 1);
   };
   /** Human corrections, re-applied after later extractions so they are never silently reverted. */
   const corrections: { targetId: string; field: string; value: unknown }[] = [];
@@ -243,6 +256,7 @@ export function project(input: ProjectInput): ProjectedCase {
         f.conflicts?.forEach((x) => upsert(conflicts, x));
         f.evidence?.forEach(({ taskId, evidence }) => {
           const t = tasks.get(taskId);
+          if (t && extras.excludedEvidence[taskId]?.includes(evidence.documentId) && evidence.supports !== "against") return;
           if (t) {
             t.evidence = mergeEvidence(t.evidence, [evidence]);
             touchTask(taskId, `Evidence reviewed: ${evidence.explanation}`, at);
@@ -287,7 +301,10 @@ export function project(input: ProjectInput): ProjectedCase {
       case "concern.updated": {
         const p = e.payload as PayloadOf<"concern.updated">;
         const c = concerns.get(p.concernId);
-        if (c) Object.assign(c, structuredClone(p.patch));
+        if (c) {
+          dropCorrections(c.id, Object.keys(p.patch));
+          Object.assign(c, structuredClone(p.patch));
+        }
         break;
       }
       case "result.linked": {
@@ -363,6 +380,7 @@ export function project(input: ProjectInput): ProjectedCase {
           // Evidence the reopen rejected no longer counts (so the next rules pass cannot undo the reopen).
           const drop = new Set(p.excludeEvidenceFrom ?? t.evidence.filter((x) => x.supports !== "against").map((x) => x.documentId));
           t.evidence = t.evidence.filter((x) => !drop.has(x.documentId) || x.supports === "against");
+          exclude(t.id, [...drop]);
           touchTask(p.taskId, `Reopened: ${p.reason}`, at);
         }
         break;
@@ -409,6 +427,7 @@ export function project(input: ProjectInput): ProjectedCase {
         const b = barriers.get(p.barrierId);
         if (b) {
           humanBarrier.add(b.id);
+          dropCorrections(b.id, Object.keys(p.patch));
           Object.assign(b, structuredClone(p.patch));
           touchTask(b.taskId, `Barrier ${b.status}: ${b.kind.replace(/_/g, " ")}`, at);
         }
@@ -427,6 +446,22 @@ export function project(input: ProjectInput): ProjectedCase {
         if (ed) {
           ed.status = e.type === "edge.accepted" ? "accepted" : "rejected";
           ed.decidedBy = p.decision;
+          if (e.type === "edge.rejected" && ed.kind === "result_of") {
+            // "This result does not answer that order": unlink it.
+            const r = results.get(ed.from);
+            if (r && r.orderId === ed.to) {
+              r.orderId = null;
+              delete r.orderMatch;
+            }
+          }
+          if (e.type === "edge.rejected" && ed.kind === "completed_by") {
+            // "This document does not complete the task": its evidence no longer counts.
+            const t = tasks.get(ed.from);
+            if (t) {
+              t.evidence = t.evidence.map((x) => (x.documentId === ed.to && x.supports !== "against" ? { ...x, supports: "against" as const, explanation: `${x.explanation} (Rejected by a clinician.)` } : x));
+              exclude(t.id, [ed.to]);
+            }
+          }
         }
         break;
       }
@@ -564,7 +599,7 @@ export function project(input: ProjectInput): ProjectedCase {
         status:
           r.finishedAt && !recordedBy(r.finishedAt, asOf)
             ? "running"
-            : r.status === "running" && Date.parse(asOf) - Date.parse(r.startedAt) > STALE_RUN_MS
+            : r.status === "running" && input.wallNow && Date.parse(input.wallNow) - Date.parse(r.wallStartedAt ?? r.startedAt) > STALE_RUN_MS
               ? "failed"
               : r.status,
         startedAt: r.startedAt,

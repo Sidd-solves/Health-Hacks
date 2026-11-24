@@ -75,7 +75,7 @@ export interface ConfirmInput {
 /** A person confirms patient, type, dates and source; then the real pipeline runs. */
 export async function confirmDocument(documentId: string, input: ConfirmInput, actor: Actor, opts: { idempotencyKey?: string; runPipeline?: "inline" | "deferred" } = {}) {
   assertAllowed(actor, "confirm_document", { patientId: input.patientId });
-  return withPatientLock(input.patientId, () => confirmInner(documentId, input, actor, opts));
+  return withPatientLock(`doc:${documentId}`, () => withPatientLock(input.patientId, () => confirmInner(documentId, input, actor, opts)));
 }
 
 async function confirmInner(documentId: string, input: ConfirmInput, actor: Actor, opts: { idempotencyKey?: string; runPipeline?: "inline" | "deferred" }) {

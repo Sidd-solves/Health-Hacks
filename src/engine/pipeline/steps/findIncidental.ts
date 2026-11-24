@@ -166,7 +166,7 @@ export function postCheck(out: Output, input: StepInput, runId: string, model: s
       finding.previouslyDocumented = true;
 
     // R8: "no follow-up needed" only from exact words in or right after THIS finding's sentence.
-    const noFuCite = pc.cite(f.no_follow_up_quote, doc.id, { exactOnly: true });
+    const noFuCite = pc.cite(f.no_follow_up_quote, doc.id, { exactOnly: true, within: { start: findingSentence.start, end: findingSentence.end + 300 } });
     if (f.no_follow_up_needed) {
       // Only this finding's own sentence, or the sentence immediately after it (never a neighbor's).
       const adjacent =
@@ -191,7 +191,7 @@ export function postCheck(out: Output, input: StepInput, runId: string, model: s
       } else {
         const recSentence = sentenceAround(doc.text, recCite.start, recCite.end);
         // Timing words must be located exactly and lie inside the recommendation's sentence.
-        const timingCite0 = pc.cite(f.recommendation.timing.timing_words, doc.id, { exactOnly: true });
+        const timingCite0 = pc.cite(f.recommendation.timing.timing_words, doc.id, { exactOnly: true, within: recSentence });
         const timingCite = timingCite0 && near(recSentence, timingCite0, 0) ? timingCite0 : null;
         const anchoredElsewhere = Boolean(f.recommendation.timing.anchor_words);
         const anchor = anchoredElsewhere ? null : (doc.occurredAt?.slice(0, 10) ?? null);

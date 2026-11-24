@@ -43,7 +43,7 @@ const emptyState = (extra: Partial<CaseState> = {}): CaseState => ({
   aiRuns: [],
   ...extra,
 });
-const extras = () => ({ reviewQueue: [], suggestedReasons: [], appliedEventIds: [], taskTimeline: {}, resultRecordedAt: {}, patientReports: [], notifications: [], deferredActions: {}, rejectedActions: {} });
+const extras = () => ({ reviewQueue: [], suggestedReasons: [], appliedEventIds: [], taskTimeline: {}, resultRecordedAt: {}, patientReports: [], notifications: [], deferredActions: {}, rejectedActions: {}, excludedEvidence: {} });
 
 describe("matching", () => {
   it("reads modality, site and laterality; quadrants are not laterality", () => {
@@ -53,8 +53,8 @@ describe("matching", () => {
   });
   it("prefers the referenced order number and rejects a different one", () => {
     const ct = order("CT chest without contrast");
-    expect(scoreResultToOrder({ text: "CT chest", orderReference: "ORD-88213" }, ct, "Order #ORD-88213 ...").score).toBe(1);
-    expect(scoreResultToOrder({ text: "CT chest", orderReference: "ORD-91877" }, ct, "Order #ORD-88213").score).toBeLessThan(0.45);
+    expect(scoreResultToOrder({ text: "CT chest", orderReference: "ORD-88213" }, ct, ["ORD-88213"]).score).toBe(1);
+    expect(scoreResultToOrder({ text: "CT chest", orderReference: "ORD-91877" }, ct, ["ORD-88213"]).score).toBeLessThan(0.45);
   });
   it("never auto-links an exam that predates the order, or the wrong modality", () => {
     expect(scoreResultToOrder({ text: "CT chest", examDate: "2026-01-01" }, order("CT chest")).score).toBeLessThan(0.45);

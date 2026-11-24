@@ -16,9 +16,13 @@ export interface ExamTraits {
 
 const MODALITIES: [string, RegExp][] = [
   ["ct", /\b(ct|cat scan|computed tomograph\w*|ldct|low[- ]dose ct)\b/i],
-  ["pet", /\bpet(\/ct|-ct)?\b/i],
-  ["mri", /\b(mri|mr|magnetic resonance)\b/i],
-  ["ultrasound", /\b(ultrasound|us|sonograph\w*|echography|doppler)\b/i],
+  ["pet", /\bPET(\/CT|-CT)?\b|\bpositron emission\b/i],
+  // Case-sensitive "MRI"/"MR" (never "Mr. Okafor"), or spelled out.
+  ["mri", /\bMRI\b|\bMRA\b|\bMRCP\b|\bMR\b(?!\.)/],
+  ["mri", /\b(mri|magnetic resonance)\b/i],
+  // Case-sensitive "US"/"U/S" (never "call us"), or spelled out.
+  ["ultrasound", /\bUS\b|\bU\/S\b/],
+  ["ultrasound", /\b(ultrasound|sonograph\w*|echography|doppler|u\/s)\b/i],
   ["echo", /\b(echo(cardiogram)?|tte|tee)\b/i],
   ["xray", /\b(x-?ray|radiograph\w*|cxr)\b/i],
   ["mammogram", /\b(mammo\w*)\b/i],
@@ -82,13 +86,31 @@ export interface MatchScore {
 }
 
 /** Score how well a result (by its descriptive text) answers an order. */
-const ORDER_NO = /\b[A-Z]{2,5}[-#]?\d{4,}\b/g;
+/** Order/accession numbers only when LABELED as such (an MRN is never an order number). */
+const ORDER_LABELED = /\b(?:order|accession|acc|requisition|req)\b\.?\s*(?:#|no\.?|number)?\s*[:#]?\s*([A-Z]{1,5}[-#]?\d{4,}|\d{4,})\b/gi;
+const ORDER_PREFIXED = /\b(ORD-?\d{4,}|ACC-?\d{4,})\b/gi;
+
+export function orderNumbersIn(text: string): string[] {
+  const out = new Set<string>();
+  for (const m of text.matchAll(ORDER_PREFIXED)) out.add(m[1].toUpperCase());
+  for (const m of text.matchAll(ORDER_LABELED)) out.add(m[1].toUpperCase());
+  return [...out];
+}
+
+/** The order number written just before (or on the line of) one of the order's citations. */
+export function orderNumberNear(docText: string, cite: { start: number; end: number }): string | null {
+  const before = docText.slice(Math.max(0, cite.start - 250), cite.end + 40);
+  const all = [...before.matchAll(ORDER_LABELED), ...before.matchAll(ORDER_PREFIXED)].sort((a, b) => (a.index ?? 0) - (b.index ?? 0));
+  const relEnd = cite.end - Math.max(0, cite.start - 250);
+  const preceding = all.filter((m) => (m.index ?? 0) < relEnd);
+  return preceding.length ? (preceding[preceding.length - 1][1] ?? preceding[preceding.length - 1][0]).toUpperCase() : null;
+}
 
 export function scoreResultToOrder(
   result: { text: string; examDate?: string | null; orderReference?: string | null },
   order: Order,
-  /** Full text of the documents the order is cited in (for order-number matching). */
-  orderDocsText = "",
+  /** Order numbers documented next to this order's own citations (see orderNumberNear). */
+  orderNumbers: string[] = [],
   /** True when another result is already linked to this order. */
   alreadyResulted = false,
 ): MatchScore {
@@ -96,8 +118,10 @@ export function scoreResultToOrder(
   let score = 0;
   const rt = examTraits(result.text);
   const ot = examTraits(order.label);
-  const ref = result.orderReference?.match(ORDER_NO)?.[0] ?? null;
-  const known = new Set([...(orderDocsText.match(ORDER_NO) ?? []), ...order.citations.flatMap((c) => c.quote.match(ORDER_NO) ?? [])]);
+  const refText = result.orderReference && !/\bmrn\b|medical record/i.test(result.orderReference) ? result.orderReference : "";
+  const ref = orderNumbersIn(refText)[0] ?? (/^[A-Z]{0,5}[-#]?\d{4,}$/i.test(refText.trim()) ? refText.trim().toUpperCase() : null);
+  // Only the order's OWN numbers count; an order documented only in a note has none (no penalty).
+  const known = new Set(orderNumbers.map((x) => x.toUpperCase()));
   if (ref && known.has(ref)) {
     score += 0.6;
     reasons.push(`Report references order ${ref}`);
@@ -159,13 +183,22 @@ export function scoreResultToOrder(
 export function bestOrderMatch(
   result: Parameters<typeof scoreResultToOrder>[0],
   orders: Order[],
-  ctx: { orderDocsText?: (o: Order) => string; isResulted?: (o: Order) => boolean } = {},
+  ctx: { orderNumbers?: (o: Order) => string[]; isResulted?: (o: Order) => boolean } = {},
 ) {
   const scored = orders
-    .map((o) => ({ order: o, ...scoreResultToOrder(result, o, ctx.orderDocsText?.(o) ?? "", ctx.isResulted?.(o) ?? false) }))
+    .map((o) => ({ order: o, ...scoreResultToOrder(result, o, ctx.orderNumbers?.(o) ?? [], ctx.isResulted?.(o) ?? false) }))
     .sort((a, b) => b.score - a.score);
   const best = scored[0];
   if (!best || best.score < CONFIG.matchProposeThreshold) return null;
+  // Same exam type AND same body region, on/after the order date, and no other plausible order: unambiguous.
+  const runner = scored[1];
+  const unambiguous =
+    best.reasons.some((r) => r.startsWith("Same test type")) &&
+    best.reasons.some((r) => r.startsWith("Same body region")) &&
+    best.reasons.some((r) => r.startsWith("Exam on/after")) &&
+    (!runner || runner.score < CONFIG.matchProposeThreshold);
+  if (unambiguous && best.confidence.level !== "high")
+    return { ...best, confidence: { level: "high" as const, sources: [] }, reasons: [...best.reasons, "Only matching order"] };
   // Ambiguous: two orders score nearly the same -> never auto-accept.
   const runnerUp = scored[1];
   if (runnerUp && best.score - runnerUp.score < 0.1) {
@@ -207,7 +240,7 @@ export function gateEvidence(args: {
     const want = examTraits(args.recommendationText);
     const got = examTraits(args.evidenceText);
     // The evidence must actually name the requested exam (or its body region); silence is not proof.
-    if (want.modality && !got.modality && !(want.sites.length && sitesOverlap(want.sites, got.sites) === true)) {
+    if (want.modality && !got.modality) {
       reasons.push(`Does not mention the requested exam (${want.modality})`);
       return { supports: "against", reasons, downgraded: true };
     }

@@ -144,6 +144,7 @@ export async function runStep<O>(call: StepCall<O>, ctx: StepContext): Promise<S
     promptVersion: call.promptVersion,
     trigger: ctx.trigger,
     startedAt,
+    wallStartedAt: new Date().toISOString(),
     inputDocumentIds: ctx.inputDocumentIds,
     needsHumanReview: false,
   };

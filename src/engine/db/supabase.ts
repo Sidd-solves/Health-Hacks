@@ -54,6 +54,7 @@ function runFromRow(r: Row): AIRunRow {
   };
   if (r.error) run.error = String(r.error);
   if (r.finished_at) run.finishedAt = iso(r.finished_at);
+  if (r.wall_started_at) run.wallStartedAt = iso(r.wall_started_at);
   if (r.input_tokens != null) run.inputTokens = Number(r.input_tokens);
   if (r.output_tokens != null) run.outputTokens = Number(r.output_tokens);
   if (r.latency_ms != null) run.latencyMs = Number(r.latency_ms);
@@ -73,6 +74,7 @@ function runToRow(run: Partial<AIRunRow>): Row {
     ["status", "status"],
     ["error", "error"],
     ["startedAt", "started_at"],
+    ["wallStartedAt", "wall_started_at"],
     ["finishedAt", "finished_at"],
     ["inputDocumentIds", "input_document_ids"],
     ["output", "output"],

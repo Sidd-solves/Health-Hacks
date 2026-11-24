@@ -10,5 +10,5 @@ export async function loadCase(patientId: string, asOf?: string): Promise<Projec
   if (!patient) throw notFound("Patient", patientId);
   const at = asOf ?? (await now());
   const [events, runs] = await Promise.all([store.listEvents(patientId, { until: at }), store.listRuns(patientId, at)]);
-  return project({ patient, events, runs, asOf: at });
+  return project({ patient, events, runs, asOf: at, wallNow: new Date().toISOString() });
 }
