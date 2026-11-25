@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-24",
+  "updatedAt": "2026-11-25",
   "honestyNote": "Status reflects what tests prove TODAY. 'proof' names the test or script. Model accuracy on new inputs is NOT yet measured: no live model run has happened (no ANTHROPIC_API_KEY configured yet). Engine logic is proven with a labeled scripted test double.",
   "legend": {
     "status": "working = proven by tests on the engine; working_offline = logic proven, needs a live model run to measure accuracy; simulated = deliberately simulated; partial = some parts missing; not_started",
@@ -8,7 +8,7 @@
   "capabilities": [
     {
       "capability": "Hypothesis / concern extraction with documented status (no wording upgrade)",
-      "whereUserSeesIt": "Case summary, concerns list, map",
+      "whereUserSeesIt": "Case workspace: clinical question card, What CareThread understands",
       "origin": "reference-inspired (Tracer)",
       "status": "working_offline",
       "worksOnNewInput": {
@@ -21,7 +21,7 @@
     },
     {
       "capability": "Result contextualization (linked to request, reason, concern, missing results)",
-      "whereUserSeesIt": "Results inbox context panel",
+      "whereUserSeesIt": "Case workspace: orders table, timeline (no dedicated results inbox yet)",
       "origin": "reference-inspired (Tracer)",
       "status": "working_offline",
       "worksOnNewInput": {
@@ -60,7 +60,7 @@
     },
     {
       "capability": "Output quality checks + uncertainty indicators + manual review flags",
-      "whereUserSeesIt": "Review queue, confidence chips, AIRun inspector",
+      "whereUserSeesIt": "Review queue (GET /api/cases/:id/review-queue), confidence chips, agent trail",
       "origin": "reference-inspired (Tracer)",
       "status": "working",
       "worksOnNewInput": {
@@ -75,14 +75,14 @@
       "capability": "AI visibility toggle (raw records vs enriched)",
       "whereUserSeesIt": "Patient workspace",
       "origin": "reference-inspired (Tracer)",
-      "status": "partial",
+      "status": "working",
       "worksOnNewInput": {
         "value": true,
         "proof": "CaseState carries raw documents and enriched facts separately"
       },
       "externalDependency": "none",
-      "evidence": "Engine provides both; toggle is UI (Sidd).",
-      "limitation": "UI not in engine scope."
+      "evidence": "Raw records / CareThread view toggle in the case workspace (UI branch sidd/app-screens).",
+      "limitation": ""
     },
     {
       "capability": "Individual patient view + cross-patient worklist",
@@ -99,7 +99,7 @@
     },
     {
       "capability": "Auditability (who did what, when; AI vs human)",
-      "whereUserSeesIt": "Review history, What changed?",
+      "whereUserSeesIt": "What changed feed, event log (no per-task history view yet)",
       "origin": "reference-inspired (Tracer)",
       "status": "working",
       "worksOnNewInput": {
@@ -125,7 +125,7 @@
     },
     {
       "capability": "Incidental finding recognition",
-      "whereUserSeesIt": "Separate findings, map branch",
+      "whereUserSeesIt": "Follow-up card and agent trail (no case map yet)",
       "origin": "reference-inspired (LookCloser)",
       "status": "working_offline",
       "worksOnNewInput": {
@@ -164,7 +164,7 @@
     },
     {
       "capability": "Responsibility resolution (suggested vs assigned vs acknowledged; transfers)",
-      "whereUserSeesIt": "Owner chip, ownership queue",
+      "whereUserSeesIt": "Owner chip, worklist unowned/transfer_pending categories (no dedicated ownership queue screen yet)",
       "origin": "reference-inspired (LookCloser) + our addition",
       "status": "working",
       "worksOnNewInput": {
@@ -268,7 +268,7 @@
     },
     {
       "capability": "Amended report -> reassessment",
-      "whereUserSeesIt": "Task reopened banner",
+      "whereUserSeesIt": "Question to the clinician / reopen line in What changed (no banner yet)",
       "origin": "our addition",
       "status": "working_offline",
       "worksOnNewInput": {
@@ -309,14 +309,14 @@
       "capability": "Patient / caregiver view (approved content only)",
       "whereUserSeesIt": "Patient view",
       "origin": "our addition",
-      "status": "working",
+      "status": "partial",
       "worksOnNewInput": {
         "value": true,
         "proof": "rules.test.ts leak test; E2E"
       },
       "externalDependency": "none",
-      "evidence": "Only clinician-approved patient_explanation actions reach the patient.",
-      "limitation": ""
+      "evidence": "Server-side filtering works and is tested; patients can now send questions/obstacles/\"already happened\" (POST /api/patient-updates).",
+      "limitation": "Empty in the demo until the drafts route (Sidd) lets a clinician approve plain-language wording."
     },
     {
       "capability": "Prompt-injection resistance (document text is data)",
@@ -355,7 +355,7 @@
       },
       "externalDependency": "none",
       "evidence": "21 metrics with definitions, numerators, denominators.",
-      "limitation": "No live model run yet, so no real accuracy numbers exist."
+      "limitation": "No live model run yet, so no real accuracy numbers exist. A run is only written to evals/latest.json when a model (live or recorded) produced the outputs; the label is taken from the runs themselves."
     },
     {
       "capability": "Outbound communication",
@@ -369,6 +369,110 @@
       "externalDependency": "simulated",
       "evidence": "Draft != sent != delivered != read; every delivery labeled simulated.",
       "limitation": "No real messages are ever sent."
+    },
+    {
+      "capability": "Living case map (interactive relationship graph)",
+      "whereUserSeesIt": "Case workspace (planned)",
+      "origin": "our addition",
+      "status": "not_started",
+      "worksOnNewInput": {
+        "value": false,
+        "proof": ""
+      },
+      "externalDependency": "none",
+      "evidence": "",
+      "limitation": "Engine returns all edge kinds (incl. derived assigned_to, reviewed_in, completed_by, replaced_by) and POST /api/edges/:id; no UI yet (owner: Sidd)."
+    },
+    {
+      "capability": "Case assistant (cited Q&A, can prepare actions)",
+      "whereUserSeesIt": "Case workspace drawer (planned)",
+      "origin": "our addition",
+      "status": "not_started",
+      "worksOnNewInput": {
+        "value": false,
+        "proof": ""
+      },
+      "externalDependency": "none",
+      "evidence": "",
+      "limitation": "/api/assistant not built (owner: Sidd)."
+    },
+    {
+      "capability": "Side-by-side document comparison",
+      "whereUserSeesIt": "Conflict and evidence views (planned)",
+      "origin": "our addition",
+      "status": "not_started",
+      "worksOnNewInput": {
+        "value": false,
+        "proof": ""
+      },
+      "externalDependency": "none",
+      "evidence": "",
+      "limitation": "Not built (owner: Sidd)."
+    },
+    {
+      "capability": "Results review inbox with context panel",
+      "whereUserSeesIt": "/app/results (planned)",
+      "origin": "reference-inspired (Tracer)",
+      "status": "not_started",
+      "worksOnNewInput": {
+        "value": false,
+        "proof": ""
+      },
+      "externalDependency": "none",
+      "evidence": "",
+      "limitation": "Not built; results can be marked reviewed from the orders table (owner: Sidd)."
+    },
+    {
+      "capability": "Plain-language and translated patient explanations",
+      "whereUserSeesIt": "Task panel -> clinician approval -> patient view (planned)",
+      "origin": "our addition",
+      "status": "not_started",
+      "worksOnNewInput": {
+        "value": false,
+        "proof": ""
+      },
+      "externalDependency": "none",
+      "evidence": "",
+      "limitation": "/api/drafts/patient-explanation not built (owner: Sidd)."
+    },
+    {
+      "capability": "What changed plain-words summary",
+      "whereUserSeesIt": "What changed tab (planned)",
+      "origin": "our addition",
+      "status": "not_started",
+      "worksOnNewInput": {
+        "value": false,
+        "proof": ""
+      },
+      "externalDependency": "none",
+      "evidence": "",
+      "limitation": "/api/changes/:id/summary not built (owner: Sidd); the event feed itself works."
+    },
+    {
+      "capability": "Outcome analytics (each ending counted separately)",
+      "whereUserSeesIt": "GET /api/analytics (Quality page can show it)",
+      "origin": "our addition",
+      "status": "working",
+      "worksOnNewInput": {
+        "value": true,
+        "proof": "src/engine/demo/round1.test.ts"
+      },
+      "externalDependency": "none",
+      "evidence": "Verified in app vs by documented review, deferred, declined, replaced, undeterminable, open; human-correction rate; days to close.",
+      "limitation": "Operational counts on fictional data, not clinical outcomes."
+    },
+    {
+      "capability": "Unfamiliar-case demo (new fictional patient + pasted record)",
+      "whereUserSeesIt": "Intake",
+      "origin": "our addition",
+      "status": "partial",
+      "worksOnNewInput": {
+        "value": "needs a live model",
+        "proof": "POST /api/patients, POST /api/documents"
+      },
+      "externalDependency": "none",
+      "evidence": "Engine can create a new fictional patient and process a pasted record through the real pipeline.",
+      "limitation": "Without an API key the AI steps fail visibly (no output); the UI needs a \"new patient\" option."
     }
   ],
   "hardening": {

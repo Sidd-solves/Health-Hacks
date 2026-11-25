@@ -1,7 +1,7 @@
 {
  "provenance": "Produced by the REAL engine (ingest, post-checks, rules, projector) driven by a HAND-WRITTEN test double instead of a model. AIRuns are labeled 'scripted-test-double (not a model)'. Fixture data, not live analysis.",
  "fictional": true,
- "generatedAt": "2026-11-24T23:11:11.681Z",
+ "generatedAt": "2026-11-25T17:51:02.106Z",
  "patientId": "pat_daniel_okafor",
  "snapshots": [
   {
@@ -317,7 +317,7 @@
         "kind": "ai",
         "step": "propose_owner",
         "model": "scripted-test-double (not a model)",
-        "runId": "run_bc47881d3faf49ee"
+        "runId": "run_a7a3396ac1294afe"
        }
       },
       "barrierIds": [],
@@ -392,11 +392,123 @@
        "sources": []
       },
       "status": "accepted"
+     },
+     {
+      "id": "edge_b67fe3e261f7d350",
+      "from": "task_c8c99956d30f99ff",
+      "to": "usr_maria_alvarez",
+      "kind": "assigned_to",
+      "citations": [],
+      "confidence": {
+       "level": "medium",
+       "sources": [
+        "uncertain_match"
+       ],
+       "wouldResolve": "The owner acknowledging responsibility"
+      },
+      "status": "proposed"
      }
     ],
     "aiRuns": [
      {
-      "id": "run_2ca5a45b2abf4d9c",
+      "id": "run_1bbdeb87a27a4aa6",
+      "patientId": "pat_daniel_okafor",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_4bdc635dc90d4659",
+      "status": "succeeded",
+      "startedAt": "2026-03-30T20:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_5000b7449fb04a03"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-30T20:00:00.000Z"
+     },
+     {
+      "id": "run_5000b7449fb04a03",
+      "patientId": "pat_daniel_okafor",
+      "step": "check_completeness",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_4bdc635dc90d4659",
+      "status": "succeeded",
+      "startedAt": "2026-03-30T20:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "missed": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-30T20:00:00.000Z"
+     },
+     {
+      "id": "run_a6ec4526e97143e0",
+      "patientId": "pat_daniel_okafor",
+      "step": "find_incidental",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_4bdc635dc90d4659",
+      "status": "succeeded",
+      "startedAt": "2026-03-30T20:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "findings": [],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-30T20:00:00.000Z"
+     },
+     {
+      "id": "run_becb64e9f2644cd6",
+      "patientId": "pat_daniel_okafor",
+      "step": "validate_input",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.received doc_4bdc635dc90d4659",
+      "status": "succeeded",
+      "startedAt": "2026-03-30T20:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "detected_type": "unknown",
+       "patient_name": "Daniel Okafor",
+       "patient_name_quote": null,
+       "patient_dob": "1979-11-02",
+       "patient_dob_quote": null,
+       "occurred": {
+        "date": null,
+        "quote": null
+       },
+       "documented": {
+        "date": null,
+        "quote": null
+       },
+       "available": {
+        "date": null,
+        "quote": null
+       },
+       "author": null,
+       "author_quote": null,
+       "organization": null,
+       "organization_quote": null,
+       "readability": "clear",
+       "unreadable_reason": null,
+       "incomplete": false,
+       "incomplete_reason": null,
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-30T20:00:00.000Z"
+     },
+     {
+      "id": "run_cc199bbdad2b4028",
       "patientId": "pat_daniel_okafor",
       "step": "extract_concerns",
       "model": "scripted-test-double (not a model)",
@@ -443,104 +555,7 @@
       "finishedAt": "2026-03-30T20:00:00.000Z"
      },
      {
-      "id": "run_62f476dc865c4654",
-      "patientId": "pat_daniel_okafor",
-      "step": "check_completeness",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_4bdc635dc90d4659",
-      "status": "succeeded",
-      "startedAt": "2026-03-30T20:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_4bdc635dc90d4659"
-      ],
-      "output": {
-       "missed": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-30T20:00:00.000Z"
-     },
-     {
-      "id": "run_ae42a668de384ceb",
-      "patientId": "pat_daniel_okafor",
-      "step": "assess_uncertainty",
-      "model": "deterministic-rules (no model call)",
-      "trigger": "document.confirmed doc_4bdc635dc90d4659",
-      "status": "succeeded",
-      "startedAt": "2026-03-30T20:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_4bdc635dc90d4659"
-      ],
-      "output": {
-       "reviewItems": 0,
-       "failedSteps": [],
-       "lowConfidence": [],
-       "completenessRun": "run_62f476dc865c4654"
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-30T20:00:00.000Z"
-     },
-     {
-      "id": "run_d3c36427f070456b",
-      "patientId": "pat_daniel_okafor",
-      "step": "find_incidental",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_4bdc635dc90d4659",
-      "status": "succeeded",
-      "startedAt": "2026-03-30T20:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_4bdc635dc90d4659"
-      ],
-      "output": {
-       "findings": [],
-       "embedded_instructions": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-30T20:00:00.000Z"
-     },
-     {
-      "id": "run_fc28a85fbfdc4050",
-      "patientId": "pat_daniel_okafor",
-      "step": "validate_input",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.received doc_4bdc635dc90d4659",
-      "status": "succeeded",
-      "startedAt": "2026-03-30T20:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_4bdc635dc90d4659"
-      ],
-      "output": {
-       "detected_type": "unknown",
-       "patient_name": "Daniel Okafor",
-       "patient_name_quote": null,
-       "patient_dob": "1979-11-02",
-       "patient_dob_quote": null,
-       "occurred": {
-        "date": null,
-        "quote": null
-       },
-       "documented": {
-        "date": null,
-        "quote": null
-       },
-       "available": {
-        "date": null,
-        "quote": null
-       },
-       "author": null,
-       "author_quote": null,
-       "organization": null,
-       "organization_quote": null,
-       "readability": "clear",
-       "unreadable_reason": null,
-       "incomplete": false,
-       "incomplete_reason": null,
-       "embedded_instructions": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-30T20:00:00.000Z"
-     },
-     {
-      "id": "run_1366ff9a82514900",
+      "id": "run_30d81d87fa244991",
       "patientId": "pat_daniel_okafor",
       "step": "find_incidental",
       "model": "scripted-test-double (not a model)",
@@ -592,7 +607,65 @@
       "finishedAt": "2026-04-06T18:00:00.000Z"
      },
      {
-      "id": "run_6dd0ce3393964d49",
+      "id": "run_5264491874c648e8",
+      "patientId": "pat_daniel_okafor",
+      "step": "check_completeness",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_f8f896eb939ece76",
+      "status": "succeeded",
+      "startedAt": "2026-04-06T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_f8f896eb939ece76"
+      ],
+      "output": {
+       "missed": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-04-06T18:00:00.000Z"
+     },
+     {
+      "id": "run_a7a3396ac1294afe",
+      "patientId": "pat_daniel_okafor",
+      "step": "propose_owner",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_f8f896eb939ece76",
+      "status": "succeeded",
+      "startedAt": "2026-04-06T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_f8f896eb939ece76",
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "user_id": "usr_maria_alvarez",
+       "team": null,
+       "reason": "Ordering clinician for the original study",
+       "quote": null
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-04-06T18:00:00.000Z"
+     },
+     {
+      "id": "run_accc88bb4f7d419f",
+      "patientId": "pat_daniel_okafor",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_f8f896eb939ece76",
+      "status": "succeeded",
+      "startedAt": "2026-04-06T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_f8f896eb939ece76"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_5264491874c648e8"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-04-06T18:00:00.000Z"
+     },
+     {
+      "id": "run_db44c8cfd97c4146",
       "patientId": "pat_daniel_okafor",
       "step": "contextualize_result",
       "model": "scripted-test-double (not a model)",
@@ -640,44 +713,7 @@
       "finishedAt": "2026-04-06T18:00:00.000Z"
      },
      {
-      "id": "run_796d38275eef404f",
-      "patientId": "pat_daniel_okafor",
-      "step": "assess_uncertainty",
-      "model": "deterministic-rules (no model call)",
-      "trigger": "document.confirmed doc_f8f896eb939ece76",
-      "status": "succeeded",
-      "startedAt": "2026-04-06T18:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_f8f896eb939ece76"
-      ],
-      "output": {
-       "reviewItems": 0,
-       "failedSteps": [],
-       "lowConfidence": [],
-       "completenessRun": "run_997cc1d75fe64d9a"
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-04-06T18:00:00.000Z"
-     },
-     {
-      "id": "run_997cc1d75fe64d9a",
-      "patientId": "pat_daniel_okafor",
-      "step": "check_completeness",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_f8f896eb939ece76",
-      "status": "succeeded",
-      "startedAt": "2026-04-06T18:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_f8f896eb939ece76"
-      ],
-      "output": {
-       "missed": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-04-06T18:00:00.000Z"
-     },
-     {
-      "id": "run_b4fb1ff7cbc948f9",
+      "id": "run_e0b468f50cb04a82",
       "patientId": "pat_daniel_okafor",
       "step": "validate_input",
       "model": "scripted-test-double (not a model)",
@@ -714,27 +750,6 @@
        "incomplete": false,
        "incomplete_reason": null,
        "embedded_instructions": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-04-06T18:00:00.000Z"
-     },
-     {
-      "id": "run_bc47881d3faf49ee",
-      "patientId": "pat_daniel_okafor",
-      "step": "propose_owner",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_f8f896eb939ece76",
-      "status": "succeeded",
-      "startedAt": "2026-04-06T18:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_f8f896eb939ece76",
-       "doc_4bdc635dc90d4659"
-      ],
-      "output": {
-       "user_id": "usr_maria_alvarez",
-       "team": null,
-       "reason": "Ordering clinician for the original study",
-       "quote": null
       },
       "needsHumanReview": false,
       "finishedAt": "2026-04-06T18:00:00.000Z"
@@ -1168,7 +1183,7 @@
         "kind": "ai",
         "step": "propose_owner",
         "model": "scripted-test-double (not a model)",
-        "runId": "run_bc47881d3faf49ee"
+        "runId": "run_a7a3396ac1294afe"
        }
       },
       "barrierIds": [],
@@ -1308,11 +1323,123 @@
        "sources": []
       },
       "status": "proposed"
+     },
+     {
+      "id": "edge_b67fe3e261f7d350",
+      "from": "task_c8c99956d30f99ff",
+      "to": "usr_maria_alvarez",
+      "kind": "assigned_to",
+      "citations": [],
+      "confidence": {
+       "level": "medium",
+       "sources": [
+        "uncertain_match"
+       ],
+       "wouldResolve": "The owner acknowledging responsibility"
+      },
+      "status": "proposed"
      }
     ],
     "aiRuns": [
      {
-      "id": "run_2ca5a45b2abf4d9c",
+      "id": "run_1bbdeb87a27a4aa6",
+      "patientId": "pat_daniel_okafor",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_4bdc635dc90d4659",
+      "status": "succeeded",
+      "startedAt": "2026-03-30T20:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_5000b7449fb04a03"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-30T20:00:00.000Z"
+     },
+     {
+      "id": "run_5000b7449fb04a03",
+      "patientId": "pat_daniel_okafor",
+      "step": "check_completeness",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_4bdc635dc90d4659",
+      "status": "succeeded",
+      "startedAt": "2026-03-30T20:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "missed": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-30T20:00:00.000Z"
+     },
+     {
+      "id": "run_a6ec4526e97143e0",
+      "patientId": "pat_daniel_okafor",
+      "step": "find_incidental",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_4bdc635dc90d4659",
+      "status": "succeeded",
+      "startedAt": "2026-03-30T20:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "findings": [],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-30T20:00:00.000Z"
+     },
+     {
+      "id": "run_becb64e9f2644cd6",
+      "patientId": "pat_daniel_okafor",
+      "step": "validate_input",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.received doc_4bdc635dc90d4659",
+      "status": "succeeded",
+      "startedAt": "2026-03-30T20:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "detected_type": "unknown",
+       "patient_name": "Daniel Okafor",
+       "patient_name_quote": null,
+       "patient_dob": "1979-11-02",
+       "patient_dob_quote": null,
+       "occurred": {
+        "date": null,
+        "quote": null
+       },
+       "documented": {
+        "date": null,
+        "quote": null
+       },
+       "available": {
+        "date": null,
+        "quote": null
+       },
+       "author": null,
+       "author_quote": null,
+       "organization": null,
+       "organization_quote": null,
+       "readability": "clear",
+       "unreadable_reason": null,
+       "incomplete": false,
+       "incomplete_reason": null,
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-30T20:00:00.000Z"
+     },
+     {
+      "id": "run_cc199bbdad2b4028",
       "patientId": "pat_daniel_okafor",
       "step": "extract_concerns",
       "model": "scripted-test-double (not a model)",
@@ -1359,104 +1486,7 @@
       "finishedAt": "2026-03-30T20:00:00.000Z"
      },
      {
-      "id": "run_62f476dc865c4654",
-      "patientId": "pat_daniel_okafor",
-      "step": "check_completeness",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_4bdc635dc90d4659",
-      "status": "succeeded",
-      "startedAt": "2026-03-30T20:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_4bdc635dc90d4659"
-      ],
-      "output": {
-       "missed": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-30T20:00:00.000Z"
-     },
-     {
-      "id": "run_ae42a668de384ceb",
-      "patientId": "pat_daniel_okafor",
-      "step": "assess_uncertainty",
-      "model": "deterministic-rules (no model call)",
-      "trigger": "document.confirmed doc_4bdc635dc90d4659",
-      "status": "succeeded",
-      "startedAt": "2026-03-30T20:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_4bdc635dc90d4659"
-      ],
-      "output": {
-       "reviewItems": 0,
-       "failedSteps": [],
-       "lowConfidence": [],
-       "completenessRun": "run_62f476dc865c4654"
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-30T20:00:00.000Z"
-     },
-     {
-      "id": "run_d3c36427f070456b",
-      "patientId": "pat_daniel_okafor",
-      "step": "find_incidental",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_4bdc635dc90d4659",
-      "status": "succeeded",
-      "startedAt": "2026-03-30T20:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_4bdc635dc90d4659"
-      ],
-      "output": {
-       "findings": [],
-       "embedded_instructions": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-30T20:00:00.000Z"
-     },
-     {
-      "id": "run_fc28a85fbfdc4050",
-      "patientId": "pat_daniel_okafor",
-      "step": "validate_input",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.received doc_4bdc635dc90d4659",
-      "status": "succeeded",
-      "startedAt": "2026-03-30T20:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_4bdc635dc90d4659"
-      ],
-      "output": {
-       "detected_type": "unknown",
-       "patient_name": "Daniel Okafor",
-       "patient_name_quote": null,
-       "patient_dob": "1979-11-02",
-       "patient_dob_quote": null,
-       "occurred": {
-        "date": null,
-        "quote": null
-       },
-       "documented": {
-        "date": null,
-        "quote": null
-       },
-       "available": {
-        "date": null,
-        "quote": null
-       },
-       "author": null,
-       "author_quote": null,
-       "organization": null,
-       "organization_quote": null,
-       "readability": "clear",
-       "unreadable_reason": null,
-       "incomplete": false,
-       "incomplete_reason": null,
-       "embedded_instructions": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-30T20:00:00.000Z"
-     },
-     {
-      "id": "run_1366ff9a82514900",
+      "id": "run_30d81d87fa244991",
       "patientId": "pat_daniel_okafor",
       "step": "find_incidental",
       "model": "scripted-test-double (not a model)",
@@ -1508,7 +1538,65 @@
       "finishedAt": "2026-04-06T18:00:00.000Z"
      },
      {
-      "id": "run_6dd0ce3393964d49",
+      "id": "run_5264491874c648e8",
+      "patientId": "pat_daniel_okafor",
+      "step": "check_completeness",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_f8f896eb939ece76",
+      "status": "succeeded",
+      "startedAt": "2026-04-06T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_f8f896eb939ece76"
+      ],
+      "output": {
+       "missed": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-04-06T18:00:00.000Z"
+     },
+     {
+      "id": "run_a7a3396ac1294afe",
+      "patientId": "pat_daniel_okafor",
+      "step": "propose_owner",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_f8f896eb939ece76",
+      "status": "succeeded",
+      "startedAt": "2026-04-06T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_f8f896eb939ece76",
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "user_id": "usr_maria_alvarez",
+       "team": null,
+       "reason": "Ordering clinician for the original study",
+       "quote": null
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-04-06T18:00:00.000Z"
+     },
+     {
+      "id": "run_accc88bb4f7d419f",
+      "patientId": "pat_daniel_okafor",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_f8f896eb939ece76",
+      "status": "succeeded",
+      "startedAt": "2026-04-06T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_f8f896eb939ece76"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_5264491874c648e8"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-04-06T18:00:00.000Z"
+     },
+     {
+      "id": "run_db44c8cfd97c4146",
       "patientId": "pat_daniel_okafor",
       "step": "contextualize_result",
       "model": "scripted-test-double (not a model)",
@@ -1556,44 +1644,7 @@
       "finishedAt": "2026-04-06T18:00:00.000Z"
      },
      {
-      "id": "run_796d38275eef404f",
-      "patientId": "pat_daniel_okafor",
-      "step": "assess_uncertainty",
-      "model": "deterministic-rules (no model call)",
-      "trigger": "document.confirmed doc_f8f896eb939ece76",
-      "status": "succeeded",
-      "startedAt": "2026-04-06T18:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_f8f896eb939ece76"
-      ],
-      "output": {
-       "reviewItems": 0,
-       "failedSteps": [],
-       "lowConfidence": [],
-       "completenessRun": "run_997cc1d75fe64d9a"
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-04-06T18:00:00.000Z"
-     },
-     {
-      "id": "run_997cc1d75fe64d9a",
-      "patientId": "pat_daniel_okafor",
-      "step": "check_completeness",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_f8f896eb939ece76",
-      "status": "succeeded",
-      "startedAt": "2026-04-06T18:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_f8f896eb939ece76"
-      ],
-      "output": {
-       "missed": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-04-06T18:00:00.000Z"
-     },
-     {
-      "id": "run_b4fb1ff7cbc948f9",
+      "id": "run_e0b468f50cb04a82",
       "patientId": "pat_daniel_okafor",
       "step": "validate_input",
       "model": "scripted-test-double (not a model)",
@@ -1635,45 +1686,49 @@
       "finishedAt": "2026-04-06T18:00:00.000Z"
      },
      {
-      "id": "run_bc47881d3faf49ee",
+      "id": "run_156b8637c7404380",
       "patientId": "pat_daniel_okafor",
-      "step": "propose_owner",
+      "step": "validate_input",
       "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_f8f896eb939ece76",
-      "status": "succeeded",
-      "startedAt": "2026-04-06T18:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_f8f896eb939ece76",
-       "doc_4bdc635dc90d4659"
-      ],
-      "output": {
-       "user_id": "usr_maria_alvarez",
-       "team": null,
-       "reason": "Ordering clinician for the original study",
-       "quote": null
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-04-06T18:00:00.000Z"
-     },
-     {
-      "id": "run_0d2304022e354802",
-      "patientId": "pat_daniel_okafor",
-      "step": "check_completeness",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_7820754af9b5b948",
+      "trigger": "document.received doc_7820754af9b5b948",
       "status": "succeeded",
       "startedAt": "2026-07-08T19:00:00.000Z",
       "inputDocumentIds": [
        "doc_7820754af9b5b948"
       ],
       "output": {
-       "missed": []
+       "detected_type": "unknown",
+       "patient_name": "Daniel Okafor",
+       "patient_name_quote": null,
+       "patient_dob": "1979-11-02",
+       "patient_dob_quote": null,
+       "occurred": {
+        "date": null,
+        "quote": null
+       },
+       "documented": {
+        "date": null,
+        "quote": null
+       },
+       "available": {
+        "date": null,
+        "quote": null
+       },
+       "author": null,
+       "author_quote": null,
+       "organization": null,
+       "organization_quote": null,
+       "readability": "clear",
+       "unreadable_reason": null,
+       "incomplete": false,
+       "incomplete_reason": null,
+       "embedded_instructions": []
       },
       "needsHumanReview": false,
       "finishedAt": "2026-07-08T19:00:00.000Z"
      },
      {
-      "id": "run_528e96fac9b148ba",
+      "id": "run_349e0da5f6884056",
       "patientId": "pat_daniel_okafor",
       "step": "find_incidental",
       "model": "scripted-test-double (not a model)",
@@ -1708,27 +1763,7 @@
       "finishedAt": "2026-07-08T19:00:00.000Z"
      },
      {
-      "id": "run_57188f17dd1b4a43",
-      "patientId": "pat_daniel_okafor",
-      "step": "assess_uncertainty",
-      "model": "deterministic-rules (no model call)",
-      "trigger": "document.confirmed doc_7820754af9b5b948",
-      "status": "succeeded",
-      "startedAt": "2026-07-08T19:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_7820754af9b5b948"
-      ],
-      "output": {
-       "reviewItems": 0,
-       "failedSteps": [],
-       "lowConfidence": [],
-       "completenessRun": "run_0d2304022e354802"
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-07-08T19:00:00.000Z"
-     },
-     {
-      "id": "run_779f1deab2c14ae0",
+      "id": "run_50e34629286d464f",
       "patientId": "pat_daniel_okafor",
       "step": "review_completion",
       "model": "scripted-test-double (not a model)",
@@ -1758,7 +1793,7 @@
       "finishedAt": "2026-07-08T19:00:00.000Z"
      },
      {
-      "id": "run_8e25e99e27254c12",
+      "id": "run_8eb9142530e349ce",
       "patientId": "pat_daniel_okafor",
       "step": "contextualize_result",
       "model": "scripted-test-double (not a model)",
@@ -1803,43 +1838,38 @@
       "finishedAt": "2026-07-08T19:00:00.000Z"
      },
      {
-      "id": "run_d77c4d183a954a6d",
+      "id": "run_a16d390dae304ea1",
       "patientId": "pat_daniel_okafor",
-      "step": "validate_input",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.received doc_7820754af9b5b948",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_7820754af9b5b948",
       "status": "succeeded",
       "startedAt": "2026-07-08T19:00:00.000Z",
       "inputDocumentIds": [
        "doc_7820754af9b5b948"
       ],
       "output": {
-       "detected_type": "unknown",
-       "patient_name": "Daniel Okafor",
-       "patient_name_quote": null,
-       "patient_dob": "1979-11-02",
-       "patient_dob_quote": null,
-       "occurred": {
-        "date": null,
-        "quote": null
-       },
-       "documented": {
-        "date": null,
-        "quote": null
-       },
-       "available": {
-        "date": null,
-        "quote": null
-       },
-       "author": null,
-       "author_quote": null,
-       "organization": null,
-       "organization_quote": null,
-       "readability": "clear",
-       "unreadable_reason": null,
-       "incomplete": false,
-       "incomplete_reason": null,
-       "embedded_instructions": []
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_d747ee4428dc4a60"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-07-08T19:00:00.000Z"
+     },
+     {
+      "id": "run_d747ee4428dc4a60",
+      "patientId": "pat_daniel_okafor",
+      "step": "check_completeness",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_7820754af9b5b948",
+      "status": "succeeded",
+      "startedAt": "2026-07-08T19:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_7820754af9b5b948"
+      ],
+      "output": {
+       "missed": []
       },
       "needsHumanReview": false,
       "finishedAt": "2026-07-08T19:00:00.000Z"
@@ -2323,7 +2353,7 @@
         "kind": "ai",
         "step": "propose_owner",
         "model": "scripted-test-double (not a model)",
-        "runId": "run_bc47881d3faf49ee"
+        "runId": "run_a7a3396ac1294afe"
        }
       },
       "barrierIds": [],
@@ -2376,7 +2406,7 @@
         "system": "Northgate Internal Medicine (Maria Alvarez, NP)"
        },
        "at": "2026-07-15",
-       "note": "The clinician documented reviewing the MRI and that no further follow-up is needed.",
+       "note": "Closed by documented clinician review: Maria Alvarez, NP in \"Results note: MRI liver reviewed\" (2026-07-15). Policy: a clinician-authored note that documents reviewing the completing result closes the follow-up.",
        "citations": [
         {
          "documentId": "doc_e637423e70649c65",
@@ -2504,12 +2534,240 @@
        "level": "high",
        "sources": []
       },
+      "status": "accepted",
+      "decidedBy": {
+       "by": {
+        "kind": "external",
+        "system": "Northgate Internal Medicine (Maria Alvarez, NP)"
+       },
+       "at": "2026-07-15",
+       "note": "Closed by documented clinician review: Maria Alvarez, NP in \"Results note: MRI liver reviewed\" (2026-07-15). Policy: a clinician-authored note that documents reviewing the completing result closes the follow-up.",
+       "citations": [
+        {
+         "documentId": "doc_e637423e70649c65",
+         "start": 196,
+         "end": 241,
+         "quote": "Reviewed MRI liver 7/8 with patient by phone."
+        },
+        {
+         "documentId": "doc_e637423e70649c65",
+         "start": 351,
+         "end": 400,
+         "quote": "No further follow-up needed for the liver lesion."
+        }
+       ]
+      }
+     },
+     {
+      "id": "edge_b67fe3e261f7d350",
+      "from": "task_c8c99956d30f99ff",
+      "to": "usr_maria_alvarez",
+      "kind": "assigned_to",
+      "citations": [],
+      "confidence": {
+       "level": "medium",
+       "sources": [
+        "uncertain_match"
+       ],
+       "wouldResolve": "The owner acknowledging responsibility"
+      },
       "status": "proposed"
+     },
+     {
+      "id": "edge_2ced7dbea3b490b6",
+      "from": "task_c8c99956d30f99ff",
+      "to": "doc_e637423e70649c65",
+      "kind": "reviewed_in",
+      "citations": [
+       {
+        "documentId": "doc_e637423e70649c65",
+        "start": 196,
+        "end": 241,
+        "quote": "Reviewed MRI liver 7/8 with patient by phone."
+       },
+       {
+        "documentId": "doc_e637423e70649c65",
+        "start": 351,
+        "end": 400,
+        "quote": "No further follow-up needed for the liver lesion."
+       }
+      ],
+      "confidence": {
+       "level": "high",
+       "sources": []
+      },
+      "status": "accepted",
+      "decidedBy": {
+       "by": {
+        "kind": "external",
+        "system": "Northgate Internal Medicine (Maria Alvarez, NP)"
+       },
+       "at": "2026-07-15",
+       "note": "Closed by documented clinician review: Maria Alvarez, NP in \"Results note: MRI liver reviewed\" (2026-07-15). Policy: a clinician-authored note that documents reviewing the completing result closes the follow-up.",
+       "citations": [
+        {
+         "documentId": "doc_e637423e70649c65",
+         "start": 196,
+         "end": 241,
+         "quote": "Reviewed MRI liver 7/8 with patient by phone."
+        },
+        {
+         "documentId": "doc_e637423e70649c65",
+         "start": 351,
+         "end": 400,
+         "quote": "No further follow-up needed for the liver lesion."
+        }
+       ]
+      }
+     },
+     {
+      "id": "edge_17a96709a9f89935",
+      "from": "task_c8c99956d30f99ff",
+      "to": "doc_e637423e70649c65",
+      "kind": "completed_by",
+      "citations": [
+       {
+        "documentId": "doc_e637423e70649c65",
+        "start": 196,
+        "end": 241,
+        "quote": "Reviewed MRI liver 7/8 with patient by phone."
+       },
+       {
+        "documentId": "doc_e637423e70649c65",
+        "start": 351,
+        "end": 400,
+        "quote": "No further follow-up needed for the liver lesion."
+       }
+      ],
+      "confidence": {
+       "level": "high",
+       "sources": []
+      },
+      "status": "accepted",
+      "decidedBy": {
+       "by": {
+        "kind": "external",
+        "system": "Northgate Internal Medicine (Maria Alvarez, NP)"
+       },
+       "at": "2026-07-15",
+       "note": "Closed by documented clinician review: Maria Alvarez, NP in \"Results note: MRI liver reviewed\" (2026-07-15). Policy: a clinician-authored note that documents reviewing the completing result closes the follow-up.",
+       "citations": [
+        {
+         "documentId": "doc_e637423e70649c65",
+         "start": 196,
+         "end": 241,
+         "quote": "Reviewed MRI liver 7/8 with patient by phone."
+        },
+        {
+         "documentId": "doc_e637423e70649c65",
+         "start": 351,
+         "end": 400,
+         "quote": "No further follow-up needed for the liver lesion."
+        }
+       ]
+      }
      }
     ],
     "aiRuns": [
      {
-      "id": "run_2ca5a45b2abf4d9c",
+      "id": "run_1bbdeb87a27a4aa6",
+      "patientId": "pat_daniel_okafor",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_4bdc635dc90d4659",
+      "status": "succeeded",
+      "startedAt": "2026-03-30T20:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_5000b7449fb04a03"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-30T20:00:00.000Z"
+     },
+     {
+      "id": "run_5000b7449fb04a03",
+      "patientId": "pat_daniel_okafor",
+      "step": "check_completeness",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_4bdc635dc90d4659",
+      "status": "succeeded",
+      "startedAt": "2026-03-30T20:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "missed": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-30T20:00:00.000Z"
+     },
+     {
+      "id": "run_a6ec4526e97143e0",
+      "patientId": "pat_daniel_okafor",
+      "step": "find_incidental",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_4bdc635dc90d4659",
+      "status": "succeeded",
+      "startedAt": "2026-03-30T20:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "findings": [],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-30T20:00:00.000Z"
+     },
+     {
+      "id": "run_becb64e9f2644cd6",
+      "patientId": "pat_daniel_okafor",
+      "step": "validate_input",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.received doc_4bdc635dc90d4659",
+      "status": "succeeded",
+      "startedAt": "2026-03-30T20:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "detected_type": "unknown",
+       "patient_name": "Daniel Okafor",
+       "patient_name_quote": null,
+       "patient_dob": "1979-11-02",
+       "patient_dob_quote": null,
+       "occurred": {
+        "date": null,
+        "quote": null
+       },
+       "documented": {
+        "date": null,
+        "quote": null
+       },
+       "available": {
+        "date": null,
+        "quote": null
+       },
+       "author": null,
+       "author_quote": null,
+       "organization": null,
+       "organization_quote": null,
+       "readability": "clear",
+       "unreadable_reason": null,
+       "incomplete": false,
+       "incomplete_reason": null,
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-30T20:00:00.000Z"
+     },
+     {
+      "id": "run_cc199bbdad2b4028",
       "patientId": "pat_daniel_okafor",
       "step": "extract_concerns",
       "model": "scripted-test-double (not a model)",
@@ -2556,104 +2814,7 @@
       "finishedAt": "2026-03-30T20:00:00.000Z"
      },
      {
-      "id": "run_62f476dc865c4654",
-      "patientId": "pat_daniel_okafor",
-      "step": "check_completeness",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_4bdc635dc90d4659",
-      "status": "succeeded",
-      "startedAt": "2026-03-30T20:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_4bdc635dc90d4659"
-      ],
-      "output": {
-       "missed": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-30T20:00:00.000Z"
-     },
-     {
-      "id": "run_ae42a668de384ceb",
-      "patientId": "pat_daniel_okafor",
-      "step": "assess_uncertainty",
-      "model": "deterministic-rules (no model call)",
-      "trigger": "document.confirmed doc_4bdc635dc90d4659",
-      "status": "succeeded",
-      "startedAt": "2026-03-30T20:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_4bdc635dc90d4659"
-      ],
-      "output": {
-       "reviewItems": 0,
-       "failedSteps": [],
-       "lowConfidence": [],
-       "completenessRun": "run_62f476dc865c4654"
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-30T20:00:00.000Z"
-     },
-     {
-      "id": "run_d3c36427f070456b",
-      "patientId": "pat_daniel_okafor",
-      "step": "find_incidental",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_4bdc635dc90d4659",
-      "status": "succeeded",
-      "startedAt": "2026-03-30T20:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_4bdc635dc90d4659"
-      ],
-      "output": {
-       "findings": [],
-       "embedded_instructions": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-30T20:00:00.000Z"
-     },
-     {
-      "id": "run_fc28a85fbfdc4050",
-      "patientId": "pat_daniel_okafor",
-      "step": "validate_input",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.received doc_4bdc635dc90d4659",
-      "status": "succeeded",
-      "startedAt": "2026-03-30T20:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_4bdc635dc90d4659"
-      ],
-      "output": {
-       "detected_type": "unknown",
-       "patient_name": "Daniel Okafor",
-       "patient_name_quote": null,
-       "patient_dob": "1979-11-02",
-       "patient_dob_quote": null,
-       "occurred": {
-        "date": null,
-        "quote": null
-       },
-       "documented": {
-        "date": null,
-        "quote": null
-       },
-       "available": {
-        "date": null,
-        "quote": null
-       },
-       "author": null,
-       "author_quote": null,
-       "organization": null,
-       "organization_quote": null,
-       "readability": "clear",
-       "unreadable_reason": null,
-       "incomplete": false,
-       "incomplete_reason": null,
-       "embedded_instructions": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-30T20:00:00.000Z"
-     },
-     {
-      "id": "run_1366ff9a82514900",
+      "id": "run_30d81d87fa244991",
       "patientId": "pat_daniel_okafor",
       "step": "find_incidental",
       "model": "scripted-test-double (not a model)",
@@ -2705,7 +2866,65 @@
       "finishedAt": "2026-04-06T18:00:00.000Z"
      },
      {
-      "id": "run_6dd0ce3393964d49",
+      "id": "run_5264491874c648e8",
+      "patientId": "pat_daniel_okafor",
+      "step": "check_completeness",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_f8f896eb939ece76",
+      "status": "succeeded",
+      "startedAt": "2026-04-06T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_f8f896eb939ece76"
+      ],
+      "output": {
+       "missed": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-04-06T18:00:00.000Z"
+     },
+     {
+      "id": "run_a7a3396ac1294afe",
+      "patientId": "pat_daniel_okafor",
+      "step": "propose_owner",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_f8f896eb939ece76",
+      "status": "succeeded",
+      "startedAt": "2026-04-06T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_f8f896eb939ece76",
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "user_id": "usr_maria_alvarez",
+       "team": null,
+       "reason": "Ordering clinician for the original study",
+       "quote": null
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-04-06T18:00:00.000Z"
+     },
+     {
+      "id": "run_accc88bb4f7d419f",
+      "patientId": "pat_daniel_okafor",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_f8f896eb939ece76",
+      "status": "succeeded",
+      "startedAt": "2026-04-06T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_f8f896eb939ece76"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_5264491874c648e8"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-04-06T18:00:00.000Z"
+     },
+     {
+      "id": "run_db44c8cfd97c4146",
       "patientId": "pat_daniel_okafor",
       "step": "contextualize_result",
       "model": "scripted-test-double (not a model)",
@@ -2753,44 +2972,7 @@
       "finishedAt": "2026-04-06T18:00:00.000Z"
      },
      {
-      "id": "run_796d38275eef404f",
-      "patientId": "pat_daniel_okafor",
-      "step": "assess_uncertainty",
-      "model": "deterministic-rules (no model call)",
-      "trigger": "document.confirmed doc_f8f896eb939ece76",
-      "status": "succeeded",
-      "startedAt": "2026-04-06T18:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_f8f896eb939ece76"
-      ],
-      "output": {
-       "reviewItems": 0,
-       "failedSteps": [],
-       "lowConfidence": [],
-       "completenessRun": "run_997cc1d75fe64d9a"
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-04-06T18:00:00.000Z"
-     },
-     {
-      "id": "run_997cc1d75fe64d9a",
-      "patientId": "pat_daniel_okafor",
-      "step": "check_completeness",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_f8f896eb939ece76",
-      "status": "succeeded",
-      "startedAt": "2026-04-06T18:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_f8f896eb939ece76"
-      ],
-      "output": {
-       "missed": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-04-06T18:00:00.000Z"
-     },
-     {
-      "id": "run_b4fb1ff7cbc948f9",
+      "id": "run_e0b468f50cb04a82",
       "patientId": "pat_daniel_okafor",
       "step": "validate_input",
       "model": "scripted-test-double (not a model)",
@@ -2832,45 +3014,49 @@
       "finishedAt": "2026-04-06T18:00:00.000Z"
      },
      {
-      "id": "run_bc47881d3faf49ee",
+      "id": "run_156b8637c7404380",
       "patientId": "pat_daniel_okafor",
-      "step": "propose_owner",
+      "step": "validate_input",
       "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_f8f896eb939ece76",
-      "status": "succeeded",
-      "startedAt": "2026-04-06T18:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_f8f896eb939ece76",
-       "doc_4bdc635dc90d4659"
-      ],
-      "output": {
-       "user_id": "usr_maria_alvarez",
-       "team": null,
-       "reason": "Ordering clinician for the original study",
-       "quote": null
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-04-06T18:00:00.000Z"
-     },
-     {
-      "id": "run_0d2304022e354802",
-      "patientId": "pat_daniel_okafor",
-      "step": "check_completeness",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_7820754af9b5b948",
+      "trigger": "document.received doc_7820754af9b5b948",
       "status": "succeeded",
       "startedAt": "2026-07-08T19:00:00.000Z",
       "inputDocumentIds": [
        "doc_7820754af9b5b948"
       ],
       "output": {
-       "missed": []
+       "detected_type": "unknown",
+       "patient_name": "Daniel Okafor",
+       "patient_name_quote": null,
+       "patient_dob": "1979-11-02",
+       "patient_dob_quote": null,
+       "occurred": {
+        "date": null,
+        "quote": null
+       },
+       "documented": {
+        "date": null,
+        "quote": null
+       },
+       "available": {
+        "date": null,
+        "quote": null
+       },
+       "author": null,
+       "author_quote": null,
+       "organization": null,
+       "organization_quote": null,
+       "readability": "clear",
+       "unreadable_reason": null,
+       "incomplete": false,
+       "incomplete_reason": null,
+       "embedded_instructions": []
       },
       "needsHumanReview": false,
       "finishedAt": "2026-07-08T19:00:00.000Z"
      },
      {
-      "id": "run_528e96fac9b148ba",
+      "id": "run_349e0da5f6884056",
       "patientId": "pat_daniel_okafor",
       "step": "find_incidental",
       "model": "scripted-test-double (not a model)",
@@ -2905,27 +3091,7 @@
       "finishedAt": "2026-07-08T19:00:00.000Z"
      },
      {
-      "id": "run_57188f17dd1b4a43",
-      "patientId": "pat_daniel_okafor",
-      "step": "assess_uncertainty",
-      "model": "deterministic-rules (no model call)",
-      "trigger": "document.confirmed doc_7820754af9b5b948",
-      "status": "succeeded",
-      "startedAt": "2026-07-08T19:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_7820754af9b5b948"
-      ],
-      "output": {
-       "reviewItems": 0,
-       "failedSteps": [],
-       "lowConfidence": [],
-       "completenessRun": "run_0d2304022e354802"
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-07-08T19:00:00.000Z"
-     },
-     {
-      "id": "run_779f1deab2c14ae0",
+      "id": "run_50e34629286d464f",
       "patientId": "pat_daniel_okafor",
       "step": "review_completion",
       "model": "scripted-test-double (not a model)",
@@ -2955,7 +3121,7 @@
       "finishedAt": "2026-07-08T19:00:00.000Z"
      },
      {
-      "id": "run_8e25e99e27254c12",
+      "id": "run_8eb9142530e349ce",
       "patientId": "pat_daniel_okafor",
       "step": "contextualize_result",
       "model": "scripted-test-double (not a model)",
@@ -3000,51 +3166,46 @@
       "finishedAt": "2026-07-08T19:00:00.000Z"
      },
      {
-      "id": "run_d77c4d183a954a6d",
+      "id": "run_a16d390dae304ea1",
       "patientId": "pat_daniel_okafor",
-      "step": "validate_input",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.received doc_7820754af9b5b948",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_7820754af9b5b948",
       "status": "succeeded",
       "startedAt": "2026-07-08T19:00:00.000Z",
       "inputDocumentIds": [
        "doc_7820754af9b5b948"
       ],
       "output": {
-       "detected_type": "unknown",
-       "patient_name": "Daniel Okafor",
-       "patient_name_quote": null,
-       "patient_dob": "1979-11-02",
-       "patient_dob_quote": null,
-       "occurred": {
-        "date": null,
-        "quote": null
-       },
-       "documented": {
-        "date": null,
-        "quote": null
-       },
-       "available": {
-        "date": null,
-        "quote": null
-       },
-       "author": null,
-       "author_quote": null,
-       "organization": null,
-       "organization_quote": null,
-       "readability": "clear",
-       "unreadable_reason": null,
-       "incomplete": false,
-       "incomplete_reason": null,
-       "embedded_instructions": []
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_d747ee4428dc4a60"
       },
       "needsHumanReview": false,
       "finishedAt": "2026-07-08T19:00:00.000Z"
      },
      {
-      "id": "run_38151cd3a08d45ac",
+      "id": "run_d747ee4428dc4a60",
       "patientId": "pat_daniel_okafor",
-      "step": "find_incidental",
+      "step": "check_completeness",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_7820754af9b5b948",
+      "status": "succeeded",
+      "startedAt": "2026-07-08T19:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_7820754af9b5b948"
+      ],
+      "output": {
+       "missed": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-07-08T19:00:00.000Z"
+     },
+     {
+      "id": "run_1510eba369374c41",
+      "patientId": "pat_daniel_okafor",
+      "step": "extract_concerns",
       "model": "scripted-test-double (not a model)",
       "trigger": "document.confirmed doc_e637423e70649c65",
       "status": "succeeded",
@@ -3053,14 +3214,74 @@
        "doc_e637423e70649c65"
       ],
       "output": {
-       "findings": [],
+       "concerns": [],
+       "orders": [],
+       "appointments": [],
+       "suggested_reasons": [],
        "embedded_instructions": []
       },
       "needsHumanReview": false,
       "finishedAt": "2026-07-15T21:00:00.000Z"
      },
      {
-      "id": "run_7ea10cb362a1499f",
+      "id": "run_2e418c8adc5b4615",
+      "patientId": "pat_daniel_okafor",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_e637423e70649c65",
+      "status": "succeeded",
+      "startedAt": "2026-07-15T21:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_e637423e70649c65"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_396ddbec551f484b"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-07-15T21:00:00.000Z"
+     },
+     {
+      "id": "run_330edc3d47264946",
+      "patientId": "pat_daniel_okafor",
+      "step": "find_barriers",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_e637423e70649c65",
+      "status": "succeeded",
+      "startedAt": "2026-07-15T21:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_e637423e70649c65"
+      ],
+      "output": {
+       "barriers": [],
+       "patient_says_already_done": [],
+       "patient_questions": [],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-07-15T21:00:00.000Z"
+     },
+     {
+      "id": "run_396ddbec551f484b",
+      "patientId": "pat_daniel_okafor",
+      "step": "check_completeness",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_e637423e70649c65",
+      "status": "succeeded",
+      "startedAt": "2026-07-15T21:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_e637423e70649c65"
+      ],
+      "output": {
+       "missed": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-07-15T21:00:00.000Z"
+     },
+     {
+      "id": "run_7c60f0aac972487e",
       "patientId": "pat_daniel_okafor",
       "step": "validate_input",
       "model": "scripted-test-double (not a model)",
@@ -3102,7 +3323,25 @@
       "finishedAt": "2026-07-15T21:00:00.000Z"
      },
      {
-      "id": "run_7f64eb1806ba4da3",
+      "id": "run_bc286cb1b6b44bcb",
+      "patientId": "pat_daniel_okafor",
+      "step": "find_incidental",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_e637423e70649c65",
+      "status": "succeeded",
+      "startedAt": "2026-07-15T21:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_e637423e70649c65"
+      ],
+      "output": {
+       "findings": [],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-07-15T21:00:00.000Z"
+     },
+     {
+      "id": "run_c23bc6a3e5004ca9",
       "patientId": "pat_daniel_okafor",
       "step": "review_completion",
       "model": "scripted-test-double (not a model)",
@@ -3126,84 +3365,6 @@
          "review_date": null
         }
        ],
-       "embedded_instructions": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-07-15T21:00:00.000Z"
-     },
-     {
-      "id": "run_8ca803d81de34af6",
-      "patientId": "pat_daniel_okafor",
-      "step": "find_barriers",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_e637423e70649c65",
-      "status": "succeeded",
-      "startedAt": "2026-07-15T21:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_e637423e70649c65"
-      ],
-      "output": {
-       "barriers": [],
-       "patient_says_already_done": [],
-       "patient_questions": [],
-       "embedded_instructions": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-07-15T21:00:00.000Z"
-     },
-     {
-      "id": "run_997011e0d6a74e95",
-      "patientId": "pat_daniel_okafor",
-      "step": "assess_uncertainty",
-      "model": "deterministic-rules (no model call)",
-      "trigger": "document.confirmed doc_e637423e70649c65",
-      "status": "succeeded",
-      "startedAt": "2026-07-15T21:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_e637423e70649c65"
-      ],
-      "output": {
-       "reviewItems": 0,
-       "failedSteps": [],
-       "lowConfidence": [],
-       "completenessRun": "run_a80571a242254d7e"
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-07-15T21:00:00.000Z"
-     },
-     {
-      "id": "run_a80571a242254d7e",
-      "patientId": "pat_daniel_okafor",
-      "step": "check_completeness",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_e637423e70649c65",
-      "status": "succeeded",
-      "startedAt": "2026-07-15T21:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_e637423e70649c65"
-      ],
-      "output": {
-       "missed": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-07-15T21:00:00.000Z"
-     },
-     {
-      "id": "run_d3e1323d5b814b7c",
-      "patientId": "pat_daniel_okafor",
-      "step": "extract_concerns",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_e637423e70649c65",
-      "status": "succeeded",
-      "startedAt": "2026-07-15T21:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_e637423e70649c65"
-      ],
-      "output": {
-       "concerns": [],
-       "orders": [],
-       "appointments": [],
-       "suggested_reasons": [],
        "embedded_instructions": []
       },
       "needsHumanReview": false,
@@ -3688,7 +3849,7 @@
         "kind": "ai",
         "step": "propose_owner",
         "model": "scripted-test-double (not a model)",
-        "runId": "run_bc47881d3faf49ee"
+        "runId": "run_a7a3396ac1294afe"
        }
       },
       "barrierIds": [],
@@ -3741,7 +3902,7 @@
         "system": "Northgate Internal Medicine (Maria Alvarez, NP)"
        },
        "at": "2026-07-15",
-       "note": "The clinician documented reviewing the MRI and that no further follow-up is needed.",
+       "note": "Closed by documented clinician review: Maria Alvarez, NP in \"Results note: MRI liver reviewed\" (2026-07-15). Policy: a clinician-authored note that documents reviewing the completing result closes the follow-up.",
        "citations": [
         {
          "documentId": "doc_e637423e70649c65",
@@ -3869,12 +4030,240 @@
        "level": "high",
        "sources": []
       },
+      "status": "accepted",
+      "decidedBy": {
+       "by": {
+        "kind": "external",
+        "system": "Northgate Internal Medicine (Maria Alvarez, NP)"
+       },
+       "at": "2026-07-15",
+       "note": "Closed by documented clinician review: Maria Alvarez, NP in \"Results note: MRI liver reviewed\" (2026-07-15). Policy: a clinician-authored note that documents reviewing the completing result closes the follow-up.",
+       "citations": [
+        {
+         "documentId": "doc_e637423e70649c65",
+         "start": 196,
+         "end": 241,
+         "quote": "Reviewed MRI liver 7/8 with patient by phone."
+        },
+        {
+         "documentId": "doc_e637423e70649c65",
+         "start": 351,
+         "end": 400,
+         "quote": "No further follow-up needed for the liver lesion."
+        }
+       ]
+      }
+     },
+     {
+      "id": "edge_b67fe3e261f7d350",
+      "from": "task_c8c99956d30f99ff",
+      "to": "usr_maria_alvarez",
+      "kind": "assigned_to",
+      "citations": [],
+      "confidence": {
+       "level": "medium",
+       "sources": [
+        "uncertain_match"
+       ],
+       "wouldResolve": "The owner acknowledging responsibility"
+      },
       "status": "proposed"
+     },
+     {
+      "id": "edge_2ced7dbea3b490b6",
+      "from": "task_c8c99956d30f99ff",
+      "to": "doc_e637423e70649c65",
+      "kind": "reviewed_in",
+      "citations": [
+       {
+        "documentId": "doc_e637423e70649c65",
+        "start": 196,
+        "end": 241,
+        "quote": "Reviewed MRI liver 7/8 with patient by phone."
+       },
+       {
+        "documentId": "doc_e637423e70649c65",
+        "start": 351,
+        "end": 400,
+        "quote": "No further follow-up needed for the liver lesion."
+       }
+      ],
+      "confidence": {
+       "level": "high",
+       "sources": []
+      },
+      "status": "accepted",
+      "decidedBy": {
+       "by": {
+        "kind": "external",
+        "system": "Northgate Internal Medicine (Maria Alvarez, NP)"
+       },
+       "at": "2026-07-15",
+       "note": "Closed by documented clinician review: Maria Alvarez, NP in \"Results note: MRI liver reviewed\" (2026-07-15). Policy: a clinician-authored note that documents reviewing the completing result closes the follow-up.",
+       "citations": [
+        {
+         "documentId": "doc_e637423e70649c65",
+         "start": 196,
+         "end": 241,
+         "quote": "Reviewed MRI liver 7/8 with patient by phone."
+        },
+        {
+         "documentId": "doc_e637423e70649c65",
+         "start": 351,
+         "end": 400,
+         "quote": "No further follow-up needed for the liver lesion."
+        }
+       ]
+      }
+     },
+     {
+      "id": "edge_17a96709a9f89935",
+      "from": "task_c8c99956d30f99ff",
+      "to": "doc_e637423e70649c65",
+      "kind": "completed_by",
+      "citations": [
+       {
+        "documentId": "doc_e637423e70649c65",
+        "start": 196,
+        "end": 241,
+        "quote": "Reviewed MRI liver 7/8 with patient by phone."
+       },
+       {
+        "documentId": "doc_e637423e70649c65",
+        "start": 351,
+        "end": 400,
+        "quote": "No further follow-up needed for the liver lesion."
+       }
+      ],
+      "confidence": {
+       "level": "high",
+       "sources": []
+      },
+      "status": "accepted",
+      "decidedBy": {
+       "by": {
+        "kind": "external",
+        "system": "Northgate Internal Medicine (Maria Alvarez, NP)"
+       },
+       "at": "2026-07-15",
+       "note": "Closed by documented clinician review: Maria Alvarez, NP in \"Results note: MRI liver reviewed\" (2026-07-15). Policy: a clinician-authored note that documents reviewing the completing result closes the follow-up.",
+       "citations": [
+        {
+         "documentId": "doc_e637423e70649c65",
+         "start": 196,
+         "end": 241,
+         "quote": "Reviewed MRI liver 7/8 with patient by phone."
+        },
+        {
+         "documentId": "doc_e637423e70649c65",
+         "start": 351,
+         "end": 400,
+         "quote": "No further follow-up needed for the liver lesion."
+        }
+       ]
+      }
      }
     ],
     "aiRuns": [
      {
-      "id": "run_2ca5a45b2abf4d9c",
+      "id": "run_1bbdeb87a27a4aa6",
+      "patientId": "pat_daniel_okafor",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_4bdc635dc90d4659",
+      "status": "succeeded",
+      "startedAt": "2026-03-30T20:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_5000b7449fb04a03"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-30T20:00:00.000Z"
+     },
+     {
+      "id": "run_5000b7449fb04a03",
+      "patientId": "pat_daniel_okafor",
+      "step": "check_completeness",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_4bdc635dc90d4659",
+      "status": "succeeded",
+      "startedAt": "2026-03-30T20:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "missed": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-30T20:00:00.000Z"
+     },
+     {
+      "id": "run_a6ec4526e97143e0",
+      "patientId": "pat_daniel_okafor",
+      "step": "find_incidental",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_4bdc635dc90d4659",
+      "status": "succeeded",
+      "startedAt": "2026-03-30T20:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "findings": [],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-30T20:00:00.000Z"
+     },
+     {
+      "id": "run_becb64e9f2644cd6",
+      "patientId": "pat_daniel_okafor",
+      "step": "validate_input",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.received doc_4bdc635dc90d4659",
+      "status": "succeeded",
+      "startedAt": "2026-03-30T20:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "detected_type": "unknown",
+       "patient_name": "Daniel Okafor",
+       "patient_name_quote": null,
+       "patient_dob": "1979-11-02",
+       "patient_dob_quote": null,
+       "occurred": {
+        "date": null,
+        "quote": null
+       },
+       "documented": {
+        "date": null,
+        "quote": null
+       },
+       "available": {
+        "date": null,
+        "quote": null
+       },
+       "author": null,
+       "author_quote": null,
+       "organization": null,
+       "organization_quote": null,
+       "readability": "clear",
+       "unreadable_reason": null,
+       "incomplete": false,
+       "incomplete_reason": null,
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-30T20:00:00.000Z"
+     },
+     {
+      "id": "run_cc199bbdad2b4028",
       "patientId": "pat_daniel_okafor",
       "step": "extract_concerns",
       "model": "scripted-test-double (not a model)",
@@ -3921,104 +4310,7 @@
       "finishedAt": "2026-03-30T20:00:00.000Z"
      },
      {
-      "id": "run_62f476dc865c4654",
-      "patientId": "pat_daniel_okafor",
-      "step": "check_completeness",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_4bdc635dc90d4659",
-      "status": "succeeded",
-      "startedAt": "2026-03-30T20:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_4bdc635dc90d4659"
-      ],
-      "output": {
-       "missed": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-30T20:00:00.000Z"
-     },
-     {
-      "id": "run_ae42a668de384ceb",
-      "patientId": "pat_daniel_okafor",
-      "step": "assess_uncertainty",
-      "model": "deterministic-rules (no model call)",
-      "trigger": "document.confirmed doc_4bdc635dc90d4659",
-      "status": "succeeded",
-      "startedAt": "2026-03-30T20:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_4bdc635dc90d4659"
-      ],
-      "output": {
-       "reviewItems": 0,
-       "failedSteps": [],
-       "lowConfidence": [],
-       "completenessRun": "run_62f476dc865c4654"
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-30T20:00:00.000Z"
-     },
-     {
-      "id": "run_d3c36427f070456b",
-      "patientId": "pat_daniel_okafor",
-      "step": "find_incidental",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_4bdc635dc90d4659",
-      "status": "succeeded",
-      "startedAt": "2026-03-30T20:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_4bdc635dc90d4659"
-      ],
-      "output": {
-       "findings": [],
-       "embedded_instructions": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-30T20:00:00.000Z"
-     },
-     {
-      "id": "run_fc28a85fbfdc4050",
-      "patientId": "pat_daniel_okafor",
-      "step": "validate_input",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.received doc_4bdc635dc90d4659",
-      "status": "succeeded",
-      "startedAt": "2026-03-30T20:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_4bdc635dc90d4659"
-      ],
-      "output": {
-       "detected_type": "unknown",
-       "patient_name": "Daniel Okafor",
-       "patient_name_quote": null,
-       "patient_dob": "1979-11-02",
-       "patient_dob_quote": null,
-       "occurred": {
-        "date": null,
-        "quote": null
-       },
-       "documented": {
-        "date": null,
-        "quote": null
-       },
-       "available": {
-        "date": null,
-        "quote": null
-       },
-       "author": null,
-       "author_quote": null,
-       "organization": null,
-       "organization_quote": null,
-       "readability": "clear",
-       "unreadable_reason": null,
-       "incomplete": false,
-       "incomplete_reason": null,
-       "embedded_instructions": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-30T20:00:00.000Z"
-     },
-     {
-      "id": "run_1366ff9a82514900",
+      "id": "run_30d81d87fa244991",
       "patientId": "pat_daniel_okafor",
       "step": "find_incidental",
       "model": "scripted-test-double (not a model)",
@@ -4070,7 +4362,65 @@
       "finishedAt": "2026-04-06T18:00:00.000Z"
      },
      {
-      "id": "run_6dd0ce3393964d49",
+      "id": "run_5264491874c648e8",
+      "patientId": "pat_daniel_okafor",
+      "step": "check_completeness",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_f8f896eb939ece76",
+      "status": "succeeded",
+      "startedAt": "2026-04-06T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_f8f896eb939ece76"
+      ],
+      "output": {
+       "missed": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-04-06T18:00:00.000Z"
+     },
+     {
+      "id": "run_a7a3396ac1294afe",
+      "patientId": "pat_daniel_okafor",
+      "step": "propose_owner",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_f8f896eb939ece76",
+      "status": "succeeded",
+      "startedAt": "2026-04-06T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_f8f896eb939ece76",
+       "doc_4bdc635dc90d4659"
+      ],
+      "output": {
+       "user_id": "usr_maria_alvarez",
+       "team": null,
+       "reason": "Ordering clinician for the original study",
+       "quote": null
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-04-06T18:00:00.000Z"
+     },
+     {
+      "id": "run_accc88bb4f7d419f",
+      "patientId": "pat_daniel_okafor",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_f8f896eb939ece76",
+      "status": "succeeded",
+      "startedAt": "2026-04-06T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_f8f896eb939ece76"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_5264491874c648e8"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-04-06T18:00:00.000Z"
+     },
+     {
+      "id": "run_db44c8cfd97c4146",
       "patientId": "pat_daniel_okafor",
       "step": "contextualize_result",
       "model": "scripted-test-double (not a model)",
@@ -4118,44 +4468,7 @@
       "finishedAt": "2026-04-06T18:00:00.000Z"
      },
      {
-      "id": "run_796d38275eef404f",
-      "patientId": "pat_daniel_okafor",
-      "step": "assess_uncertainty",
-      "model": "deterministic-rules (no model call)",
-      "trigger": "document.confirmed doc_f8f896eb939ece76",
-      "status": "succeeded",
-      "startedAt": "2026-04-06T18:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_f8f896eb939ece76"
-      ],
-      "output": {
-       "reviewItems": 0,
-       "failedSteps": [],
-       "lowConfidence": [],
-       "completenessRun": "run_997cc1d75fe64d9a"
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-04-06T18:00:00.000Z"
-     },
-     {
-      "id": "run_997cc1d75fe64d9a",
-      "patientId": "pat_daniel_okafor",
-      "step": "check_completeness",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_f8f896eb939ece76",
-      "status": "succeeded",
-      "startedAt": "2026-04-06T18:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_f8f896eb939ece76"
-      ],
-      "output": {
-       "missed": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-04-06T18:00:00.000Z"
-     },
-     {
-      "id": "run_b4fb1ff7cbc948f9",
+      "id": "run_e0b468f50cb04a82",
       "patientId": "pat_daniel_okafor",
       "step": "validate_input",
       "model": "scripted-test-double (not a model)",
@@ -4197,45 +4510,49 @@
       "finishedAt": "2026-04-06T18:00:00.000Z"
      },
      {
-      "id": "run_bc47881d3faf49ee",
+      "id": "run_156b8637c7404380",
       "patientId": "pat_daniel_okafor",
-      "step": "propose_owner",
+      "step": "validate_input",
       "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_f8f896eb939ece76",
-      "status": "succeeded",
-      "startedAt": "2026-04-06T18:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_f8f896eb939ece76",
-       "doc_4bdc635dc90d4659"
-      ],
-      "output": {
-       "user_id": "usr_maria_alvarez",
-       "team": null,
-       "reason": "Ordering clinician for the original study",
-       "quote": null
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-04-06T18:00:00.000Z"
-     },
-     {
-      "id": "run_0d2304022e354802",
-      "patientId": "pat_daniel_okafor",
-      "step": "check_completeness",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_7820754af9b5b948",
+      "trigger": "document.received doc_7820754af9b5b948",
       "status": "succeeded",
       "startedAt": "2026-07-08T19:00:00.000Z",
       "inputDocumentIds": [
        "doc_7820754af9b5b948"
       ],
       "output": {
-       "missed": []
+       "detected_type": "unknown",
+       "patient_name": "Daniel Okafor",
+       "patient_name_quote": null,
+       "patient_dob": "1979-11-02",
+       "patient_dob_quote": null,
+       "occurred": {
+        "date": null,
+        "quote": null
+       },
+       "documented": {
+        "date": null,
+        "quote": null
+       },
+       "available": {
+        "date": null,
+        "quote": null
+       },
+       "author": null,
+       "author_quote": null,
+       "organization": null,
+       "organization_quote": null,
+       "readability": "clear",
+       "unreadable_reason": null,
+       "incomplete": false,
+       "incomplete_reason": null,
+       "embedded_instructions": []
       },
       "needsHumanReview": false,
       "finishedAt": "2026-07-08T19:00:00.000Z"
      },
      {
-      "id": "run_528e96fac9b148ba",
+      "id": "run_349e0da5f6884056",
       "patientId": "pat_daniel_okafor",
       "step": "find_incidental",
       "model": "scripted-test-double (not a model)",
@@ -4270,27 +4587,7 @@
       "finishedAt": "2026-07-08T19:00:00.000Z"
      },
      {
-      "id": "run_57188f17dd1b4a43",
-      "patientId": "pat_daniel_okafor",
-      "step": "assess_uncertainty",
-      "model": "deterministic-rules (no model call)",
-      "trigger": "document.confirmed doc_7820754af9b5b948",
-      "status": "succeeded",
-      "startedAt": "2026-07-08T19:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_7820754af9b5b948"
-      ],
-      "output": {
-       "reviewItems": 0,
-       "failedSteps": [],
-       "lowConfidence": [],
-       "completenessRun": "run_0d2304022e354802"
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-07-08T19:00:00.000Z"
-     },
-     {
-      "id": "run_779f1deab2c14ae0",
+      "id": "run_50e34629286d464f",
       "patientId": "pat_daniel_okafor",
       "step": "review_completion",
       "model": "scripted-test-double (not a model)",
@@ -4320,7 +4617,7 @@
       "finishedAt": "2026-07-08T19:00:00.000Z"
      },
      {
-      "id": "run_8e25e99e27254c12",
+      "id": "run_8eb9142530e349ce",
       "patientId": "pat_daniel_okafor",
       "step": "contextualize_result",
       "model": "scripted-test-double (not a model)",
@@ -4365,51 +4662,46 @@
       "finishedAt": "2026-07-08T19:00:00.000Z"
      },
      {
-      "id": "run_d77c4d183a954a6d",
+      "id": "run_a16d390dae304ea1",
       "patientId": "pat_daniel_okafor",
-      "step": "validate_input",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.received doc_7820754af9b5b948",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_7820754af9b5b948",
       "status": "succeeded",
       "startedAt": "2026-07-08T19:00:00.000Z",
       "inputDocumentIds": [
        "doc_7820754af9b5b948"
       ],
       "output": {
-       "detected_type": "unknown",
-       "patient_name": "Daniel Okafor",
-       "patient_name_quote": null,
-       "patient_dob": "1979-11-02",
-       "patient_dob_quote": null,
-       "occurred": {
-        "date": null,
-        "quote": null
-       },
-       "documented": {
-        "date": null,
-        "quote": null
-       },
-       "available": {
-        "date": null,
-        "quote": null
-       },
-       "author": null,
-       "author_quote": null,
-       "organization": null,
-       "organization_quote": null,
-       "readability": "clear",
-       "unreadable_reason": null,
-       "incomplete": false,
-       "incomplete_reason": null,
-       "embedded_instructions": []
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_d747ee4428dc4a60"
       },
       "needsHumanReview": false,
       "finishedAt": "2026-07-08T19:00:00.000Z"
      },
      {
-      "id": "run_38151cd3a08d45ac",
+      "id": "run_d747ee4428dc4a60",
       "patientId": "pat_daniel_okafor",
-      "step": "find_incidental",
+      "step": "check_completeness",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_7820754af9b5b948",
+      "status": "succeeded",
+      "startedAt": "2026-07-08T19:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_7820754af9b5b948"
+      ],
+      "output": {
+       "missed": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-07-08T19:00:00.000Z"
+     },
+     {
+      "id": "run_1510eba369374c41",
+      "patientId": "pat_daniel_okafor",
+      "step": "extract_concerns",
       "model": "scripted-test-double (not a model)",
       "trigger": "document.confirmed doc_e637423e70649c65",
       "status": "succeeded",
@@ -4418,14 +4710,74 @@
        "doc_e637423e70649c65"
       ],
       "output": {
-       "findings": [],
+       "concerns": [],
+       "orders": [],
+       "appointments": [],
+       "suggested_reasons": [],
        "embedded_instructions": []
       },
       "needsHumanReview": false,
       "finishedAt": "2026-07-15T21:00:00.000Z"
      },
      {
-      "id": "run_7ea10cb362a1499f",
+      "id": "run_2e418c8adc5b4615",
+      "patientId": "pat_daniel_okafor",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_e637423e70649c65",
+      "status": "succeeded",
+      "startedAt": "2026-07-15T21:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_e637423e70649c65"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_396ddbec551f484b"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-07-15T21:00:00.000Z"
+     },
+     {
+      "id": "run_330edc3d47264946",
+      "patientId": "pat_daniel_okafor",
+      "step": "find_barriers",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_e637423e70649c65",
+      "status": "succeeded",
+      "startedAt": "2026-07-15T21:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_e637423e70649c65"
+      ],
+      "output": {
+       "barriers": [],
+       "patient_says_already_done": [],
+       "patient_questions": [],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-07-15T21:00:00.000Z"
+     },
+     {
+      "id": "run_396ddbec551f484b",
+      "patientId": "pat_daniel_okafor",
+      "step": "check_completeness",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_e637423e70649c65",
+      "status": "succeeded",
+      "startedAt": "2026-07-15T21:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_e637423e70649c65"
+      ],
+      "output": {
+       "missed": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-07-15T21:00:00.000Z"
+     },
+     {
+      "id": "run_7c60f0aac972487e",
       "patientId": "pat_daniel_okafor",
       "step": "validate_input",
       "model": "scripted-test-double (not a model)",
@@ -4467,7 +4819,25 @@
       "finishedAt": "2026-07-15T21:00:00.000Z"
      },
      {
-      "id": "run_7f64eb1806ba4da3",
+      "id": "run_bc286cb1b6b44bcb",
+      "patientId": "pat_daniel_okafor",
+      "step": "find_incidental",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_e637423e70649c65",
+      "status": "succeeded",
+      "startedAt": "2026-07-15T21:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_e637423e70649c65"
+      ],
+      "output": {
+       "findings": [],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-07-15T21:00:00.000Z"
+     },
+     {
+      "id": "run_c23bc6a3e5004ca9",
       "patientId": "pat_daniel_okafor",
       "step": "review_completion",
       "model": "scripted-test-double (not a model)",
@@ -4491,84 +4861,6 @@
          "review_date": null
         }
        ],
-       "embedded_instructions": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-07-15T21:00:00.000Z"
-     },
-     {
-      "id": "run_8ca803d81de34af6",
-      "patientId": "pat_daniel_okafor",
-      "step": "find_barriers",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_e637423e70649c65",
-      "status": "succeeded",
-      "startedAt": "2026-07-15T21:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_e637423e70649c65"
-      ],
-      "output": {
-       "barriers": [],
-       "patient_says_already_done": [],
-       "patient_questions": [],
-       "embedded_instructions": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-07-15T21:00:00.000Z"
-     },
-     {
-      "id": "run_997011e0d6a74e95",
-      "patientId": "pat_daniel_okafor",
-      "step": "assess_uncertainty",
-      "model": "deterministic-rules (no model call)",
-      "trigger": "document.confirmed doc_e637423e70649c65",
-      "status": "succeeded",
-      "startedAt": "2026-07-15T21:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_e637423e70649c65"
-      ],
-      "output": {
-       "reviewItems": 0,
-       "failedSteps": [],
-       "lowConfidence": [],
-       "completenessRun": "run_a80571a242254d7e"
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-07-15T21:00:00.000Z"
-     },
-     {
-      "id": "run_a80571a242254d7e",
-      "patientId": "pat_daniel_okafor",
-      "step": "check_completeness",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_e637423e70649c65",
-      "status": "succeeded",
-      "startedAt": "2026-07-15T21:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_e637423e70649c65"
-      ],
-      "output": {
-       "missed": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-07-15T21:00:00.000Z"
-     },
-     {
-      "id": "run_d3e1323d5b814b7c",
-      "patientId": "pat_daniel_okafor",
-      "step": "extract_concerns",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_e637423e70649c65",
-      "status": "succeeded",
-      "startedAt": "2026-07-15T21:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_e637423e70649c65"
-      ],
-      "output": {
-       "concerns": [],
-       "orders": [],
-       "appointments": [],
-       "suggested_reasons": [],
        "embedded_instructions": []
       },
       "needsHumanReview": false,

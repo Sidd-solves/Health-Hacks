@@ -12,10 +12,11 @@ import { EngineError } from "../errors";
 import { stableId } from "../ids";
 import { appendEvent } from "../events/append";
 import { ingestDocument } from "../pipeline/ingest";
-import { confirmDocument } from "../commands";
+import { changeOwner, confirmDocument } from "../commands";
+import { loadCase as loadProjected } from "../service/caseStore";
 import { rulesPass, rulesPassAll } from "../pipeline/orchestrator";
 import { findFixtureDocument, loadAllCases, loadCase, type LoadedCase } from "./fixtures";
-import type { FixtureDocument } from "./fixtureSchema";
+import type { CaseManifest, FixtureDocument } from "./fixtureSchema";
 
 const SEED_ACTOR: Actor = { kind: "external", system: "Demo seed (fictional history)" };
 /** Fixture documents are confirmed by a labeled demo actor with coordinator rights. */
@@ -23,6 +24,26 @@ const SEED_CONFIRMER: Actor = { kind: "user", userId: "usr_demo_seed", name: "De
 
 export const DEFAULT_SCENARIO = "main-demo";
 export const MAIN_CASES = ["rosa-delgado", "daniel-okafor"];
+
+/** Replays one fictional staff action through the real ownership command (labeled seed history). */
+async function applySeedAction(k: LoadedCase, a: CaseManifest["seedActions"][number]): Promise<string | null> {
+  const member = k.manifest.patient.careTeam.find((m) => m.userId === a.by);
+  if (!member) throw new Error(`seed action by unknown care-team member ${a.by} in ${k.manifest.id}`);
+  await setClock(a.at);
+  const pid = k.manifest.patient.id;
+  await rulesPass(pid, "seed: catch up before a staff action");
+  const { state } = await loadProjected(pid);
+  const task = state.tasks.find((t) => t.title.toLowerCase().includes(a.taskTitleIncludes.toLowerCase()) && (!a.taskKind || t.kind === a.taskKind));
+  // The task may not exist (e.g. the model found nothing): skip and report, never fail the reset.
+  if (!task) return `${k.manifest.id}: no task matching "${a.taskTitleIncludes}" at ${a.at}; ${a.op} skipped`;
+  const actor: Actor = { kind: "user", userId: member.userId, name: member.name, role: member.role };
+  try {
+    await changeOwner(task.id, pid, { op: a.op, to: a.to }, actor);
+  } catch (e) {
+    return `${k.manifest.id}: ${a.op} skipped (${e instanceof Error ? e.message : String(e)})`;
+  }
+  return null;
+}
 
 export async function setClock(iso: string | null, scenario?: string) {
   const store = getStore();
@@ -65,6 +86,8 @@ export interface SeedReport {
   cases: string[];
   documents: { fixtureId: string; documentId: string; status: string; issues: string[] }[];
   clock: string;
+  /** Fictional staff actions that could not be replayed (e.g. no matching task). */
+  skippedActions: string[];
 }
 
 /** Wipe case data and seed the given cases (preload documents only) through the real pipeline. */
@@ -81,13 +104,25 @@ export async function resetDemo(
   const docs = cases
     .flatMap((k) => k.manifest.documents.filter((d) => opts.includeInject || d.load === "preload").map((d) => ({ k, d })))
     .sort((a, b) => a.d.receivedAt.localeCompare(b.d.receivedAt));
-  const report: SeedReport = { cases: caseIds, documents: [], clock: "" };
-  for (const { k, d } of docs) {
-    try {
-      const doc = await ingestFixture(k, d, { useFixtureReceivedAt: true });
-      report.documents.push({ fixtureId: d.fixtureId, documentId: doc.id, status: doc.status, issues: doc.issues.map((i) => i.kind) });
-    } catch (e) {
-      report.documents.push({ fixtureId: d.fixtureId, documentId: "", status: "failed", issues: [e instanceof Error ? e.message : String(e)] });
+  const report: SeedReport = { cases: caseIds, documents: [], clock: "", skippedActions: [] };
+  // One timeline: documents and fictional staff actions, each at its own time.
+  type Step = { at: string; doc?: { k: LoadedCase; d: FixtureDocument }; action?: { k: LoadedCase; a: CaseManifest["seedActions"][number] } };
+  const steps: Step[] = [
+    ...docs.map((x): Step => ({ at: x.d.receivedAt, doc: x })),
+    ...cases.flatMap((k) => k.manifest.seedActions.map((a): Step => ({ at: a.at, action: { k, a } }))),
+  ].sort((a, b) => a.at.localeCompare(b.at) || (a.doc ? -1 : 1));
+  for (const step of steps) {
+    if (step.doc) {
+      const { k, d } = step.doc;
+      try {
+        const doc = await ingestFixture(k, d, { useFixtureReceivedAt: true });
+        report.documents.push({ fixtureId: d.fixtureId, documentId: doc.id, status: doc.status, issues: doc.issues.map((i) => i.kind) });
+      } catch (e) {
+        report.documents.push({ fixtureId: d.fixtureId, documentId: "", status: "failed", issues: [e instanceof Error ? e.message : String(e)] });
+      }
+    } else if (step.action) {
+      const note = await applySeedAction(step.action.k, step.action.a);
+      if (note) report.skippedActions.push(note);
     }
   }
   const latestPreload = docs.map((x) => x.d.receivedAt).sort().pop();
@@ -101,7 +136,8 @@ export async function resetDemo(
     cases[0]?.manifest.demoStartClock ??
     (await now());
   await setClock(start, scenario);
-  for (const k of cases) await rulesPass(k.manifest.patient.id, "demo.reset rules pass");
+  // Rules (and escalation proposals for anything already overdue) as of the demo start.
+  for (const k of cases) await rulesPass(k.manifest.patient.id, "demo.reset rules pass", { escalate: true });
   for (const k of cases)
     await appendEvent({ patientId: k.manifest.patient.id, type: "demo.reset", actor: SEED_ACTOR, payload: { scenario } });
   report.clock = start;
@@ -126,12 +162,26 @@ export async function injectFixture(fixtureId: string) {
   if (!found) throw new EngineError("not_found", `No fictional fixture named ${fixtureId}`);
   const store = getStore();
   if (!(await store.getPatient(found.kase.manifest.patient.id))) await store.upsertPatient(found.kase.manifest.patient);
+  // A record that arrives "later" than the simulated now moves the clock to its arrival (labeled), so it is
+  // never shown as coming from the future and the real time-driven rules run in between.
+  const current = await now();
+  let clockAdvanced: { from: string; to: string } | null = null;
+  if (found.doc.receivedAt > current) {
+    const days = Math.ceil((Date.parse(found.doc.receivedAt) - Date.parse(current)) / 86_400_000);
+    const r = await advanceClock(days, SEED_CONFIRMER);
+    clockAdvanced = { from: r.from, to: r.to };
+  }
   const doc = await ingestFixture(found.kase, found.doc, { useFixtureReceivedAt: false });
-  return { document: doc, simulated: true as const };
+  return { document: doc, simulated: true as const, clockAdvanced };
 }
 
-export function listInjectableFixtures() {
-  return loadAllCases().flatMap((k) =>
-    k.manifest.documents.filter((d) => d.load === "inject").map((d) => ({ fixtureId: d.fixtureId, caseId: k.manifest.id, title: d.title, patient: k.manifest.patient.name })),
+/** Fixtures that can still be injected: ones that already arrived are not offered again. */
+export async function listInjectableFixtures() {
+  const store = getStore();
+  const all = loadAllCases().flatMap((k) =>
+    k.manifest.documents.filter((d) => d.load === "inject").map((d) => ({ fixtureId: d.fixtureId, caseId: k.manifest.id, title: d.title, patient: k.manifest.patient.name, id: stableId("document", k.manifest.id, d.fixtureId) })),
   );
+  const out = [];
+  for (const f of all) if (!(await store.getDocument(f.id))) out.push({ fixtureId: f.fixtureId, caseId: f.caseId, title: f.title, patient: f.patient });
+  return out;
 }

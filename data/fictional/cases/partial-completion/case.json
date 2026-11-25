@@ -1,7 +1,9 @@
 {
   "id": "partial-completion",
   "title": "RA-ILD: repeat HRCT and PFTs recommended; only the CT happens",
-  "scenarios": [17],
+  "scenarios": [
+    17
+  ],
   "split": "tuning",
   "demoStartClock": "2026-05-01T15:00:00.000Z",
   "patient": {
@@ -9,30 +11,76 @@
     "name": "Ernesto Valdivia",
     "dob": "1960-01-12",
     "careTeam": [
-      { "userId": "usr_nkechi_obi", "name": "Dr. Nkechi Obi", "role": "clinician", "team": "Clearwater Rheumatology" },
-      { "userId": "usr_jordan_pike", "name": "Jordan Pike", "role": "coordinator", "team": "Care Coordination" }
+      {
+        "userId": "usr_nkechi_obi",
+        "name": "Dr. Nkechi Obi",
+        "role": "clinician",
+        "team": "Clearwater Rheumatology"
+      },
+      {
+        "userId": "usr_jordan_pike",
+        "name": "Jordan Pike",
+        "role": "coordinator",
+        "team": "Care Coordination"
+      }
     ],
     "caregivers": []
   },
   "documents": [
     {
-      "fixtureId": "val-d1", "file": "docs/d1-hrct.txt", "type": "imaging_report",
-      "title": "HRCT chest", "author": "Hiroshi Bellamy, MD", "organization": "Clearwater Imaging Associates",
-      "occurredAt": "2026-01-20", "documentedAt": "2026-01-20T15:30:00.000Z", "availableAt": "2026-01-20T15:30:00.000Z",
-      "receivedAt": "2026-01-20T16:00:00.000Z", "sourceName": "Clearwater Imaging (demo data)"
+      "fixtureId": "val-d1",
+      "file": "docs/d1-hrct.txt",
+      "type": "imaging_report",
+      "title": "HRCT chest",
+      "author": "Hiroshi Bellamy, MD",
+      "organization": "Clearwater Imaging Associates",
+      "occurredAt": "2026-01-20",
+      "documentedAt": "2026-01-20T15:30:00.000Z",
+      "availableAt": "2026-01-20T15:30:00.000Z",
+      "receivedAt": "2026-01-20T16:00:00.000Z",
+      "sourceName": "Clearwater Imaging (demo data)"
     },
     {
-      "fixtureId": "val-d2", "file": "docs/d2-rheum-visit.txt", "type": "visit_note",
-      "title": "Rheumatology progress note: new ILD", "author": "Nkechi Obi, MD", "organization": "Clearwater Rheumatology",
-      "occurredAt": "2026-02-03", "documentedAt": "2026-02-03", "availableAt": "2026-02-03",
-      "receivedAt": "2026-02-03T22:00:00.000Z", "sourceName": "Clearwater Rheumatology EHR (demo data)"
+      "fixtureId": "val-d2",
+      "file": "docs/d2-rheum-visit.txt",
+      "type": "visit_note",
+      "title": "Rheumatology progress note: new ILD",
+      "author": "Nkechi Obi, MD",
+      "organization": "Clearwater Rheumatology",
+      "occurredAt": "2026-02-03",
+      "documentedAt": "2026-02-03",
+      "availableAt": "2026-02-03",
+      "receivedAt": "2026-02-03T22:00:00.000Z",
+      "sourceName": "Clearwater Rheumatology EHR (demo data)"
     },
     {
-      "fixtureId": "val-d3", "file": "docs/d3-followup-hrct.txt", "type": "imaging_report",
-      "title": "HRCT chest, 3-month follow-up", "author": "Hiroshi Bellamy, MD", "organization": "Clearwater Imaging Associates",
-      "occurredAt": "2026-04-27", "documentedAt": "2026-04-27T12:05:00.000Z", "availableAt": "2026-04-27T12:05:00.000Z",
-      "receivedAt": "2026-04-27T12:30:00.000Z", "sourceName": "Clearwater Imaging (demo data)"
+      "fixtureId": "val-d3",
+      "file": "docs/d3-followup-hrct.txt",
+      "type": "imaging_report",
+      "title": "HRCT chest, 3-month follow-up",
+      "author": "Hiroshi Bellamy, MD",
+      "organization": "Clearwater Imaging Associates",
+      "occurredAt": "2026-04-27",
+      "documentedAt": "2026-04-27T12:05:00.000Z",
+      "availableAt": "2026-04-27T12:05:00.000Z",
+      "receivedAt": "2026-04-27T12:30:00.000Z",
+      "sourceName": "Clearwater Imaging (demo data)"
     }
   ],
-  "notes": "Scenario 17. One recommendation with two parts (HRCT AND PFTs in 3 months, target 04/20/2026). The follow-up HRCT is done on 04/27; no PFT result ever arrives. The task is partial, not complete. The pulmonology referral is deferred by patient preference in the note and is not labeled as a task."
+  "notes": "Scenario 17. One recommendation with two parts (HRCT AND PFTs in 3 months, target 04/20/2026). The follow-up HRCT is done on 04/27; no PFT result ever arrives. The task is partial, not complete. The pulmonology referral is deferred by patient preference in the note and is not labeled as a task.",
+  "seedActions": [
+    {
+      "at": "2026-04-28T15:00:00.000Z",
+      "op": "assign",
+      "taskTitleIncludes": "PFT",
+      "by": "usr_jordan_pike",
+      "to": "usr_nkechi_obi"
+    },
+    {
+      "at": "2026-04-28T16:00:00.000Z",
+      "op": "acknowledge",
+      "taskTitleIncludes": "PFT",
+      "by": "usr_nkechi_obi"
+    }
+  ]
 }

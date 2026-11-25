@@ -33,8 +33,8 @@
       "kind": "follow_up_recommendation",
       "titleIncludes": "MRI",
       "expectations": [
-        { "at": "2026-07-16", "afterDocuments": ["okafor-d1", "okafor-d2", "okafor-d3", "okafor-d4"], "outcome": "evidence_found" },
-        { "at": "2026-07-16", "afterDocuments": [], "outcome": "verified", "note": "after the clinician verifies" }
+        { "at": "2026-07-09", "afterDocuments": ["okafor-d1", "okafor-d2", "okafor-d3"], "outcome": "evidence_found" },
+        { "at": "2026-07-16", "afterDocuments": ["okafor-d4"], "outcome": "verified" }
       ]
     }
   ],

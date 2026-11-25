@@ -35,6 +35,7 @@ import type { PayloadOf, ReviewQueueItem } from "../events/payloads";
 import { evaluateTiming } from "../rules/timing";
 import { explainTask } from "../rules/worklist";
 import { buildSummary } from "./summary";
+import { stableId } from "../ids";
 
 /** Engine-internal extras carried alongside the contract CaseState. */
 export interface CaseExtras {
@@ -571,6 +572,8 @@ export function project(input: ProjectInput): ProjectedCase {
     }
   }
 
+  deriveEdges({ tasks, results, edges });
+
   // Corrections always win over later re-extractions.
   for (const c of corrections) applyCorrection(c);
 
@@ -662,4 +665,77 @@ function closedWhy(t: Task): string {
 
 function sortBy<T>(xs: T[], key: (x: T) => string): T[] {
   return xs.sort((a, b) => key(a).localeCompare(key(b)));
+}
+
+/**
+ * Relationship edges implied by recorded facts (for the case map), derived so
+ * they are exact at every asOf: who a task is assigned to, where a result or
+ * task was reviewed, what replaced a plan, and which evidence completed a task
+ * once a clinician verified it. Each carries the citations of its decision.
+ */
+function deriveEdges(m: { tasks: Map<string, Task>; results: Map<string, Result>; edges: Map<string, CaseEdge> }) {
+  const add = (e: CaseEdge) => {
+    const prev = m.edges.get(e.id);
+    if (!prev || prev.status === "proposed") m.edges.set(e.id, e);
+  };
+  for (const t of m.tasks.values()) {
+    if (t.owner.userId && t.owner.state !== "none") {
+      add({
+        id: stableId("edge", t.id, t.owner.userId, "assigned_to"),
+        from: t.id,
+        to: t.owner.userId,
+        kind: "assigned_to",
+        citations: [],
+        confidence: t.owner.state === "suggested" ? { level: "medium", sources: ["uncertain_match"], wouldResolve: "The owner acknowledging responsibility" } : { level: "high", sources: [] },
+        status: t.owner.state === "suggested" ? "proposed" : "accepted",
+      });
+    }
+    const dec = t.decision;
+    if (dec && (t.outcome === "verified" || t.outcome === "replaced" || t.outcome === "declined" || t.outcome === "deferred")) {
+      const docs = [...new Set(dec.citations.map((c) => c.documentId))];
+      for (const d of docs)
+        add({
+          id: stableId("edge", t.id, d, t.outcome === "replaced" ? "replaced_by" : "reviewed_in"),
+          from: t.id,
+          to: d,
+          kind: t.outcome === "replaced" ? "replaced_by" : "reviewed_in",
+          citations: dec.citations.filter((c) => c.documentId === d),
+          confidence: { level: "high", sources: [] },
+          status: "accepted",
+          decidedBy: dec,
+        });
+    }
+    if (t.outcome === "verified") {
+      for (const ev of t.evidence.filter((x) => x.supports === "completion")) {
+        const id = stableId("edge", t.id, ev.documentId, "completed_by");
+        const prev = m.edges.get(id);
+        if (prev && prev.status === "rejected") continue;
+        m.edges.set(id, {
+          id,
+          from: t.id,
+          to: ev.documentId,
+          kind: "completed_by",
+          citations: ev.citations,
+          confidence: { level: "high", sources: [] },
+          status: "accepted",
+          ...(dec ? { decidedBy: dec } : {}),
+        });
+      }
+    }
+  }
+  for (const r of m.results.values()) {
+    if (!r.reviewedBy) continue;
+    const reviewer = r.reviewedBy.by.kind === "user" ? r.reviewedBy.by.userId : null;
+    if (!reviewer) continue;
+    add({
+      id: stableId("edge", r.id, reviewer, "reviewed_in"),
+      from: r.id,
+      to: reviewer,
+      kind: "reviewed_in",
+      citations: r.reviewedBy.citations,
+      confidence: { level: "high", sources: [] },
+      status: "accepted",
+      decidedBy: r.reviewedBy,
+    });
+  }
 }

@@ -43,6 +43,8 @@ async function configure() {
     process.env.CARETHREAD_RECORD = "1"; // write data/model-cache for deterministic replays
   } else if (MODE === "recorded") {
     process.env.CARETHREAD_OFFLINE = "1";
+    // Never let the dev test double sneak into a "recorded" run.
+    process.env.CARETHREAD_SCRIPTED_MODEL = "0";
   } else {
     process.env.CARETHREAD_MODEL_CACHE_DIR = fs.mkdtempSync(path.join(os.tmpdir(), "ct-eval-"));
     const { scriptedInvoker } = await import("../src/engine/testing/scriptedModel");
@@ -62,6 +64,7 @@ async function runOnce() {
   const scores: CaseScore[] = [];
   const latency: Record<string, number[]> = {};
   const tokens = { input: 0, output: 0, docs: 0 };
+  const producers: Record<string, number> = {};
   const errors: string[] = [];
 
   for (const k of selected) {
@@ -88,6 +91,8 @@ async function runOnce() {
       });
       scores.push(score);
       for (const r of await getStore().listRuns(pid)) {
+        const who = r.model.startsWith("scripted") ? "scripted-test-double" : r.model.startsWith("deterministic") ? "rules" : r.cacheHit ? `${r.model} (recorded)` : `${r.model} (live)`;
+        if (r.status === "succeeded") producers[who] = (producers[who] ?? 0) + 1;
         if (r.latencyMs != null && !r.cacheHit && r.model.startsWith("claude")) (latency[r.step] ??= []).push(r.latencyMs);
         tokens.input += r.inputTokens ?? 0;
         tokens.output += r.outputTokens ?? 0;
@@ -100,7 +105,7 @@ async function runOnce() {
       process.stdout.write(`  ${k.manifest.id.padEnd(24)} ERROR ${e instanceof Error ? e.message : e}\n`);
     }
   }
-  return { scores, latency, tokens, errors };
+  return { scores, latency, tokens, errors, producers };
 }
 
 const pct = (xs: number[], p: number) => {
@@ -124,15 +129,25 @@ async function main() {
     return vals.length ? { min: Math.min(...vals), max: Math.max(...vals), runs: vals.length } : null;
   };
   const metricsAll: (Metric & { spread: ReturnType<typeof spread> })[] = bySplit().map((m) => ({ ...m, spread: spread(m.id) }));
+  // The label comes from the runs that actually produced the outputs, not from the flag.
+  const p = last.producers;
+  const usedScripted = (p["scripted-test-double"] ?? 0) > 0;
+  const usedLive = Object.keys(p).some((k) => k.endsWith("(live)"));
+  const usedRecorded = Object.keys(p).some((k) => k.endsWith("(recorded)"));
+  const actualMode = usedScripted ? "scripted" : usedLive ? "live" : usedRecorded ? "recorded" : "no-model-output";
   const report = {
     generatedAt: new Date().toISOString(),
-    mode: MODE,
+    mode: actualMode,
+    requestedMode: MODE,
+    producedBy: p,
     modeNote:
-      MODE === "scripted"
+      actualMode === "scripted"
         ? "HARNESS SELF-TEST ONLY: outputs come from a hand-written test double, not a model. These numbers say nothing about AI accuracy."
-        : MODE === "recorded"
+        : actualMode === "recorded"
           ? "Replayed recorded model responses (deterministic). Steps without a recorded response failed and count against the metrics."
-          : "Live model calls.",
+          : actualMode === "live"
+            ? "Live model calls."
+            : "No model produced any output (no key and no recorded responses): every AI step failed, so these numbers measure nothing about accuracy.",
     disclaimer: "Synthetic, fictional cases only. These are engineering measurements, not clinical validation. No claim of clinical effectiveness.",
     cases: { total: last.scores.length, tuning: last.scores.filter((s) => s.split === "tuning").length, heldout: last.scores.filter((s) => s.split === "heldout").length },
     metrics: { all: metricsAll, tuning: bySplit("tuning"), heldout: bySplit("heldout") },
@@ -150,7 +165,9 @@ async function main() {
   const file = path.join(dir, `${report.generatedAt.replace(/[:.]/g, "-")}-${MODE}.json`);
   fs.writeFileSync(file, JSON.stringify(report, null, 2));
   // latest.json (what the evaluation page shows) is only overwritten by real-model runs.
-  if (MODE !== "scripted") fs.writeFileSync(path.join(process.cwd(), "evals", "latest.json"), JSON.stringify(report, null, 2));
+  // latest.json (what the evaluation page shows) is only written from real model outputs.
+  if (actualMode === "live" || actualMode === "recorded") fs.writeFileSync(path.join(process.cwd(), "evals", "latest.json"), JSON.stringify(report, null, 2));
+  else console.log(`\nNot writing evals/latest.json: outputs came from "${actualMode}", not a model.`);
   console.log(`\n${"metric".padEnd(42)} ${"all".padStart(14)} ${"tuning".padStart(14)} ${"heldout".padStart(14)}`);
   for (const m of report.metrics.all) {
     const f = (x: Metric | undefined) => (x && x.denominator ? `${(x.value! * 100).toFixed(1)}% (${x.numerator}/${x.denominator})` : "n/a");

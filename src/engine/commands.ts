@@ -497,3 +497,92 @@ export async function changeDeadline(taskId: string, patientId: string, body: { 
     return (await loadCase(patientId)).state.tasks.find((t) => t.id === taskId)!;
   });
 }
+
+/**
+ * Create a NEW fictional patient (for the "paste an unfamiliar record" demo).
+ * Always fictional; gets the demo care team so ownership and permissions work.
+ */
+export async function createFictionalPatient(body: { name: string; dob: string }, actor: Actor) {
+  assertAllowed(actor, "upload_document");
+  if (actor.kind !== "user") throw new EngineError("forbidden", "Only staff can add a patient.");
+  const name = body.name.trim().replace(/\s+/g, " ");
+  if (name.length < 3 || name.length > 80 || !/^[\p{L}][\p{L} .'-]*$/u.test(name)) throw new EngineError("validation_error", "Enter a first and last name (letters only).");
+  if (!S.ISODate.safeParse(body.dob).success || body.dob.length !== 10) throw new EngineError("validation_error", "Date of birth must be YYYY-MM-DD.");
+  const id = `pat_${name.toLowerCase().normalize("NFKD").replace(/[^a-z ]/g, "").trim().replace(/ +/g, "_")}`.slice(0, 60);
+  if (id === "pat_") throw new EngineError("validation_error", "Enter a first and last name.");
+  const existing = await getStore().getPatient(id);
+  if (existing) {
+    if (existing.dob === body.dob) return existing;
+    throw new EngineError("conflict", "A different fictional patient already has this name.");
+  }
+  const patient: Patient = {
+    id,
+    name,
+    dob: body.dob,
+    careTeam: [
+      { userId: "usr_amara_chen", name: "Dr. Amara Chen", role: "clinician", team: "Primary Care - Maple Street" },
+      { userId: "usr_jordan_pike", name: "Jordan Pike", role: "coordinator", team: "Care Coordination" },
+      { userId: "usr_lena_ortiz", name: "Dr. Lena Ortiz", role: "supervisor", team: "Clinical Quality" },
+    ],
+    caregivers: [],
+  };
+  await getStore().upsertPatient(patient);
+  return patient;
+}
+
+/**
+ * A patient (or authorized caregiver) sends an update from the patient view:
+ * a question, an obstacle, or "this may already have happened". It arrives as a
+ * patient-portal message in the intake inbox; staff confirm it and the real
+ * pipeline reads it (barriers, patient-reported completion), so nothing changes
+ * the case until the care team has looked. A question is also put on the case
+ * immediately, addressed to the coordinator.
+ */
+export async function patientUpdate(
+  body: { kind: "question" | "barrier" | "already_done"; text: string; taskId?: string },
+  actor: Actor,
+) {
+  if (actor.kind !== "patient" && actor.kind !== "caregiver") throw new EngineError("forbidden", "Patient updates come from the patient or an authorized caregiver.");
+  const patientId = actor.patientId;
+  assertAllowed(actor, "report_patient_update", { patientId });
+  const text = body.text?.trim();
+  if (!text) throw new EngineError("validation_error", "The message is empty.");
+  if (text.length > 4000) throw new EngineError("validation_error", "The message is too long (4,000 characters max).");
+  return withPatientLock(patientId, async () => {
+    const { state } = await loadCase(patientId);
+    assertOnRecord(actor, state.patient);
+    if (body.taskId && !state.tasks.some((t) => t.id === body.taskId)) throw notFound("Task", body.taskId);
+    const who = actor.kind === "caregiver" ? `${actor.name} (caregiver for ${state.patient.name})` : `${state.patient.name} (patient)`;
+    const label = { question: "Question", barrier: "Something is in the way", already_done: "This may already have happened" }[body.kind];
+    const { ingestDocument } = await import("./pipeline/ingest");
+    const at = await now();
+    const doc = await ingestDocument({
+      text: `FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT\n\nPATIENT PORTAL MESSAGE\nFrom: ${who}\nSent: ${at}\nSubject: ${label}\n\n${text}`,
+      patientId,
+      type: "patient_message",
+      title: `Portal message: ${label.toLowerCase()}`,
+      author: who,
+      organization: "Patient portal",
+      occurredAt: at,
+      documentedAt: at,
+      sourceName: "Patient portal (demo data)",
+      actor,
+    });
+    if (body.kind === "question")
+      await appendEvent({
+        patientId,
+        type: "question.asked",
+        actor,
+        payload: {
+          question: {
+            id: stableId("question", doc.id, "patient"),
+            question: text.slice(0, 500),
+            wouldResolve: "Answering the patient's question (patient-reported, from the portal)",
+            about: [body.taskId ?? doc.id],
+            askedOf: "coordinator",
+          },
+        },
+      });
+    return { document: doc, nextStep: "The care team will review this message. Nothing changes in your record until they do." };
+  });
+}

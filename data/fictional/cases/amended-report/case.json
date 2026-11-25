@@ -37,7 +37,7 @@
       "fixtureId": "sol-d4", "file": "docs/d4-pelvic-us-amended.txt", "type": "imaging_report",
       "title": "US pelvis (AMENDED report)", "author": "Owen Castellano, MD", "organization": "Lakeshore Radiology Partners",
       "occurredAt": "2026-05-04", "documentedAt": "2026-05-25T11:22:00.000Z", "availableAt": "2026-05-25T11:22:00.000Z",
-      "receivedAt": "2026-05-25T11:45:00.000Z", "sourceName": "Lakeshore Radiology feed (demo data)", "amendsFixtureId": "sol-d2"
+      "receivedAt": "2026-05-25T11:45:00.000Z", "sourceName": "Lakeshore Radiology feed (demo data)", "amendsFixtureId": "sol-d2", "load": "inject"
     }
   ],
   "notes": "Scenario 10. Relation: sol-d4 AMENDS sol-d2 (same accession LRP-5520917). The original said a simple RIGHT cyst needing no follow-up, and the GYN result note (sol-d3) reassured the patient on that basis. The amended report corrects laterality to LEFT, re-characterizes the lesion and recommends pelvic MRI in 3 months from the addendum date (2026-05-25 to 2026-08-25). The original's no-follow-up statement must not suppress the new task; sol-d3 reviewed the superseded report only."

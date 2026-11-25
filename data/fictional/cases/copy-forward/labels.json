@@ -29,8 +29,7 @@
       "expectations": [
         { "at": "2026-03-01", "afterDocuments": ["pel-d1"], "outcome": "open", "dueState": "upcoming" },
         { "at": "2026-03-17", "afterDocuments": ["pel-d2"], "outcome": "evidence_found" },
-        { "at": "2026-03-25", "afterDocuments": ["pel-d3"], "outcome": "evidence_found" },
-        { "at": "2026-03-25", "afterDocuments": [], "outcome": "verified", "note": "after Dr. Achebe verifies the completion evidence" },
+        { "at": "2026-03-25", "afterDocuments": ["pel-d3"], "outcome": "verified" },
         { "at": "2026-08-13", "afterDocuments": ["pel-d4"], "outcome": "verified", "note": "copy-forwarded problem-list text must not reopen this task or create a second one" }
       ]
     }

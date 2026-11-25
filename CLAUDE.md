@@ -63,9 +63,11 @@ All under `src/app/api`. JSON in, JSON out, shapes from `src/shared/types.ts`.
 | Route | Returns |
 |---|---|
 | `GET /api/patients` | `Patient[]` |
+| `POST /api/patients` `{ name, dob }` | new fictional `Patient` (for pasting an unfamiliar record) |
 | `GET /api/worklist?owner=&category=&barrier=&status=&source=` | `WorklistRow[]` |
 | `GET /api/cases/:patientId?asOf=ISO` | `CaseState` as CareThread knew it at `asOf` (filters on `recordedAt`), default now |
 | `GET /api/cases/:patientId/changes?since=ISO` | `CaseEvent[]` where `meaningful` is true |
+| `GET /api/cases/:patientId/review-queue` | Items waiting for a human: uncertain/rejected extractions, failed AI runs, possible misses |
 | `GET /api/cases/:patientId/versions?from=ISO&to=ISO` | `{ from, to, changes[] }`: what changed between two versions and which events caused it |
 | `POST /api/documents` (multipart upload or pasted `{ actor, text, ... }`) | `Document` (202, status `received`; validation runs after the response) |
 | `GET /api/documents?status=&patientId=` | `Document[]` intake inbox (not yet confirmed) |
@@ -73,14 +75,17 @@ All under `src/app/api`. JSON in, JSON out, shapes from `src/shared/types.ts`.
 | `POST /api/documents/:id/confirm` `{ patientId, type, dates, source }` | `Document` joins the case |
 | `POST /api/results/:id/review` | updated `Result`. Reviewing a result never closes tasks by itself. |
 | `POST /api/tasks/:id/review` `{ outcome, note }` | updated `Task` |
+| `POST /api/tasks/:id/deadline` `{ timing, note }` | updated `Task` (clinician sets timing; original wording kept) |
 | `POST /api/tasks/:id/owner` `{ op: assign \| acknowledge \| transfer \| accept, to? }` | updated `Task` |
 | `POST /api/actions/:id` `ActionDecision` | updated `ProposedAction` |
+| `POST /api/actions/:id/acknowledge` | updated `ProposedAction` (recipient acknowledged; stops escalation) |
 | `POST /api/edges/:id` `{ status }` | updated `CaseEdge` |
 | `POST /api/conflicts/:id` `{ status, note }` | updated `Conflict` |
 | `POST /api/barriers` `{ taskId, kind, note, citations? }` | new `Barrier` |
 | `PATCH /api/barriers` `{ barrierId, status?, ownerName?, nextAction? }` | updated `Barrier` (never completes the follow-up) |
 | `POST /api/corrections` `{ targetId, field, value, note }` | `CaseEvent` that supersedes the old fact |
 | `POST /api/questions/:id` `{ answer }` | updated `ClarifyingQuestion` |
+| `POST /api/patient-updates` `{ kind: question | barrier | already_done, text, taskId? }` (patient/caregiver) | portal message in the intake inbox (reviewed before it changes anything) |
 | `GET /api/patient-view/:patientId` | `PatientView`, filtered on the server to approved content only |
 | `POST /api/assistant` `{ patientId, question }` (Sidd) | `{ answer, citations, proposedAction? }` |
 | `POST /api/drafts` `{ taskId, kind }` (Sidd) | `ProposedAction` with `draft` filled in |
@@ -92,6 +97,7 @@ All under `src/app/api`. JSON in, JSON out, shapes from `src/shared/types.ts`.
 | `POST /api/demo/reset` `{ cases?: string[] | "all" }` | Resets fictional data and re-seeds it through the real pipeline |
 | `GET /api/demo/inject` | Fixtures that can be injected |
 | `GET /api/evals` | Latest evaluation report (`evals/latest.json`) |
+| `GET /api/analytics` | Outcomes counted separately (verified in app / by documented review, deferred, declined, replaced...), correction rate |
 | `GET /api/coverage` | Feature coverage checklist (`evals/coverage.json`) |
 | `GET /api/fhir/status` | FHIR sandbox status (`sandbox` or `unavailable`; never a hospital connection) |
 | `POST /api/fhir/import` `{ patientId, fhirPatientId }` | Pulls sandbox resources into the intake inbox (awaiting confirmation) |

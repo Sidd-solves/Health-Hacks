@@ -115,6 +115,56 @@ export async function proposeAction(action: ProposedAction, actor: Actor, patien
   return validated(S.ProposedAction, await proposeActionCommand(action, actor, pid), "ProposedAction");
 }
 
+/**
+ * Outcome analytics (spec §30). Each kind of ending is counted separately; a
+ * merged "success" number would be misleading. Also: how often humans
+ * corrected the AI, and how long closed loops stayed open.
+ */
+export async function getAnalytics() {
+  const patients = await getStore().listPatients();
+  const at = await now();
+  const outcomes: Record<string, number> = {
+    verified_by_clinician_in_app: 0,
+    verified_by_documented_review: 0,
+    evidence_found_awaiting_verification: 0,
+    partial: 0,
+    deferred: 0,
+    declined: 0,
+    replaced: 0,
+    undeterminable: 0,
+    open: 0,
+  };
+  const daysToClose: number[] = [];
+  let corrections = 0;
+  let aiFacts = 0;
+  for (const p of patients) {
+    const pc = await loadCase(p.id, at);
+    for (const t of pc.state.tasks) {
+      if (t.outcome === "verified") {
+        const byRecord = t.decision?.by.kind === "external";
+        outcomes[byRecord ? "verified_by_documented_review" : "verified_by_clinician_in_app"]++;
+        const created = pc.extras.taskTimeline[t.id]?.createdAt;
+        if (created && t.decision) daysToClose.push((Date.parse(t.decision.at.length === 10 ? `${t.decision.at}T12:00:00Z` : t.decision.at) - Date.parse(created)) / 86_400_000);
+      } else if (t.outcome === "evidence_found" || t.outcome === "awaiting_review") outcomes.evidence_found_awaiting_verification++;
+      else outcomes[t.outcome] = (outcomes[t.outcome] ?? 0) + 1;
+    }
+    const events = await getStore().listEvents(p.id, { until: at });
+    corrections += events.filter((e) => e.type === "extraction.corrected").length;
+    aiFacts += events
+      .filter((e) => e.type === "extraction.completed")
+      .reduce((n, e) => n + Object.values((e.payload as { facts?: Record<string, unknown[]> }).facts ?? {}).reduce((m, arr) => m + (Array.isArray(arr) ? arr.length : 0), 0), 0);
+  }
+  const sorted = [...daysToClose].sort((a, b) => a - b);
+  return {
+    asOf: at,
+    fictional: true,
+    note: "Synthetic, fictional cases. Operational counts, not clinical outcomes. Each ending is counted separately on purpose.",
+    outcomes,
+    humanCorrections: { corrections, aiExtractedFacts: aiFacts, rate: aiFacts ? corrections / aiFacts : null },
+    daysToClose: { n: sorted.length, median: sorted.length ? sorted[Math.floor(sorted.length / 2)] : null },
+  };
+}
+
 /** Items waiting for a human (spec §19): never silently dropped. */
 export async function getReviewQueue(patientId: string) {
   const { extras, state } = await loadCase(patientId);

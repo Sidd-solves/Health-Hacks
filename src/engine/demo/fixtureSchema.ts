@@ -40,6 +40,23 @@ export const CaseManifest = z.object({
   split: z.enum(["tuning", "heldout"]),
   patient: S.Patient,
   documents: z.array(FixtureDocument).min(1),
+  /**
+   * Fictional staff actions in the case's history (ownership), replayed at their
+   * time through the real commands, so the worklist shows realistic ownership:
+   * some owners acknowledged, some only assigned, a transfer nobody accepted.
+   */
+  seedActions: z
+    .array(
+      z.object({
+        at: S.ISODate,
+        op: z.enum(["assign", "acknowledge", "transfer"]),
+        taskTitleIncludes: z.string(),
+        taskKind: S.TaskKind.optional(),
+        by: z.string(),
+        to: z.string().optional(),
+      }),
+    )
+    .default([]),
   /** Clock the demo starts at when this case is the focus. */
   demoStartClock: S.ISODate.optional(),
   notes: z.string().optional(),

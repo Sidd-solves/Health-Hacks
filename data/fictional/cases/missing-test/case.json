@@ -1,7 +1,9 @@
 {
   "id": "missing-test",
   "title": "Three labs ordered for fatigue; the lipid panel never results",
-  "scenarios": [8],
+  "scenarios": [
+    8
+  ],
   "split": "heldout",
   "demoStartClock": "2026-06-15T15:00:00.000Z",
   "patient": {
@@ -9,30 +11,76 @@
     "name": "Rebecca Lindqvist",
     "dob": "1988-09-27",
     "careTeam": [
-      { "userId": "usr_samir_chaudhry", "name": "Dr. Samir Chaudhry", "role": "clinician", "team": "Northfield Family Medicine" },
-      { "userId": "usr_jordan_pike", "name": "Jordan Pike", "role": "coordinator", "team": "Care Coordination" }
+      {
+        "userId": "usr_samir_chaudhry",
+        "name": "Dr. Samir Chaudhry",
+        "role": "clinician",
+        "team": "Northfield Family Medicine"
+      },
+      {
+        "userId": "usr_jordan_pike",
+        "name": "Jordan Pike",
+        "role": "coordinator",
+        "team": "Care Coordination"
+      }
     ],
     "caregivers": []
   },
   "documents": [
     {
-      "fixtureId": "lin-d1", "file": "docs/d1-visit-note.txt", "type": "visit_note",
-      "title": "Clinic note: fatigue", "author": "Samir Chaudhry, MD", "organization": "Northfield Family Medicine",
-      "occurredAt": "2026-06-03", "documentedAt": "2026-06-03", "availableAt": "2026-06-03",
-      "receivedAt": "2026-06-03T22:00:00.000Z", "sourceName": "Northfield EHR (demo data)"
+      "fixtureId": "lin-d1",
+      "file": "docs/d1-visit-note.txt",
+      "type": "visit_note",
+      "title": "Clinic note: fatigue",
+      "author": "Samir Chaudhry, MD",
+      "organization": "Northfield Family Medicine",
+      "occurredAt": "2026-06-03",
+      "documentedAt": "2026-06-03",
+      "availableAt": "2026-06-03",
+      "receivedAt": "2026-06-03T22:00:00.000Z",
+      "sourceName": "Northfield EHR (demo data)"
     },
     {
-      "fixtureId": "lin-d2", "file": "docs/d2-lab-results.txt", "type": "lab_report",
-      "title": "Lab results: TSH, CMP", "author": "Northfield Hospital Laboratory", "organization": "Northfield Hospital Laboratory",
-      "occurredAt": "2026-06-05T07:12:00.000Z", "documentedAt": "2026-06-05T13:48:00.000Z", "availableAt": "2026-06-05T13:48:00.000Z",
-      "receivedAt": "2026-06-05T14:00:00.000Z", "sourceName": "Northfield lab interface (demo data)"
+      "fixtureId": "lin-d2",
+      "file": "docs/d2-lab-results.txt",
+      "type": "lab_report",
+      "title": "Lab results: TSH, CMP",
+      "author": "Northfield Hospital Laboratory",
+      "organization": "Northfield Hospital Laboratory",
+      "occurredAt": "2026-06-05T07:12:00.000Z",
+      "documentedAt": "2026-06-05T13:48:00.000Z",
+      "availableAt": "2026-06-05T13:48:00.000Z",
+      "receivedAt": "2026-06-05T14:00:00.000Z",
+      "sourceName": "Northfield lab interface (demo data)"
     },
     {
-      "fixtureId": "lin-d3", "file": "docs/d3-portal-message.txt", "type": "patient_message",
-      "title": "Portal message: where is my cholesterol result?", "author": "Rebecca Lindqvist (patient)", "organization": "Patient portal",
-      "occurredAt": "2026-06-12T10:41:00.000Z", "documentedAt": "2026-06-12T10:41:00.000Z", "availableAt": "2026-06-12T10:41:00.000Z",
-      "receivedAt": "2026-06-12T10:45:00.000Z", "sourceName": "Patient portal (demo data)"
+      "fixtureId": "lin-d3",
+      "file": "docs/d3-portal-message.txt",
+      "type": "patient_message",
+      "title": "Portal message: where is my cholesterol result?",
+      "author": "Rebecca Lindqvist (patient)",
+      "organization": "Patient portal",
+      "occurredAt": "2026-06-12T10:41:00.000Z",
+      "documentedAt": "2026-06-12T10:41:00.000Z",
+      "availableAt": "2026-06-12T10:41:00.000Z",
+      "receivedAt": "2026-06-12T10:45:00.000Z",
+      "sourceName": "Patient portal (demo data)"
     }
   ],
-  "notes": "Scenario 8. TSH, CMP and fasting lipid panel ordered together; the lab report contains only TSH and CMP. The lipid panel must surface as a missing result. The patient's message corroborates (patient_reported) but is not needed to detect the gap."
+  "notes": "Scenario 8. TSH, CMP and fasting lipid panel ordered together; the lab report contains only TSH and CMP. The lipid panel must surface as a missing result. The patient's message corroborates (patient_reported) but is not needed to detect the gap.",
+  "seedActions": [
+    {
+      "at": "2026-06-26T15:00:00.000Z",
+      "op": "assign",
+      "taskTitleIncludes": "lipid",
+      "by": "usr_samir_chaudhry",
+      "to": "usr_jordan_pike"
+    },
+    {
+      "at": "2026-06-26T16:00:00.000Z",
+      "op": "acknowledge",
+      "taskTitleIncludes": "lipid",
+      "by": "usr_jordan_pike"
+    }
+  ]
 }

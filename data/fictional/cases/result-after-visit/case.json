@@ -1,7 +1,9 @@
 {
   "id": "result-after-visit",
   "title": "Echo result arrives four days after the follow-up visit; nobody reviews it",
-  "scenarios": [9],
+  "scenarios": [
+    9
+  ],
   "split": "tuning",
   "demoStartClock": "2026-04-20T15:00:00.000Z",
   "patient": {
@@ -9,30 +11,71 @@
     "name": "Harold Nakamura",
     "dob": "1950-07-19",
     "careTeam": [
-      { "userId": "usr_evelyn_osei", "name": "Dr. Evelyn Osei", "role": "clinician", "team": "Brookside Heart & Vascular" },
-      { "userId": "usr_jordan_pike", "name": "Jordan Pike", "role": "coordinator", "team": "Care Coordination" }
+      {
+        "userId": "usr_evelyn_osei",
+        "name": "Dr. Evelyn Osei",
+        "role": "clinician",
+        "team": "Brookside Heart & Vascular"
+      },
+      {
+        "userId": "usr_jordan_pike",
+        "name": "Jordan Pike",
+        "role": "coordinator",
+        "team": "Care Coordination"
+      }
     ],
     "caregivers": []
   },
   "documents": [
     {
-      "fixtureId": "nak-d1", "file": "docs/d1-cardiology-new.txt", "type": "consult_note",
-      "title": "Cardiology consultation: systolic murmur", "author": "Evelyn Osei, MD", "organization": "Brookside Heart & Vascular",
-      "occurredAt": "2026-03-12", "documentedAt": "2026-03-12", "availableAt": "2026-03-12",
-      "receivedAt": "2026-03-12T21:00:00.000Z", "sourceName": "Brookside EHR (demo data)"
+      "fixtureId": "nak-d1",
+      "file": "docs/d1-cardiology-new.txt",
+      "type": "consult_note",
+      "title": "Cardiology consultation: systolic murmur",
+      "author": "Evelyn Osei, MD",
+      "organization": "Brookside Heart & Vascular",
+      "occurredAt": "2026-03-12",
+      "documentedAt": "2026-03-12",
+      "availableAt": "2026-03-12",
+      "receivedAt": "2026-03-12T21:00:00.000Z",
+      "sourceName": "Brookside EHR (demo data)"
     },
     {
-      "fixtureId": "nak-d2", "file": "docs/d2-cardiology-followup.txt", "type": "visit_note",
-      "title": "Cardiology follow-up visit", "author": "Evelyn Osei, MD", "organization": "Brookside Heart & Vascular",
-      "occurredAt": "2026-04-10", "documentedAt": "2026-04-10", "availableAt": "2026-04-10",
-      "receivedAt": "2026-04-10T20:00:00.000Z", "sourceName": "Brookside EHR (demo data)"
+      "fixtureId": "nak-d2",
+      "file": "docs/d2-cardiology-followup.txt",
+      "type": "visit_note",
+      "title": "Cardiology follow-up visit",
+      "author": "Evelyn Osei, MD",
+      "organization": "Brookside Heart & Vascular",
+      "occurredAt": "2026-04-10",
+      "documentedAt": "2026-04-10",
+      "availableAt": "2026-04-10",
+      "receivedAt": "2026-04-10T20:00:00.000Z",
+      "sourceName": "Brookside EHR (demo data)"
     },
     {
-      "fixtureId": "nak-d3", "file": "docs/d3-echo.txt", "type": "imaging_report",
-      "title": "Transthoracic echocardiogram", "author": "Martin Kowal, MD", "organization": "Brookside Echocardiography Laboratory",
-      "occurredAt": "2026-04-14", "documentedAt": "2026-04-14T17:20:00.000Z", "availableAt": "2026-04-14T17:20:00.000Z",
-      "receivedAt": "2026-04-14T17:45:00.000Z", "sourceName": "Brookside echo reporting system (demo data)"
+      "fixtureId": "nak-d3",
+      "file": "docs/d3-echo.txt",
+      "type": "imaging_report",
+      "title": "Transthoracic echocardiogram",
+      "author": "Martin Kowal, MD",
+      "organization": "Brookside Echocardiography Laboratory",
+      "occurredAt": "2026-04-14",
+      "documentedAt": "2026-04-14T17:20:00.000Z",
+      "availableAt": "2026-04-14T17:20:00.000Z",
+      "receivedAt": "2026-04-14T17:45:00.000Z",
+      "sourceName": "Brookside echo reporting system (demo data)"
     }
   ],
-  "notes": "Scenario 9. The follow-up visit on 04/10 happened before the echo (04/14). The echo shows mild aortic stenosis and recommends a repeat echo in 12 months; no review of the echo is documented afterwards. Two tasks: review the echo result, and the 12-month repeat echo. The BMP ordered at d2 is outside this case's scope and is not labeled."
+  "notes": "Scenario 9. The follow-up visit on 04/10 happened before the echo (04/14). The echo shows mild aortic stenosis and recommends a repeat echo in 12 months; no review of the echo is documented afterwards. Two tasks: review the echo result, and the 12-month repeat echo. The BMP ordered at d2 is outside this case's scope and is not labeled.",
+  "seedActions": [
+    {
+      "at": "2026-04-15T15:00:00.000Z",
+      "op": "assign",
+      "taskTitleIncludes": "echo",
+      "taskKind": "follow_up_recommendation",
+      "by": "usr_jordan_pike",
+      "to": "usr_evelyn_osei"
+    }
+  ]
 }

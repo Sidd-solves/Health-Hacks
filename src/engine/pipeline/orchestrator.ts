@@ -548,8 +548,13 @@ async function rulesPassInner(patientId: string, trigger: string, ctx: RulesCont
         const want = finding?.recommendation ? examTraits(finding.recommendation.text) : null;
         const mentionsExam = !want?.modality || examTraits(words).modality === want.modality || (want.sites.length > 0 && examTraits(words).sites.some((x) => want.sites.includes(x)));
         const gated = task.evidence.some((e) => e.supports === "completion" && e.provenance === "documented_fact" && e.documentId !== doc.id);
-        if (gated && mentionsExam)
-          decisionEvents.push({ patientId, type: "clinical.decision_recorded", actor: sys("completion.documentedClinicianReview"), payload: { taskId: task.id, outcome: "verified", decision } });
+        if (gated && mentionsExam) {
+          // Explicit, labelled policy (CONFIG.quietUpdatePolicy.allowVerifiedFromDocumentedClinicianReview):
+          // closed because a clinician documented the review in the record, not by CareThread on its own.
+          const when = (doc.documentedAt ?? doc.occurredAt ?? t).slice(0, 10);
+          const note = `Closed by documented clinician review: ${doc.author} in "${doc.title}" (${when}). Policy: a clinician-authored note that documents reviewing the completing result closes the follow-up.`;
+          decisionEvents.push({ patientId, type: "clinical.decision_recorded", actor: sys("completion.documentedClinicianReview"), payload: { taskId: task.id, outcome: "verified", decision: { ...decision, note } } });
+        }
         else reviewOnly.push({ targetId: task.id, documentId: doc.id, reason: "A note may document review of this follow-up, but it could not be tied to the completing exam; needs a clinician", sources: ["uncertain_match"] });
       }
     }
@@ -601,6 +606,28 @@ async function rulesPassInner(patientId: string, trigger: string, ctx: RulesCont
       }
     await write([{ patientId, type: "document.amended", actor: sys("amendments.reassess"), payload: { documentId: doc.id, amends: doc.amends } }, ...reopen]);
   }
+
+  // 6b. A closed task leaves nothing live behind: open proposals are withdrawn and its barriers stop blocking.
+  pc = await loadCase(patientId);
+  state = pc.state;
+  const tidy: EventInput[] = [];
+  for (const task of state.tasks.filter((x) => ["verified", "declined", "replaced"].includes(x.outcome))) {
+    for (const a of state.actions.filter((x) => x.taskId === task.id && (x.state === "proposed" || x.state === "edited")))
+      tidy.push({
+        patientId,
+        type: "action.decided",
+        actor: sys("tasks.closedWithdrawsProposals"),
+        payload: { actionId: a.id, decision: { decision: "reject", note: `Withdrawn automatically: the task is ${task.outcome}.` }, by: { by: sys("tasks.closedWithdrawsProposals"), at: t, note: `Withdrawn: task ${task.outcome}`, citations: [] } },
+      });
+    for (const b of state.barriers.filter((x) => x.taskId === task.id && x.status !== "addressed"))
+      tidy.push({
+        patientId,
+        type: "barrier.updated",
+        actor: sys("tasks.closedResolvesBlockers"),
+        payload: { barrierId: b.id, patch: { status: "addressed", nextAction: `No longer blocking: the follow-up is ${task.outcome}.` }, note: "Task closed" },
+      });
+  }
+  await write(tidy);
 
   // 7. Barriers -> one coordination proposal per open barrier (never closes the follow-up).
   pc = await loadCase(patientId);
