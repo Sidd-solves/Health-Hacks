@@ -37,9 +37,10 @@ interface Facts {
   finding?: string;
   window?: { start: string; end: string };
   docTitle?: string;
+  docType?: string;
   docDate?: string;
   clinician?: string;
-  contact: string;
+  contact: { name: string; role: "coordinator" | "team" };
   spoken: boolean;
 }
 
@@ -55,7 +56,9 @@ function factsFor(task: Task, s: CaseState): Facts {
   const order = task.orderId ? s.orders.find((o) => o.id === task.orderId) : undefined;
   const cite = finding?.recommendation?.citations[0] ?? finding?.citations[0] ?? order?.citations[0];
   const doc = cite ? s.documents.find((d) => d.id === cite.documentId) : undefined;
-  const t = task.due.timing;
+  // Only clinical timing from the record reaches the patient; CareThread's administrative windows
+  // (e.g. "results expected within 30 days") are internal and never presented as a medical deadline.
+  const t = task.kind === "follow_up_recommendation" ? task.due.timing : ({ kind: "unspecified" } as const);
   let window: Facts["window"];
   if (t.kind === "date") window = { start: t.date.slice(0, 10), end: t.date.slice(0, 10) };
   if (t.kind === "range") window = { start: t.from.slice(0, 10), end: t.to.slice(0, 10) };
@@ -78,38 +81,51 @@ function factsFor(task: Task, s: CaseState): Facts {
     finding: finding?.description,
     window,
     docTitle: doc?.title,
+    docType: doc?.type,
     docDate: doc?.occurredAt,
     clinician: s.patient.careTeam.find((m) => m.role === "clinician")?.name,
-    contact: coordinator ? `${coordinator.name}, your care coordinator` : "your care team",
+    contact: coordinator ? { name: coordinator.name, role: "coordinator" } : { name: "", role: "team" },
     spoken: /said in the visit/i.test(task.title),
   };
 }
 
+const DOC_WORDS: Record<string, { en: string; es: string }> = {
+  visit_note: { en: "visit", es: "consulta" },
+  consult_note: { en: "specialist visit", es: "consulta con el especialista" },
+  imaging_report: { en: "imaging report", es: "informe de imágenes" },
+  lab_report: { en: "lab results", es: "resultados de laboratorio" },
+  discharge: { en: "hospital discharge papers", es: "informe de alta del hospital" },
+  outside_record: { en: "records from another clinic", es: "expediente de otra clínica" },
+};
+
 function template(f: Facts, lang: "en" | "es"): { title: string; text: string } {
+  const kind = f.docType ? DOC_WORDS[f.docType] : undefined;
   if (lang === "es") {
     const when = f.window ? (f.window.start === f.window.end ? ` alrededor del ${dateIn(f.window.end, "es")}` : ` entre el ${dateIn(f.window.start, "es")} y el ${dateIn(f.window.end, "es")}`) : "";
+    const contact = f.contact.role === "coordinator" ? `con ${f.contact.name}, su coordinador de atención` : "con su equipo de atención";
     return {
-      title: `Su próximo paso: ${f.what}`,
+      title: `Su próximo paso de seguimiento${when ? `,${when}` : ""}`,
       text: [
         `Hola, ${f.patientFirst}.`,
-        f.docTitle ? `En su ${f.docTitle.toLowerCase()}${f.docDate ? ` del ${dateIn(f.docDate, "es")}` : ""}, su equipo de atención anotó un seguimiento pendiente.` : "Su equipo de atención anotó un seguimiento pendiente.",
-        f.recommendation ? `La recomendación, tal como está escrita en su expediente (en inglés): “${f.recommendation}”` : "",
-        `Lo que sigue: ${f.what}${when}.`,
-        `Su equipo le ayudará a programarlo. Si algo le dificulta hacerlo (transporte, costo, horario), responda a este mensaje o comuníquese con ${f.contact}.`,
+        `${kind ? `En su ${kind.es}${f.docDate ? ` del ${dateIn(f.docDate, "es")}` : ""}, s` : "S"}u equipo de atención anotó un paso de seguimiento que todavía está pendiente.`,
+        `En su expediente (en inglés) dice: “${f.recommendation ?? f.what}”.`,
+        when ? `Debe hacerse${when}.` : "",
+        `Su equipo le ayudará a programarlo. Si algo le dificulta hacerlo (transporte, costo u horario), responda a este mensaje o comuníquese ${contact}.`,
       ]
         .filter(Boolean)
         .join(" "),
     };
   }
   const when = f.window ? (f.window.start === f.window.end ? ` around ${dateIn(f.window.end, "en")}` : ` between ${dateIn(f.window.start, "en")} and ${dateIn(f.window.end, "en")}`) : "";
+  const contact = f.contact.role === "coordinator" ? `${f.contact.name}, your care coordinator` : "your care team";
   return {
     title: `Your next step: ${f.what}`,
     text: [
       `Hi ${f.patientFirst},`,
-      f.docTitle ? `in your ${f.docTitle.toLowerCase()}${f.docDate ? ` from ${dateIn(f.docDate, "en")}` : ""}, your care team noted a follow-up that still needs to happen.` : "your care team noted a follow-up that still needs to happen.",
-      f.recommendation ? `In your record it says: “${f.recommendation}”` : "",
+      `${kind ? `after your ${kind.en}${f.docDate ? ` on ${dateIn(f.docDate, "en")}` : ""}, y` : "y"}our care team noted a follow-up that still needs to happen.`,
+      f.recommendation ? `Your record says: “${f.recommendation}”` : "",
       `What comes next: ${f.what}${when}.`,
-      `Your care team will help you schedule it. If anything makes it hard (a ride, cost, timing), reply to this message or contact ${f.contact}.`,
+      `Your care team will help you schedule it. If anything makes it hard (a ride, cost or timing), reply to this message or contact ${contact}.`,
     ]
       .filter(Boolean)
       .join(" "),

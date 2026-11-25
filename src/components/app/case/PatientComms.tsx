@@ -21,13 +21,22 @@ export function say(text: string, speech = "en-US"): Promise<void> {
   return new Promise((res) => {
     if (typeof window === "undefined" || !window.speechSynthesis) return res();
     window.speechSynthesis.cancel();
+    // Some browsers never fire "end" (no audio device, background tab): never let the UI hang on it.
+    let done = false;
+    const finish = () => {
+      if (!done) {
+        done = true;
+        res();
+      }
+    };
+    setTimeout(finish, Math.min(20000, 1500 + text.split(/\s+/).length * 380));
     const u = new SpeechSynthesisUtterance(text);
     u.lang = speech;
     const v = window.speechSynthesis.getVoices().find((x) => x.lang.toLowerCase().startsWith(speech.slice(0, 2).toLowerCase()));
     if (v) u.voice = v;
     u.rate = 1.02;
-    u.onend = () => res();
-    u.onerror = () => res();
+    u.onend = finish;
+    u.onerror = finish;
     window.speechSynthesis.speak(u);
   });
 }
@@ -139,8 +148,13 @@ export function CallPanel({ task, onDone }: { task: Task; onDone: () => void }) 
   const replies = (fixtures.data ?? []).filter((f) => f.patient === state.patient.name && /^phone call/i.test(f.title));
 
   const what = task.title.replace(/\s*\(.*\)\s*$/, "").replace(/^(Consult not received|Result not received|Said in the visit, never ordered):\s*/i, "");
+  const draftLang = approved?.draft ? guessSpeech(approved.draft) : "en-US";
   const script = approved?.draft
-    ? `Hi ${first}, this is your care team. ${approved.draft} Is there anything that makes this hard for you?`
+    ? draftLang.startsWith("es")
+      ? `${approved.draft} ¿Hay algo que le dificulte hacerlo?`
+      : draftLang.startsWith("en")
+        ? `Hi ${first}, this is your care team. ${approved.draft} Is there anything that makes this hard for you?`
+        : approved.draft
     : `Hi ${first}, this is the care team at your clinic. We're calling about your ${what.toLowerCase()}. Have you been able to get it done or scheduled? Is anything making it hard, like a ride, cost or timing?`;
 
   const call = async () => {
