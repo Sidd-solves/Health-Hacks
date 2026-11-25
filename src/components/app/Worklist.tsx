@@ -95,8 +95,8 @@ export function Worklist() {
         {/* filters */}
         <div className="mb-2 flex flex-wrap items-center gap-2">
           <Tabs tab={tab} setTab={setTab} counts={counts} />
-          <div className="ml-auto flex items-center gap-2">
-            <label className="btn w-[180px] cursor-text">
+          <div className="flex w-full items-center gap-2 sm:ml-auto sm:w-auto">
+            <label className="btn min-w-0 flex-1 cursor-text sm:w-[180px] sm:flex-none">
               <Search size={13} className="text-ink-3" />
               <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Find a patient or task" className="w-full bg-transparent text-[12px] font-normal outline-none placeholder:text-ink-3" />
             </label>
@@ -150,7 +150,7 @@ function Tabs({ tab, setTab, counts }: { tab: string; setTab: (t: (typeof TABS)[
   }, [tab, counts]);
   const cur = TABS.find((t) => t.id === tab)!;
   return (
-    <div className="relative flex gap-0.5 rounded-xl border border-white/6 bg-white/[.025] p-0.5">
+    <div className="scroll-thin relative flex max-w-full gap-0.5 overflow-x-auto rounded-xl border border-white/6 bg-white/[.025] p-0.5">
       <span
         className="absolute top-0.5 bottom-0.5 rounded-[9px] transition-all duration-500"
         style={{ left: bar.left, width: bar.width, transitionTimingFunction: "cubic-bezier(.16,1,.3,1)", background: `color-mix(in oklab, ${TONE_VAR[cur.tone]} 16%, transparent)`, boxShadow: `inset 0 -2px 0 ${TONE_VAR[cur.tone]}` }}
@@ -162,7 +162,7 @@ function Tabs({ tab, setTab, counts }: { tab: string; setTab: (t: (typeof TABS)[
             refs.current[t.id] = el;
           }}
           onClick={() => setTab(t.id)}
-          className={`relative flex h-7 items-center gap-1.5 rounded-[9px] px-2.5 text-[12px] transition-colors ${tab === t.id ? "font-semibold text-ink" : "text-ink-3 hover:text-ink-2"}`}
+          className={`relative flex h-7 shrink-0 items-center gap-1.5 rounded-[9px] px-2.5 text-[12px] whitespace-nowrap transition-colors ${tab === t.id ? "font-semibold text-ink" : "text-ink-3 hover:text-ink-2"}`}
         >
           {t.label}
           <span className="rounded-full px-1.5 text-[10.5px] tabular-nums" style={{ color: TONE_VAR[t.tone], background: `color-mix(in oklab, ${TONE_VAR[t.tone]} 14%, transparent)` }}>
@@ -191,7 +191,7 @@ function Row({ r, i, now }: { r: WorklistRow; i: number; now: string }) {
   return (
     <Link
       href={`/app/cases/${r.patientId}?task=${r.taskId}`}
-      className="row-hover rise group relative grid grid-cols-[auto_1fr_auto] items-center gap-3 border-b border-white/5 py-2.5 pr-3 pl-4 last:border-0"
+      className="row-hover rise group relative grid grid-cols-[auto_1fr] items-center gap-3 sm:grid-cols-[auto_1fr_auto] border-b border-white/5 py-2.5 pr-3 pl-4 last:border-0"
       style={{ "--i": Math.min(i, 14) } as CSSProperties}
     >
       <span className="absolute top-2 bottom-2 left-0 w-[3px] rounded-r-full" style={{ background: stripe, boxShadow: `0 0 10px ${stripe}` }} />
@@ -199,9 +199,14 @@ function Row({ r, i, now }: { r: WorklistRow; i: number; now: string }) {
       <div className="min-w-0">
         <div className="flex items-center gap-2">
           <span className="shrink-0 text-[12px] font-semibold text-ink-2">{r.patientName}</span>
-          <span className="truncate text-[13px] text-ink">{r.title}</span>
+          <span className="hidden truncate text-[13px] text-ink sm:inline">{r.title}</span>
+        </div>
+        <div className="truncate text-[13px] text-ink sm:hidden">{r.title}
         </div>
         <div className="mt-1 flex flex-wrap items-center gap-1.5">
+          <span className="sm:hidden">
+            <Chip tone={resolved ? "emerald" : due.tone}>{resolved ? "Closed" : dueText(r, now)}</Chip>
+          </span>
           {r.outcome !== "open" && <Chip tone={OUTCOME[r.outcome].tone}>{OUTCOME[r.outcome].label}</Chip>}
           {r.categories
             .filter((c) => c !== "resolved" && c !== "overdue" && c !== "due_soon")
@@ -219,7 +224,7 @@ function Row({ r, i, now }: { r: WorklistRow; i: number; now: string }) {
           <span className="hidden truncate text-[11px] text-ink-3 lg:inline">· {r.lastChange.text}</span>
         </div>
       </div>
-      <div className="flex items-center gap-2.5">
+      <div className="hidden items-center gap-2.5 sm:flex">
         <span className="text-right">
           <span className="chip" style={toneStyle(resolved ? "emerald" : due.tone)}>
             {r.due.state === "overdue" ? <AlertOctagon size={11} /> : r.due.state === "upcoming" ? <Hourglass size={11} /> : <Clock3 size={11} />}

@@ -102,7 +102,7 @@ export function Dropdown<T extends string>({
   options: { value: T; label: string; hint?: string; tone?: Tone; icon?: ReactNode }[];
   onChange: (v: T) => void;
   placeholder?: string;
-  width?: number;
+  width?: number | string;
   align?: "left" | "right";
 }) {
   const [open, setOpen] = useState(false);
@@ -125,7 +125,7 @@ export function Dropdown<T extends string>({
       {open && (
         <div
           className="panel fade scroll-thin absolute z-50 mt-1.5 max-h-72 overflow-auto p-1.5 shadow-2xl"
-          style={{ width: Math.max(width, 220), [align]: 0, background: "rgba(12,18,44,.97)" }}
+          style={{ width: typeof width === "number" ? Math.max(width, 220) : 240, [align]: 0, background: "rgba(12,18,44,.97)" }}
         >
           {options.map((o, i) => (
             <button

@@ -8,6 +8,7 @@ import { useApi } from "@/ui/api";
 import { DOC_TYPE, PROVENANCE, TONE_VAR, fmtDate, type Tone } from "@/ui/labels";
 import { Avatar, Chip, Skeleton } from "../ui";
 import { AgentRuns } from "./AgentRuns";
+import { Changes } from "./Changes";
 import { CaseContext, Cite, useCase, type CaseCtx } from "./context";
 import { SourceViewer } from "./SourceViewer";
 import { TaskList } from "./TaskPanel";
@@ -22,7 +23,7 @@ export function CaseWorkspace() {
   const [active, setActiveC] = useState<Citation | null>(null);
   const [activeTone, setTone] = useState<Tone>("sky");
   const [docId, setDocId] = useState<string | null>(null);
-  const [right, setRight] = useState<"source" | "agents">("source");
+  const [right, setRight] = useState<"source" | "changes" | "agents">("source");
   const selected = search.get("task");
 
   const live = useApi<CaseState>(`/api/cases/${patientId}`, { poll: 6000 });
@@ -113,14 +114,14 @@ export function CaseWorkspace() {
             <div className="lg:col-span-2 xl:col-span-1">
               <div className="panel sticky top-16 flex flex-col overflow-hidden" style={{ height: "calc(100vh - 140px)" }}>
                 <div className="flex border-b border-white/6 p-1">
-                  {(["source", "agents"] as const).map((k) => (
+                  {(["source", "changes", "agents"] as const).map((k) => (
                     <button key={k} onClick={() => setRight(k)} className={`flex h-7 flex-1 items-center justify-center gap-1.5 rounded-lg text-[12px] transition-colors ${right === k ? "bg-white/8 font-semibold" : "text-ink-3 hover:text-ink-2"}`}>
-                      {k === "source" ? <BookOpenText size={12} className="text-sky" /> : <Bot size={12} className="text-teal" />}
-                      {k === "source" ? "Source" : "AI runs"}
+                      {k === "source" ? <BookOpenText size={12} className="text-sky" /> : k === "changes" ? <History size={12} className="text-violet" /> : <Bot size={12} className="text-teal" />}
+                      {k === "source" ? "Source" : k === "changes" ? "What changed" : "AI runs"}
                     </button>
                   ))}
                 </div>
-                <div className="min-h-0 flex-1">{right === "source" ? <SourceViewer doc={doc} onClose={doc ? () => setActive(null) : undefined} /> : <AgentRuns />}</div>
+                <div className="min-h-0 flex-1">{right === "source" ? <SourceViewer doc={doc} onClose={doc ? () => setActive(null) : undefined} /> : right === "changes" ? <Changes /> : <AgentRuns />}</div>
               </div>
             </div>
           </div>

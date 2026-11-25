@@ -65,16 +65,21 @@ export function buildThread(s: CaseState): Node[] {
     const linked = r.orderId ?? s.edges.find((e) => e.kind === "result_of" && e.from === r.id && e.status === "accepted")?.to;
     const order = s.orders.find((o) => o.id === linked);
     const doc = s.documents.find((d) => d.id === r.documentId);
+    const completes = s.tasks.find((t) => t.evidence.some((e) => e.documentId === r.documentId && e.supports === "completion") && t.kind === "follow_up_recommendation");
     nodes.push({
       key: r.id,
       date: docDate(r.documentId),
-      tone: "teal",
+      tone: completes ? "emerald" : "teal",
       icon: <FlaskConical size={13} />,
       kind: "Result",
       title: doc?.title ?? "Result",
       sub: (
         <span className="text-[11px] text-ink-3">
-          {order ? (
+          {completes ? (
+            <>
+              Shows completion of <b className="text-emerald">{completes.title.split(" (")[0]}</b>
+            </>
+          ) : order ? (
             <>
               Answers <b className="text-sky">{order.label}</b>
               {r.orderMatch && r.orderMatch.level !== "high" ? ` (match: ${r.orderMatch.level})` : ""}

@@ -64,8 +64,11 @@ export function AppShell({ children }: { children: ReactNode }) {
         </Suspense>
         <div className="relative z-10 flex min-w-0 flex-1 flex-col">
           <TopBar />
-          <main className="min-w-0 flex-1 px-5 pt-4 pb-24">{children}</main>
+          <main className="min-w-0 flex-1 px-4 pt-4 pb-32 md:px-5 md:pb-24">{children}</main>
         </div>
+        <Suspense>
+          <MobileNav />
+        </Suspense>
         <SimulationDock />
         <Toasts toasts={toasts} dismiss={(id) => setToasts((x) => x.filter((y) => y.id !== id))} />
       </div>
@@ -128,20 +131,21 @@ function TopBar() {
     <header className="sticky top-0 z-30 flex h-12 items-center gap-3 border-b border-white/5 bg-[rgba(6,9,20,.6)] px-5 backdrop-blur-xl">
       <div className="flex items-center gap-2 md:hidden">
         <Sparkles size={15} className="text-teal" />
-        <span className="font-semibold">CareThread</span>
+        <span className="hidden font-semibold sm:inline">CareThread</span>
       </div>
       {clock && (
         <span key={clock.now} className="chip tick-in" style={{ "--c": "var(--amber)" } as CSSProperties} title="Simulated date: the demo clock can be moved forward">
           <CalendarClock size={12} />
           {fmtDate(clock.now)}
-          {clock.simulated && <span className="text-[10px] opacity-75">· simulated</span>}
+          {clock.simulated && <span className="hidden text-[10px] opacity-75 sm:inline">· simulated</span>}
         </span>
       )}
       <div className="ml-auto flex items-center gap-2">
         <span className="hidden text-[11px] text-ink-3 sm:inline">Acting as</span>
+        <div className="w-[150px] sm:w-[190px]">
         <Dropdown
           value={current?.actor.userId ?? null}
-          width={190}
+          width="100%"
           align="right"
           options={STAFF.map((s) => ({
             value: s.actor.userId,
@@ -151,6 +155,7 @@ function TopBar() {
           }))}
           onChange={(id) => setActor(STAFF.find((s) => s.actor.userId === id)!.actor)}
         />
+        </div>
       </div>
     </header>
   );
@@ -174,7 +179,7 @@ function SimulationDock() {
     }
   };
   return (
-    <div className="fixed right-4 bottom-4 z-40 flex flex-col items-end gap-2">
+    <div className="fixed right-4 bottom-[72px] z-40 flex flex-col items-end gap-2 md:bottom-4">
       {open && (
         <div className="panel slide-in w-[300px] p-3 shadow-2xl" style={{ background: "rgba(12,18,44,.94)" }}>
           <div className="mb-2 flex items-center gap-2">
@@ -243,5 +248,23 @@ function Toasts({ toasts, dismiss }: { toasts: { id: number; tone: "ok" | "error
         );
       })}
     </div>
+  );
+}
+
+function MobileNav() {
+  const path = usePathname();
+  return (
+    <nav className="fixed inset-x-0 bottom-0 z-40 flex border-t border-white/8 bg-[rgba(6,9,20,.9)] px-1 pt-1.5 pb-[max(6px,env(safe-area-inset-bottom))] backdrop-blur-xl md:hidden">
+      {NAV.map((n) => {
+        const active = n.href === "/app" ? path === "/app" : path.startsWith(n.href) || (n.href === "/app/patients" && path.startsWith("/app/cases"));
+        const Icon = n.icon;
+        return (
+          <Link key={n.href} href={n.href} className="flex flex-1 flex-col items-center gap-0.5 py-1 text-[10px]" style={{ color: active ? n.color : "var(--ink-3)" }}>
+            <Icon size={18} className={active ? "scale-110 transition-transform" : "transition-transform"} />
+            {n.label}
+          </Link>
+        );
+      })}
+    </nav>
   );
 }
