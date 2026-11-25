@@ -85,6 +85,7 @@ async function runOnce() {
         docIds: new Map(fixtureDocIds),
         at: async (asOf) => (await loadProjected(pid, asOf.length === 10 ? `${asOf}T23:59:59.000Z` : asOf)).state,
         sweepTimes: sweep,
+        intake: (await getStore().listDocuments()).map((r) => r.document).filter((d) => d.patientId !== pid),
       });
       scores.push(score);
       for (const r of await getStore().listRuns(pid)) {

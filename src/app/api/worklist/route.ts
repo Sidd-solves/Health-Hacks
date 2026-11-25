@@ -16,7 +16,7 @@ const Query = z.object({
 });
 
 export const GET = handle(async (req) => {
-  assertAllowed(actorFromHeader(req), "read_worklist");
+  assertAllowed((await actorFromHeader(req)), "read_worklist");
   const q = parse(Query, Object.fromEntries(new URL(req.url).searchParams), "query");
   return ok(await getWorklist(q), z.array(WorklistRow));
 });

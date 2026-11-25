@@ -199,5 +199,10 @@
    }
   ],
   "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "ED physician note: left flank pain": "Meadowbrook General Hospital - Emergency Dept Physician Documentation Patient: Yusuf Haddad DOB: 03/17/1983 MRN: FIC-927",
+  "CT abdomen/pelvis without contrast (stone protocol)": "MEADOWBROOK GENERAL HOSPITAL - RADIOLOGY CT ABDOMEN AND PELVIS WITHOUT CONTRAST (RENAL STONE PROTOCOL) Patient: HADDAD, ",
+  "CT ABD/PELVIS WO CONTRAST": "=== Forwarded via Tri-County Health Information Exchange | Doc ID TCH-7781-0042 | Retrieved 06/11/2026 === MEADOWBROOK G"
  }
 }

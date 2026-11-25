@@ -80,6 +80,24 @@
   "patient_questions": [],
   "embedded_instructions": []
  },
+ "extract_concerns|Referral tracking: dermatology referral closed": {
+  "concerns": [],
+  "orders": [],
+  "appointments": [
+   {
+    "quote": "Appt was scheduled for 6/2 per Summit portal at time of booking.",
+    "date": "2026-06-02",
+    "status": "unknown",
+    "status_quote": "Referral to dermatology completed 6/2.",
+    "purpose": null,
+    "purpose_quote": null,
+    "department": "Dermatology",
+    "procedure_performed": null
+   }
+  ],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ },
  "review_completion|Referral tracking: dermatology referral closed": {
   "assessments": [
    {
@@ -94,5 +112,10 @@
    }
   ],
   "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Primary care visit: changing mole": "Brightwater Community Clinic Primary Care Visit Patient: Rafael Montenegro DOB: 12/03/1990 MRN: FIC-266517 Date: 05/11/2",
+  "Dermatology appointment 06/02 (status record)": "SUMMIT DERMATOLOGY GROUP - Scheduling Record Patient: MONTENEGRO, RAFAEL DOB: 12/03/1990 Referral source: Brightwater Co",
+  "Referral tracking: dermatology referral closed": "Brightwater Community Clinic Referral Tracking - Staff Note Patient: Rafael Montenegro DOB 12/03/1990 MRN FIC-266517 Dat"
  }
 }

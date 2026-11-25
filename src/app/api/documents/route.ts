@@ -60,7 +60,7 @@ export const POST = handle(async (req) => {
 
 /** Intake inbox: documents not yet confirmed into a case (?status=, ?patientId=). */
 export const GET = handle(async (req) => {
-  const actor = actorFromHeader(req);
+  const actor = (await actorFromHeader(req));
   assertAllowed(actor, "confirm_document");
   const q = parse(z.object({ status: S.ProcessingStatus.optional(), patientId: z.string().optional() }), Object.fromEntries(new URL(req.url).searchParams), "query");
   const rows = await getStore().listDocuments(q.patientId ? { patientId: q.patientId } : undefined);

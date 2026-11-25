@@ -18,7 +18,7 @@ import { sentenceAround } from "../grounding";
  * Names, addresses and demographics never imply a barrier.
  */
 export const BARRIER_WORDS: Record<string, RegExp> = {
-  no_appointment: /\b(earliest|first available|fully booked|no openings|can'?t get (an )?appointment|months? out|wait(ing)? list)\b|\b(no|not any|none) (appointments?|openings?|slots?|availability)\b|\bnext available\b|\bbooked (up|out)\b|\bwait ?list\b|\bnot until\b/i,
+  no_appointment: /\b(earliest|first available|fully booked|no openings|can'?t get (an )?appointment|months? out|wait(ing)? list)\b|\b(no|not any|none) (appointments?|openings?|slots?|availability)\b|\bnext available\b|\bbooked (up|out)\b|\bwait ?list\b|\bnot until\b|\bnot (yet )?rescheduled\b|\b(opening|slot|schedule)s? (\w+ ){0,3}not (yet )?(released|available|open)\b/i,
   referral_not_received: /\bno referral (on file|received)\b|\breferral (is )?(missing|lost|not on file)\b|\breferral\b.*\b(not|never|hasn'?t|haven'?t) (been )?(received|arrived|sent)\b|\b(no|never) (got|received) (the|a|my)? ?referral\b|\bdon'?t have (the|a|my) referral\b/i,
   missing_docs: /\b(missing|need|needs|required|lost|don'?t have)\b.*\b(form|paperwork|documents?|records?|card|letter|order)\b/i,
   insurance: /\b(won'?t cover|not covered|my plan|out of network|insurance|prior auth|authori[sz]ation|pre-?auth|coverage|denied|copay|deductible|payer)\b/i,

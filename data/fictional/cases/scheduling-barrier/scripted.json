@@ -77,5 +77,10 @@
    }
   ],
   "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Office visit: exertional chest tightness": "EASTGATE PRIMARY CARE Office Visit Pt: MENDEZ, AURELIO DOB 05/08/1964 MRN FIC-712039 Date: 10/05/2026 Provider: Fatima R",
+  "Referral: stress echocardiogram, Westside Cardiology": "EASTGATE PRIMARY CARE - OUTGOING REFERRAL Referral #: EPC-R-2026-10417 Date: 10/05/2026 Patient: Aurelio Mendez DOB: 05/",
+  "Care coordination note: referral status": "Eastgate Primary Care - Care Coordination Note Patient: Aurelio Mendez (MRN FIC-712039, DOB 05/08/1964) Date/time: 10/20"
  }
 }

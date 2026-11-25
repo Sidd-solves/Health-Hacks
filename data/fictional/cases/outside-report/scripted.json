@@ -156,5 +156,10 @@
    }
   ],
   "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Fecal immunochemical test (FIT)": "MERIDIAN CLINICAL LABS Patient Report Patient: Quintero-Vega, Marisol DOB: 10/09/1966 Sex: F MRN: FIC-472290 Ordering: A",
+  "Telephone encounter: positive FIT, GI referral": "Southbank Community Health Telephone Encounter / Result Note Patient: Marisol Quintero-Vega MRN FIC-472290 DOB 10/09/196",
+  "Outside colonoscopy report (faxed)": "*** FAX *** COPPER VALLEY GASTRO 04/01/2026 09:12 PG 1/2 COPPER VALLEY GASTROENTEROLOGY ASSOCIATES, P.C. Endoscopy Cente"
  }
 }

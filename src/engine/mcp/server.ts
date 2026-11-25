@@ -20,6 +20,8 @@ interface Tool {
   description: string;
   inputSchema: Record<string, unknown>;
   run: (args: Record<string, unknown>, actor: Actor) => Promise<unknown>;
+  /** Changes case state: needs a real caller identity (never the anonymous read default). */
+  writes?: boolean;
 }
 
 const str = (description: string) => ({ type: "string", description });
@@ -89,6 +91,7 @@ const TOOLS: Tool[] = [
       required: ["patientId", "taskId", "kind", "what", "why", "performer"],
       additionalProperties: false,
     },
+    writes: true,
     async run(args, actor) {
       const a = z
         .object({ patientId: z.string(), taskId: z.string(), kind: S.ProposedActionKind, what: z.string().min(1), why: z.string().min(1), performer: z.string().min(1), draft: z.string().optional() })
@@ -107,7 +110,11 @@ type RpcId = string | number | null;
 const rpc = (id: RpcId, result: unknown) => ({ jsonrpc: "2.0" as const, id, result });
 const rpcErr = (id: RpcId, code: number, message: string, data?: unknown) => ({ jsonrpc: "2.0" as const, id, error: { code, message, ...(data !== undefined ? { data } : {}) } });
 
-export async function handleRpc(msg: unknown, actor: Actor): Promise<unknown | null> {
+/**
+ * `actor` is null when the caller sent no x-carethread-actor header. Read tools then fall back to
+ * `readDefault` (the same labeled demo viewer as GET routes); write tools refuse.
+ */
+export async function handleRpc(msg: unknown, actor: Actor | null, readDefault?: Actor): Promise<unknown | null> {
   const m = msg as { jsonrpc?: string; id?: RpcId; method?: string; params?: Record<string, unknown> };
   if (!m || m.jsonrpc !== "2.0" || typeof m.method !== "string") return rpcErr(m?.id ?? null, -32600, "Invalid Request");
   const isNotification = m.id === undefined;
@@ -132,7 +139,9 @@ export async function handleRpc(msg: unknown, actor: Actor): Promise<unknown | n
         const tool = TOOLS.find((t) => t.name === name);
         if (!tool) return rpcErr(m.id ?? null, -32602, `Unknown tool ${name}`);
         try {
-          const out = await tool.run((m.params?.arguments as Record<string, unknown>) ?? {}, actor);
+          const caller = actor ?? (tool.writes ? null : readDefault ?? null);
+          if (!caller) throw new EngineError("forbidden", `${tool.name} needs the caller's identity: send the x-carethread-actor header.`);
+          const out = await tool.run((m.params?.arguments as Record<string, unknown>) ?? {}, caller);
           return rpc(m.id ?? null, { content: [{ type: "text", text: JSON.stringify(out) }], structuredContent: Array.isArray(out) ? { items: out } : out, isError: false });
         } catch (e) {
           // Tool errors are returned as results so the calling model can see and handle them.

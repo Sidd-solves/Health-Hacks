@@ -180,5 +180,10 @@
    }
   ],
   "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "HRCT chest": "CLEARWATER IMAGING ASSOCIATES HIGH-RESOLUTION CT CHEST WITHOUT CONTRAST (with prone and expiratory images) Pt name: VALD",
+  "Rheumatology progress note: new ILD": "Clearwater Rheumatology Progress Note Patient: Ernesto Valdivia | DOB 01/12/1960 | MRN FIC-338107 Date: 02/03/2026 | Nke",
+  "HRCT chest, 3-month follow-up": "CLEARWATER IMAGING ASSOCIATES HIGH-RESOLUTION CT CHEST WITHOUT CONTRAST (with prone and expiratory images) Pt name: VALD"
  }
 }

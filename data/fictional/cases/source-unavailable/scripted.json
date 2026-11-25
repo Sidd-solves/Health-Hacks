@@ -38,5 +38,9 @@
   "patient_says_already_done": [],
   "patient_questions": [],
   "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Neurology consultation: new headaches": "NORTHBRIDGE NEUROLOGY New Patient Consultation Patient: KASPRZAK, THEODORA DOB: 10/30/1970 MRN: FIC-209945 Date: 09/01/2",
+  "Records log: outside MRI retrieval failed": "NORTHBRIDGE NEUROLOGY - Records / Care Coordination Log Patient: Theodora Kasprzak DOB 10/30/1970 MRN FIC-209945 Entry d"
  }
 }

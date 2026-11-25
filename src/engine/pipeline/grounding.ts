@@ -52,7 +52,7 @@ const MONTHS = [
  * format? Every format is anchored at word boundaries and the day sits next to
  * its month: "may" the verb or "dec" in "decreased" never count.
  */
-export function dateAppearsIn(iso: string, text: string): boolean {
+export function dateAppearsIn(iso: string, text: string, opts: { impliedYear?: string } = {}): boolean {
   const ymd = iso.slice(0, 10);
   if (!isRealDate(ymd)) return false;
   const [y, m, d] = ymd.split("-");
@@ -69,6 +69,8 @@ export function dateAppearsIn(iso: string, text: string): boolean {
     `\\b${y}/${M}/${D}\\b`,
   ];
   if (numeric.some((r) => new RegExp(r).test(t))) return true;
+  // "6/2" with no year: only when the document's own date supplies that year.
+  if (opts.impliedYear === y && new RegExp(`(^|[^\\d/])${M}/${D}(?![\\d/])`).test(t)) return true;
   const names = MONTHS[nm - 1].map((n) => n.replace(".", "\\.")).join("|");
   const ord = "(st|nd|rd|th)?";
   const named = [
@@ -284,4 +286,13 @@ export function parseTimingWords(w: string): { min: Duration; max?: Duration } |
 /** Do two spans overlap or sit within `gap` characters of each other? */
 export function near(a: { start: number; end: number }, b: { start: number; end: number }, gap = 0): boolean {
   return a.start <= b.end + gap && b.start <= a.end + gap;
+}
+
+/** Shorten text at a word boundary (never mid-word), adding an ellipsis when cut. */
+export function clipWords(text: string, max: number): string {
+  const t = text.replace(/\s+/g, " ").trim();
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max - 1);
+  const at = cut.lastIndexOf(" ");
+  return `${(at > max * 0.5 ? cut.slice(0, at) : cut).replace(/[\s,;:(\-]+$/, "")}\u2026`;
 }

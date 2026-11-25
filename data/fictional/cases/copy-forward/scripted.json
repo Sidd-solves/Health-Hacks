@@ -186,5 +186,11 @@
    }
   ],
   "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "CT chest with contrast": "FERNWOOD REGIONAL IMAGING CT CHEST WITH CONTRAST Patient: Pellerin, Graham DOB: 06/06/1958 MRN: FIC-114703 Exam date: 09",
+  "Follow-up CT chest": "FERNWOOD REGIONAL IMAGING CT CHEST WITHOUT CONTRAST - FOLLOW-UP Patient: Pellerin, Graham DOB: 06/06/1958 MRN: FIC-11470",
+  "Result note: follow-up CT chest": "Fernwood Internal Medicine Result Note Graham Pellerin DOB 06/06/1958 MRN FIC-114703 03/24/2026 Rosalind Achebe, MD F/u ",
+  "Progress note: knee pain, BP check": "Fernwood Internal Medicine Progress Note Patient: Graham Pellerin DOB: 06/06/1958 MRN: FIC-114703 DOS: 08/12/2026 Provid"
  }
 }

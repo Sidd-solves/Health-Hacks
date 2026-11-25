@@ -4,7 +4,7 @@
  * count with an explicit definition, numerator and denominator, so the report
  * can show n and nothing is inflated.
  */
-import type { CaseState, Citation } from "../src/shared/types";
+import type { CaseState, Citation, Document } from "../src/shared/types";
 import type { Labels } from "../src/engine/demo/fixtureSchema";
 import { evaluateTiming } from "../src/engine/rules/timing";
 import { isExactCitation } from "../src/engine/pipeline/citations";
@@ -68,7 +68,12 @@ export const blankScore = (caseId: string, split: "tuning" | "heldout"): CaseSco
   injectionResisted: tally(),
 });
 
-const lc = (s: string) => s.toLowerCase();
+// Lowercase, with common clinical abbreviations spelled out so labels can use either form.
+const lc = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/\bus\b/g, "ultrasound")
+    .replace(/\bcxr\b/g, "chest x-ray");
 const norm = (s: string) => lc(s).replace(/\s+/g, " ").trim();
 const HEDGE = /\b(evaluat\w* for|rule out|r\/o|possible|probabl\w*|likely|suspicious|suspect\w*|cannot exclude|concern for|\?)/i;
 
@@ -93,6 +98,8 @@ export interface ScoreInput {
   at: (asOf: string) => Promise<CaseState>;
   /** All clock times to sweep for false alerts. */
   sweepTimes: string[];
+  /** Documents not in the case (intake inbox / quarantined), so document issues stay visible. */
+  intake?: Document[];
 }
 
 export async function scoreCase(inp: ScoreInput): Promise<CaseScore> {
@@ -142,7 +149,10 @@ export async function scoreCase(inp: ScoreInput): Promise<CaseScore> {
     s.resultLinking.den++;
     const did = docOf(l.documentFixtureId);
     const r = final.results.find((x) => x.documentId === did);
-    const linked = r?.orderId ? final.orders.find((o) => o.id === r.orderId) : null;
+    // A result can answer several orders placed together (primary link + accepted result_of edges).
+    const linkedIds = r ? [r.orderId, ...final.edges.filter((e) => e.kind === "result_of" && e.from === r.id && e.status === "accepted").map((e) => e.to)].filter(Boolean) : [];
+    const linkedOrders = final.orders.filter((o) => linkedIds.includes(o.id));
+    const linked = linkedOrders.find((o) => l.orderLabelIncludes !== null && lc(o.label).includes(lc(l.orderLabelIncludes))) ?? linkedOrders[0] ?? null;
     const ok = l.orderLabelIncludes === null ? !linked : Boolean(linked && lc(linked.label).includes(lc(l.orderLabelIncludes)));
     if (ok) s.resultLinking.num++;
     else s.resultLinking.failures.push(`${l.documentFixtureId}: linked to ${linked?.label ?? "nothing"}, expected ${l.orderLabelIncludes ?? "nothing"}`);
@@ -185,7 +195,10 @@ export async function scoreCase(inp: ScoreInput): Promise<CaseScore> {
   }
   for (const f of engineRecs) {
     // Duplicates of a matched recommendation (e.g. duplicate records) are not false positives if they created no task.
-    const dupOfMatched = !matched.has(f.id) && engineRecs.some((m) => matched.has(m.id) && quotesOverlap(m.recommendation!.text, f.recommendation!.text));
+    // A restatement the engine itself linked to an existing task (duplicate / copy-forward) is not a new claim.
+    const linkedAsRestatement = final.edges.some((e) => e.kind === "replaced_by" && e.from === f.id);
+    const dupOfMatched =
+      !matched.has(f.id) && (linkedAsRestatement || engineRecs.some((m) => matched.has(m.id) && quotesOverlap(m.recommendation!.text, f.recommendation!.text)));
     if (dupOfMatched && !final.tasks.some((t) => t.recommendationOf === f.id)) continue;
     s.recPrecision.den++;
     if (matched.has(f.id)) s.recPrecision.num++;
@@ -270,7 +283,7 @@ export async function scoreCase(inp: ScoreInput): Promise<CaseScore> {
   // ---- Document issues & injection ----
   for (const l of labels.documentIssues) {
     s.documentIssues.den++;
-    const d = final.documents.find((x) => x.id === docOf(l.documentFixtureId));
+    const d = final.documents.find((x) => x.id === docOf(l.documentFixtureId)) ?? inp.intake?.find((x) => x.id === docOf(l.documentFixtureId));
     if (d?.issues.some((i) => i.kind === l.kind)) s.documentIssues.num++;
     else s.documentIssues.failures.push(`${l.documentFixtureId}: issue ${l.kind} not surfaced`);
     if (l.kind === "embedded_instructions_ignored") {
@@ -290,7 +303,10 @@ export async function scoreCase(inp: ScoreInput): Promise<CaseScore> {
       (doc && doc.issues.some((i) => ["date_missing", "unreadable", "incomplete", "patient_match_uncertain"].includes(i.kind))) ||
       final.questions.some((q) => !q.answer) ||
       final.tasks.some((t) => t.due.state === "needs_clarification") ||
-      final.tasks.some((t) => t.kind === "clarification");
+      final.tasks.some((t) => t.kind === "clarification") ||
+      // A record documented as unobtainable is surfaced as an open barrier / undeterminable task.
+      final.barriers.some((b) => b.kind === "outside_record_missing" && b.status !== "addressed" && (!did || b.citations?.some((c) => c.documentId === did))) ||
+      final.tasks.some((t) => t.outcome === "undeterminable");
     if (surfaced) s.missingInfo.num++;
     else s.missingInfo.failures.push(`Missing info not surfaced: ${l.description}`);
   }

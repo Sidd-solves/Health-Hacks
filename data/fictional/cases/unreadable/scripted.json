@@ -82,5 +82,9 @@
    "would_resolve": "A legible copy of the Desert Vista Imaging report"
   },
   "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Return visit: outside imaging mentioned": "Hawthorne Senior Care Clinic Return Visit Constance Merriweather · DOB 12/21/1946 · MRN FIC-563390 07/08/2026 · Leopold ",
+  "Faxed outside record (OCR)": "[OCR TEXT - inbound fax 07/21/2026 16:52 - 3 pages - source fax header: \"DESERT V1STA IMAG1NG MED REC\"] ----- page 1 of "
  }
 }

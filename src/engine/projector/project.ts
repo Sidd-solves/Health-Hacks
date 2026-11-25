@@ -583,7 +583,14 @@ export function project(input: ProjectInput): ProjectedCase {
     }
     const ev = evaluateTiming(t.due.timing, asOf);
     const closed = isClosed(t, asOf);
-    t.due = { state: closed ? "none" : ev.dueState, timing: t.due.timing, why: closed ? closedWhy(t) : `${ev.derivation} ${ev.why}`.trim() };
+    // "Result not received" stops counting once the result itself is linked; only confirmation remains.
+    const resultArrived =
+      t.kind === "missing_result" && t.outcome === "evidence_found" && t.evidence.some((e) => e.supports === "completion" && e.provenance === "documented_fact");
+    t.due = {
+      state: closed || resultArrived ? "none" : ev.dueState,
+      timing: t.due.timing,
+      why: closed ? closedWhy(t) : resultArrived ? "The result arrived and is linked; waiting for confirmation." : `${ev.derivation} ${ev.why}`.trim(),
+    };
   }
 
   const runs: AIRun[] = input.runs

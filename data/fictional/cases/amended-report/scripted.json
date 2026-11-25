@@ -170,5 +170,11 @@
    }
   ],
   "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "GYN problem visit: pelvic pressure, spotting": "Lakeshore OB/GYN Associates Problem Visit Patient: Ingrid Solberg DOB 02/05/1979 MRN FIC-391178 DOS: 04/28/2026 Provider",
+  "US pelvis (original report)": "LAKESHORE RADIOLOGY PARTNERS EXAM: US PELVIS TRANSABDOMINAL AND TRANSVAGINAL PATIENT: SOLBERG, INGRID DOB: 02/05/1979 MR",
+  "Result note: pelvic ultrasound": "Lakeshore OB/GYN Associates Result Note Solberg, Ingrid - MRN FIC-391178 - DOB 02/05/1979 05/12/2026 - H. Brightwater MD",
+  "US pelvis (AMENDED report)": "LAKESHORE RADIOLOGY PARTNERS *** AMENDED REPORT *** This report supersedes the report signed 05/04/2026 16:02. EXAM: US "
  }
 }

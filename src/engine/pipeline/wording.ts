@@ -31,7 +31,7 @@ const HEDGE = [
 ];
 
 /** Language that genuinely documents an established condition. */
-const ESTABLISHED = [/\bdiagnosed with\b/i, /\bconfirmed\b/i, /\bknown\b/i, /\bhistory of\b|\bh\/o\b/i, /\bestablished\b/i, /\bdx:?\b/i];
+const ESTABLISHED = [/\bdiagnosed with\b/i, /\bconfirmed\b/i, /\bknown\b/i, /\bhistory of\b|\bh\/o\b/i, /\bestablished\b/i, /\bdx:?\b/i, /^\s*(assessment|diagnos[ie]s|impression)\s*:/im];
 
 const NEGATED = [/\bno longer\b/i, /\bnot pursu/i, /\bruled out\b/i, /\bresolved\b/i, /\bdiscontinue/i];
 const PRIOR = [/\bpreviously\b/i, /\bprior\b/i, /\bin the past\b/i, /\bhad considered\b/i];
@@ -84,6 +84,8 @@ export function isUpgrade(sourceWords: string, claim: string): boolean {
 
 /** "No follow-up needed" language (R8). */
 export const NO_FOLLOW_UP = [
+  /\bno (specific |further |additional |routine |dedicated )?(imaging )?follow[- ]?up (is (needed |required |recommended )?)?for (this|these|the)\b/i,
+  /\bno [a-z]+ or (further )?(imaging|follow[- ]?up)( imaging)? (is |are )?(needed|necessary|required|recommended|indicated)\b/i,
   /\bfollow[- ]?up (imaging )?(is )?not (needed|necessary|required|recommended|indicated)\b/i,
   /\bno (additional|further|dedicated) (imaging|follow[- ]?up|evaluation|workup)( imaging)? (is )?(needed|necessary|required|recommended|indicated)\b/i,
   /\bdoes not require (any )?(further|additional)? ?(imaging|follow[- ]?up|evaluation)\b/i,

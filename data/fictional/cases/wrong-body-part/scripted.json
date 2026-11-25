@@ -166,5 +166,10 @@
    }
   ],
   "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "CT abdomen and pelvis with contrast (ED)": "PINECREST REGIONAL MEDICAL CENTER - DEPARTMENT OF RADIOLOGY CT ABDOMEN AND PELVIS WITH IV CONTRAST Patient: ASHWORTH, GE",
+  "Office visit: neck fullness, med check": "Ridgeline Family Practice Office Visit Pt: Gerald Ashworth DOB 1/30/59 MRN FIC-550913 Date: 6/30/2026 Seen by: Colleen B",
+  "US thyroid / soft tissue neck": "PINECREST OUTPATIENT IMAGING ULTRASOUND REPORT Name: ASHWORTH, GERALD R MRN: FIC-550913 DOB: 01/30/1959 Exam: US THYROID"
  }
 }

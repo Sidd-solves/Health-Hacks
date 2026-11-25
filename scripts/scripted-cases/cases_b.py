@@ -128,7 +128,10 @@ CASES["result-after-visit"] = {
     ),
     ("extract_concerns", "Cardiology follow-up visit"): ec(
         appointments=[appt("Visit 04/10/2026 | E. Osei, MD", "2026-04-10", "attended", "Here for f/u of murmur + BP.", "f/u of murmur + BP",
-                           "Here for f/u of murmur + BP.", "Cardiology")],
+                           "Here for f/u of murmur + BP.", "Cardiology"),
+                      appt("echo lab had no slot until 4/14 (first available)", "2026-04-14", "scheduled",
+                           "TTE not yet done - echo lab had no slot until 4/14 (first available).", "TTE",
+                           "Murmur - awaiting TTE 4/14.", "Cardiology")],
     ),
     ("contextualize_result", "Transthoracic echocardiogram"): ctx(
         "echocardiogram", "heart", "none", "2026-04-14", "Study date: 04/14/2026",
@@ -304,4 +307,31 @@ CASES["wrong-patient"] = {
         ["HEMOGLOBIN       9.4   L  g/dL         11.7-15.5"], order_ref="CBC WITH DIFFERENTIAL",
         values=[val("Hemoglobin", "9.4", "g/dL", "11.7-15.5", "HEMOGLOBIN       9.4   L  g/dL         11.7-15.5", "2026-05-04")],
     ),
+}
+
+# ---------------------------------------------------------------- no-timing (recommendation without a time frame)
+BOA = "Community-acquired pneumonia, RLL"
+CASES["no-timing"] = {
+    ("extract_concerns", "Urgent care encounter: cough and fever"): ec(
+        concerns=[concern(BOA, "established", "Assessment: Community-acquired pneumonia, RLL (clinical + CXR).",
+                          "Community-acquired pneumonia, RLL (clinical + CXR)")],
+        orders=[order("CXR 2 view (PA/lat)", "imaging", "CXR 2 view (PA/lat) - done in clinic, read by NorthStar Teleradiology",
+                      "Chief complaint: cough/fever 5 days", "cough/fever 5 days", [BOA], "2026-04-07",
+                      status_words="done in clinic")],
+    ),
+    ("contextualize_result", "XR chest 2 views"): ctx(
+        "x-ray", "chest", "none", "2026-04-07", "DATE OF EXAM: 04-07-2026 15:02",
+        "Right lower lobe airspace opacity, consistent with pneumonia in the appropriate clinical setting; possible trace right pleural effusion.",
+        ["Right lower lobe airspace opacity, consistent with pneumonia in the appropriate clinical setting.",
+         "Possible trace right pleural effusion."],
+        order_ref="XR CHEST 2 VIEWS PA AND LATERAL",
+        answers=[ans(BOA, "Right lower lobe airspace opacity, consistent with pneumonia in the appropriate clinical setting.")],
+    ),
+    ("find_incidental", "XR chest 2 views"): inc(
+        finding("Right lower lobe airspace opacity",
+                "Right lower lobe airspace opacity, consistent with pneumonia in the appropriate clinical setting.",
+                "right lower lobe", "right", False,
+                recommendation=rec("Recommend follow-up imaging to ensure resolution.", "imaging", "chest", unspecified())),
+    ),
+    ("extract_concerns", "Follow-up visit after pneumonia"): ec(),
 }

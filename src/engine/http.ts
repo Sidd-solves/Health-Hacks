@@ -19,20 +19,50 @@ import { loadCase } from "./service/caseStore";
  */
 export const DEMO_DEFAULT_ACTOR: Actor = { kind: "user", userId: "usr_demo_viewer", name: "Demo viewer (no login in hackathon build)", role: "clinician" };
 
-export function actorFromHeader(req: Request): Actor {
+export async function actorFromHeader(req: Request): Promise<Actor> {
+  await refreshDirectory();
   const raw = req.headers.get("x-carethread-actor");
   if (!raw) {
     if (process.env.CARETHREAD_REQUIRE_ACTOR === "1") throw new EngineError("forbidden", "This deployment requires the x-carethread-actor header.");
     return DEMO_DEFAULT_ACTOR;
   }
+  let actor: Actor;
   try {
-    return S.Actor.parse(JSON.parse(raw));
+    actor = S.Actor.parse(JSON.parse(raw));
   } catch {
     throw new EngineError("validation_error", "x-carethread-actor header is not a valid actor");
   }
+  assertIdentity(actor);
+  return actor;
+}
+
+/**
+ * Care-team directory (every patient's careTeam). There is no login in the hackathon build, but a
+ * person who IS on a care team cannot claim a different role: a coordinator cannot act as a clinician
+ * by editing the request. Unknown users (e.g. the demo viewer) keep the role they send.
+ */
+let directory: { at: number; users: Map<string, { name: string; role: string }> } | null = null;
+async function refreshDirectory() {
+  if (directory && Date.now() - directory.at < 5_000) return;
+  const users = new Map<string, { name: string; role: string }>();
+  for (const p of await getStore().listPatients()) for (const m of p.careTeam) users.set(m.userId, { name: m.name, role: m.role });
+  directory = { at: users.size ? Date.now() : 0, users }; // an empty store (before reset) is re-read next time
+}
+
+export function identityProblem(actor: Actor): string | null {
+  if (actor.kind !== "user" || !directory) return null;
+  const listed = directory.users.get(actor.userId);
+  if (listed && listed.role !== actor.role) return `${listed.name} is on the care team as ${listed.role}, not ${actor.role}.`;
+  return null;
+}
+
+function assertIdentity(actor: Actor) {
+  const problem = identityProblem(actor);
+  if (problem) throw new EngineError("forbidden", problem);
 }
 
 export async function readJson(req: Request): Promise<unknown> {
+  await refreshDirectory();
   const text = await req.text();
   if (text.length > 2_000_000) throw new EngineError("validation_error", "Request body too large");
   if (!text.trim()) return {};
@@ -45,6 +75,8 @@ export async function readJson(req: Request): Promise<unknown> {
 
 export function parse<T>(schema: z.ZodType<T>, value: unknown, what = "request"): T {
   const r = schema.safeParse(value);
+  const who = r.success ? undefined : r.error.issues.find((i) => i.path[0] === "actor" && i.code === "custom");
+  if (who) throw new EngineError("forbidden", who.message);
   if (!r.success) throw new EngineError("validation_error", `Invalid ${what}`, r.error.issues.map((i) => ({ path: i.path.join("."), message: i.message })));
   return r.data;
 }
@@ -92,7 +124,13 @@ export function handle<C>(fn: (req: Request, ctx: C) => Promise<Response>) {
 
 /** The common POST body envelope: { actor, ...rest }. */
 export function withActor<T extends z.ZodRawShape>(shape: T) {
-  return z.object({ actor: S.Actor, ...shape });
+  return z.object({
+    actor: S.Actor.superRefine((a, ctx) => {
+      const problem = identityProblem(a as Actor);
+      if (problem) ctx.addIssue({ code: "custom", message: problem });
+    }),
+    ...shape,
+  });
 }
 
 /** Find which patient's case contains an entity id (results, tasks, actions, ...). */

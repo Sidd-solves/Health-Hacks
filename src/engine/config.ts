@@ -28,6 +28,12 @@ export const CONFIG = {
   /** Requested tests with no result after this many days get a missing_result task (administrative policy). */
   missingResultDays: 21,
 
+  /** Imaging is often booked weeks out; with no documented timing, its result is expected within this many days (administrative). */
+  imagingResultDays: 35,
+
+  /** Referrals/consults with no documented timing: the consult note is expected within this many days (administrative). */
+  referralResultDays: 30,
+
   /** A result counts as "new" on the worklist for this many days after it was recorded. */
   newResultDays: 14,
 

@@ -42,6 +42,14 @@ describe("MCP server", () => {
     expect(p.result.structuredContent.state).toBe("proposed");
     expect(p.result.structuredContent.delivery).toBeUndefined();
   });
+  it("write tools refuse an anonymous caller; reads fall back to the labeled demo viewer", async () => {
+    const wl = (await handleRpc(call("tools/call", { name: "get_worklist", arguments: {} }), null, chen)) as { result: { isError: boolean; structuredContent: { items: { taskId: string; patientId: string }[] } } };
+    expect(wl.result.isError).toBe(false);
+    const row = wl.result.structuredContent.items.find((x) => x.patientId === "pat_rosa_delgado")!;
+    const p = (await handleRpc(call("tools/call", { name: "propose_action", arguments: { patientId: "pat_rosa_delgado", taskId: row.taskId, kind: "agenda_item", what: "x", why: "y", performer: "z" } }), null, chen)) as { result: { isError: boolean; content: { text: string }[] } };
+    expect(p.result.isError).toBe(true);
+    expect(p.result.content[0].text).toMatch(/x-carethread-actor/);
+  });
   it("rejects malformed JSON-RPC", async () => {
     expect(((await handleRpc({ nope: 1 }, chen)) as { error: { code: number } }).error.code).toBe(-32600);
     expect(((await handleRpc(call("does/not/exist"), chen)) as { error: { code: number } }).error.code).toBe(-32601);

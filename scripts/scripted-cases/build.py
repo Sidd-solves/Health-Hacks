@@ -154,6 +154,9 @@ def write_case(case_id, script):
     if errors:
         print(f"[{case_id}] {len(errors)} problem(s):\n  " + "\n  ".join(errors))
         return False
+    # Fingerprints: two cases can share a document title, so each answer also names a passage of its
+    # own document; the loader only applies it when that passage is in the prompt.
+    out["__fingerprints__"] = {t: " ".join(docs[t].split())[60:180] for (_, t) in script.keys()}
     with open(os.path.join(CASES, case_id, "scripted.json"), "w") as f:
         json.dump(out, f, indent=1, ensure_ascii=False)
         f.write("\n")

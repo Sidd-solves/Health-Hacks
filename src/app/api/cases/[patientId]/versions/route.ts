@@ -8,7 +8,7 @@ import { ISODate } from "@/engine/schemas/contract";
 /** Compare what CareThread knew at `from` with `to` (default now): which items changed and which events caused it. */
 export const GET = handle(async (req, ctx: { params: Promise<{ patientId: string }> }) => {
   const patientId = parse(PatientIdParam, (await ctx.params).patientId, "patient id");
-  assertAllowed(actorFromHeader(req), "read_case", { patientId });
+  assertAllowed((await actorFromHeader(req)), "read_case", { patientId });
   const q = parse(z.object({ from: ISODate, to: ISODate.optional() }), Object.fromEntries(new URL(req.url).searchParams), "query");
   return ok(await compareVersions(patientId, q.from, q.to));
 });

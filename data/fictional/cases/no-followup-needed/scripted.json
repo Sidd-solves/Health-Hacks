@@ -108,5 +108,10 @@
    }
   ],
   "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "CT head without contrast": "SAINT KILIAN HOSPITAL - IMAGING SERVICES EXAMINATION: CT HEAD WITHOUT CONTRAST PATIENT: Thornbury, Agnes MR#: FIC-733016",
+  "ED provider note: fall with head strike": "Saint Kilian Hospital - Emergency Department ED Provider Note Pt: Agnes Thornbury DOB 3/11/1941 MRN FIC-733016 Arrival 0",
+  "Office visit after ED fall": "Willow Creek Geriatrics Office Visit (chronic care) THORNBURY, AGNES | 03/11/1941 | FIC-733016 DOS 05/14/2026 | Roberta "
  }
 }

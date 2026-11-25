@@ -112,5 +112,9 @@
    }
   ],
   "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Low-dose CT chest, lung cancer screening (baseline)": "HARBOR POINT MEDICAL CENTER Department of Radiology - Lung Cancer Screening Program EXAM: CT CHEST LOW DOSE (LUNG CANCER",
+  "Pulmonology consult: Lung-RADS 4A nodule": "Harbor Point Pulmonary & Critical Care - Lung Nodule Clinic CONSULT NOTE Patient: Franklin Oyelaran DOB 04/25/1957 MRN F"
  }
 }

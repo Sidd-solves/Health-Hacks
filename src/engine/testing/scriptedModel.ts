@@ -340,12 +340,12 @@ function scripted(call: StepCall<unknown>): Out | null {
  *   "$TASK[words]"     the open task whose title contains `words` (case-insensitive)
  * An assessment whose task placeholder cannot be resolved is dropped (never sent to the wrong task).
  */
-type CaseScript = Record<string, Out>;
-let caseScripts: CaseScript | null = null;
+type CaseScript = { outputs: Record<string, Out>; fingerprints: Record<string, string> };
+let caseScripts: CaseScript[] | null = null;
 
-function loadCaseScripts(): CaseScript {
+function loadCaseScripts(): CaseScript[] {
   if (caseScripts) return caseScripts;
-  caseScripts = {};
+  caseScripts = [];
   try {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     const fs = require("node:fs") as typeof import("node:fs");
@@ -354,7 +354,9 @@ function loadCaseScripts(): CaseScript {
     const base = path.join(process.cwd(), "data", "fictional", "cases");
     for (const dir of fs.readdirSync(base)) {
       const f = path.join(base, dir, "scripted.json");
-      if (fs.existsSync(f)) Object.assign(caseScripts, JSON.parse(fs.readFileSync(f, "utf8")) as CaseScript);
+      if (!fs.existsSync(f)) continue;
+      const { __fingerprints__: fingerprints = {}, ...outputs } = JSON.parse(fs.readFileSync(f, "utf8")) as Record<string, unknown>;
+      caseScripts.push({ outputs: outputs as Record<string, Out>, fingerprints: fingerprints as Record<string, string> });
     }
   } catch {
     // no case scripts available (e.g. a bundled build without the data folder): fall back to the built-ins
@@ -400,8 +402,12 @@ function withTasks(out: Out, prompt: string): Out {
 }
 
 function fromCaseScript(call: StepCall<unknown>): Out | null {
-  const hit = loadCaseScripts()[`${call.step}|${docTitle(call.prompt)}`];
-  return hit ? withTasks(hit, call.prompt) : null;
+  const title = docTitle(call.prompt);
+  const key = `${call.step}|${title}`;
+  const text = docText(call.prompt).replace(/\s+/g, " ");
+  // Same title can exist in two cases: only the case whose document text is in the prompt answers.
+  const hit = loadCaseScripts().find((c) => c.outputs[key] && (!c.fingerprints[title] || text.includes(c.fingerprints[title])));
+  return hit ? withTasks(hit.outputs[key], call.prompt) : null;
 }
 
 /** Scripted invoker: known (step, document) pairs get hand-written outputs; everything else gets an empty, valid output. */

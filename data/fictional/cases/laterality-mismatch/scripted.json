@@ -127,5 +127,9 @@
    }
   ],
   "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Diagnostic mammogram and ultrasound, left breast": "NORTHLAKE BREAST CENTER PATIENT: ACHTERBERG, SIMONE DOB: 04/01/1976 MRN: FIC-358821 DATE OF EXAM: 02/11/2026 EXAM: DIAGN",
+  "Ultrasound breast, targeted": "NORTHLAKE BREAST CENTER PATIENT: ACHTERBERG, SIMONE DOB: 04/01/1976 MRN: FIC-358821 DATE OF EXAM: 08/18/2026 EXAM: ULTRA"
  }
 }

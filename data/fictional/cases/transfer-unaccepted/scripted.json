@@ -86,5 +86,9 @@
   "patient_says_already_done": [],
   "patient_questions": [],
   "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Discharge summary: gallstone pancreatitis": "ST. AURELIA MEDICAL CENTER HOSPITAL MEDICINE - DISCHARGE SUMMARY Patient: FAIRBANKS, LIONEL J MRN: FIC-480516 DOB: 09/02",
+  "PCP office message: who owns the liver lesion follow-up": "KINGSBRIDGE INTERNAL MEDICINE Staff Message / Telephone Encounter Patient: Lionel Fairbanks DOB 09/02/1953 MRN FIC-48051"
  }
 }

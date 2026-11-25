@@ -46,10 +46,16 @@ async function main() {
   const k = loadFixture(caseId);
   const lastDoc = k.manifest.documents.map((d) => d.receivedAt).sort().at(-1)!;
   const end = new Date(Date.parse(lastDoc) + 400 * 86_400_000).toISOString();
-  await resetDemo([caseId], "debug", { includeInject: true, startClock: end });
+  const seed = await resetDemo([caseId], "debug", { includeInject: true, startClock: end });
+  for (const d of seed.documents) if (d.status !== "ready") console.log(`SEED ${d.fixtureId}: ${d.status} ${d.issues.join(" | ")}`);
   const pid = k.manifest.patient.id;
   for (const t of times) dump((await loadProjected(pid, t.length === 10 ? `${t}T23:59:59.000Z` : t)).state, t);
   dump((await loadProjected(pid)).state, "final");
+  // what the post-checks rejected, and why
+  for (const e of await getStore().listEvents(pid)) {
+    const p = e.payload as { step?: string; rejected?: { reason: string; item: unknown }[] };
+    for (const r of p.rejected ?? []) console.log(`REJECTED [${p.step}] ${r.reason}: ${JSON.stringify(r.item).slice(0, 160)}`);
+  }
   const failed = (await getStore().listRuns(pid)).filter((r) => r.status === "failed");
   for (const r of failed) console.log(`FAILED RUN ${r.step}: ${r.error}`);
 }

@@ -123,5 +123,10 @@
    }
   ],
   "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Clinic note: fatigue": "NORTHFIELD FAMILY MEDICINE Clinic Note Patient: Rebecca Lindqvist DOB: 09/27/1988 MRN: FIC-845521 Date: 06/03/2026 Clini",
+  "Lab results: TSH, CMP": "NORTHFIELD HOSPITAL LABORATORY CUMULATIVE RESULTS REPORT LINDQVIST, REBECCA F DOB 09/27/1988 MRN FIC-845521 Ordering: CH",
+  "Portal message: where is my cholesterol result?": "MyNorthfield Patient Portal - Message From: Rebecca Lindqvist To: Dr. Samir Chaudhry / Northfield Family Medicine pool D"
  }
 }

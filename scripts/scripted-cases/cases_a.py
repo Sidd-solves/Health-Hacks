@@ -70,6 +70,10 @@ CASES["conflicting-referral"] = {
         [barrier("no_appointment", "Reschedule status: Not rescheduled - next new-patient opening with Dr. Raines not yet released.", "staff",
                  "$TASK[dermatology]", "Ask Summit Dermatology for the next opening or another dermatologist so the urgent evaluation happens within 2-4 weeks")],
     ),
+    ("extract_concerns", "Referral tracking: dermatology referral closed"): ec(
+        appointments=[appt("Appt was scheduled for 6/2 per Summit portal at time of booking.", "2026-06-02",
+                           "unknown", "Referral to dermatology completed 6/2.", None, None, "Dermatology")],
+    ),
     ("review_completion", "Referral tracking: dermatology referral closed"): rev(
         assess("$TASK[dermatology]", "satisfies", ["Referral to dermatology completed 6/2."],
                "The referral tracker marks the dermatology referral completed on 6/2 (based on the booked date); no consult note is available.",

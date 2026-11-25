@@ -19,6 +19,22 @@ async function main() {
     const { scriptedInvoker } = await import("../src/engine/testing/scriptedModel");
     setModelInvoker(scriptedInvoker);
   }
+  {
+    // Fail fast with a clear reason instead of a wall of "needs_attention" documents.
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+    const { liveCallsAllowed } = await import("../src/engine/pipeline/llm");
+    const cacheDir = process.env.CARETHREAD_MODEL_CACHE_DIR || path.join(process.cwd(), "data", "model-cache");
+    const recorded = fs.existsSync(cacheDir) && fs.readdirSync(cacheDir).some((f) => f.endsWith(".json"));
+    const scripted = process.argv.includes("--scripted") || process.env.CARETHREAD_SCRIPTED_MODEL === "1";
+    if (!scripted && !liveCallsAllowed() && !recorded) {
+      console.error(
+        "DEMO FAILED: no model is configured. Set ANTHROPIC_API_KEY in .env.local (live calls), commit recorded responses to data/model-cache " +
+          "(run once with CARETHREAD_RECORD=1 and a key), or rehearse with the labeled test double: npm run demo:run -- --scripted",
+      );
+      process.exit(1);
+    }
+  }
   const { resetDemo, advanceClock, injectFixture } = await import("../src/engine/demo/scenario");
   const { loadCase } = await import("../src/engine/service/caseStore");
   const { decideAction, reviewTask } = await import("../src/engine/commands");

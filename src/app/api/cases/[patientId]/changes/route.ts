@@ -7,7 +7,7 @@ import { CaseEvent, ISODate } from "@/engine/schemas/contract";
 
 export const GET = handle(async (req, ctx: { params: Promise<{ patientId: string }> }) => {
   const patientId = parse(PatientIdParam, (await ctx.params).patientId, "patient id");
-  assertAllowed(actorFromHeader(req), "read_case", { patientId });
+  assertAllowed((await actorFromHeader(req)), "read_case", { patientId });
   const { since } = parse(z.object({ since: ISODate }), Object.fromEntries(new URL(req.url).searchParams), "query");
   return ok(await getChanges(patientId, since), z.array(CaseEvent));
 });

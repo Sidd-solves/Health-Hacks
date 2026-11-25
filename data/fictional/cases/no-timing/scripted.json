@@ -1,0 +1,118 @@
+{
+ "extract_concerns|Urgent care encounter: cough and fever": {
+  "concerns": [
+   {
+    "label": "Community-acquired pneumonia, RLL",
+    "status": "established",
+    "status_words": "Assessment: Community-acquired pneumonia, RLL (clinical + CXR).",
+    "quote": "Community-acquired pneumonia, RLL (clinical + CXR)",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "CXR 2 view (PA/lat)",
+    "kind": "imaging",
+    "quote": "CXR 2 view (PA/lat) - done in clinic, read by NorthStar Teleradiology",
+    "reason_quote": "Chief complaint: cough/fever 5 days",
+    "reason": "cough/fever 5 days",
+    "concern_labels": [
+     "Community-acquired pneumonia, RLL"
+    ],
+    "ordered_date": "2026-04-07",
+    "status_words": "done in clinic",
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ },
+ "contextualize_result|XR chest 2 views": {
+  "descriptor": {
+   "modality": "x-ray",
+   "body_site": "chest",
+   "laterality": "none",
+   "exam_date": "2026-04-07",
+   "exam_date_quote": "DATE OF EXAM: 04-07-2026 15:02",
+   "order_reference": "XR CHEST 2 VIEWS PA AND LATERAL",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Right lower lobe airspace opacity, consistent with pneumonia in the appropriate clinical setting; possible trace right pleural effusion.",
+  "summary_quotes": [
+   "Right lower lobe airspace opacity, consistent with pneumonia in the appropriate clinical setting.",
+   "Possible trace right pleural effusion."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [
+   {
+    "concern_label": "Community-acquired pneumonia, RLL",
+    "report_words": "Right lower lobe airspace opacity, consistent with pneumonia in the appropriate clinical setting."
+   }
+  ],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|XR chest 2 views": {
+  "findings": [
+   {
+    "description": "Right lower lobe airspace opacity",
+    "quote": "Right lower lobe airspace opacity, consistent with pneumonia in the appropriate clinical setting.",
+    "location": "right lower lobe",
+    "laterality": "right",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend follow-up imaging to ensure resolution.",
+     "modality": "imaging",
+     "body_site": "chest",
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "extract_concerns|Follow-up visit after pneumonia": {
+  "concerns": [],
+  "orders": [],
+  "appointments": [],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Urgent care encounter: cough and fever": "QuickCare Urgent Care - Fulton Ave Encounter Note Patient: BOATENG, KWAME A. | DOB 12/14/1955 | MRN FIC-190377 Date: 04/",
+  "XR chest 2 views": "NORTHSTAR TELERADIOLOGY Preliminary = Final Report PATIENT: BOATENG, KWAME A DOB: 12-14-1955 MRN: FIC-190377 SITE: Quick",
+  "Follow-up visit after pneumonia": "FULTON INTERNAL MEDICINE Follow-up Visit Kwame Boateng DOB 12/14/1955 MRN FIC-190377 04/21/2026 Miriam Goldfarb, MD Seen"
+ }
+}

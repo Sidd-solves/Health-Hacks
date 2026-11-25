@@ -56,6 +56,16 @@
     "purpose_quote": "Here for f/u of murmur + BP.",
     "department": "Cardiology",
     "procedure_performed": null
+   },
+   {
+    "quote": "echo lab had no slot until 4/14 (first available)",
+    "date": "2026-04-14",
+    "status": "scheduled",
+    "status_quote": "TTE not yet done - echo lab had no slot until 4/14 (first available).",
+    "purpose": "TTE",
+    "purpose_quote": "Murmur - awaiting TTE 4/14.",
+    "department": "Cardiology",
+    "procedure_performed": null
    }
   ],
   "suggested_reasons": [],
@@ -140,5 +150,10 @@
    }
   ],
   "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Cardiology consultation: systolic murmur": "Brookside Heart & Vascular NEW PATIENT CONSULTATION Patient: Harold Nakamura DOB: 07/19/1950 MRN: FIC-266094 Date: 03/12",
+  "Cardiology follow-up visit": "Brookside Heart & Vascular Follow-up Visit Nakamura, Harold | DOB 07/19/1950 | MRN FIC-266094 Visit 04/10/2026 | E. Osei",
+  "Transthoracic echocardiogram": "BROOKSIDE ECHOCARDIOGRAPHY LABORATORY TRANSTHORACIC ECHOCARDIOGRAM REPORT Patient: NAKAMURA, HAROLD MRN: FIC-266094 DOB:"
  }
 }
