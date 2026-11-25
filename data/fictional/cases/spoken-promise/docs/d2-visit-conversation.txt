@@ -1,0 +1,20 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+Visit conversation (ambient transcript, consented)
+Maple Street Primary Care - Exam room 3
+Patient: Dennis Kowalski   DOB 03/11/1968   MRN FIC-415502
+Date: 10/14/2026   Speakers: Dr. Amara Chen (clinician), Dennis Kowalski (patient)
+
+[00:12] Dr. Chen: So the shoulder has been bothering you for about six weeks now?
+[00:16] Dennis: Yeah, since I was moving those boxes at work. It wakes me up at night.
+[02:40] Dr. Chen: The exam looks like the rotator cuff is irritated, maybe a partial tear. I'm sending a referral to physical therapy.
+[02:52] Dennis: Okay. Will that fix it?
+[03:05] Dr. Chen: Hopefully. I also want to get an MRI of your right shoulder to make sure there's no tear we need a surgeon for.
+[03:14] Dennis: Do I need to do anything for that?
+[03:18] Dr. Chen: No, we'll put the order in and the imaging center will call you.
+[04:02] Dr. Chen: About the tiredness. Your thyroid number came back a little high today, 4.9.
+[04:10] Dennis: Is that bad?
+[04:14] Dr. Chen: It's borderline. We'll recheck your thyroid level in about three months, and if it's still up we'll talk about treatment.
+[04:25] Dennis: Got it. Three months.
+[05:40] Dr. Chen: And keep taking the lisinopril. Your blood pressure looks good.
+[05:48] Dennis: Will do. Thanks, doc.

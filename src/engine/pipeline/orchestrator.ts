@@ -14,7 +14,7 @@
  * Only verified facts become events. Every rule decision is written as a
  * system event with { kind: "system", rule } so the audit trail explains itself.
  */
-import type { Actor, CaseState, Document, Order, Task } from "@/shared/types";
+import type { Actor, CaseState, Citation, Document, Order, Task } from "@/shared/types";
 import { getStore } from "../db";
 import { now } from "../clock";
 import { stableId } from "../ids";
@@ -41,6 +41,32 @@ import { clipWords, dateAppearsIn, negatedMatch, normalizeIsoDate, parseTimingWo
 import { examTraits, modalitiesIn, orderNumberNear, testNamedIn } from "../rules/matching";
 import { withPatientLock } from "../service/locks";
 import type { ReviewQueueItem } from "../events/payloads";
+
+/** A consented visit conversation (ambient transcript): what was said, not what was ordered or signed. */
+export function isConversationDoc(d?: Pick<Document, "title" | "source">): boolean {
+  return !!d && /\b(conversation|transcript)\b/i.test(`${d.title} ${d.source.name}`) && !/\bcall\b/i.test(d.title);
+}
+
+/** A written record (order, referral, signed note) that names this order's test, or null. */
+export function writtenMention(o: Order, state: CaseState): { doc: Document; cite: Citation } | null {
+  const mods = modalitiesIn(o.label);
+  const sites = examTraits(o.label).sites;
+  // Body parts outside the site vocabulary ("shoulder", "knee") still have to match in words.
+  const STOP = new Set(["with", "without", "contrast", "right", "left", "bilateral", "study", "exam", "order", "referral", "scan", "imaging"]);
+  const partWords = (o.label.toLowerCase().match(/[a-z]{4,}/g) ?? []).filter((w) => !STOP.has(w) && !modalitiesIn(w).size);
+  for (const d of state.documents) {
+    if (isConversationDoc(d) || !["order", "referral", "visit_note", "consult_note", "correspondence", "imaging_report", "lab_report"].includes(d.type)) continue;
+    for (const sentence of d.text.split(/(?<=[.!?])\s+|\n+/)) {
+      const sm = modalitiesIn(sentence);
+      const sameSite = sites.length ? sites.some((x) => examTraits(sentence).sites.includes(x)) : !partWords.length || partWords.some((w) => sentence.toLowerCase().includes(w));
+      const hit = testNamedIn(o.label, sentence) || ([...mods].some((m) => sm.has(m)) && sameSite);
+      if (!hit) continue;
+      const start = d.text.indexOf(sentence);
+      if (start >= 0) return { doc: d, cite: { documentId: d.id, start, end: start + sentence.length, quote: sentence } };
+    }
+  }
+  return null;
+}
 
 /** A documented decision must be stated in the cited words, not just claimed by the model. */
 const DECISION_WORDS = {
@@ -457,7 +483,44 @@ async function rulesPassInner(patientId: string, trigger: string, ctx: RulesCont
   for (const o of state.orders) {
     if (!o.orderedAt || !["requested", "scheduled", "attended", "performed"].includes(o.state)) continue;
     if (isResulted(o.id)) continue;
-    if (state.tasks.some((x) => x.orderId === o.id) || newTasks.some((x) => x.orderId === o.id)) continue;
+    const spokenId = stableId("task", patientId, o.id, "spoken");
+    if (state.tasks.some((x) => x.orderId === o.id && x.id !== spokenId) || newTasks.some((x) => x.orderId === o.id && x.id !== spokenId)) continue;
+    // Promise Catcher: an order that exists only in what was SAID in the visit (a consented transcript),
+    // with no order record and no signed note naming it, is flagged before it can silently disappear.
+    const spokenOnly = o.citations.length > 0 && o.citations.every((c) => isConversationDoc(state.documents.find((d) => d.id === c.documentId)));
+    if (spokenOnly && !writtenMention(o, state)) {
+      const conv = state.documents.find((d) => d.id === o.citations[0].documentId)!;
+      const said = (conv.occurredAt ?? conv.documentedAt ?? o.orderedAt).slice(0, 10);
+      const spokenAge = (Date.parse(t) - Date.parse(said)) / 86_400_000;
+      if (spokenAge >= CONFIG.spokenOrderGraceDays && !state.tasks.some((x) => x.id === spokenId) && !newTasks.some((x) => x.id === spokenId)) {
+        const stamp = (docTextById.get(conv.id) ?? "").slice(0, o.citations[0].start).match(/\[(\d{1,2}:\d{2})\][^\[]*$/)?.[1];
+        const task: Task = {
+          id: spokenId,
+          patientId,
+          kind: "clarification",
+          title: `Said in the visit, never ordered: ${o.label}`,
+          orderId: o.id,
+          concernIds: o.concernIds,
+          outcome: "open",
+          due: {
+            state: "none",
+            timing: {
+              kind: "date",
+              date: addDuration(said, { value: CONFIG.spokenOrderGraceDays, unit: "days" }),
+              derivation: `Said out loud in the visit on ${said}${stamp ? ` (at ${stamp} in the transcript)` : ""}: "${o.citations[0].quote.slice(0, 140).replace(/[.]$/, "")}." No order record or signed note names it.`,
+            },
+            why: "",
+          },
+          owner: { state: "none" },
+          barrierIds: [],
+          evidence: [],
+          whyInList: "",
+        };
+        newTasks.push(task);
+        createEvents.push({ patientId, type: "task.created", actor: sys("tasks.spokenNotOrdered"), payload: { task } });
+      }
+      continue; // not "waiting for a result" until someone actually orders it
+    }
     const isReferral = o.kind === "referral" || o.kind === "consult";
     const orderDoc = o.citations[0]?.documentId;
     const orderSentence = o.citations
@@ -671,6 +734,16 @@ async function rulesPassInner(patientId: string, trigger: string, ctx: RulesCont
       }
       return e;
     });
+    // "Said, never ordered" closes by RULE once an order record or signed note names it (or a result arrives).
+    if (task.kind === "clarification" && task.orderId && task.id === stableId("task", patientId, task.orderId, "spoken")) {
+      const o = state.orders.find((x) => x.id === task.orderId);
+      const w = o ? writtenMention(o, state) : null;
+      if (w && !gatedEvidence.some((x) => x.documentId === w.doc.id))
+        gatedEvidence = [
+          ...gatedEvidence,
+          { documentId: w.doc.id, citations: [w.cite], provenance: "documented_fact", supports: "completion", explanation: `The order is now written down in ${w.doc.title}.` },
+        ];
+    }
     // Missing-result tasks close by RULE once a result is linked to their order (no model needed).
     if (task.kind === "missing_result" && task.orderId) {
       const linkedEdge = state.edges.find((e) => e.kind === "result_of" && e.to === task.orderId && e.status === "accepted");
@@ -981,6 +1054,8 @@ function taskTitle(recText: string, description: string): string {
     // list markers and headings: "2.", "- ", "RECOMMENDATION:", "Liver lesion:"
     .replace(/^\s*(?:[-*\u2022]\s*|\d+[.)]\s*)?(?:[A-Z][A-Za-z ]{2,30}:\s*)?/, "")
     .replace(/^\s*(we\s+)?(recommend(ed|s)?|suggest(ed|s)?|advise[ds]?)\s*:?\s*/i, "")
+    // spoken plans: "We'll recheck...", "I'll order...", "Let's get..."
+    .replace(/^\s*(we'?ll|we will|i'?ll|i will|let'?s|we'?re going to|i'?m going to)\s+/i, "")
     .replace(/\.\s*$/, "")
     .trim();
   const cap = action.charAt(0).toUpperCase() + action.slice(1);

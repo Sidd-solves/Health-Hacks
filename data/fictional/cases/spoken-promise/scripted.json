@@ -1,0 +1,161 @@
+{
+ "extract_concerns|Office visit: right shoulder pain, fatigue": {
+  "concerns": [
+   {
+    "label": "Right shoulder pain - suspect rotator cuff tendinopathy",
+    "status": "suspected",
+    "status_words": "suspect rotator cuff tendinopathy",
+    "quote": "1. Right shoulder pain - suspect rotator cuff tendinopathy.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   },
+   {
+    "label": "Fatigue - TSH mildly elevated",
+    "status": "investigating",
+    "status_words": "Fatigue - TSH mildly elevated; discussed with patient.",
+    "quote": "2. Fatigue - TSH mildly elevated; discussed with patient.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "Referral to physical therapy",
+    "kind": "referral",
+    "quote": "Referral to physical therapy (Lakeside Physical Therapy) placed today.",
+    "reason_quote": "1. Right shoulder pain - suspect rotator cuff tendinopathy.",
+    "reason": "suspected rotator cuff tendinopathy",
+    "concern_labels": [
+     "Right shoulder pain - suspect rotator cuff tendinopathy"
+    ],
+    "ordered_date": "2026-10-14",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ },
+ "extract_concerns|Visit conversation (ambient transcript)": {
+  "concerns": [
+   {
+    "label": "Right shoulder pain - suspect rotator cuff tendinopathy",
+    "status": "suspected",
+    "status_words": "maybe a partial tear",
+    "quote": "The exam looks like the rotator cuff is irritated, maybe a partial tear.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "Referral to physical therapy",
+    "kind": "referral",
+    "quote": "I'm sending a referral to physical therapy.",
+    "reason_quote": null,
+    "reason": null,
+    "concern_labels": [
+     "Right shoulder pain - suspect rotator cuff tendinopathy"
+    ],
+    "ordered_date": "2026-10-14",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   },
+   {
+    "label": "MRI right shoulder",
+    "kind": "imaging",
+    "quote": "I also want to get an MRI of your right shoulder to make sure there's no tear we need a surgeon for.",
+    "reason_quote": "I also want to get an MRI of your right shoulder to make sure there's no tear we need a surgeon for.",
+    "reason": "to make sure there's no tear",
+    "concern_labels": [
+     "Right shoulder pain - suspect rotator cuff tendinopathy"
+    ],
+    "ordered_date": "2026-10-14",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ },
+ "find_incidental|Visit conversation (ambient transcript)": {
+  "findings": [
+   {
+    "description": "Thyroid level (TSH) a little high, 4.9",
+    "quote": "Your thyroid number came back a little high today, 4.9.",
+    "location": null,
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "We'll recheck your thyroid level in about three months, and if it's still up we'll talk about treatment.",
+     "modality": "TSH",
+     "body_site": null,
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in about three months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 3,
+      "max_value": null,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "find_barriers|Phone call (simulated): PT referral, not scheduled": {
+  "barriers": [
+   {
+    "kind": "referral_not_received",
+    "quote": "Nobody from physical therapy ever called me.",
+    "speaker": "patient",
+    "task_id": "$TASK[physical therapy]",
+    "next_action": "Call Lakeside Physical Therapy to confirm they received the referral, then help Dennis book the first visit"
+   }
+  ],
+  "patient_says_already_done": [],
+  "patient_questions": [],
+  "embedded_instructions": []
+ },
+ "find_barriers|Phone call (simulated): PT referral, already started": {
+  "barriers": [],
+  "patient_says_already_done": [
+   {
+    "quote": "I already had my first physical therapy session at Lakeside Physical Therapy last Thursday.",
+    "task_id": "$TASK[physical therapy]"
+   }
+  ],
+  "patient_questions": [],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Office visit: right shoulder pain, fatigue": "Maple Street Primary Care Office Visit Note Patient: Dennis Kowalski DOB 03/11/1968 MRN FIC-415502 Date of visit: 10/14/",
+  "Visit conversation (ambient transcript)": "Visit conversation (ambient transcript, consented) Maple Street Primary Care - Exam room 3 Patient: Dennis Kowalski DOB ",
+  "Phone call (simulated): PT referral, not scheduled": "CareThread phone call (simulated) - transcript Patient: Dennis Kowalski DOB 03/11/1968 Call about: physical therapy refe",
+  "Phone call (simulated): PT referral, already started": "CareThread phone call (simulated) - transcript Patient: Dennis Kowalski DOB 03/11/1968 Call about: physical therapy refe"
+ }
+}
