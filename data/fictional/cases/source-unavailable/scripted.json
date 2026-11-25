@@ -1,0 +1,42 @@
+{
+ "extract_concerns|Neurology consultation: new headaches": {
+  "concerns": [
+   {
+    "label": "New daily-persistent pattern headache",
+    "status": "suspected",
+    "status_words": "most consistent with tension-type headache with medication overuse component",
+    "quote": "1. New daily-persistent pattern headache, most consistent with tension-type headache with medication overuse component.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [],
+  "appointments": [],
+  "suggested_reasons": [],
+  "embedded_instructions": [],
+  "awaited_records": [
+   {
+    "description": "Outside brain MRI report (08/20/2026, Summit Ridge Imaging)",
+    "quote": "Will obtain and review outside MRI report (and images) from Summit Ridge Imaging before deciding on further workup.",
+    "source": "Summit Ridge Imaging"
+   }
+  ]
+ },
+ "find_barriers|Records log: outside MRI retrieval failed": {
+  "barriers": [
+   {
+    "kind": "outside_record_missing",
+    "quote": "09/08 - Unable to retrieve outside MRI report, portal down (Summit Ridge Imaging).",
+    "speaker": "staff",
+    "task_id": "$TASK[MRI]",
+    "next_action": "Ask QuickPath Urgent Care (the ordering site) whether they received the MRI report"
+   }
+  ],
+  "patient_says_already_done": [],
+  "patient_questions": [],
+  "embedded_instructions": []
+ }
+}

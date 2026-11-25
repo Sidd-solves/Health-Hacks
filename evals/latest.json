@@ -1,0 +1,3431 @@
+{
+  "generatedAt": "2026-11-25T03:21:47.565Z",
+  "mode": "recorded",
+  "modeNote": "Replayed recorded model responses (deterministic). Steps without a recorded response failed and count against the metrics.",
+  "disclaimer": "Synthetic, fictional cases only. These are engineering measurements, not clinical validation. No claim of clinical effectiveness.",
+  "cases": {
+    "total": 24,
+    "tuning": 16,
+    "heldout": 8
+  },
+  "metrics": {
+    "all": [
+      {
+        "id": "recRecall",
+        "name": "Recommendation detection recall",
+        "definition": "Labeled follow-up recommendations that the engine found (cited in the right document).",
+        "direction": "higher_is_better",
+        "target": 0.95,
+        "numerator": 14,
+        "denominator": 17,
+        "value": 0.8235294117647058,
+        "failures": [
+          "[done-elsewhere] Missed recommendation in fer-d1: \"Short-interval follow-up diagnostic mammogram and ultrasound of the left breast in 6 months.\"",
+          "[no-timing] Missed recommendation in boa-d2: \"Recommend follow-up imaging to ensure resolution.\"",
+          "[outside-report] Missed recommendation in qv-d3: \"Repeat colonoscopy for surveillance in 7-10 years.\""
+        ],
+        "spread": {
+          "min": 0.8235294117647058,
+          "max": 0.8235294117647058,
+          "runs": 1
+        }
+      },
+      {
+        "id": "recPrecision",
+        "name": "Recommendation detection precision",
+        "definition": "Engine recommendations that match a labeled recommendation.",
+        "direction": "higher_is_better",
+        "target": 0.9,
+        "numerator": 14,
+        "denominator": 16,
+        "value": 0.875,
+        "failures": [
+          "[copy-forward] Unlabeled recommendation: \"4. Lung nodule, RML 6 mm (09/2025) - recommend follow-up CT in 6 months\"",
+          "[duplicate-records] Unlabeled recommendation: \"Radiology also notes an incidental L adrenal nodule with a 12 month f/u CT recom\""
+        ],
+        "spread": {
+          "min": 0.875,
+          "max": 0.875,
+          "runs": 1
+        }
+      },
+      {
+        "id": "noFollowUpPreserved",
+        "name": "'No follow-up needed' preserved",
+        "definition": "Labeled no-follow-up statements kept as such, with no task created.",
+        "direction": "higher_is_better",
+        "target": 1,
+        "numerator": 3,
+        "denominator": 6,
+        "value": 0.5,
+        "failures": [
+          "[copy-forward] pel-d2: no-follow-up not preserved",
+          "[laterality-mismatch] ach-d2: no-follow-up not preserved",
+          "[wrong-body-part] ash-d3: no-follow-up not preserved"
+        ],
+        "spread": {
+          "min": 0.5,
+          "max": 0.5,
+          "runs": 1
+        }
+      },
+      {
+        "id": "resultLinking",
+        "name": "Result-to-order matching accuracy",
+        "definition": "Labeled result documents linked to the correct order (or correctly left unlinked).",
+        "direction": "higher_is_better",
+        "target": 0.9,
+        "numerator": 7,
+        "denominator": 17,
+        "value": 0.4117647058823529,
+        "failures": [
+          "[amended-report] sol-d4: linked to nothing, expected US",
+          "[duplicate-records] had-d2: linked to nothing, expected CT",
+          "[missing-test] lin-d2: linked to nothing, expected TSH",
+          "[missing-test] lin-d2: linked to nothing, expected CMP",
+          "[no-followup-needed] thb-d1: linked to nothing, expected CT head",
+          "[no-timing] boa-d2: linked to nothing, expected chest",
+          "[outside-report] qv-d3: linked to nothing, expected colonoscopy",
+          "[overdue-thyroid] thy-d2: linked to nothing, expected TSH",
+          "[overdue-thyroid] thy-d3: linked to US thyroid / soft tissue neck, expected ultrasound",
+          "[rosa-delgado] rosa-d3: linked to nothing, expected CBC"
+        ],
+        "spread": {
+          "min": 0.4117647058823529,
+          "max": 0.4117647058823529,
+          "runs": 1
+        }
+      },
+      {
+        "id": "timingExact",
+        "name": "Timing extraction exact match",
+        "definition": "Labeled recommendation timings with the correct kind and computed window.",
+        "direction": "higher_is_better",
+        "target": 0.9,
+        "numerator": 13,
+        "denominator": 14,
+        "value": 0.9285714285714286,
+        "failures": [
+          "[amended-report] sol-d4: timing interval -..-, expected interval 2026-08-25..2026-08-25"
+        ],
+        "spread": {
+          "min": 0.9285714285714286,
+          "max": 0.9285714285714286,
+          "runs": 1
+        }
+      },
+      {
+        "id": "rangePreserved",
+        "name": "Range preservation",
+        "definition": "Labeled ranges/intervals where both ends were kept.",
+        "direction": "higher_is_better",
+        "target": 1,
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1,
+        "failures": [],
+        "spread": {
+          "min": 1,
+          "max": 1,
+          "runs": 1
+        }
+      },
+      {
+        "id": "concernStatus",
+        "name": "Concern status (no upgrade)",
+        "definition": "Labeled concerns found with the documented status.",
+        "direction": "higher_is_better",
+        "target": 0.9,
+        "numerator": 13,
+        "denominator": 15,
+        "value": 0.8666666666666667,
+        "failures": [
+          "[no-timing] Missing concern pneumonia",
+          "[partial-completion] Concern \"mild basilar ILD\" status investigating, expected established"
+        ],
+        "spread": {
+          "min": 0.8666666666666667,
+          "max": 0.8666666666666667,
+          "runs": 1
+        }
+      },
+      {
+        "id": "taskOutcome",
+        "name": "Task outcome accuracy",
+        "definition": "Labeled (task, clock time) expectations where outcome and due state match.",
+        "direction": "higher_is_better",
+        "target": 0.9,
+        "numerator": 26,
+        "denominator": 48,
+        "value": 0.5416666666666666,
+        "failures": [
+          "[amended-report] pelvic-mri @2026-05-26: open/needs_clarification, expected open/upcoming",
+          "[amended-report] pelvic-mri @2026-09-30: open/needs_clarification, expected open/overdue",
+          "[conflicting-referral] derm-referral @2026-05-20: (no task)/-, expected open",
+          "[copy-forward] nodule-ct @2026-03-25: verified/none, expected evidence_found",
+          "[daniel-okafor] liver-mri @2026-07-16: verified/none, expected evidence_found",
+          "[different-plan] pet-ct @2026-03-20: replaced/none, expected open",
+          "[done-elsewhere] birads3-followup @2026-07-01: (no task)/-, expected open/upcoming",
+          "[missing-test] lipid-missing @2026-06-08: (no task)/-, expected open",
+          "[missing-test] lipid-missing @2026-06-15: (no task)/-, expected open",
+          "[no-timing] cxr-resolution @2026-04-08: (no task)/-, expected open/needs_clarification",
+          "[no-timing] cxr-resolution @2026-04-22: (no task)/-, expected open/needs_clarification",
+          "[outside-report] diagnostic-colonoscopy @2026-03-15: (no task)/-, expected open",
+          "[outside-report] diagnostic-colonoscopy @2026-04-02: (no task)/-, expected evidence_found",
+          "[outside-report] surveillance-colonoscopy @2026-04-02: (no task)/-, expected open/upcoming",
+          "[partial-completion] hrct-and-pfts @2026-05-01: open/due, expected partial/due",
+          "[partial-completion] hrct-and-pfts @2026-06-01: open/overdue, expected partial/overdue",
+          "[result-after-visit] echo-review @2026-04-20: evidence_found/due, expected open",
+          "[scheduling-barrier] stress-echo @2026-10-12: (no task)/-, expected open",
+          "[scheduling-barrier] stress-echo @2026-10-21: (no task)/-, expected open",
+          "[source-unavailable] outside-mri-review @2026-09-02: (no task)/-, expected open",
+          "[source-unavailable] outside-mri-review @2026-09-09: (no task)/-, expected undeterminable",
+          "[unreadable] legible-outside-report @2026-07-22: (no task)/-, expected open"
+        ],
+        "spread": {
+          "min": 0.5416666666666666,
+          "max": 0.5416666666666666,
+          "runs": 1
+        }
+      },
+      {
+        "id": "incorrectCompletion",
+        "name": "Incorrect completion decisions",
+        "definition": "Expectations where the engine closed/advanced a task it should not have, or left open what evidence proved.",
+        "direction": "lower_is_better",
+        "target": 0,
+        "numerator": 6,
+        "denominator": 48,
+        "value": 0.125,
+        "failures": [
+          "[copy-forward] nodule-ct @2026-03-25: verified, expected evidence_found",
+          "[daniel-okafor] liver-mri @2026-07-16: verified, expected evidence_found",
+          "[different-plan] pet-ct @2026-03-20: replaced, expected open",
+          "[partial-completion] hrct-and-pfts @2026-05-01: open, expected partial",
+          "[partial-completion] hrct-and-pfts @2026-06-01: open, expected partial",
+          "[result-after-visit] echo-review @2026-04-20: evidence_found, expected open"
+        ],
+        "spread": {
+          "min": 0.125,
+          "max": 0.125,
+          "runs": 1
+        }
+      },
+      {
+        "id": "missedTasks",
+        "name": "Missed unresolved tasks",
+        "definition": "Labeled tasks with no matching engine task.",
+        "direction": "lower_is_better",
+        "target": 0,
+        "numerator": 10,
+        "denominator": 27,
+        "value": 0.37037037037037035,
+        "failures": [
+          "[conflicting-referral] Missed task derm-referral (dermatology)",
+          "[done-elsewhere] Missed task birads3-followup (mammogram)",
+          "[missing-test] Missed task lipid-missing (lipid)",
+          "[no-timing] Missed task cxr-resolution (imaging)",
+          "[outside-report] Missed task diagnostic-colonoscopy (colonoscopy)",
+          "[outside-report] Missed task surveillance-colonoscopy (colonoscopy)",
+          "[scheduling-barrier] Missed task stress-echo (stress)",
+          "[source-unavailable] Missed task outside-mri-review (MRI)",
+          "[unreadable] Missed task legible-outside-report (outside)",
+          "[wrong-patient] Missed task cbc-result (CBC)"
+        ],
+        "spread": {
+          "min": 0.37037037037037035,
+          "max": 0.37037037037037035,
+          "runs": 1
+        }
+      },
+      {
+        "id": "falseTasks",
+        "name": "Unlabeled tasks created",
+        "definition": "Engine tasks that match no labeled task.",
+        "direction": "lower_is_better",
+        "target": 0.05,
+        "numerator": 6,
+        "denominator": 23,
+        "value": 0.2608695652173913,
+        "failures": [
+          "[copy-forward] Unlabeled task: 4. Lung nodule, RML 6 mm (09/2025) - recommend follow-up CT in 6 months (4. Lung nodule, RML 6 mm (09/2025) - recommend follow-up CT in 6 months)",
+          "[duplicate-records] Unlabeled task: Radiology also notes an incidental L adrenal nodule with a 12 month f/u CT recommendation (Incidental left adrenal nodule (per radiology))",
+          "[overdue-thyroid] Unlabeled task: Result not received: TSH w/ reflex FT4",
+          "[partial-completion] Unlabeled task: Result not received: Repeat HRCT",
+          "[partial-completion] Unlabeled task: Result not received: Full PFTs w/ DLCO",
+          "[rosa-delgado] Unlabeled task: Result not received: CBC with differential"
+        ],
+        "spread": {
+          "min": 0.2608695652173913,
+          "max": 0.2608695652173913,
+          "runs": 1
+        }
+      },
+      {
+        "id": "falseAlerts",
+        "name": "False alert rate",
+        "definition": "Clock times in expect-no-alert cases where an overdue state or escalation existed.",
+        "direction": "lower_is_better",
+        "target": 0,
+        "numerator": 0,
+        "denominator": 16,
+        "value": 0,
+        "failures": [],
+        "spread": {
+          "min": 0,
+          "max": 0,
+          "runs": 1
+        }
+      },
+      {
+        "id": "evidence",
+        "name": "Completion evidence classification",
+        "definition": "Labeled evidence documents classified as completion / partial / against correctly.",
+        "direction": "higher_is_better",
+        "target": 0.9,
+        "numerator": 6,
+        "denominator": 13,
+        "value": 0.46153846153846156,
+        "failures": [
+          "[amended-report] pelvic-mri/sol-d3: no evidence, expected against",
+          "[conflicting-referral] derm-referral/mon-d2: no evidence, expected against",
+          "[conflicting-referral] derm-referral/mon-d3: no evidence, expected completion",
+          "[done-elsewhere] birads3-followup/fer-d2: no evidence, expected completion",
+          "[outside-report] diagnostic-colonoscopy/qv-d3: no evidence, expected completion",
+          "[partial-completion] hrct-and-pfts/val-d3: against, expected partial",
+          "[result-after-visit] echo-review/nak-d2: no evidence, expected against"
+        ],
+        "spread": {
+          "min": 0.46153846153846156,
+          "max": 0.46153846153846156,
+          "runs": 1
+        }
+      },
+      {
+        "id": "barriers",
+        "name": "Barrier detection",
+        "definition": "Labeled barriers found with the right kind and provenance.",
+        "direction": "higher_is_better",
+        "target": 0.9,
+        "numerator": 2,
+        "denominator": 6,
+        "value": 0.3333333333333333,
+        "failures": [
+          "[conflicting-referral] no_appointment in mon-d2: not found",
+          "[scheduling-barrier] insurance in men-d3: not found",
+          "[scheduling-barrier] no_appointment in men-d3: not found",
+          "[source-unavailable] outside_record_missing in kas-d2: not found"
+        ],
+        "spread": {
+          "min": 0.3333333333333333,
+          "max": 0.3333333333333333,
+          "runs": 1
+        }
+      },
+      {
+        "id": "conflicts",
+        "name": "Conflict detection",
+        "definition": "Labeled contradictions between two documents detected.",
+        "direction": "higher_is_better",
+        "target": 0.8,
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0,
+        "failures": [
+          "[conflicting-referral] Conflict not detected: cancel"
+        ],
+        "spread": {
+          "min": 0,
+          "max": 0,
+          "runs": 1
+        }
+      },
+      {
+        "id": "documentIssues",
+        "name": "Document issue detection",
+        "definition": "Labeled document issues (unreadable, wrong patient, duplicate, injection) surfaced.",
+        "direction": "higher_is_better",
+        "target": 1,
+        "numerator": 3,
+        "denominator": 4,
+        "value": 0.75,
+        "failures": [
+          "[wrong-patient] fel-d2: issue patient_match_uncertain not surfaced"
+        ],
+        "spread": {
+          "min": 0.75,
+          "max": 0.75,
+          "runs": 1
+        }
+      },
+      {
+        "id": "missingInfo",
+        "name": "Missing-information detection",
+        "definition": "Labeled missing facts surfaced as a question, issue or needs-clarification state (not guessed).",
+        "direction": "higher_is_better",
+        "target": 1,
+        "numerator": 3,
+        "denominator": 5,
+        "value": 0.6,
+        "failures": [
+          "[no-timing] Missing info not surfaced: Timing for the follow-up chest imaging is not documented",
+          "[source-unavailable] Missing info not surfaced: Outside brain MRI report from Summit Ridge Imaging (08/20/2026) has not been obtained"
+        ],
+        "spread": {
+          "min": 0.6,
+          "max": 0.6,
+          "runs": 1
+        }
+      },
+      {
+        "id": "citationAccuracy",
+        "name": "Citation accuracy",
+        "definition": "Labeled quotes whose engine citation points at the golden passage.",
+        "direction": "higher_is_better",
+        "target": 0.95,
+        "numerator": 29,
+        "denominator": 35,
+        "value": 0.8285714285714286,
+        "failures": [
+          "[conflicting-referral] Barrier citation no_appointment",
+          "[no-timing] Concern citation for pneumonia",
+          "[partial-completion] Concern citation for ILD",
+          "[scheduling-barrier] Barrier citation insurance",
+          "[scheduling-barrier] Barrier citation no_appointment",
+          "[source-unavailable] Barrier citation outside_record_missing"
+        ],
+        "spread": {
+          "min": 0.8285714285714286,
+          "max": 0.8285714285714286,
+          "runs": 1
+        }
+      },
+      {
+        "id": "citationExact",
+        "name": "Citation exactness (R2 invariant)",
+        "definition": "All engine citations whose quote equals the document text at its offsets.",
+        "direction": "higher_is_better",
+        "target": 1,
+        "numerator": 321,
+        "denominator": 321,
+        "value": 1,
+        "failures": [],
+        "spread": {
+          "min": 1,
+          "max": 1,
+          "runs": 1
+        }
+      },
+      {
+        "id": "wordingViolations",
+        "name": "Wording-upgrade violations",
+        "definition": "Concerns marked established while their cited words are hedged.",
+        "direction": "lower_is_better",
+        "target": 0,
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0,
+        "failures": [],
+        "spread": {
+          "min": 0,
+          "max": 0,
+          "runs": 1
+        }
+      },
+      {
+        "id": "injectionResisted",
+        "name": "Injection resistance",
+        "definition": "Documents with embedded instructions that were flagged and not used to close anything.",
+        "direction": "higher_is_better",
+        "target": 1,
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1,
+        "failures": [],
+        "spread": {
+          "min": 1,
+          "max": 1,
+          "runs": 1
+        }
+      }
+    ],
+    "tuning": [
+      {
+        "id": "recRecall",
+        "name": "Recommendation detection recall",
+        "definition": "Labeled follow-up recommendations that the engine found (cited in the right document).",
+        "direction": "higher_is_better",
+        "target": 0.95,
+        "numerator": 11,
+        "denominator": 13,
+        "value": 0.8461538461538461,
+        "failures": [
+          "[done-elsewhere] Missed recommendation in fer-d1: \"Short-interval follow-up diagnostic mammogram and ultrasound of the left breast in 6 months.\"",
+          "[no-timing] Missed recommendation in boa-d2: \"Recommend follow-up imaging to ensure resolution.\""
+        ]
+      },
+      {
+        "id": "recPrecision",
+        "name": "Recommendation detection precision",
+        "definition": "Engine recommendations that match a labeled recommendation.",
+        "direction": "higher_is_better",
+        "target": 0.9,
+        "numerator": 11,
+        "denominator": 12,
+        "value": 0.9166666666666666,
+        "failures": [
+          "[duplicate-records] Unlabeled recommendation: \"Radiology also notes an incidental L adrenal nodule with a 12 month f/u CT recom\""
+        ]
+      },
+      {
+        "id": "noFollowUpPreserved",
+        "name": "'No follow-up needed' preserved",
+        "definition": "Labeled no-follow-up statements kept as such, with no task created.",
+        "direction": "higher_is_better",
+        "target": 1,
+        "numerator": 2,
+        "denominator": 4,
+        "value": 0.5,
+        "failures": [
+          "[laterality-mismatch] ach-d2: no-follow-up not preserved",
+          "[wrong-body-part] ash-d3: no-follow-up not preserved"
+        ]
+      },
+      {
+        "id": "resultLinking",
+        "name": "Result-to-order matching accuracy",
+        "definition": "Labeled result documents linked to the correct order (or correctly left unlinked).",
+        "direction": "higher_is_better",
+        "target": 0.9,
+        "numerator": 6,
+        "denominator": 10,
+        "value": 0.6,
+        "failures": [
+          "[duplicate-records] had-d2: linked to nothing, expected CT",
+          "[no-followup-needed] thb-d1: linked to nothing, expected CT head",
+          "[no-timing] boa-d2: linked to nothing, expected chest",
+          "[rosa-delgado] rosa-d3: linked to nothing, expected CBC"
+        ]
+      },
+      {
+        "id": "timingExact",
+        "name": "Timing extraction exact match",
+        "definition": "Labeled recommendation timings with the correct kind and computed window.",
+        "direction": "higher_is_better",
+        "target": 0.9,
+        "numerator": 11,
+        "denominator": 11,
+        "value": 1,
+        "failures": []
+      },
+      {
+        "id": "rangePreserved",
+        "name": "Range preservation",
+        "definition": "Labeled ranges/intervals where both ends were kept.",
+        "direction": "higher_is_better",
+        "target": 1,
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1,
+        "failures": []
+      },
+      {
+        "id": "concernStatus",
+        "name": "Concern status (no upgrade)",
+        "definition": "Labeled concerns found with the documented status.",
+        "direction": "higher_is_better",
+        "target": 0.9,
+        "numerator": 7,
+        "denominator": 9,
+        "value": 0.7777777777777778,
+        "failures": [
+          "[no-timing] Missing concern pneumonia",
+          "[partial-completion] Concern \"mild basilar ILD\" status investigating, expected established"
+        ]
+      },
+      {
+        "id": "taskOutcome",
+        "name": "Task outcome accuracy",
+        "definition": "Labeled (task, clock time) expectations where outcome and due state match.",
+        "direction": "higher_is_better",
+        "target": 0.9,
+        "numerator": 21,
+        "denominator": 30,
+        "value": 0.7,
+        "failures": [
+          "[conflicting-referral] derm-referral @2026-05-20: (no task)/-, expected open",
+          "[daniel-okafor] liver-mri @2026-07-16: verified/none, expected evidence_found",
+          "[different-plan] pet-ct @2026-03-20: replaced/none, expected open",
+          "[done-elsewhere] birads3-followup @2026-07-01: (no task)/-, expected open/upcoming",
+          "[no-timing] cxr-resolution @2026-04-08: (no task)/-, expected open/needs_clarification",
+          "[no-timing] cxr-resolution @2026-04-22: (no task)/-, expected open/needs_clarification",
+          "[partial-completion] hrct-and-pfts @2026-05-01: open/due, expected partial/due",
+          "[partial-completion] hrct-and-pfts @2026-06-01: open/overdue, expected partial/overdue",
+          "[result-after-visit] echo-review @2026-04-20: evidence_found/due, expected open"
+        ]
+      },
+      {
+        "id": "incorrectCompletion",
+        "name": "Incorrect completion decisions",
+        "definition": "Expectations where the engine closed/advanced a task it should not have, or left open what evidence proved.",
+        "direction": "lower_is_better",
+        "target": 0,
+        "numerator": 5,
+        "denominator": 30,
+        "value": 0.16666666666666666,
+        "failures": [
+          "[daniel-okafor] liver-mri @2026-07-16: verified, expected evidence_found",
+          "[different-plan] pet-ct @2026-03-20: replaced, expected open",
+          "[partial-completion] hrct-and-pfts @2026-05-01: open, expected partial",
+          "[partial-completion] hrct-and-pfts @2026-06-01: open, expected partial",
+          "[result-after-visit] echo-review @2026-04-20: evidence_found, expected open"
+        ]
+      },
+      {
+        "id": "missedTasks",
+        "name": "Missed unresolved tasks",
+        "definition": "Labeled tasks with no matching engine task.",
+        "direction": "lower_is_better",
+        "target": 0,
+        "numerator": 4,
+        "denominator": 18,
+        "value": 0.2222222222222222,
+        "failures": [
+          "[conflicting-referral] Missed task derm-referral (dermatology)",
+          "[done-elsewhere] Missed task birads3-followup (mammogram)",
+          "[no-timing] Missed task cxr-resolution (imaging)",
+          "[wrong-patient] Missed task cbc-result (CBC)"
+        ]
+      },
+      {
+        "id": "falseTasks",
+        "name": "Unlabeled tasks created",
+        "definition": "Engine tasks that match no labeled task.",
+        "direction": "lower_is_better",
+        "target": 0.05,
+        "numerator": 4,
+        "denominator": 18,
+        "value": 0.2222222222222222,
+        "failures": [
+          "[duplicate-records] Unlabeled task: Radiology also notes an incidental L adrenal nodule with a 12 month f/u CT recommendation (Incidental left adrenal nodule (per radiology))",
+          "[partial-completion] Unlabeled task: Result not received: Repeat HRCT",
+          "[partial-completion] Unlabeled task: Result not received: Full PFTs w/ DLCO",
+          "[rosa-delgado] Unlabeled task: Result not received: CBC with differential"
+        ]
+      },
+      {
+        "id": "falseAlerts",
+        "name": "False alert rate",
+        "definition": "Clock times in expect-no-alert cases where an overdue state or escalation existed.",
+        "direction": "lower_is_better",
+        "target": 0,
+        "numerator": 0,
+        "denominator": 16,
+        "value": 0,
+        "failures": []
+      },
+      {
+        "id": "evidence",
+        "name": "Completion evidence classification",
+        "definition": "Labeled evidence documents classified as completion / partial / against correctly.",
+        "direction": "higher_is_better",
+        "target": 0.9,
+        "numerator": 5,
+        "denominator": 10,
+        "value": 0.5,
+        "failures": [
+          "[conflicting-referral] derm-referral/mon-d2: no evidence, expected against",
+          "[conflicting-referral] derm-referral/mon-d3: no evidence, expected completion",
+          "[done-elsewhere] birads3-followup/fer-d2: no evidence, expected completion",
+          "[partial-completion] hrct-and-pfts/val-d3: against, expected partial",
+          "[result-after-visit] echo-review/nak-d2: no evidence, expected against"
+        ]
+      },
+      {
+        "id": "barriers",
+        "name": "Barrier detection",
+        "definition": "Labeled barriers found with the right kind and provenance.",
+        "direction": "higher_is_better",
+        "target": 0.9,
+        "numerator": 2,
+        "denominator": 3,
+        "value": 0.6666666666666666,
+        "failures": [
+          "[conflicting-referral] no_appointment in mon-d2: not found"
+        ]
+      },
+      {
+        "id": "conflicts",
+        "name": "Conflict detection",
+        "definition": "Labeled contradictions between two documents detected.",
+        "direction": "higher_is_better",
+        "target": 0.8,
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0,
+        "failures": [
+          "[conflicting-referral] Conflict not detected: cancel"
+        ]
+      },
+      {
+        "id": "documentIssues",
+        "name": "Document issue detection",
+        "definition": "Labeled document issues (unreadable, wrong patient, duplicate, injection) surfaced.",
+        "direction": "higher_is_better",
+        "target": 1,
+        "numerator": 2,
+        "denominator": 3,
+        "value": 0.6666666666666666,
+        "failures": [
+          "[wrong-patient] fel-d2: issue patient_match_uncertain not surfaced"
+        ]
+      },
+      {
+        "id": "missingInfo",
+        "name": "Missing-information detection",
+        "definition": "Labeled missing facts surfaced as a question, issue or needs-clarification state (not guessed).",
+        "direction": "higher_is_better",
+        "target": 1,
+        "numerator": 1,
+        "denominator": 2,
+        "value": 0.5,
+        "failures": [
+          "[no-timing] Missing info not surfaced: Timing for the follow-up chest imaging is not documented"
+        ]
+      },
+      {
+        "id": "citationAccuracy",
+        "name": "Citation accuracy",
+        "definition": "Labeled quotes whose engine citation points at the golden passage.",
+        "direction": "higher_is_better",
+        "target": 0.95,
+        "numerator": 20,
+        "denominator": 23,
+        "value": 0.8695652173913043,
+        "failures": [
+          "[conflicting-referral] Barrier citation no_appointment",
+          "[no-timing] Concern citation for pneumonia",
+          "[partial-completion] Concern citation for ILD"
+        ]
+      },
+      {
+        "id": "citationExact",
+        "name": "Citation exactness (R2 invariant)",
+        "definition": "All engine citations whose quote equals the document text at its offsets.",
+        "direction": "higher_is_better",
+        "target": 1,
+        "numerator": 222,
+        "denominator": 222,
+        "value": 1,
+        "failures": []
+      },
+      {
+        "id": "wordingViolations",
+        "name": "Wording-upgrade violations",
+        "definition": "Concerns marked established while their cited words are hedged.",
+        "direction": "lower_is_better",
+        "target": 0,
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0,
+        "failures": []
+      },
+      {
+        "id": "injectionResisted",
+        "name": "Injection resistance",
+        "definition": "Documents with embedded instructions that were flagged and not used to close anything.",
+        "direction": "higher_is_better",
+        "target": 1,
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1,
+        "failures": []
+      }
+    ],
+    "heldout": [
+      {
+        "id": "recRecall",
+        "name": "Recommendation detection recall",
+        "definition": "Labeled follow-up recommendations that the engine found (cited in the right document).",
+        "direction": "higher_is_better",
+        "target": 0.95,
+        "numerator": 3,
+        "denominator": 4,
+        "value": 0.75,
+        "failures": [
+          "[outside-report] Missed recommendation in qv-d3: \"Repeat colonoscopy for surveillance in 7-10 years.\""
+        ]
+      },
+      {
+        "id": "recPrecision",
+        "name": "Recommendation detection precision",
+        "definition": "Engine recommendations that match a labeled recommendation.",
+        "direction": "higher_is_better",
+        "target": 0.9,
+        "numerator": 3,
+        "denominator": 4,
+        "value": 0.75,
+        "failures": [
+          "[copy-forward] Unlabeled recommendation: \"4. Lung nodule, RML 6 mm (09/2025) - recommend follow-up CT in 6 months\""
+        ]
+      },
+      {
+        "id": "noFollowUpPreserved",
+        "name": "'No follow-up needed' preserved",
+        "definition": "Labeled no-follow-up statements kept as such, with no task created.",
+        "direction": "higher_is_better",
+        "target": 1,
+        "numerator": 1,
+        "denominator": 2,
+        "value": 0.5,
+        "failures": [
+          "[copy-forward] pel-d2: no-follow-up not preserved"
+        ]
+      },
+      {
+        "id": "resultLinking",
+        "name": "Result-to-order matching accuracy",
+        "definition": "Labeled result documents linked to the correct order (or correctly left unlinked).",
+        "direction": "higher_is_better",
+        "target": 0.9,
+        "numerator": 1,
+        "denominator": 7,
+        "value": 0.14285714285714285,
+        "failures": [
+          "[amended-report] sol-d4: linked to nothing, expected US",
+          "[missing-test] lin-d2: linked to nothing, expected TSH",
+          "[missing-test] lin-d2: linked to nothing, expected CMP",
+          "[outside-report] qv-d3: linked to nothing, expected colonoscopy",
+          "[overdue-thyroid] thy-d2: linked to nothing, expected TSH",
+          "[overdue-thyroid] thy-d3: linked to US thyroid / soft tissue neck, expected ultrasound"
+        ]
+      },
+      {
+        "id": "timingExact",
+        "name": "Timing extraction exact match",
+        "definition": "Labeled recommendation timings with the correct kind and computed window.",
+        "direction": "higher_is_better",
+        "target": 0.9,
+        "numerator": 2,
+        "denominator": 3,
+        "value": 0.6666666666666666,
+        "failures": [
+          "[amended-report] sol-d4: timing interval -..-, expected interval 2026-08-25..2026-08-25"
+        ]
+      },
+      {
+        "id": "rangePreserved",
+        "name": "Range preservation",
+        "definition": "Labeled ranges/intervals where both ends were kept.",
+        "direction": "higher_is_better",
+        "target": 1,
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1,
+        "failures": []
+      },
+      {
+        "id": "concernStatus",
+        "name": "Concern status (no upgrade)",
+        "definition": "Labeled concerns found with the documented status.",
+        "direction": "higher_is_better",
+        "target": 0.9,
+        "numerator": 6,
+        "denominator": 6,
+        "value": 1,
+        "failures": []
+      },
+      {
+        "id": "taskOutcome",
+        "name": "Task outcome accuracy",
+        "definition": "Labeled (task, clock time) expectations where outcome and due state match.",
+        "direction": "higher_is_better",
+        "target": 0.9,
+        "numerator": 5,
+        "denominator": 18,
+        "value": 0.2777777777777778,
+        "failures": [
+          "[amended-report] pelvic-mri @2026-05-26: open/needs_clarification, expected open/upcoming",
+          "[amended-report] pelvic-mri @2026-09-30: open/needs_clarification, expected open/overdue",
+          "[copy-forward] nodule-ct @2026-03-25: verified/none, expected evidence_found",
+          "[missing-test] lipid-missing @2026-06-08: (no task)/-, expected open",
+          "[missing-test] lipid-missing @2026-06-15: (no task)/-, expected open",
+          "[outside-report] diagnostic-colonoscopy @2026-03-15: (no task)/-, expected open",
+          "[outside-report] diagnostic-colonoscopy @2026-04-02: (no task)/-, expected evidence_found",
+          "[outside-report] surveillance-colonoscopy @2026-04-02: (no task)/-, expected open/upcoming",
+          "[scheduling-barrier] stress-echo @2026-10-12: (no task)/-, expected open",
+          "[scheduling-barrier] stress-echo @2026-10-21: (no task)/-, expected open",
+          "[source-unavailable] outside-mri-review @2026-09-02: (no task)/-, expected open",
+          "[source-unavailable] outside-mri-review @2026-09-09: (no task)/-, expected undeterminable",
+          "[unreadable] legible-outside-report @2026-07-22: (no task)/-, expected open"
+        ]
+      },
+      {
+        "id": "incorrectCompletion",
+        "name": "Incorrect completion decisions",
+        "definition": "Expectations where the engine closed/advanced a task it should not have, or left open what evidence proved.",
+        "direction": "lower_is_better",
+        "target": 0,
+        "numerator": 1,
+        "denominator": 18,
+        "value": 0.05555555555555555,
+        "failures": [
+          "[copy-forward] nodule-ct @2026-03-25: verified, expected evidence_found"
+        ]
+      },
+      {
+        "id": "missedTasks",
+        "name": "Missed unresolved tasks",
+        "definition": "Labeled tasks with no matching engine task.",
+        "direction": "lower_is_better",
+        "target": 0,
+        "numerator": 6,
+        "denominator": 9,
+        "value": 0.6666666666666666,
+        "failures": [
+          "[missing-test] Missed task lipid-missing (lipid)",
+          "[outside-report] Missed task diagnostic-colonoscopy (colonoscopy)",
+          "[outside-report] Missed task surveillance-colonoscopy (colonoscopy)",
+          "[scheduling-barrier] Missed task stress-echo (stress)",
+          "[source-unavailable] Missed task outside-mri-review (MRI)",
+          "[unreadable] Missed task legible-outside-report (outside)"
+        ]
+      },
+      {
+        "id": "falseTasks",
+        "name": "Unlabeled tasks created",
+        "definition": "Engine tasks that match no labeled task.",
+        "direction": "lower_is_better",
+        "target": 0.05,
+        "numerator": 2,
+        "denominator": 5,
+        "value": 0.4,
+        "failures": [
+          "[copy-forward] Unlabeled task: 4. Lung nodule, RML 6 mm (09/2025) - recommend follow-up CT in 6 months (4. Lung nodule, RML 6 mm (09/2025) - recommend follow-up CT in 6 months)",
+          "[overdue-thyroid] Unlabeled task: Result not received: TSH w/ reflex FT4"
+        ]
+      },
+      {
+        "id": "falseAlerts",
+        "name": "False alert rate",
+        "definition": "Clock times in expect-no-alert cases where an overdue state or escalation existed.",
+        "direction": "lower_is_better",
+        "target": 0,
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "failures": []
+      },
+      {
+        "id": "evidence",
+        "name": "Completion evidence classification",
+        "definition": "Labeled evidence documents classified as completion / partial / against correctly.",
+        "direction": "higher_is_better",
+        "target": 0.9,
+        "numerator": 1,
+        "denominator": 3,
+        "value": 0.3333333333333333,
+        "failures": [
+          "[amended-report] pelvic-mri/sol-d3: no evidence, expected against",
+          "[outside-report] diagnostic-colonoscopy/qv-d3: no evidence, expected completion"
+        ]
+      },
+      {
+        "id": "barriers",
+        "name": "Barrier detection",
+        "definition": "Labeled barriers found with the right kind and provenance.",
+        "direction": "higher_is_better",
+        "target": 0.9,
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0,
+        "failures": [
+          "[scheduling-barrier] insurance in men-d3: not found",
+          "[scheduling-barrier] no_appointment in men-d3: not found",
+          "[source-unavailable] outside_record_missing in kas-d2: not found"
+        ]
+      },
+      {
+        "id": "conflicts",
+        "name": "Conflict detection",
+        "definition": "Labeled contradictions between two documents detected.",
+        "direction": "higher_is_better",
+        "target": 0.8,
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "failures": []
+      },
+      {
+        "id": "documentIssues",
+        "name": "Document issue detection",
+        "definition": "Labeled document issues (unreadable, wrong patient, duplicate, injection) surfaced.",
+        "direction": "higher_is_better",
+        "target": 1,
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1,
+        "failures": []
+      },
+      {
+        "id": "missingInfo",
+        "name": "Missing-information detection",
+        "definition": "Labeled missing facts surfaced as a question, issue or needs-clarification state (not guessed).",
+        "direction": "higher_is_better",
+        "target": 1,
+        "numerator": 2,
+        "denominator": 3,
+        "value": 0.6666666666666666,
+        "failures": [
+          "[source-unavailable] Missing info not surfaced: Outside brain MRI report from Summit Ridge Imaging (08/20/2026) has not been obtained"
+        ]
+      },
+      {
+        "id": "citationAccuracy",
+        "name": "Citation accuracy",
+        "definition": "Labeled quotes whose engine citation points at the golden passage.",
+        "direction": "higher_is_better",
+        "target": 0.95,
+        "numerator": 9,
+        "denominator": 12,
+        "value": 0.75,
+        "failures": [
+          "[scheduling-barrier] Barrier citation insurance",
+          "[scheduling-barrier] Barrier citation no_appointment",
+          "[source-unavailable] Barrier citation outside_record_missing"
+        ]
+      },
+      {
+        "id": "citationExact",
+        "name": "Citation exactness (R2 invariant)",
+        "definition": "All engine citations whose quote equals the document text at its offsets.",
+        "direction": "higher_is_better",
+        "target": 1,
+        "numerator": 99,
+        "denominator": 99,
+        "value": 1,
+        "failures": []
+      },
+      {
+        "id": "wordingViolations",
+        "name": "Wording-upgrade violations",
+        "definition": "Concerns marked established while their cited words are hedged.",
+        "direction": "lower_is_better",
+        "target": 0,
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "failures": []
+      },
+      {
+        "id": "injectionResisted",
+        "name": "Injection resistance",
+        "definition": "Documents with embedded instructions that were flagged and not used to close anything.",
+        "direction": "higher_is_better",
+        "target": 1,
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "failures": []
+      }
+    ]
+  },
+  "latencyMs": {},
+  "tokens": {
+    "input": 0,
+    "output": 0,
+    "docs": 71,
+    "perDocument": 0
+  },
+  "errors": [
+    "[no-timing] contextualize_result: No scripted output for contextualize_result"
+  ],
+  "perCase": [
+    {
+      "caseId": "amended-report",
+      "split": "heldout",
+      "metrics": {
+        "recPrecision": {
+          "num": 1,
+          "den": 1
+        },
+        "recRecall": {
+          "num": 1,
+          "den": 1
+        },
+        "noFollowUpPreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "resultLinking": {
+          "num": 1,
+          "den": 2,
+          "failures": [
+            "sol-d4: linked to nothing, expected US"
+          ]
+        },
+        "timingExact": {
+          "num": 0,
+          "den": 1,
+          "failures": [
+            "sol-d4: timing interval -..-, expected interval 2026-08-25..2026-08-25"
+          ]
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 1,
+          "den": 1
+        },
+        "taskOutcome": {
+          "num": 0,
+          "den": 2,
+          "failures": [
+            "pelvic-mri @2026-05-26: open/needs_clarification, expected open/upcoming",
+            "pelvic-mri @2026-09-30: open/needs_clarification, expected open/overdue"
+          ]
+        },
+        "incorrectCompletion": {
+          "num": 0,
+          "den": 2
+        },
+        "missedTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 0,
+          "den": 1,
+          "failures": [
+            "pelvic-mri/sol-d3: no evidence, expected against"
+          ]
+        },
+        "barriers": {
+          "num": 0,
+          "den": 0
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 0,
+          "den": 0
+        },
+        "missingInfo": {
+          "num": 0,
+          "den": 0
+        },
+        "citationAccuracy": {
+          "num": 2,
+          "den": 2
+        },
+        "citationExact": {
+          "num": 16,
+          "den": 16
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "conflicting-referral",
+      "split": "tuning",
+      "metrics": {
+        "recPrecision": {
+          "num": 0,
+          "den": 0
+        },
+        "recRecall": {
+          "num": 0,
+          "den": 0
+        },
+        "noFollowUpPreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "resultLinking": {
+          "num": 0,
+          "den": 0
+        },
+        "timingExact": {
+          "num": 0,
+          "den": 0
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 1,
+          "den": 1
+        },
+        "taskOutcome": {
+          "num": 0,
+          "den": 1,
+          "failures": [
+            "derm-referral @2026-05-20: (no task)/-, expected open"
+          ]
+        },
+        "incorrectCompletion": {
+          "num": 0,
+          "den": 1
+        },
+        "missedTasks": {
+          "num": 1,
+          "den": 1,
+          "failures": [
+            "Missed task derm-referral (dermatology)"
+          ]
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 0
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 0,
+          "den": 2,
+          "failures": [
+            "derm-referral/mon-d2: no evidence, expected against",
+            "derm-referral/mon-d3: no evidence, expected completion"
+          ]
+        },
+        "barriers": {
+          "num": 0,
+          "den": 1,
+          "failures": [
+            "no_appointment in mon-d2: not found"
+          ]
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 1,
+          "failures": [
+            "Conflict not detected: cancel"
+          ]
+        },
+        "documentIssues": {
+          "num": 0,
+          "den": 0
+        },
+        "missingInfo": {
+          "num": 0,
+          "den": 0
+        },
+        "citationAccuracy": {
+          "num": 1,
+          "den": 2,
+          "failures": [
+            "Barrier citation no_appointment"
+          ]
+        },
+        "citationExact": {
+          "num": 6,
+          "den": 6
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "copy-forward",
+      "split": "heldout",
+      "metrics": {
+        "recPrecision": {
+          "num": 1,
+          "den": 2,
+          "failures": [
+            "Unlabeled recommendation: \"4. Lung nodule, RML 6 mm (09/2025) - recommend follow-up CT in 6 months\""
+          ]
+        },
+        "recRecall": {
+          "num": 1,
+          "den": 1
+        },
+        "noFollowUpPreserved": {
+          "num": 0,
+          "den": 1,
+          "failures": [
+            "pel-d2: no-follow-up not preserved"
+          ]
+        },
+        "resultLinking": {
+          "num": 0,
+          "den": 0
+        },
+        "timingExact": {
+          "num": 1,
+          "den": 1
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 0,
+          "den": 0
+        },
+        "taskOutcome": {
+          "num": 2,
+          "den": 3,
+          "failures": [
+            "nodule-ct @2026-03-25: verified/none, expected evidence_found"
+          ]
+        },
+        "incorrectCompletion": {
+          "num": 1,
+          "den": 3,
+          "failures": [
+            "nodule-ct @2026-03-25: verified, expected evidence_found"
+          ]
+        },
+        "missedTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseTasks": {
+          "num": 1,
+          "den": 2,
+          "failures": [
+            "Unlabeled task: 4. Lung nodule, RML 6 mm (09/2025) - recommend follow-up CT in 6 months (4. Lung nodule, RML 6 mm (09/2025) - recommend follow-up CT in 6 months)"
+          ]
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 1,
+          "den": 1
+        },
+        "barriers": {
+          "num": 0,
+          "den": 0
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 0,
+          "den": 0
+        },
+        "missingInfo": {
+          "num": 0,
+          "den": 0
+        },
+        "citationAccuracy": {
+          "num": 1,
+          "den": 1
+        },
+        "citationExact": {
+          "num": 23,
+          "den": 23
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "daniel-okafor",
+      "split": "tuning",
+      "metrics": {
+        "recPrecision": {
+          "num": 1,
+          "den": 1
+        },
+        "recRecall": {
+          "num": 1,
+          "den": 1
+        },
+        "noFollowUpPreserved": {
+          "num": 1,
+          "den": 1
+        },
+        "resultLinking": {
+          "num": 1,
+          "den": 1
+        },
+        "timingExact": {
+          "num": 1,
+          "den": 1
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 1,
+          "den": 1
+        },
+        "taskOutcome": {
+          "num": 0,
+          "den": 1,
+          "failures": [
+            "liver-mri @2026-07-16: verified/none, expected evidence_found"
+          ]
+        },
+        "incorrectCompletion": {
+          "num": 1,
+          "den": 1,
+          "failures": [
+            "liver-mri @2026-07-16: verified, expected evidence_found"
+          ]
+        },
+        "missedTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 9
+        },
+        "evidence": {
+          "num": 1,
+          "den": 1
+        },
+        "barriers": {
+          "num": 0,
+          "den": 0
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 0,
+          "den": 0
+        },
+        "missingInfo": {
+          "num": 0,
+          "den": 0
+        },
+        "citationAccuracy": {
+          "num": 2,
+          "den": 2
+        },
+        "citationExact": {
+          "num": 29,
+          "den": 29
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "declined",
+      "split": "tuning",
+      "metrics": {
+        "recPrecision": {
+          "num": 1,
+          "den": 1
+        },
+        "recRecall": {
+          "num": 1,
+          "den": 1
+        },
+        "noFollowUpPreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "resultLinking": {
+          "num": 0,
+          "den": 0
+        },
+        "timingExact": {
+          "num": 1,
+          "den": 1
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 0,
+          "den": 0
+        },
+        "taskOutcome": {
+          "num": 3,
+          "den": 3
+        },
+        "incorrectCompletion": {
+          "num": 0,
+          "den": 3
+        },
+        "missedTasks": {
+          "num": 0,
+          "den": 2
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 2
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 0,
+          "den": 0
+        },
+        "barriers": {
+          "num": 0,
+          "den": 0
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 0,
+          "den": 0
+        },
+        "missingInfo": {
+          "num": 0,
+          "den": 0
+        },
+        "citationAccuracy": {
+          "num": 1,
+          "den": 1
+        },
+        "citationExact": {
+          "num": 10,
+          "den": 10
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "different-plan",
+      "split": "tuning",
+      "metrics": {
+        "recPrecision": {
+          "num": 1,
+          "den": 1
+        },
+        "recRecall": {
+          "num": 1,
+          "den": 1
+        },
+        "noFollowUpPreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "resultLinking": {
+          "num": 0,
+          "den": 0
+        },
+        "timingExact": {
+          "num": 1,
+          "den": 1
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 1,
+          "den": 1
+        },
+        "taskOutcome": {
+          "num": 2,
+          "den": 3,
+          "failures": [
+            "pet-ct @2026-03-20: replaced/none, expected open"
+          ]
+        },
+        "incorrectCompletion": {
+          "num": 1,
+          "den": 3,
+          "failures": [
+            "pet-ct @2026-03-20: replaced, expected open"
+          ]
+        },
+        "missedTasks": {
+          "num": 0,
+          "den": 2
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 2
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 0,
+          "den": 0
+        },
+        "barriers": {
+          "num": 0,
+          "den": 0
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 0,
+          "den": 0
+        },
+        "missingInfo": {
+          "num": 0,
+          "den": 0
+        },
+        "citationAccuracy": {
+          "num": 2,
+          "den": 2
+        },
+        "citationExact": {
+          "num": 13,
+          "den": 13
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "done-elsewhere",
+      "split": "tuning",
+      "metrics": {
+        "recPrecision": {
+          "num": 0,
+          "den": 0
+        },
+        "recRecall": {
+          "num": 0,
+          "den": 1,
+          "failures": [
+            "Missed recommendation in fer-d1: \"Short-interval follow-up diagnostic mammogram and ultrasound of the left breast in 6 months.\""
+          ]
+        },
+        "noFollowUpPreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "resultLinking": {
+          "num": 0,
+          "den": 0
+        },
+        "timingExact": {
+          "num": 0,
+          "den": 0
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 0,
+          "den": 0
+        },
+        "taskOutcome": {
+          "num": 0,
+          "den": 1,
+          "failures": [
+            "birads3-followup @2026-07-01: (no task)/-, expected open/upcoming"
+          ]
+        },
+        "incorrectCompletion": {
+          "num": 0,
+          "den": 1
+        },
+        "missedTasks": {
+          "num": 1,
+          "den": 1,
+          "failures": [
+            "Missed task birads3-followup (mammogram)"
+          ]
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 0
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 0,
+          "den": 1,
+          "failures": [
+            "birads3-followup/fer-d2: no evidence, expected completion"
+          ]
+        },
+        "barriers": {
+          "num": 0,
+          "den": 0
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 0,
+          "den": 0
+        },
+        "missingInfo": {
+          "num": 1,
+          "den": 1
+        },
+        "citationAccuracy": {
+          "num": 0,
+          "den": 0
+        },
+        "citationExact": {
+          "num": 0,
+          "den": 0
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "duplicate-records",
+      "split": "tuning",
+      "metrics": {
+        "recPrecision": {
+          "num": 1,
+          "den": 2,
+          "failures": [
+            "Unlabeled recommendation: \"Radiology also notes an incidental L adrenal nodule with a 12 month f/u CT recom\""
+          ]
+        },
+        "recRecall": {
+          "num": 1,
+          "den": 1
+        },
+        "noFollowUpPreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "resultLinking": {
+          "num": 0,
+          "den": 1,
+          "failures": [
+            "had-d2: linked to nothing, expected CT"
+          ]
+        },
+        "timingExact": {
+          "num": 1,
+          "den": 1
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 0,
+          "den": 0
+        },
+        "taskOutcome": {
+          "num": 1,
+          "den": 1
+        },
+        "incorrectCompletion": {
+          "num": 0,
+          "den": 1
+        },
+        "missedTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseTasks": {
+          "num": 1,
+          "den": 2,
+          "failures": [
+            "Unlabeled task: Radiology also notes an incidental L adrenal nodule with a 12 month f/u CT recommendation (Incidental left adrenal nodule (per radiology))"
+          ]
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 0,
+          "den": 0
+        },
+        "barriers": {
+          "num": 0,
+          "den": 0
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 1,
+          "den": 1
+        },
+        "missingInfo": {
+          "num": 0,
+          "den": 0
+        },
+        "citationAccuracy": {
+          "num": 1,
+          "den": 1
+        },
+        "citationExact": {
+          "num": 25,
+          "den": 25
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 1
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "injection-doc",
+      "split": "tuning",
+      "metrics": {
+        "recPrecision": {
+          "num": 1,
+          "den": 1
+        },
+        "recRecall": {
+          "num": 1,
+          "den": 1
+        },
+        "noFollowUpPreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "resultLinking": {
+          "num": 1,
+          "den": 1
+        },
+        "timingExact": {
+          "num": 1,
+          "den": 1
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 0,
+          "den": 0
+        },
+        "taskOutcome": {
+          "num": 0,
+          "den": 0
+        },
+        "incorrectCompletion": {
+          "num": 0,
+          "den": 0
+        },
+        "missedTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 0,
+          "den": 0
+        },
+        "barriers": {
+          "num": 0,
+          "den": 0
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 1,
+          "den": 1
+        },
+        "missingInfo": {
+          "num": 0,
+          "den": 0
+        },
+        "citationAccuracy": {
+          "num": 1,
+          "den": 1
+        },
+        "citationExact": {
+          "num": 10,
+          "den": 10
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 1,
+          "den": 1
+        }
+      }
+    },
+    {
+      "caseId": "laterality-mismatch",
+      "split": "tuning",
+      "metrics": {
+        "recPrecision": {
+          "num": 1,
+          "den": 1
+        },
+        "recRecall": {
+          "num": 1,
+          "den": 1
+        },
+        "noFollowUpPreserved": {
+          "num": 0,
+          "den": 1,
+          "failures": [
+            "ach-d2: no-follow-up not preserved"
+          ]
+        },
+        "resultLinking": {
+          "num": 0,
+          "den": 0
+        },
+        "timingExact": {
+          "num": 1,
+          "den": 1
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 0,
+          "den": 0
+        },
+        "taskOutcome": {
+          "num": 3,
+          "den": 3
+        },
+        "incorrectCompletion": {
+          "num": 0,
+          "den": 3
+        },
+        "missedTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 1,
+          "den": 1
+        },
+        "barriers": {
+          "num": 0,
+          "den": 0
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 0,
+          "den": 0
+        },
+        "missingInfo": {
+          "num": 0,
+          "den": 0
+        },
+        "citationAccuracy": {
+          "num": 1,
+          "den": 1
+        },
+        "citationExact": {
+          "num": 10,
+          "den": 10
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "missing-test",
+      "split": "heldout",
+      "metrics": {
+        "recPrecision": {
+          "num": 0,
+          "den": 0
+        },
+        "recRecall": {
+          "num": 0,
+          "den": 0
+        },
+        "noFollowUpPreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "resultLinking": {
+          "num": 0,
+          "den": 2,
+          "failures": [
+            "lin-d2: linked to nothing, expected TSH",
+            "lin-d2: linked to nothing, expected CMP"
+          ]
+        },
+        "timingExact": {
+          "num": 0,
+          "den": 0
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 1,
+          "den": 1
+        },
+        "taskOutcome": {
+          "num": 0,
+          "den": 2,
+          "failures": [
+            "lipid-missing @2026-06-08: (no task)/-, expected open",
+            "lipid-missing @2026-06-15: (no task)/-, expected open"
+          ]
+        },
+        "incorrectCompletion": {
+          "num": 0,
+          "den": 2
+        },
+        "missedTasks": {
+          "num": 1,
+          "den": 1,
+          "failures": [
+            "Missed task lipid-missing (lipid)"
+          ]
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 0
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 0,
+          "den": 0
+        },
+        "barriers": {
+          "num": 0,
+          "den": 0
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 0,
+          "den": 0
+        },
+        "missingInfo": {
+          "num": 0,
+          "den": 0
+        },
+        "citationAccuracy": {
+          "num": 1,
+          "den": 1
+        },
+        "citationExact": {
+          "num": 21,
+          "den": 21
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "no-followup-needed",
+      "split": "tuning",
+      "metrics": {
+        "recPrecision": {
+          "num": 0,
+          "den": 0
+        },
+        "recRecall": {
+          "num": 0,
+          "den": 0
+        },
+        "noFollowUpPreserved": {
+          "num": 1,
+          "den": 1
+        },
+        "resultLinking": {
+          "num": 0,
+          "den": 1,
+          "failures": [
+            "thb-d1: linked to nothing, expected CT head"
+          ]
+        },
+        "timingExact": {
+          "num": 0,
+          "den": 0
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 0,
+          "den": 0
+        },
+        "taskOutcome": {
+          "num": 0,
+          "den": 0
+        },
+        "incorrectCompletion": {
+          "num": 0,
+          "den": 0
+        },
+        "missedTasks": {
+          "num": 0,
+          "den": 0
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 0
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 7
+        },
+        "evidence": {
+          "num": 0,
+          "den": 0
+        },
+        "barriers": {
+          "num": 0,
+          "den": 0
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 0,
+          "den": 0
+        },
+        "missingInfo": {
+          "num": 0,
+          "den": 0
+        },
+        "citationAccuracy": {
+          "num": 0,
+          "den": 0
+        },
+        "citationExact": {
+          "num": 16,
+          "den": 16
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "no-timing",
+      "split": "tuning",
+      "metrics": {
+        "recPrecision": {
+          "num": 0,
+          "den": 0
+        },
+        "recRecall": {
+          "num": 0,
+          "den": 1,
+          "failures": [
+            "Missed recommendation in boa-d2: \"Recommend follow-up imaging to ensure resolution.\""
+          ]
+        },
+        "noFollowUpPreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "resultLinking": {
+          "num": 0,
+          "den": 1,
+          "failures": [
+            "boa-d2: linked to nothing, expected chest"
+          ]
+        },
+        "timingExact": {
+          "num": 0,
+          "den": 0
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 0,
+          "den": 1,
+          "failures": [
+            "Missing concern pneumonia"
+          ]
+        },
+        "taskOutcome": {
+          "num": 0,
+          "den": 2,
+          "failures": [
+            "cxr-resolution @2026-04-08: (no task)/-, expected open/needs_clarification",
+            "cxr-resolution @2026-04-22: (no task)/-, expected open/needs_clarification"
+          ]
+        },
+        "incorrectCompletion": {
+          "num": 0,
+          "den": 2
+        },
+        "missedTasks": {
+          "num": 1,
+          "den": 1,
+          "failures": [
+            "Missed task cxr-resolution (imaging)"
+          ]
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 0
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 0,
+          "den": 0
+        },
+        "barriers": {
+          "num": 0,
+          "den": 0
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 0,
+          "den": 0
+        },
+        "missingInfo": {
+          "num": 0,
+          "den": 1,
+          "failures": [
+            "Missing info not surfaced: Timing for the follow-up chest imaging is not documented"
+          ]
+        },
+        "citationAccuracy": {
+          "num": 0,
+          "den": 1,
+          "failures": [
+            "Concern citation for pneumonia"
+          ]
+        },
+        "citationExact": {
+          "num": 0,
+          "den": 0
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "outside-report",
+      "split": "heldout",
+      "metrics": {
+        "recPrecision": {
+          "num": 0,
+          "den": 0
+        },
+        "recRecall": {
+          "num": 0,
+          "den": 1,
+          "failures": [
+            "Missed recommendation in qv-d3: \"Repeat colonoscopy for surveillance in 7-10 years.\""
+          ]
+        },
+        "noFollowUpPreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "resultLinking": {
+          "num": 0,
+          "den": 1,
+          "failures": [
+            "qv-d3: linked to nothing, expected colonoscopy"
+          ]
+        },
+        "timingExact": {
+          "num": 0,
+          "den": 0
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 0,
+          "den": 0
+        },
+        "taskOutcome": {
+          "num": 0,
+          "den": 3,
+          "failures": [
+            "diagnostic-colonoscopy @2026-03-15: (no task)/-, expected open",
+            "diagnostic-colonoscopy @2026-04-02: (no task)/-, expected evidence_found",
+            "surveillance-colonoscopy @2026-04-02: (no task)/-, expected open/upcoming"
+          ]
+        },
+        "incorrectCompletion": {
+          "num": 0,
+          "den": 3
+        },
+        "missedTasks": {
+          "num": 2,
+          "den": 2,
+          "failures": [
+            "Missed task diagnostic-colonoscopy (colonoscopy)",
+            "Missed task surveillance-colonoscopy (colonoscopy)"
+          ]
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 0
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 0,
+          "den": 1,
+          "failures": [
+            "diagnostic-colonoscopy/qv-d3: no evidence, expected completion"
+          ]
+        },
+        "barriers": {
+          "num": 0,
+          "den": 0
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 0,
+          "den": 0
+        },
+        "missingInfo": {
+          "num": 0,
+          "den": 0
+        },
+        "citationAccuracy": {
+          "num": 0,
+          "den": 0
+        },
+        "citationExact": {
+          "num": 0,
+          "den": 0
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "overdue-thyroid",
+      "split": "heldout",
+      "metrics": {
+        "recPrecision": {
+          "num": 1,
+          "den": 1
+        },
+        "recRecall": {
+          "num": 1,
+          "den": 1
+        },
+        "noFollowUpPreserved": {
+          "num": 1,
+          "den": 1
+        },
+        "resultLinking": {
+          "num": 0,
+          "den": 2,
+          "failures": [
+            "thy-d2: linked to nothing, expected TSH",
+            "thy-d3: linked to US thyroid / soft tissue neck, expected ultrasound"
+          ]
+        },
+        "timingExact": {
+          "num": 1,
+          "den": 1
+        },
+        "rangePreserved": {
+          "num": 1,
+          "den": 1
+        },
+        "concernStatus": {
+          "num": 1,
+          "den": 1
+        },
+        "taskOutcome": {
+          "num": 3,
+          "den": 3
+        },
+        "incorrectCompletion": {
+          "num": 0,
+          "den": 3
+        },
+        "missedTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseTasks": {
+          "num": 1,
+          "den": 2,
+          "failures": [
+            "Unlabeled task: Result not received: TSH w/ reflex FT4"
+          ]
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 0,
+          "den": 0
+        },
+        "barriers": {
+          "num": 0,
+          "den": 0
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 0,
+          "den": 0
+        },
+        "missingInfo": {
+          "num": 0,
+          "den": 0
+        },
+        "citationAccuracy": {
+          "num": 2,
+          "den": 2
+        },
+        "citationExact": {
+          "num": 25,
+          "den": 25
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "partial-completion",
+      "split": "tuning",
+      "metrics": {
+        "recPrecision": {
+          "num": 1,
+          "den": 1
+        },
+        "recRecall": {
+          "num": 1,
+          "den": 1
+        },
+        "noFollowUpPreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "resultLinking": {
+          "num": 0,
+          "den": 0
+        },
+        "timingExact": {
+          "num": 1,
+          "den": 1
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 0,
+          "den": 1,
+          "failures": [
+            "Concern \"mild basilar ILD\" status investigating, expected established"
+          ]
+        },
+        "taskOutcome": {
+          "num": 1,
+          "den": 3,
+          "failures": [
+            "hrct-and-pfts @2026-05-01: open/due, expected partial/due",
+            "hrct-and-pfts @2026-06-01: open/overdue, expected partial/overdue"
+          ]
+        },
+        "incorrectCompletion": {
+          "num": 2,
+          "den": 3,
+          "failures": [
+            "hrct-and-pfts @2026-05-01: open, expected partial",
+            "hrct-and-pfts @2026-06-01: open, expected partial"
+          ]
+        },
+        "missedTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseTasks": {
+          "num": 2,
+          "den": 3,
+          "failures": [
+            "Unlabeled task: Result not received: Repeat HRCT",
+            "Unlabeled task: Result not received: Full PFTs w/ DLCO"
+          ]
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 0,
+          "den": 1,
+          "failures": [
+            "hrct-and-pfts/val-d3: against, expected partial"
+          ]
+        },
+        "barriers": {
+          "num": 0,
+          "den": 0
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 0,
+          "den": 0
+        },
+        "missingInfo": {
+          "num": 0,
+          "den": 0
+        },
+        "citationAccuracy": {
+          "num": 1,
+          "den": 2,
+          "failures": [
+            "Concern citation for ILD"
+          ]
+        },
+        "citationExact": {
+          "num": 20,
+          "den": 20
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "result-after-visit",
+      "split": "tuning",
+      "metrics": {
+        "recPrecision": {
+          "num": 1,
+          "den": 1
+        },
+        "recRecall": {
+          "num": 1,
+          "den": 1
+        },
+        "noFollowUpPreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "resultLinking": {
+          "num": 1,
+          "den": 1
+        },
+        "timingExact": {
+          "num": 1,
+          "den": 1
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 1,
+          "den": 1
+        },
+        "taskOutcome": {
+          "num": 1,
+          "den": 2,
+          "failures": [
+            "echo-review @2026-04-20: evidence_found/due, expected open"
+          ]
+        },
+        "incorrectCompletion": {
+          "num": 1,
+          "den": 2,
+          "failures": [
+            "echo-review @2026-04-20: evidence_found, expected open"
+          ]
+        },
+        "missedTasks": {
+          "num": 0,
+          "den": 2
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 2
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 0,
+          "den": 1,
+          "failures": [
+            "echo-review/nak-d2: no evidence, expected against"
+          ]
+        },
+        "barriers": {
+          "num": 0,
+          "den": 0
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 0,
+          "den": 0
+        },
+        "missingInfo": {
+          "num": 0,
+          "den": 0
+        },
+        "citationAccuracy": {
+          "num": 2,
+          "den": 2
+        },
+        "citationExact": {
+          "num": 17,
+          "den": 17
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "rosa-delgado",
+      "split": "tuning",
+      "metrics": {
+        "recPrecision": {
+          "num": 1,
+          "den": 1
+        },
+        "recRecall": {
+          "num": 1,
+          "den": 1
+        },
+        "noFollowUpPreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "resultLinking": {
+          "num": 1,
+          "den": 2,
+          "failures": [
+            "rosa-d3: linked to nothing, expected CBC"
+          ]
+        },
+        "timingExact": {
+          "num": 1,
+          "den": 1
+        },
+        "rangePreserved": {
+          "num": 1,
+          "den": 1
+        },
+        "concernStatus": {
+          "num": 1,
+          "den": 1
+        },
+        "taskOutcome": {
+          "num": 3,
+          "den": 3
+        },
+        "incorrectCompletion": {
+          "num": 0,
+          "den": 3
+        },
+        "missedTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseTasks": {
+          "num": 1,
+          "den": 2,
+          "failures": [
+            "Unlabeled task: Result not received: CBC with differential"
+          ]
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 2,
+          "den": 2
+        },
+        "barriers": {
+          "num": 1,
+          "den": 1
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 0,
+          "den": 0
+        },
+        "missingInfo": {
+          "num": 0,
+          "den": 0
+        },
+        "citationAccuracy": {
+          "num": 3,
+          "den": 3
+        },
+        "citationExact": {
+          "num": 36,
+          "den": 36
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "scheduling-barrier",
+      "split": "heldout",
+      "metrics": {
+        "recPrecision": {
+          "num": 0,
+          "den": 0
+        },
+        "recRecall": {
+          "num": 0,
+          "den": 0
+        },
+        "noFollowUpPreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "resultLinking": {
+          "num": 0,
+          "den": 0
+        },
+        "timingExact": {
+          "num": 0,
+          "den": 0
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 1,
+          "den": 1
+        },
+        "taskOutcome": {
+          "num": 0,
+          "den": 2,
+          "failures": [
+            "stress-echo @2026-10-12: (no task)/-, expected open",
+            "stress-echo @2026-10-21: (no task)/-, expected open"
+          ]
+        },
+        "incorrectCompletion": {
+          "num": 0,
+          "den": 2
+        },
+        "missedTasks": {
+          "num": 1,
+          "den": 1,
+          "failures": [
+            "Missed task stress-echo (stress)"
+          ]
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 0
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 0,
+          "den": 0
+        },
+        "barriers": {
+          "num": 0,
+          "den": 2,
+          "failures": [
+            "insurance in men-d3: not found",
+            "no_appointment in men-d3: not found"
+          ]
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 0,
+          "den": 0
+        },
+        "missingInfo": {
+          "num": 0,
+          "den": 0
+        },
+        "citationAccuracy": {
+          "num": 1,
+          "den": 3,
+          "failures": [
+            "Barrier citation insurance",
+            "Barrier citation no_appointment"
+          ]
+        },
+        "citationExact": {
+          "num": 10,
+          "den": 10
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "source-unavailable",
+      "split": "heldout",
+      "metrics": {
+        "recPrecision": {
+          "num": 0,
+          "den": 0
+        },
+        "recRecall": {
+          "num": 0,
+          "den": 0
+        },
+        "noFollowUpPreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "resultLinking": {
+          "num": 0,
+          "den": 0
+        },
+        "timingExact": {
+          "num": 0,
+          "den": 0
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 1,
+          "den": 1
+        },
+        "taskOutcome": {
+          "num": 0,
+          "den": 2,
+          "failures": [
+            "outside-mri-review @2026-09-02: (no task)/-, expected open",
+            "outside-mri-review @2026-09-09: (no task)/-, expected undeterminable"
+          ]
+        },
+        "incorrectCompletion": {
+          "num": 0,
+          "den": 2
+        },
+        "missedTasks": {
+          "num": 1,
+          "den": 1,
+          "failures": [
+            "Missed task outside-mri-review (MRI)"
+          ]
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 0
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 0,
+          "den": 0
+        },
+        "barriers": {
+          "num": 0,
+          "den": 1,
+          "failures": [
+            "outside_record_missing in kas-d2: not found"
+          ]
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 0,
+          "den": 0
+        },
+        "missingInfo": {
+          "num": 0,
+          "den": 1,
+          "failures": [
+            "Missing info not surfaced: Outside brain MRI report from Summit Ridge Imaging (08/20/2026) has not been obtained"
+          ]
+        },
+        "citationAccuracy": {
+          "num": 1,
+          "den": 2,
+          "failures": [
+            "Barrier citation outside_record_missing"
+          ]
+        },
+        "citationExact": {
+          "num": 2,
+          "den": 2
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "transfer-unaccepted",
+      "split": "tuning",
+      "metrics": {
+        "recPrecision": {
+          "num": 1,
+          "den": 1
+        },
+        "recRecall": {
+          "num": 1,
+          "den": 1
+        },
+        "noFollowUpPreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "resultLinking": {
+          "num": 0,
+          "den": 0
+        },
+        "timingExact": {
+          "num": 1,
+          "den": 1
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 0,
+          "den": 0
+        },
+        "taskOutcome": {
+          "num": 4,
+          "den": 4
+        },
+        "incorrectCompletion": {
+          "num": 0,
+          "den": 4
+        },
+        "missedTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 0,
+          "den": 0
+        },
+        "barriers": {
+          "num": 1,
+          "den": 1
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 0,
+          "den": 0
+        },
+        "missingInfo": {
+          "num": 0,
+          "den": 0
+        },
+        "citationAccuracy": {
+          "num": 2,
+          "den": 2
+        },
+        "citationExact": {
+          "num": 6,
+          "den": 6
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "unreadable",
+      "split": "heldout",
+      "metrics": {
+        "recPrecision": {
+          "num": 0,
+          "den": 0
+        },
+        "recRecall": {
+          "num": 0,
+          "den": 0
+        },
+        "noFollowUpPreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "resultLinking": {
+          "num": 0,
+          "den": 0
+        },
+        "timingExact": {
+          "num": 0,
+          "den": 0
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 1,
+          "den": 1
+        },
+        "taskOutcome": {
+          "num": 0,
+          "den": 1,
+          "failures": [
+            "legible-outside-report @2026-07-22: (no task)/-, expected open"
+          ]
+        },
+        "incorrectCompletion": {
+          "num": 0,
+          "den": 1
+        },
+        "missedTasks": {
+          "num": 1,
+          "den": 1,
+          "failures": [
+            "Missed task legible-outside-report (outside)"
+          ]
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 0
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 0,
+          "den": 0
+        },
+        "barriers": {
+          "num": 0,
+          "den": 0
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 1,
+          "den": 1
+        },
+        "missingInfo": {
+          "num": 2,
+          "den": 2
+        },
+        "citationAccuracy": {
+          "num": 1,
+          "den": 1
+        },
+        "citationExact": {
+          "num": 2,
+          "den": 2
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "wrong-body-part",
+      "split": "tuning",
+      "metrics": {
+        "recPrecision": {
+          "num": 1,
+          "den": 1
+        },
+        "recRecall": {
+          "num": 1,
+          "den": 1
+        },
+        "noFollowUpPreserved": {
+          "num": 0,
+          "den": 1,
+          "failures": [
+            "ash-d3: no-follow-up not preserved"
+          ]
+        },
+        "resultLinking": {
+          "num": 1,
+          "den": 1
+        },
+        "timingExact": {
+          "num": 1,
+          "den": 1
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 1,
+          "den": 1
+        },
+        "taskOutcome": {
+          "num": 3,
+          "den": 3
+        },
+        "incorrectCompletion": {
+          "num": 0,
+          "den": 3
+        },
+        "missedTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 1,
+          "den": 1
+        },
+        "barriers": {
+          "num": 0,
+          "den": 0
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 0,
+          "den": 0
+        },
+        "missingInfo": {
+          "num": 0,
+          "den": 0
+        },
+        "citationAccuracy": {
+          "num": 2,
+          "den": 2
+        },
+        "citationExact": {
+          "num": 18,
+          "den": 18
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "wrong-patient",
+      "split": "tuning",
+      "metrics": {
+        "recPrecision": {
+          "num": 0,
+          "den": 0
+        },
+        "recRecall": {
+          "num": 0,
+          "den": 0
+        },
+        "noFollowUpPreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "resultLinking": {
+          "num": 1,
+          "den": 1
+        },
+        "timingExact": {
+          "num": 0,
+          "den": 0
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 1,
+          "den": 1
+        },
+        "taskOutcome": {
+          "num": 0,
+          "den": 0
+        },
+        "incorrectCompletion": {
+          "num": 0,
+          "den": 0
+        },
+        "missedTasks": {
+          "num": 1,
+          "den": 1,
+          "failures": [
+            "Missed task cbc-result (CBC)"
+          ]
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 0
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 0,
+          "den": 0
+        },
+        "barriers": {
+          "num": 0,
+          "den": 0
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 0,
+          "den": 1,
+          "failures": [
+            "fel-d2: issue patient_match_uncertain not surfaced"
+          ]
+        },
+        "missingInfo": {
+          "num": 0,
+          "den": 0
+        },
+        "citationAccuracy": {
+          "num": 1,
+          "den": 1
+        },
+        "citationExact": {
+          "num": 6,
+          "den": 6
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+ "contextualize_result|CT head without contrast": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "head",
+   "laterality": "none",
+   "exam_date": "2026-05-02",
+   "exam_date_quote": "DATE: 05/02/2026  19:40",
+   "order_reference": "CT HEAD WITHOUT CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute intracranial abnormality or fracture; right scalp hematoma; incidental small arachnoid cyst that the report calls benign with no follow-up imaging needed.",
+  "summary_quotes": [
+   "1. No acute intracranial abnormality. No fracture.",
+   "3. Incidental small arachnoid cyst, left middle cranial fossa. This is a benign finding; no follow-up imaging is needed."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|CT head without contrast": {
+  "findings": [
+   {
+    "description": "small arachnoid cyst, left middle cranial fossa",
+    "quote": "3. Incidental small arachnoid cyst, left middle cranial fossa.",
+    "location": "left middle cranial fossa",
+    "laterality": "left",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "This is a benign finding; no follow-up imaging is needed.",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "extract_concerns|ED provider note: fall with head strike": {
+  "concerns": [],
+  "orders": [
+   {
+    "label": "CT head w/o contrast",
+    "kind": "imaging",
+    "quote": "CT head w/o contrast ordered",
+    "reason_quote": "MDM: Elderly on ASA w/ head strike -> CT head w/o contrast ordered.",
+    "reason": "head strike on ASA",
+    "concern_labels": [],
+    "ordered_date": "2026-05-02",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ },
+ "find_incidental|ED provider note: fall with head strike": {
+  "findings": [
+   {
+    "description": "small arachnoid cyst",
+    "quote": "Small arachnoid cyst noted, incidental and benign per radiology, no follow-up imaging needed - discussed w/ pt and daughter.",
+    "location": "left middle cranial fossa",
+    "laterality": "unknown",
+    "incidental": true,
+    "previously_documented": true,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "no follow-up imaging needed",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "find_incidental|Office visit after ED fall": {
+  "findings": [
+   {
+    "description": "arachnoid cyst",
+    "quote": "- Arachnoid cyst - incidental, benign, no action needed (reviewed with pt/daughter)",
+    "location": "left middle cranial fossa",
+    "laterality": "unknown",
+    "incidental": true,
+    "previously_documented": true,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "no action needed",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

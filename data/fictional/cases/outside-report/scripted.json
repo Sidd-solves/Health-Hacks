@@ -1,0 +1,160 @@
+{
+ "contextualize_result|Fecal immunochemical test (FIT)": {
+  "descriptor": {
+   "modality": "fecal immunochemical test",
+   "body_site": null,
+   "laterality": "none",
+   "exam_date": "2026-02-02",
+   "exam_date_quote": "Received at lab: 02/02/2026",
+   "order_reference": "Fecal immunochemical test (FIT)",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Fecal immunochemical test is positive; the lab notes it is a screening test only, not diagnostic.",
+  "summary_quotes": [
+   "Fecal immunochemical test (FIT)        POSITIVE  A   Negative",
+   "Comment: Screening test only. Not diagnostic."
+  ],
+  "values": [
+   {
+    "name": "Fecal immunochemical test (FIT)",
+    "value": "POSITIVE",
+    "unit": null,
+    "ref_range": "Negative",
+    "collected_at": "2026-02-02",
+    "quote": "Fecal immunochemical test (FIT)        POSITIVE  A   Negative"
+   }
+  ],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Fecal immunochemical test (FIT)": {
+  "findings": [
+   {
+    "description": "Positive fecal immunochemical test (FIT)",
+    "quote": "Fecal immunochemical test (FIT)        POSITIVE  A   Negative",
+    "location": null,
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "extract_concerns|Telephone encounter: positive FIT, GI referral": {
+  "concerns": [],
+  "orders": [
+   {
+    "label": "Referral to GI for diagnostic colonoscopy",
+    "kind": "referral",
+    "quote": "Referral to GI for diagnostic colonoscopy (positive FIT) - sent to Copper Valley Gastroenterology Associates",
+    "reason_quote": "Explained that a positive FIT needs a diagnostic colonoscopy and does not mean she has cancer.",
+    "reason": "positive FIT",
+    "concern_labels": [],
+    "ordered_date": "2026-02-06",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ },
+ "contextualize_result|Outside colonoscopy report (faxed)": {
+  "descriptor": {
+   "modality": "colonoscopy",
+   "body_site": "colon",
+   "laterality": "none",
+   "exam_date": "2026-03-27",
+   "exam_date_quote": "DATE OF PROCEDURE: 03/27/2026",
+   "order_reference": "Colonoscopy with cold snare polypectomy",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Two small tubular adenomas, completely removed; likely source of the positive FIT; no mass or cancer seen. Surveillance colonoscopy in 7-10 years.",
+  "summary_quotes": [
+   "IMPRESSION: Two small (<10 mm) tubular adenomas, completely removed. Likely source of positive FIT; no mass or cancer seen."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Outside colonoscopy report (faxed)": {
+  "findings": [
+   {
+    "description": "Two small (<10 mm) tubular adenomas, completely removed",
+    "quote": "IMPRESSION: Two small (<10 mm) tubular adenomas, completely removed.",
+    "location": "colon",
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "- Repeat colonoscopy for surveillance in 7-10 years.",
+     "modality": "colonoscopy",
+     "body_site": "colon",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 7-10 years",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 7,
+      "max_value": 10,
+      "unit": "years",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "review_completion|Outside colonoscopy report (faxed)": {
+  "assessments": [
+   {
+    "task_id": "$TASK[colonoscopy]",
+    "relation": "satisfies",
+    "quotes": [
+     "INDICATION: Positive fecal immunochemical test.",
+     "PROCEDURE: Colonoscopy with cold snare polypectomy"
+    ],
+    "explanation": "The diagnostic colonoscopy for the positive FIT was performed at Copper Valley Gastroenterology on 03/27/2026.",
+    "performed_date": "2026-03-27",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

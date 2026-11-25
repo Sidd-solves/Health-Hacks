@@ -1,0 +1,170 @@
+{
+ "contextualize_result|CT abdomen and pelvis with contrast (ED)": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "abdomen and pelvis",
+   "laterality": "none",
+   "exam_date": "2026-01-14",
+   "exam_date_quote": "Exam date/time: 01/14/2026 22:48",
+   "order_reference": "CT ABDOMEN AND PELVIS WITH IV CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Acute uncomplicated sigmoid diverticulitis; incidental 2.4 cm minimally complex left renal cyst (Bosniak IIF) with follow-up renal ultrasound recommended in 6 months.",
+  "summary_quotes": [
+   "1. Acute uncomplicated sigmoid diverticulitis. No abscess or perforation.",
+   "2. 2.4 cm minimally complex left renal cyst (Bosniak IIF). Recommend follow-up renal ultrasound in 6 months to document stability."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|CT abdomen and pelvis with contrast (ED)": {
+  "findings": [
+   {
+    "description": "2.4 cm minimally complex left renal cyst (Bosniak IIF)",
+    "quote": "2. 2.4 cm minimally complex left renal cyst (Bosniak IIF).",
+    "location": "left kidney",
+    "laterality": "left",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend follow-up renal ultrasound in 6 months to document stability.",
+     "modality": "renal ultrasound",
+     "body_site": "kidney",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 6 months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 6,
+      "max_value": null,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "extract_concerns|Office visit: neck fullness, med check": {
+  "concerns": [
+   {
+    "label": "Thyroid enlargement / ? goiter",
+    "status": "investigating",
+    "status_words": "? goiter",
+    "quote": "1) Thyroid enlargement / ? goiter",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "US thyroid (neck soft tissue)",
+    "kind": "imaging",
+    "quote": "order US thyroid (neck soft tissue)",
+    "reason_quote": "1) Thyroid enlargement / ? goiter",
+    "reason": "thyroid enlargement",
+    "concern_labels": [
+     "Thyroid enlargement / ? goiter"
+    ],
+    "ordered_date": "2026-06-30",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ },
+ "contextualize_result|US thyroid / soft tissue neck": {
+  "descriptor": {
+   "modality": "ultrasound",
+   "body_site": "thyroid / neck",
+   "laterality": "bilateral",
+   "exam_date": "2026-07-22",
+   "exam_date_quote": "Date of service: 07/22/2026 09:40",
+   "order_reference": "US THYROID / SOFT TISSUE NECK",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Mild multinodular goiter with small colloid cysts, benign appearance; no FNA or follow-up imaging recommended.",
+  "summary_quotes": [
+   "Mild multinodular goiter with small colloid cysts. Benign appearance. No FNA or follow-up imaging is recommended."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [
+   {
+    "concern_label": "Thyroid enlargement / ? goiter",
+    "report_words": "Mild multinodular goiter with small colloid cysts."
+   }
+  ],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|US thyroid / soft tissue neck": {
+  "findings": [
+   {
+    "description": "Mild multinodular goiter with small colloid cysts",
+    "quote": "Mild multinodular goiter with small colloid cysts.",
+    "location": "thyroid",
+    "laterality": "bilateral",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "No FNA or follow-up imaging is recommended.",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "review_completion|US thyroid / soft tissue neck": {
+  "assessments": [
+   {
+    "task_id": "$TASK[renal]",
+    "relation": "satisfies",
+    "quotes": [
+     "Exam: US THYROID / SOFT TISSUE NECK",
+     "Date of service: 07/22/2026 09:40"
+    ],
+    "explanation": "An ultrasound was performed at Pinecrest Outpatient Imaging on 07/22/2026.",
+    "performed_date": "2026-07-22",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

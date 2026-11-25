@@ -1,0 +1,131 @@
+{
+ "contextualize_result|Diagnostic mammogram and ultrasound, left breast": {
+  "descriptor": {
+   "modality": "diagnostic mammogram and ultrasound",
+   "body_site": "left breast",
+   "laterality": "left",
+   "exam_date": "2026-02-11",
+   "exam_date_quote": "DATE OF EXAM: 02/11/2026",
+   "order_reference": "DIAGNOSTIC MAMMOGRAM LEFT; ULTRASOUND LEFT BREAST, TARGETED",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Left breast 10 o'clock mass, likely fibroadenoma (BI-RADS 3, probably benign); follow-up left breast ultrasound in 6 months.",
+  "summary_quotes": [
+   "ASSESSMENT: BI-RADS 3 - Probably benign. Left breast 10 o'clock mass, likely fibroadenoma."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Diagnostic mammogram and ultrasound, left breast": {
+  "findings": [
+   {
+    "description": "9 mm oval circumscribed mass at 10 o'clock, left breast",
+    "quote": "The focal asymmetry in the left upper inner quadrant persists on spot compression views as a 9 mm oval circumscribed mass at 10 o'clock, middle depth.",
+    "location": "left breast, 10 o'clock",
+    "laterality": "left",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "RECOMMENDATION: Recommend follow-up left breast ultrasound in 6 months.",
+     "modality": "breast ultrasound",
+     "body_site": "left breast",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 6 months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 6,
+      "max_value": null,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "contextualize_result|Ultrasound breast, targeted": {
+  "descriptor": {
+   "modality": "ultrasound",
+   "body_site": "right breast",
+   "laterality": "right",
+   "exam_date": "2026-08-18",
+   "exam_date_quote": "DATE OF EXAM: 08/18/2026",
+   "order_reference": "ULTRASOUND RIGHT BREAST, TARGETED",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Simple cyst in the right breast at 7 o'clock (BI-RADS 2, benign) corresponding to the palpable lump; no specific follow-up.",
+  "summary_quotes": [
+   "ASSESSMENT: BI-RADS 2 - Benign. Simple cyst, right breast 7 o'clock, corresponding to the palpable lump."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Ultrasound breast, targeted": {
+  "findings": [
+   {
+    "description": "simple cyst, right breast 7 o'clock",
+    "quote": "11 x 8 x 9 mm anechoic, circumscribed oval structure with posterior acoustic enhancement and imperceptible wall, consistent with a simple cyst.",
+    "location": "right breast, 7 o'clock",
+    "laterality": "right",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "RECOMMENDATION: No specific follow-up for this cyst.",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "review_completion|Ultrasound breast, targeted": {
+  "assessments": [
+   {
+    "task_id": "$TASK[breast]",
+    "relation": "satisfies",
+    "quotes": [
+     "EXAM: ULTRASOUND RIGHT BREAST, TARGETED",
+     "DATE OF EXAM: 08/18/2026"
+    ],
+    "explanation": "A targeted breast ultrasound was performed at the same breast center on 08/18/2026.",
+    "performed_date": "2026-08-18",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

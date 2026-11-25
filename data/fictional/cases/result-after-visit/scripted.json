@@ -1,0 +1,144 @@
+{
+ "extract_concerns|Cardiology consultation: systolic murmur": {
+  "concerns": [
+   {
+    "label": "Systolic murmur - suspect aortic sclerosis vs mild AS",
+    "status": "suspected",
+    "status_words": "suspect aortic sclerosis vs mild AS",
+    "quote": "1. Systolic murmur - suspect aortic sclerosis vs mild AS.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "Transthoracic echocardiogram (TTE)",
+    "kind": "imaging",
+    "quote": "Transthoracic echocardiogram (TTE) to evaluate murmur / aortic valve",
+    "reason_quote": "Transthoracic echocardiogram (TTE) to evaluate murmur / aortic valve",
+    "reason": "evaluate murmur / aortic valve",
+    "concern_labels": [
+     "Systolic murmur - suspect aortic sclerosis vs mild AS"
+    ],
+    "ordered_date": "2026-03-12",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [
+   {
+    "quote": "Return visit 4 weeks to review echo",
+    "date": null,
+    "status": "scheduled",
+    "status_quote": null,
+    "purpose": "review echo",
+    "purpose_quote": "Return visit 4 weeks to review echo",
+    "department": "Cardiology",
+    "procedure_performed": null
+   }
+  ],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ },
+ "extract_concerns|Cardiology follow-up visit": {
+  "concerns": [],
+  "orders": [],
+  "appointments": [
+   {
+    "quote": "Visit 04/10/2026 | E. Osei, MD",
+    "date": "2026-04-10",
+    "status": "attended",
+    "status_quote": "Here for f/u of murmur + BP.",
+    "purpose": "f/u of murmur + BP",
+    "purpose_quote": "Here for f/u of murmur + BP.",
+    "department": "Cardiology",
+    "procedure_performed": null
+   }
+  ],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ },
+ "contextualize_result|Transthoracic echocardiogram": {
+  "descriptor": {
+   "modality": "echocardiogram",
+   "body_site": "heart",
+   "laterality": "none",
+   "exam_date": "2026-04-14",
+   "exam_date_quote": "Study date: 04/14/2026",
+   "order_reference": "TRANSTHORACIC ECHOCARDIOGRAM REPORT",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Mild aortic stenosis (peak velocity 2.8 m/s, mean gradient 18 mmHg) with normal LV systolic function; repeat echocardiogram recommended in 12 months.",
+  "summary_quotes": [
+   "1. Mild aortic stenosis (peak velocity 2.8 m/s, mean gradient 18 mmHg).",
+   "3. Recommend repeat echocardiogram in 12 months to reassess aortic stenosis."
+  ],
+  "values": [
+   {
+    "name": "LVEF (biplane)",
+    "value": "62",
+    "unit": "%",
+    "ref_range": null,
+    "collected_at": "2026-04-14",
+    "quote": "LVEF (biplane) 62 %"
+   }
+  ],
+  "clinician_interpretation": null,
+  "answers_concerns": [
+   {
+    "concern_label": "Systolic murmur - suspect aortic sclerosis vs mild AS",
+    "report_words": "1. Mild aortic stenosis (peak velocity 2.8 m/s, mean gradient 18 mmHg)."
+   }
+  ],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Transthoracic echocardiogram": {
+  "findings": [
+   {
+    "description": "Mild aortic stenosis",
+    "quote": "1. Mild aortic stenosis (peak velocity 2.8 m/s, mean gradient 18 mmHg).",
+    "location": "aortic valve",
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "3. Recommend repeat echocardiogram in 12 months to reassess aortic stenosis.",
+     "modality": "echocardiogram",
+     "body_site": "heart",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 12 months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 12,
+      "max_value": null,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

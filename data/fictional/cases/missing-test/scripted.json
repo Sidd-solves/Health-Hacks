@@ -1,0 +1,127 @@
+{
+ "extract_concerns|Clinic note: fatigue": {
+  "concerns": [
+   {
+    "label": "Fatigue - rule out thyroid/metabolic cause",
+    "status": "investigating",
+    "status_words": "rule out thyroid/metabolic cause",
+    "quote": "1. Fatigue - most likely shift-work sleep disruption; rule out thyroid/metabolic cause.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "TSH",
+    "kind": "test",
+    "quote": "Labs: TSH, CMP, fasting lipid panel",
+    "reason_quote": "1. Fatigue - most likely shift-work sleep disruption; rule out thyroid/metabolic cause.",
+    "reason": "rule out thyroid/metabolic cause",
+    "concern_labels": [
+     "Fatigue - rule out thyroid/metabolic cause"
+    ],
+    "ordered_date": "2026-06-03",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   },
+   {
+    "label": "CMP",
+    "kind": "test",
+    "quote": "Labs: TSH, CMP, fasting lipid panel",
+    "reason_quote": "1. Fatigue - most likely shift-work sleep disruption; rule out thyroid/metabolic cause.",
+    "reason": "rule out thyroid/metabolic cause",
+    "concern_labels": [
+     "Fatigue - rule out thyroid/metabolic cause"
+    ],
+    "ordered_date": "2026-06-03",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   },
+   {
+    "label": "Fasting lipid panel",
+    "kind": "test",
+    "quote": "Labs: TSH, CMP, fasting lipid panel",
+    "reason_quote": "2. Family hx of premature CAD - never screened.",
+    "reason": "family hx of premature CAD",
+    "concern_labels": [],
+    "ordered_date": "2026-06-03",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ },
+ "contextualize_result|Lab results: TSH, CMP": {
+  "descriptor": {
+   "modality": "lab panel",
+   "body_site": null,
+   "laterality": "none",
+   "exam_date": "2026-06-05",
+   "exam_date_quote": "Collected 06/05/2026 07:12",
+   "order_reference": "TSH; COMPREHENSIVE METABOLIC PANEL",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "TSH and comprehensive metabolic panel values are within the reported reference ranges. The report contains no lipid panel.",
+  "summary_quotes": [
+   "TSH ............................ 2.08  uIU/mL     (0.40-4.20)",
+   "COMPREHENSIVE METABOLIC PANEL"
+  ],
+  "values": [
+   {
+    "name": "TSH",
+    "value": "2.08",
+    "unit": "uIU/mL",
+    "ref_range": "0.40-4.20",
+    "collected_at": "2026-06-05",
+    "quote": "TSH ............................ 2.08  uIU/mL     (0.40-4.20)"
+   },
+   {
+    "name": "Glucose (fasting)",
+    "value": "96",
+    "unit": "mg/dL",
+    "ref_range": "70-99",
+    "collected_at": "2026-06-05",
+    "quote": "Glucose (fasting) .............. 96    mg/dL      (70-99)"
+   },
+   {
+    "name": "Creatinine",
+    "value": "0.78",
+    "unit": "mg/dL",
+    "ref_range": "0.50-1.10",
+    "collected_at": "2026-06-05",
+    "quote": "Creatinine ..................... 0.78  mg/dL      (0.50-1.10)"
+   }
+  ],
+  "clinician_interpretation": null,
+  "answers_concerns": [
+   {
+    "concern_label": "Fatigue - rule out thyroid/metabolic cause",
+    "report_words": "TSH ............................ 2.08  uIU/mL     (0.40-4.20)"
+   }
+  ],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_barriers|Portal message: where is my cholesterol result?": {
+  "barriers": [],
+  "patient_says_already_done": [],
+  "patient_questions": [
+   {
+    "quote": "Do I need to go back in?"
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

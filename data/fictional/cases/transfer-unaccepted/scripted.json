@@ -1,0 +1,90 @@
+{
+ "extract_concerns|Discharge summary: gallstone pancreatitis": {
+  "concerns": [],
+  "orders": [],
+  "appointments": [
+   {
+    "quote": "- Surgery clinic post-op check 08/27/2026 at 10:15 (scheduled)",
+    "date": "2026-08-27T10:15",
+    "status": "scheduled",
+    "status_quote": "- Surgery clinic post-op check 08/27/2026 at 10:15 (scheduled)",
+    "purpose": "post-op check",
+    "purpose_quote": "- Surgery clinic post-op check 08/27/2026 at 10:15 (scheduled)",
+    "department": "Surgery clinic",
+    "procedure_performed": null
+   }
+  ],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ },
+ "find_incidental|Discharge summary: gallstone pancreatitis": {
+  "findings": [
+   {
+    "description": "Indeterminate 3.1 cm hepatic lesion (segment 7), incidental",
+    "quote": "3. Indeterminate 3.1 cm hepatic lesion (segment 7), incidental",
+    "location": "liver, segment 7",
+    "laterality": "none",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "- Liver lesion: Recommend outpatient GI follow-up in 2 weeks for further evaluation of the liver lesion, including multiphase MRI liver. PCP to arrange.",
+     "modality": "outpatient GI follow-up",
+     "body_site": "liver",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 2 weeks",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 2,
+      "max_value": null,
+      "unit": "weeks",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "extract_concerns|PCP office message: who owns the liver lesion follow-up": {
+  "concerns": [],
+  "orders": [],
+  "appointments": [
+   {
+    "quote": "Pt has PCP visit on the books for 10/06 (routine HTN f/u).",
+    "date": "2026-10-06",
+    "status": "scheduled",
+    "status_quote": null,
+    "purpose": "routine HTN f/u",
+    "purpose_quote": "Pt has PCP visit on the books for 10/06 (routine HTN f/u).",
+    "department": "Primary care",
+    "procedure_performed": null
+   }
+  ],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ },
+ "find_barriers|PCP office message: who owns the liver lesion follow-up": {
+  "barriers": [
+   {
+    "kind": "unclear_owner",
+    "quote": "Regarding the liver lesion follow-up - this should be handled by the hospitalist team, since the lesion was found and worked up during the admission and the inpatient team has the imaging and discussed it with radiology.",
+    "speaker": "staff",
+    "task_id": "$TASK[GI]",
+    "next_action": "Get either the St. Aurelia hospitalist team or Dr. Holloway to accept the GI referral and liver MRI"
+   }
+  ],
+  "patient_says_already_done": [],
+  "patient_questions": [],
+  "embedded_instructions": []
+ }
+}
