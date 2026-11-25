@@ -155,7 +155,7 @@ export function VisitMode() {
   const caught = useMemo(() => (state ? analyze(state) : null), [state]);
 
   return (
-    <div className="mx-auto max-w-[1400px]">
+    <div data-tour="visit" className="mx-auto max-w-[1400px]">
       <div className="mb-3 flex flex-wrap items-center gap-3">
         <div>
           <h1 className="text-[18px] font-semibold tracking-tight">Visit mode</h1>

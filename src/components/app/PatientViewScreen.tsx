@@ -1,10 +1,10 @@
 "use client";
 import { useEffect, useState } from "react";
-import { CalendarDays, CheckCircle2, ClipboardList, Lock, MessageSquare, Phone, Volume2 } from "lucide-react";
+import { Bus, CalendarDays, CheckCircle2, CircleDollarSign, Clock3, Languages, PhoneOff, ClipboardList, Lock, MessageSquare, Phone, Volume2 } from "lucide-react";
 import { guessSpeech, say } from "./case/PatientComms";
 import Link from "next/link";
 import type { CaseState, Patient, PatientView } from "@/shared/types";
-import { apiGet, useApi } from "@/ui/api";
+import { apiGet, apiPost, useApi, useSession } from "@/ui/api";
 import { fmtDate } from "@/ui/labels";
 import { Avatar, Dropdown, Skeleton } from "./ui";
 
@@ -33,6 +33,7 @@ export function PatientViewScreen() {
   const cs = useApi<CaseState>(chosen ? `/api/cases/${chosen}` : null);
   const openTasks = (cs.data?.tasks ?? []).filter((t) => !["verified", "declined", "replaced", "deferred"].includes(t.outcome));
   const approvedCount = (cs.data?.actions ?? []).filter((a) => a.kind === "patient_explanation" && ["approved", "sent", "delivered", "acknowledged"].includes(a.state)).length;
+  const patientSaid = (cs.data?.barriers ?? []).filter((b) => b.provenance === "patient_reported" && b.status !== "addressed").length;
   return (
     <div className="mx-auto max-w-[980px]">
       <div className="mb-3 flex flex-wrap items-center gap-2">
@@ -48,7 +49,7 @@ export function PatientViewScreen() {
 
       <div className="grid items-start gap-3 md:grid-cols-[minmax(0,1fr)_280px]">
         {/* the portal itself */}
-        <div className="card overflow-hidden">
+        <div data-tour="portal" className="card overflow-hidden">
           <div className="flex items-center gap-3 border-b border-[var(--line)] px-5 py-4">
             {p && <Avatar id={p.id} name={p.name} size={40} />}
             <div>
@@ -92,6 +93,7 @@ export function PatientViewScreen() {
                         )}
                       </div>
                       {s.instructions && <div className="mt-2 text-[13.5px] text-ink-2">{s.instructions}</div>}
+                      {s.taskId && chosen && <SomethingInTheWay patientId={chosen} taskId={s.taskId} />}
                     </div>
                   ))
                 )}
@@ -141,6 +143,11 @@ export function PatientViewScreen() {
               <div className="mb-1 font-semibold text-ink">Staff note</div>
               {openTasks.length ? (
                 <>
+                  {patientSaid > 0 && (
+                    <div className="mb-1.5 rounded bg-violet-50 px-1.5 py-1 text-violet">
+                      {patientSaid} barrier{patientSaid > 1 ? "s" : ""} reported by {p?.name.split(" ")[0]}, now on the staff worklist.
+                    </div>
+                  )}
                   {p?.name.split(" ")[0]} has {openTasks.length} open follow-up{openTasks.length > 1 ? "s" : ""}; {approvedCount} explanation{approvedCount === 1 ? "" : "s"} approved so far. Nothing reaches the patient until a clinician approves the wording.
                   <Link href={`/app/cases/${chosen}`} className="mt-1.5 block font-medium text-[var(--accent)] hover:underline">
                     Write one: open the case → Explain to patient
@@ -153,6 +160,67 @@ export function PatientViewScreen() {
           )}
         </div>
       </div>
+    </div>
+  );
+}
+
+const REASONS = [
+  { kind: "transportation", label: "I need a ride", icon: Bus, note: "I don't have a way to get there." },
+  { kind: "financial", label: "Cost worries me", icon: CircleDollarSign, note: "I'm worried about what this will cost." },
+  { kind: "no_appointment", label: "The times don't work", icon: Clock3, note: "The appointment times don't work for me." },
+  { kind: "referral_not_received", label: "Nobody called me", icon: PhoneOff, note: "Nobody has called me to set this up." },
+  { kind: "language", label: "I need an interpreter", icon: Languages, note: "I need help in my language." },
+] as const;
+
+/** The patient's side of the loop: one tap records a patient-reported barrier the staff worklist shows. */
+function SomethingInTheWay({ patientId, taskId }: { patientId: string; taskId: string }) {
+  const { bump } = useSession();
+  const [open, setOpen] = useState(false);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [sent, setSent] = useState<string | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  if (sent)
+    return (
+      <div role="status" className="fade-up mt-3 flex items-start gap-2 rounded-md bg-emerald-50 px-3 py-2 text-[13px] text-emerald-800">
+        <CheckCircle2 size={15} className="mt-0.5 shrink-0" /> Thanks. Your care team can see “{sent}” and will reach out to help.
+      </div>
+    );
+  return (
+    <div className="mt-3">
+      {!open ? (
+        <button className="text-[13px] font-medium text-[var(--accent)] hover:underline" onClick={() => setOpen(true)} aria-expanded={false}>
+          Something making this hard?
+        </button>
+      ) : (
+        <div className="fade-up">
+          <div className="mb-1.5 text-[13px] font-medium">What&apos;s getting in the way?</div>
+          <div className="flex flex-wrap gap-1.5">
+            {REASONS.map((r) => (
+              <button
+                key={r.kind}
+                disabled={!!busy}
+                className="btn h-8 transition hover:-translate-y-px disabled:opacity-50"
+                onClick={async () => {
+                  setBusy(r.kind);
+                  setErr(null);
+                  try {
+                    await apiPost("/api/barriers", { kind: "patient", patientId }, { taskId, kind: r.kind, note: r.note, patientId });
+                    setSent(r.label);
+                    bump();
+                  } catch (e) {
+                    setErr(e instanceof Error ? e.message : String(e));
+                  } finally {
+                    setBusy(null);
+                  }
+                }}
+              >
+                <r.icon size={14} className="text-ink-3" /> {busy === r.kind ? "Sending…" : r.label}
+              </button>
+            ))}
+          </div>
+          {err && <div role="alert" className="mt-1.5 text-[12.5px] text-rose">{err}</div>}
+        </div>
+      )}
     </div>
   );
 }

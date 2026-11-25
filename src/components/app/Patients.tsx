@@ -48,9 +48,9 @@ export function Patients() {
               { value: "clear", label: "Nothing open" },
             ]}
           />
-          <span className="relative w-[220px]">
+          <span className="relative w-full sm:w-[220px]">
             <Search size={13} className="absolute top-1/2 left-2.5 -translate-y-1/2 text-ink-4" />
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Find a patient" className="field pl-8" />
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Find a patient" aria-label="Find a patient" className="field pl-8" />
           </span>
         </div>
       </div>

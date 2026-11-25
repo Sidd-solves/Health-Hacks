@@ -85,7 +85,7 @@ export function Integrations() {
         <p className="text-[12px] text-ink-3">How other systems and AI agents use CareThread: an MCP server, an A2A agent card, and a read-only FHIR sandbox. All live in this demo.</p>
       </div>
 
-      <div className="mb-3 grid gap-3 lg:grid-cols-3">
+      <div className="mb-3 grid gap-3 lg:grid-cols-3 [&>*]:min-w-0">
         <div className="card lg:col-span-2">
           <div className="card-head">
             <Cable size={13} className="text-ink-3" /> MCP server
@@ -97,9 +97,9 @@ export function Integrations() {
           ) : (
             <ul>
               {toolList.map((t) => (
-                <li key={t.name} className="flex items-start gap-3 border-b border-[var(--line)] px-3.5 py-2.5 last:border-0">
+                <li key={t.name} className="flex flex-wrap items-start gap-x-3 gap-y-1 sm:flex-nowrap border-b border-[var(--line)] px-3.5 py-2.5 last:border-0">
                   <code className="mono mt-0.5 shrink-0 rounded bg-[var(--surface-3)] px-1.5 py-0.5 text-[11.5px]">{t.name}</code>
-                  <span className="flex-1 text-[12px] text-ink-2">{t.description}</span>
+                  <span className="min-w-0 flex-1 text-[12px] text-ink-2">{t.description}</span>
                   {t.name in sample ? (
                     <button
                       className="btn h-6 text-[11.5px]"
@@ -179,7 +179,7 @@ export function Integrations() {
             </div>
             <div className="flex flex-wrap items-center gap-1.5 border-t border-[var(--line)] px-3.5 py-2.5">
               <Dropdown value={pid} placeholder="Select patient..." width={150} options={(patients.data ?? []).map((p) => ({ value: p.id, label: p.name }))} onChange={setPid} />
-              <input value={fhirId} onChange={(e) => setFhirId(e.target.value)} placeholder="Sandbox patient id" className="field w-[130px]" />
+              <input value={fhirId} onChange={(e) => setFhirId(e.target.value)} placeholder="Sandbox patient id" aria-label="Sandbox patient id" className="field w-[130px]" />
               <button className="btn" disabled={!pid || !fhirId.trim() || !!busy} onClick={() => run("fhir", (a) => apiPost("/api/fhir/import", a, { patientId: pid, fhirPatientId: fhirId.trim(), max: 10 }), "Sandbox records sent to the intake inbox for confirmation")}>
                 Import
               </button>

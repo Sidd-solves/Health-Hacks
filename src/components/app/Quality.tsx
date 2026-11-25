@@ -2,7 +2,8 @@
 import { FlaskConical } from "lucide-react";
 import { useApi } from "@/ui/api";
 import { fmtDate } from "@/ui/labels";
-import { Skeleton } from "./ui";
+import { LoadError, Skeleton } from "./ui";
+import { Impact } from "./Impact";
 
 interface Metric {
   id: string;
@@ -43,6 +44,7 @@ const pct = (v: number | null) => `${((v ?? 0) * 100).toFixed((v ?? 0) * 100 % 1
 
 export function Quality() {
   const r = useApi<Report>("/api/evals");
+  if (r.error && !r.data) return <LoadError what="the quality report" message={r.error.message} onRetry={r.reload} />;
   if (!r.data) return <Skeleton className="h-[60vh]" />;
   const all = r.data.metrics.all;
   const held = r.data.metrics.heldout ?? [];
@@ -56,6 +58,7 @@ export function Quality() {
           How closely the engine follows the records, measured on {r.data.cases.total} fictional cases ({r.data.cases.heldout} held out from tuning). Report from {fmtDate(r.data.generatedAt)}.
         </p>
       </div>
+      <Impact />
       <div className="card mb-3 flex items-start gap-2.5 border-amber-200 bg-amber-50/60 p-3 text-[12px] text-ink-2">
         <FlaskConical size={14} className="mt-0.5 shrink-0 text-amber" />
         <span>Measured with scripted, correct AI answers, so these numbers test CareThread’s rules (linking, timing, completion), not a live model. {r.data.disclaimer}</span>

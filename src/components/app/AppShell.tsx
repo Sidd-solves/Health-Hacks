@@ -1,8 +1,10 @@
 "use client";
+import { Notifications } from "./Notifications";
+import { Tour, startTour } from "./Tour";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { AlertTriangle, CalendarClock, CheckCircle2, ChevronDown, FastForward, FlaskConical, Info, RotateCcw, X } from "lucide-react";
+import { AlertTriangle, CalendarClock, CheckCircle2, ChevronDown, FastForward, FlaskConical, Info, Play, RotateCcw, X } from "lucide-react";
 import type { Actor, WorklistRow } from "@/shared/types";
 import { STAFF, SessionContext, apiGet, apiPost, useApi, useSession, type Session } from "@/ui/api";
 import { fmtDate } from "@/ui/labels";
@@ -58,7 +60,10 @@ export function AppShell({ children }: { children: ReactNode }) {
     <SessionContext.Provider value={session}>
       <div className="app-body min-h-screen text-[13px]">
         <TopBar />
-        <main className="mx-auto w-full max-w-[1680px] px-4 pt-3 pb-16 sm:px-5">{children}</main>
+        <main id="main" className="mx-auto w-full max-w-[1680px] px-4 pt-3 pb-16 sm:px-5">{children}</main>
+        <Suspense>
+          <Tour />
+        </Suspense>
         <Toasts toasts={toasts} dismiss={(id) => setToasts((x) => x.filter((y) => y.id !== id))} />
       </div>
     </SessionContext.Provider>
@@ -82,7 +87,10 @@ function TopBar() {
   const current = STAFF.find((s) => actor.kind === "user" && s.actor.userId === actor.userId) ?? STAFF[0];
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-white/95 backdrop-blur">
-      <div className="mx-auto flex h-12 max-w-[1680px] items-center gap-4 px-4 sm:px-5">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[70] focus:rounded-md focus:bg-white focus:px-3 focus:py-2 focus:shadow-lg">
+        Skip to content
+      </a>
+      <div className="mx-auto flex min-h-12 max-w-[1680px] flex-wrap items-center gap-x-4 px-4 sm:px-5 md:h-12 md:flex-nowrap">
         <Link href="/" className="flex shrink-0 items-center gap-2">
           <svg width="20" height="20" viewBox="0 0 32 32" fill="none" aria-hidden>
             <rect width="32" height="32" rx="7" fill="#0f172a" />
@@ -95,16 +103,22 @@ function TopBar() {
             {open} open follow-ups
           </span>
         )}
-        <Suspense>
-          <Nav />
-        </Suspense>
-        <div className="ml-auto flex shrink-0 items-center gap-2">
+        <div className="order-last -mx-4 w-[calc(100%+2rem)] border-t border-[var(--line)] px-3 py-1 md:order-none md:mx-0 md:w-auto md:min-w-0 md:border-0 md:p-0">
+          <Suspense>
+            <Nav />
+          </Suspense>
+        </div>
+        <div className="ml-auto flex h-12 shrink-0 items-center gap-2">
           {clock && (
             <span className="hidden items-center gap-1.5 text-[12px] text-ink-3 2xl:flex" title="Simulated date for the demo">
               <CalendarClock size={13} /> {fmtDate(clock.now)}
               <span className="text-[10.5px]">(simulated)</span>
             </span>
           )}
+          <button className="btn h-8" onClick={startTour} title="A 60-second guided tour">
+            <Play size={12} /> <span className="hidden md:inline">Tour</span>
+          </button>
+          <Notifications rows={wl.data ?? []} />
           <DemoMenu />
           <RoleSwitch current={current.actor} onPick={setActor} />
         </div>
@@ -120,9 +134,9 @@ function Nav() {
       {NAV.map((n) => {
         const active = n.href === "/app" ? path === "/app" : path.startsWith(n.href) || (n.href === "/app/patients" && path.startsWith("/app/cases"));
         return (
-          <Link key={n.href} href={n.href} className={`relative shrink-0 rounded-md px-2 py-1.5 text-[13px] transition-colors ${active ? "font-semibold text-ink" : "text-ink-3 hover:bg-[var(--surface-3)] hover:text-ink"}`}>
+          <Link key={n.href} href={n.href} aria-current={active ? "page" : undefined} className={`relative shrink-0 rounded-md px-2 py-1.5 text-[13px] transition-colors ${active ? "font-semibold text-ink" : "text-ink-3 hover:bg-[var(--surface-3)] hover:text-ink"}`}>
             {n.label}
-            {active && <span className="absolute inset-x-2.5 -bottom-[9px] h-[2px] rounded-full bg-[var(--accent)]" />}
+            {active && <span className="absolute inset-x-2.5 -bottom-[5px] h-[2px] rounded-full bg-[var(--accent)] md:-bottom-[9px]" />}
           </Link>
         );
       })}

@@ -7,7 +7,7 @@ import type { CaseState, Citation, WorklistRow } from "@/shared/types";
 import { apiPost, useAction, useApi, useSession } from "@/ui/api";
 import { BARRIER, DOC_TYPE, DUE, OUTCOME, TONE_VAR, fmtDate, type Tone } from "@/ui/labels";
 import { QUEUES, ageOf, lateness, useAllCases, type RoleKey } from "@/ui/data";
-import { Avatar, Chip, CountUp, Empty, Segmented, Skeleton } from "./ui";
+import { Avatar, Chip, CountUp, Empty, LoadError, Segmented, Skeleton } from "./ui";
 import { CaseContext, type CaseCtx } from "./case/context";
 import { TaskCard, dueWords } from "./case/TaskPanel";
 import { SourceViewer } from "./case/SourceViewer";
@@ -71,6 +71,7 @@ export function Worklist() {
   const silent = cases
     ? [...cases.values()].reduce((n, s) => n + s.tasks.filter((t) => t.outcome === "verified" && !s.actions.some((a) => a.taskId === t.id)).length, 0)
     : closed.length;
+  if (wl.error && !wl.data) return <LoadError what="the worklist" message={wl.error.message} onRetry={wl.reload} />;
   if (wl.loading && !wl.data) return <ListSkeleton />;
   if (!rows.length) return <EmptyDemo />;
 
@@ -107,7 +108,7 @@ export function Worklist() {
         <StandardInbox cases={cases} />
       ) : (
         <>
-          <div className="card mb-3 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 lg:divide-x lg:divide-[var(--line)]">
+          <div data-tour="kpis" className="card mb-3 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 lg:divide-x lg:divide-[var(--line)]">
             {kpis.map((k) => (
               <div key={k.label} className="px-4 py-2.5">
                 <div className="flex items-center gap-1.5 text-[11.5px] text-ink-3">
@@ -144,7 +145,7 @@ export function Worklist() {
             )}
             <span className="relative ml-auto w-full sm:w-[240px]">
               <Search size={13} className="absolute top-1/2 left-2.5 -translate-y-1/2 text-ink-4" />
-              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Find a patient or follow-up" className="field pl-8" />
+              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Find a patient or follow-up" aria-label="Find a patient or follow-up" className="field pl-8" />
             </span>
           </div>
 
@@ -376,7 +377,7 @@ function StartHere() {
     <div className="card fade mb-3 overflow-hidden">
       <div className="flex items-center gap-2 border-b border-[var(--line)] px-4 py-2">
         <span className="text-[12.5px] font-semibold">Start here</span>
-        <span className="text-[12px] text-ink-3">three short steps show what CareThread does. All patients are fictional; Demo (top right) resets everything.</span>
+        <span className="hidden text-[12px] text-ink-3 sm:inline">three short steps show what CareThread does. All patients are fictional; Demo (top right) resets everything.</span>
         <button
           className="btn btn-ghost ml-auto h-6 text-[11.5px]"
           onClick={() => {

@@ -78,7 +78,7 @@ export function Dropdown<T extends string>({
   }, []);
   const cur = options.find((o) => o.value === value);
   return (
-    <div ref={ref} className="relative" style={{ width }}>
+    <div ref={ref} className="relative" style={{ width, maxWidth: "100%" }}>
       <button type="button" className="btn w-full justify-between" onClick={() => setOpen((o) => !o)}>
         <span className={`flex min-w-0 items-center gap-2 truncate ${cur ? "" : "text-ink-3"}`}>
           {cur?.icon}
@@ -147,6 +147,21 @@ export function Empty({ icon, title, children }: { icon: ReactNode; title: strin
       <span className="text-ink-4">{icon}</span>
       <div className="text-[13px] font-semibold">{title}</div>
       {children && <div className="max-w-sm text-[12px] text-ink-3">{children}</div>}
+    </div>
+  );
+}
+
+/** One consistent "couldn't load" state: says what failed, in plain words, and offers a retry. */
+export function LoadError({ what, message, onRetry }: { what: string; message?: string; onRetry?: () => void }) {
+  return (
+    <div role="alert" className="card fade-up grid place-items-center gap-2 px-6 py-12 text-center">
+      <div className="text-[14px] font-semibold">Couldn&apos;t load {what}</div>
+      <div className="max-w-md text-[12.5px] text-ink-3">{message || "The server didn't answer. Your data is safe; nothing was changed."}</div>
+      {onRetry && (
+        <button className="btn mt-1" onClick={onRetry}>
+          Try again
+        </button>
+      )}
     </div>
   );
 }

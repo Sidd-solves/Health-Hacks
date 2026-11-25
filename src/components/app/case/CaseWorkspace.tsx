@@ -2,14 +2,15 @@
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState, type CSSProperties } from "react";
-import { AlertTriangle, ArrowLeft, BookOpenText, Bot, CheckCheck, Eye, FileText, History, Pause, Play, Sparkles, Target } from "lucide-react";
+import { AlertTriangle, ArrowLeft, BookOpenText, Bot, CheckCheck, Eye, FileText, History, MessageCircleQuestion, Pause, Play, Sparkles, Target } from "lucide-react";
 import type { CaseState, Citation } from "@/shared/types";
 import { apiPost, useAction, useApi, useSession } from "@/ui/api";
 import { DOC_TYPE, PROVENANCE, TONE_VAR, UNCERTAINTY, fmtDate, relDays, type Tone } from "@/ui/labels";
 import { ageOf, isClosed } from "@/ui/data";
 import { alternativesIn, confidenceTally, rangeFlag } from "@/ui/clinical";
-import { Avatar, Chip, Segmented, Skeleton } from "../ui";
+import { Avatar, Chip, LoadError, Segmented, Skeleton } from "../ui";
 import { AgentRuns } from "./AgentRuns";
+import { Assistant } from "./Assistant";
 import { Changes } from "./Changes";
 import { CaseContext, Cite, useCase, type CaseCtx } from "./context";
 import { SourceViewer } from "./SourceViewer";
@@ -30,7 +31,7 @@ export function CaseWorkspace() {
   const [active, setActiveC] = useState<Citation | null>(null);
   const [activeTone, setTone] = useState<Tone>("sky");
   const [docId, setDocId] = useState<string | null>(null);
-  const [right, setRight] = useState<"source" | "changes" | "agents">("source");
+  const [right, setRight] = useState<"source" | "ask" | "changes" | "agents">("source");
   const selected = search.get("task");
 
   const live = useApi<CaseState>(`/api/cases/${patientId}`, { poll: 8000 });
@@ -47,7 +48,18 @@ export function CaseWorkspace() {
   }, []);
   const ctx: CaseCtx | null = useMemo(() => (state ? { state, patientId, active, setActive, activeTone, readOnly: !!asOf } : null), [state, patientId, active, setActive, activeTone, asOf]);
 
-  if (live.error) return <div className="card p-6 text-[13px]">{live.error.message}</div>;
+  if (live.error && !live.data)
+    return live.error.status === 404 ? (
+      <div className="card fade-up grid place-items-center gap-2 px-6 py-12 text-center">
+        <div className="text-[14px] font-semibold">This patient isn&apos;t in the demo right now</div>
+        <div className="max-w-md text-[12.5px] text-ink-3">The demo data may have been reset. Pick a patient from the list, or use Demo → Reset to reload every case.</div>
+        <Link href="/app/patients" className="btn mt-1">
+          Open the patient list
+        </Link>
+      </div>
+    ) : (
+      <LoadError what="this case" message={live.error.message} onRetry={live.reload} />
+    );
   if (!ctx || !state) return <CaseSkeleton />;
 
   // Never an empty panel: until a quote is clicked, show where the first open follow-up came from.
@@ -119,7 +131,7 @@ export function CaseWorkspace() {
       ) : (
         <div className="grid items-start gap-3 lg:grid-cols-[minmax(0,1fr)_440px]">
           <div className="flex min-w-0 flex-col gap-3">
-            <section>
+            <section data-tour="followups">
               <div className="eyebrow mb-2">Follow-ups</div>
               <TaskList selected={selected} onSelect={(id) => router.replace(`/app/cases/${patientId}?task=${id === selected ? "" : id}`, { scroll: false })} />
             </section>
@@ -137,17 +149,17 @@ export function CaseWorkspace() {
               </div>
             </section>
           </div>
-          <div className="card sticky top-[60px] flex flex-col overflow-hidden" style={{ height: "calc(100vh - 76px)" }}>
+          <div data-tour="rightpane" className="card flex h-[75vh] flex-col overflow-hidden lg:sticky lg:top-[60px] lg:h-[calc(100vh-76px)]">
             <div className="flex border-b border-[var(--line)]">
-              {(["source", "changes", "agents"] as const).map((k) => (
-                <button key={k} onClick={() => setRight(k)} className={`relative flex h-9 flex-1 items-center justify-center gap-1.5 text-[12.5px] ${right === k ? "font-semibold text-ink" : "text-ink-3 hover:text-ink-2"}`}>
-                  {k === "source" ? <BookOpenText size={13} /> : k === "changes" ? <History size={13} /> : <Bot size={13} />}
-                  {k === "source" ? "Source" : k === "changes" ? "What changed" : "AI runs"}
+              {(["source", "ask", "changes", "agents"] as const).map((k) => (
+                <button key={k} onClick={() => setRight(k)} aria-pressed={right === k} className={`relative flex h-9 flex-1 items-center justify-center gap-1.5 text-[12.5px] ${right === k ? "font-semibold text-ink" : "text-ink-3 hover:text-ink-2"}`}>
+                  {k === "source" ? <BookOpenText size={13} /> : k === "ask" ? <MessageCircleQuestion size={13} /> : k === "changes" ? <History size={13} /> : <Bot size={13} />}
+                  {k === "source" ? "Source" : k === "ask" ? "Ask" : k === "changes" ? "What changed" : "AI runs"}
                   {right === k && <span className="absolute inset-x-3 bottom-0 h-[2px] rounded-full bg-[var(--accent)]" />}
                 </button>
               ))}
             </div>
-            <div className="min-h-0 flex-1">{right === "source" ? <SourceViewer doc={doc} onClose={docId ? () => { setActive(null); setDocId(null); } : undefined} /> : right === "changes" ? <Changes /> : <AgentRuns />}</div>
+            <div className="min-h-0 flex-1">{right === "source" ? <SourceViewer doc={doc} onClose={docId ? () => { setActive(null); setDocId(null); } : undefined} /> : right === "ask" ? <Assistant /> : right === "changes" ? <Changes /> : <AgentRuns />}</div>
           </div>
         </div>
       )}

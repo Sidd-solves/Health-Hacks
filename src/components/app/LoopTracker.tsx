@@ -56,7 +56,7 @@ export function LoopTracker() {
     </th>
   );
   return (
-    <div>
+    <div data-tour="loops">
       <div className="mb-3 flex flex-wrap items-end gap-3">
         <div>
           <h1 className="text-[18px] font-semibold tracking-tight">Loop tracker</h1>

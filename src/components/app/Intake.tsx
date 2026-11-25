@@ -74,7 +74,7 @@ export function Intake() {
             className="w-full resize-none rounded-lg bg-transparent font-mono text-[11.5px] leading-relaxed text-ink-2 outline-none placeholder:text-ink-3"
           />
         </label>
-        <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Title" className="field mb-2" />
+        <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Title" aria-label="Document title" className="field mb-2" />
         <div className="mb-3 grid grid-cols-2 gap-2">
           <Dropdown value={pid} placeholder="Select patient..." width={186} options={pOpts} onChange={setPid} />
           <Dropdown value={type} placeholder="Select type..." width={186} options={TYPES.map(([k, v]) => ({ value: k, label: v.label, tone: v.tone }))} onChange={setType} />
