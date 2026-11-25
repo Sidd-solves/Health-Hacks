@@ -225,6 +225,9 @@ export function Hud() {
         <span ref={date} className="text-[12px] text-[#eef2ff]">
           MAR 09 · 2026
         </span>
+        <a href="/app" className="pointer-events-auto mt-2 block text-[11px] font-semibold tracking-[0.2em] text-[#4cc9ff] transition-colors hover:text-[#eef2ff]">
+          OPEN WORKSPACE →
+        </a>
       </div>
       {/* right rail */}
       <div className="absolute right-5 top-1/2 hidden -translate-y-1/2 flex-col items-end gap-2.5 lg:flex">
