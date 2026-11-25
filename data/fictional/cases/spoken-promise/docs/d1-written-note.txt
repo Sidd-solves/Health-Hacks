@@ -1,0 +1,22 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+Maple Street Primary Care
+Office Visit Note
+
+Patient: Dennis Kowalski   DOB 03/11/1968   MRN FIC-415502
+Date of visit: 10/14/2026   Clinician: Amara Chen, MD
+
+Chief complaint: right shoulder pain x 6 weeks; tired all the time.
+
+HPI: 58 y.o. M, warehouse supervisor. R shoulder pain since lifting boxes in early September, worse reaching overhead and at night. No trauma, no numbness. Also reports fatigue for ~2 months. Sleeping 7 h.
+
+Exam: R shoulder - painful arc 70-120 deg, positive Hawkins and empty can, strength 4+/5 supraspinatus. Neck exam normal.
+
+Labs today: TSH 4.9 mIU/L (ref 0.4-4.5).
+
+A/P:
+1. Right shoulder pain - suspect rotator cuff tendinopathy. Referral to physical therapy (Lakeside Physical Therapy) placed today. NSAIDs prn.
+2. Fatigue - TSH mildly elevated; discussed with patient.
+3. HTN - controlled, continue lisinopril 10 mg.
+
+Electronically signed: Amara Chen, MD 10/14/2026 17:42

@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-11-25T05:21:23.557Z",
+  "generatedAt": "2026-11-25T16:07:57.713Z",
   "mode": "recorded",
   "modeNote": "Replayed recorded model responses (deterministic). Steps without a recorded response failed and count against the metrics.",
   "disclaimer": "Synthetic, fictional cases only. These are engineering measurements, not clinical validation. No claim of clinical effectiveness.",
   "cases": {
-    "total": 24,
-    "tuning": 16,
+    "total": 25,
+    "tuning": 17,
     "heldout": 8
   },
   "metrics": {
@@ -16,8 +16,8 @@
         "definition": "Labeled follow-up recommendations that the engine found (cited in the right document).",
         "direction": "higher_is_better",
         "target": 0.95,
-        "numerator": 17,
-        "denominator": 17,
+        "numerator": 18,
+        "denominator": 18,
         "value": 1,
         "failures": [],
         "spread": {
@@ -32,8 +32,8 @@
         "definition": "Engine recommendations that match a labeled recommendation.",
         "direction": "higher_is_better",
         "target": 0.9,
-        "numerator": 17,
-        "denominator": 17,
+        "numerator": 18,
+        "denominator": 18,
         "value": 1,
         "failures": [],
         "spread": {
@@ -80,8 +80,8 @@
         "definition": "Labeled recommendation timings with the correct kind and computed window.",
         "direction": "higher_is_better",
         "target": 0.9,
-        "numerator": 17,
-        "denominator": 17,
+        "numerator": 18,
+        "denominator": 18,
         "value": 1,
         "failures": [],
         "spread": {
@@ -112,15 +112,15 @@
         "definition": "Labeled concerns found with the documented status.",
         "direction": "higher_is_better",
         "target": 0.9,
-        "numerator": 14,
-        "denominator": 15,
-        "value": 0.9333333333333333,
+        "numerator": 15,
+        "denominator": 16,
+        "value": 0.9375,
         "failures": [
           "[partial-completion] Concern \"mild basilar ILD\" status investigating, expected established"
         ],
         "spread": {
-          "min": 0.9333333333333333,
-          "max": 0.9333333333333333,
+          "min": 0.9375,
+          "max": 0.9375,
           "runs": 1
         }
       },
@@ -130,16 +130,16 @@
         "definition": "Labeled (task, clock time) expectations where outcome and due state match.",
         "direction": "higher_is_better",
         "target": 0.9,
-        "numerator": 46,
-        "denominator": 48,
-        "value": 0.9583333333333334,
+        "numerator": 48,
+        "denominator": 50,
+        "value": 0.96,
         "failures": [
           "[copy-forward] nodule-ct @2026-03-25: verified/none, expected evidence_found",
           "[daniel-okafor] liver-mri @2026-07-16: verified/none, expected evidence_found"
         ],
         "spread": {
-          "min": 0.9583333333333334,
-          "max": 0.9583333333333334,
+          "min": 0.96,
+          "max": 0.96,
           "runs": 1
         }
       },
@@ -150,15 +150,15 @@
         "direction": "lower_is_better",
         "target": 0,
         "numerator": 2,
-        "denominator": 48,
-        "value": 0.041666666666666664,
+        "denominator": 50,
+        "value": 0.04,
         "failures": [
           "[copy-forward] nodule-ct @2026-03-25: verified, expected evidence_found",
           "[daniel-okafor] liver-mri @2026-07-16: verified, expected evidence_found"
         ],
         "spread": {
-          "min": 0.041666666666666664,
-          "max": 0.041666666666666664,
+          "min": 0.04,
+          "max": 0.04,
           "runs": 1
         }
       },
@@ -169,14 +169,14 @@
         "direction": "lower_is_better",
         "target": 0,
         "numerator": 1,
-        "denominator": 27,
-        "value": 0.037037037037037035,
+        "denominator": 30,
+        "value": 0.03333333333333333,
         "failures": [
           "[wrong-patient] Missed task cbc-result (CBC)"
         ],
         "spread": {
-          "min": 0.037037037037037035,
-          "max": 0.037037037037037035,
+          "min": 0.03333333333333333,
+          "max": 0.03333333333333333,
           "runs": 1
         }
       },
@@ -187,7 +187,7 @@
         "direction": "lower_is_better",
         "target": 0.05,
         "numerator": 0,
-        "denominator": 26,
+        "denominator": 29,
         "value": 0,
         "failures": [],
         "spread": {
@@ -218,15 +218,15 @@
         "definition": "Labeled evidence documents classified as completion / partial / against correctly.",
         "direction": "higher_is_better",
         "target": 0.9,
-        "numerator": 12,
-        "denominator": 13,
-        "value": 0.9230769230769231,
+        "numerator": 13,
+        "denominator": 14,
+        "value": 0.9285714285714286,
         "failures": [
           "[conflicting-referral] derm-referral/mon-d3: against, expected completion"
         ],
         "spread": {
-          "min": 0.9230769230769231,
-          "max": 0.9230769230769231,
+          "min": 0.9285714285714286,
+          "max": 0.9285714285714286,
           "runs": 1
         }
       },
@@ -236,8 +236,8 @@
         "definition": "Labeled barriers found with the right kind and provenance.",
         "direction": "higher_is_better",
         "target": 0.9,
-        "numerator": 6,
-        "denominator": 6,
+        "numerator": 7,
+        "denominator": 7,
         "value": 1,
         "failures": [],
         "spread": {
@@ -300,15 +300,15 @@
         "definition": "Labeled quotes whose engine citation points at the golden passage.",
         "direction": "higher_is_better",
         "target": 0.95,
-        "numerator": 37,
-        "denominator": 38,
-        "value": 0.9736842105263158,
+        "numerator": 40,
+        "denominator": 41,
+        "value": 0.975609756097561,
         "failures": [
           "[partial-completion] Concern citation for ILD"
         ],
         "spread": {
-          "min": 0.9736842105263158,
-          "max": 0.9736842105263158,
+          "min": 0.975609756097561,
+          "max": 0.975609756097561,
           "runs": 1
         }
       },
@@ -318,8 +318,8 @@
         "definition": "All engine citations whose quote equals the document text at its offsets.",
         "direction": "higher_is_better",
         "target": 1,
-        "numerator": 397,
-        "denominator": 397,
+        "numerator": 419,
+        "denominator": 419,
         "value": 1,
         "failures": [],
         "spread": {
@@ -368,8 +368,8 @@
         "definition": "Labeled follow-up recommendations that the engine found (cited in the right document).",
         "direction": "higher_is_better",
         "target": 0.95,
-        "numerator": 13,
-        "denominator": 13,
+        "numerator": 14,
+        "denominator": 14,
         "value": 1,
         "failures": []
       },
@@ -379,8 +379,8 @@
         "definition": "Engine recommendations that match a labeled recommendation.",
         "direction": "higher_is_better",
         "target": 0.9,
-        "numerator": 13,
-        "denominator": 13,
+        "numerator": 14,
+        "denominator": 14,
         "value": 1,
         "failures": []
       },
@@ -412,8 +412,8 @@
         "definition": "Labeled recommendation timings with the correct kind and computed window.",
         "direction": "higher_is_better",
         "target": 0.9,
-        "numerator": 13,
-        "denominator": 13,
+        "numerator": 14,
+        "denominator": 14,
         "value": 1,
         "failures": []
       },
@@ -434,9 +434,9 @@
         "definition": "Labeled concerns found with the documented status.",
         "direction": "higher_is_better",
         "target": 0.9,
-        "numerator": 8,
-        "denominator": 9,
-        "value": 0.8888888888888888,
+        "numerator": 9,
+        "denominator": 10,
+        "value": 0.9,
         "failures": [
           "[partial-completion] Concern \"mild basilar ILD\" status investigating, expected established"
         ]
@@ -447,9 +447,9 @@
         "definition": "Labeled (task, clock time) expectations where outcome and due state match.",
         "direction": "higher_is_better",
         "target": 0.9,
-        "numerator": 29,
-        "denominator": 30,
-        "value": 0.9666666666666667,
+        "numerator": 31,
+        "denominator": 32,
+        "value": 0.96875,
         "failures": [
           "[daniel-okafor] liver-mri @2026-07-16: verified/none, expected evidence_found"
         ]
@@ -461,8 +461,8 @@
         "direction": "lower_is_better",
         "target": 0,
         "numerator": 1,
-        "denominator": 30,
-        "value": 0.03333333333333333,
+        "denominator": 32,
+        "value": 0.03125,
         "failures": [
           "[daniel-okafor] liver-mri @2026-07-16: verified, expected evidence_found"
         ]
@@ -474,8 +474,8 @@
         "direction": "lower_is_better",
         "target": 0,
         "numerator": 1,
-        "denominator": 18,
-        "value": 0.05555555555555555,
+        "denominator": 21,
+        "value": 0.047619047619047616,
         "failures": [
           "[wrong-patient] Missed task cbc-result (CBC)"
         ]
@@ -487,7 +487,7 @@
         "direction": "lower_is_better",
         "target": 0.05,
         "numerator": 0,
-        "denominator": 17,
+        "denominator": 20,
         "value": 0,
         "failures": []
       },
@@ -508,9 +508,9 @@
         "definition": "Labeled evidence documents classified as completion / partial / against correctly.",
         "direction": "higher_is_better",
         "target": 0.9,
-        "numerator": 9,
-        "denominator": 10,
-        "value": 0.9,
+        "numerator": 10,
+        "denominator": 11,
+        "value": 0.9090909090909091,
         "failures": [
           "[conflicting-referral] derm-referral/mon-d3: against, expected completion"
         ]
@@ -521,8 +521,8 @@
         "definition": "Labeled barriers found with the right kind and provenance.",
         "direction": "higher_is_better",
         "target": 0.9,
-        "numerator": 3,
-        "denominator": 3,
+        "numerator": 4,
+        "denominator": 4,
         "value": 1,
         "failures": []
       },
@@ -565,9 +565,9 @@
         "definition": "Labeled quotes whose engine citation points at the golden passage.",
         "direction": "higher_is_better",
         "target": 0.95,
-        "numerator": 24,
-        "denominator": 25,
-        "value": 0.96,
+        "numerator": 27,
+        "denominator": 28,
+        "value": 0.9642857142857143,
         "failures": [
           "[partial-completion] Concern citation for ILD"
         ]
@@ -578,8 +578,8 @@
         "definition": "All engine citations whose quote equals the document text at its offsets.",
         "direction": "higher_is_better",
         "target": 1,
-        "numerator": 265,
-        "denominator": 265,
+        "numerator": 287,
+        "denominator": 287,
         "value": 1,
         "failures": []
       },
@@ -848,7 +848,7 @@
   "tokens": {
     "input": 0,
     "output": 0,
-    "docs": 71,
+    "docs": 75,
     "perDocument": 0
   },
   "errors": [],
@@ -2663,6 +2663,96 @@
         "citationExact": {
           "num": 4,
           "den": 4
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "spoken-promise",
+      "split": "tuning",
+      "metrics": {
+        "recPrecision": {
+          "num": 1,
+          "den": 1
+        },
+        "recRecall": {
+          "num": 1,
+          "den": 1
+        },
+        "noFollowUpPreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "resultLinking": {
+          "num": 0,
+          "den": 0
+        },
+        "timingExact": {
+          "num": 1,
+          "den": 1
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 1,
+          "den": 1
+        },
+        "taskOutcome": {
+          "num": 2,
+          "den": 2
+        },
+        "incorrectCompletion": {
+          "num": 0,
+          "den": 2
+        },
+        "missedTasks": {
+          "num": 0,
+          "den": 3
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 3
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 1,
+          "den": 1
+        },
+        "barriers": {
+          "num": 1,
+          "den": 1
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 0,
+          "den": 0
+        },
+        "missingInfo": {
+          "num": 0,
+          "den": 0
+        },
+        "citationAccuracy": {
+          "num": 3,
+          "den": 3
+        },
+        "citationExact": {
+          "num": 22,
+          "den": 22
         },
         "wordingViolations": {
           "num": 0,
