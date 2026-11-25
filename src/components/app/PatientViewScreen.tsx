@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
-import { CalendarDays, CheckCircle2, ClipboardList, Lock, MessageSquare, Phone } from "lucide-react";
+import { CalendarDays, CheckCircle2, ClipboardList, Lock, MessageSquare, Phone, Volume2 } from "lucide-react";
+import { guessSpeech, say } from "./case/PatientComms";
 import type { Patient, PatientView } from "@/shared/types";
 import { apiGet, useApi } from "@/ui/api";
 import { fmtDate } from "@/ui/labels";
@@ -67,7 +68,12 @@ export function PatientViewScreen() {
                 ) : (
                   view.nextSteps.map((s, i) => (
                     <div key={i} className="rounded-lg border border-[var(--line)] p-4">
-                      <div className="mb-1 text-[15.5px] font-semibold">{s.title}</div>
+                      <div className="mb-1 flex items-start gap-2">
+                        <span className="flex-1 text-[15.5px] font-semibold">{s.title}</span>
+                        <button className="btn btn-ghost h-7" onClick={() => say(`${s.title}. ${s.why}`, guessSpeech(s.why))} title="Read it aloud">
+                          <Volume2 size={14} /> Listen
+                        </button>
+                      </div>
                       <div className="mb-2 text-[14px] leading-relaxed text-ink-2">{s.why}</div>
                       <div className="flex flex-wrap gap-2 text-[13px] text-ink-2">
                         {s.timing && (

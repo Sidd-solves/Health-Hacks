@@ -1,0 +1,333 @@
+"use client";
+import Link from "next/link";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { ArrowUpRight, Check, CircleAlert, Mic, MicOff, Play, Square, Volume2, VolumeX } from "lucide-react";
+import type { CaseState, Document, Patient } from "@/shared/types";
+import { apiGet, apiPost, useApi, useSession } from "@/ui/api";
+import { fmtDate } from "@/ui/labels";
+import { Avatar, Chip, Dropdown, Empty } from "./ui";
+
+/** The sample visit (same words as the fictional fixture the pipeline reads). */
+const SAMPLE: { t: string; who: "doctor" | "patient"; text: string }[] = [
+  { t: "00:12", who: "doctor", text: "So the shoulder has been bothering you for about six weeks now?" },
+  { t: "00:16", who: "patient", text: "Yeah, since I was moving those boxes at work. It wakes me up at night." },
+  { t: "02:40", who: "doctor", text: "The exam looks like the rotator cuff is irritated, maybe a partial tear. I'm sending a referral to physical therapy." },
+  { t: "02:52", who: "patient", text: "Okay. Will that fix it?" },
+  { t: "03:05", who: "doctor", text: "Hopefully. I also want to get an MRI of your right shoulder to make sure there's no tear we need a surgeon for." },
+  { t: "03:14", who: "patient", text: "Do I need to do anything for that?" },
+  { t: "03:18", who: "doctor", text: "No, we'll put the order in and the imaging center will call you." },
+  { t: "04:02", who: "doctor", text: "About the tiredness. Your thyroid number came back a little high today, 4.9." },
+  { t: "04:10", who: "patient", text: "Is that bad?" },
+  { t: "04:14", who: "doctor", text: "It's borderline. We'll recheck your thyroid level in about three months, and if it's still up we'll talk about treatment." },
+  { t: "04:25", who: "patient", text: "Got it. Three months." },
+  { t: "05:40", who: "doctor", text: "And keep taking the lisinopril. Your blood pressure looks good." },
+  { t: "05:48", who: "patient", text: "Will do. Thanks, doc." },
+];
+const SAMPLE_PATIENT = "pat_dennis_kowalski";
+const SAMPLE_FIXTURE = "kow-d2";
+const isConversation = (d: Document) => /\b(conversation|transcript)\b/i.test(`${d.title} ${d.source.name}`) && !/\bcall\b/i.test(d.title);
+
+type SR = { start: () => void; stop: () => void; onresult: (e: { resultIndex: number; results: ArrayLike<ArrayLike<{ transcript: string }> & { isFinal: boolean }> }) => void; onend: () => void; continuous: boolean; interimResults: boolean; lang: string };
+
+export function VisitMode() {
+  const { actor, bump, toast } = useSession();
+  const patients = useApi<Patient[]>("/api/patients");
+  const fixtures = useApi<{ fixtureId: string }[]>("/api/demo/inject");
+  const [pid, setPid] = useState<string | null>(null);
+  const chosen = pid ?? (patients.data?.some((p) => p.id === SAMPLE_PATIENT) ? SAMPLE_PATIENT : (patients.data?.[0]?.id ?? null));
+  const [lines, setLines] = useState<{ t: string; who: string; text: string }[]>([]);
+  const [playing, setPlaying] = useState(false);
+  const [voice, setVoice] = useState(true);
+  const [phase, setPhase] = useState<"idle" | "listening" | "reading" | "done">("idle");
+  const [state, setState] = useState<CaseState | null>(null);
+  const [recording, setRecording] = useState(false);
+  const started = useRef(0);
+  const rec = useRef<SR | null>(null);
+  const stop = useRef(false);
+  const box = useRef<HTMLDivElement>(null);
+
+  const sampleAvailable = chosen === SAMPLE_PATIENT && (fixtures.data ?? []).some((f) => f.fixtureId === SAMPLE_FIXTURE);
+  const load = async () => (chosen ? setState(await apiGet<CaseState>(`/api/cases/${chosen}`, actor)) : null);
+  useEffect(() => {
+    let live = true;
+    if (chosen) apiGet<CaseState>(`/api/cases/${chosen}`, actor).then((s) => live && setState(s)).catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [chosen, actor]);
+  useEffect(() => {
+    box.current?.scrollTo({ top: box.current.scrollHeight, behavior: "smooth" });
+  }, [lines]);
+
+  const speak = (text: string, who: string) =>
+    new Promise<void>((res) => {
+      if (!voice || typeof window === "undefined" || !window.speechSynthesis) return setTimeout(res, 900 + text.length * 18);
+      const u = new SpeechSynthesisUtterance(text);
+      const vs = window.speechSynthesis.getVoices().filter((v) => v.lang.startsWith("en"));
+      u.voice = vs[who === "doctor" ? 0 : Math.min(1, vs.length - 1)] ?? null;
+      u.pitch = who === "doctor" ? 1.05 : 0.85;
+      u.rate = 1.08;
+      u.onend = () => res();
+      u.onerror = () => res();
+      window.speechSynthesis.speak(u);
+    });
+
+  const playSample = async () => {
+    setLines([]);
+    setPlaying(true);
+    setPhase("listening");
+    stop.current = false;
+    for (const l of SAMPLE) {
+      if (stop.current) break;
+      setLines((x) => [...x, { t: l.t, who: l.who === "doctor" ? "Dr. Chen" : "Dennis", text: l.text }]);
+      await speak(l.text, l.who);
+      await new Promise((r) => setTimeout(r, 250));
+    }
+    setPlaying(false);
+    if (stop.current) return setPhase("idle");
+    setPhase("reading");
+    try {
+      await apiPost("/api/demo/inject", actor, { fixtureId: SAMPLE_FIXTURE });
+      // The pipeline may still be finishing: re-read until the conversation's facts are in.
+      for (let i = 0; i < 8; i++) {
+        const s = await apiGet<CaseState>(`/api/cases/${chosen}`, actor);
+        setState(s);
+        if (analyze(s).rows.length) break;
+        await new Promise((r) => setTimeout(r, 700));
+      }
+      void fixtures.reload();
+      bump();
+      setPhase("done");
+      toast({ tone: "ok", text: "Conversation read. CareThread compared what was said with what was ordered." });
+    } catch (e) {
+      setPhase("idle");
+      toast({ tone: "error", text: e instanceof Error ? e.message : String(e) });
+    }
+  };
+
+  const startRecording = () => {
+    const W = window as unknown as { SpeechRecognition?: new () => SR; webkitSpeechRecognition?: new () => SR };
+    const Ctor = W.SpeechRecognition ?? W.webkitSpeechRecognition;
+    if (!Ctor) return toast({ tone: "error", text: "This browser has no speech recognition. Use Chrome, or paste a transcript." });
+    const r = new Ctor();
+    r.continuous = true;
+    r.interimResults = false;
+    r.lang = "en-US";
+    started.current = Date.now();
+    r.onresult = (e) => {
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        const res = e.results[i];
+        if (!res.isFinal) continue;
+        const s = Math.floor((Date.now() - started.current) / 1000);
+        setLines((x) => [...x, { t: `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`, who: "Speaker", text: res[0].transcript.trim() }]);
+      }
+    };
+    r.onend = () => setRecording(false);
+    r.start();
+    rec.current = r;
+    setLines([]);
+    setRecording(true);
+    setPhase("listening");
+  };
+
+  const sendRecording = async () => {
+    rec.current?.stop();
+    if (!chosen || !lines.length) return;
+    const p = patients.data?.find((x) => x.id === chosen);
+    const today = new Date().toISOString().slice(0, 10);
+    const text = `Visit conversation (live transcript, consented)\nPatient: ${p?.name}\nDate: ${today}\n\n${lines.map((l) => `[${l.t}] ${l.who}: ${l.text}`).join("\n")}`;
+    setPhase("reading");
+    try {
+      const doc = await apiPost<Document>("/api/documents", actor, { text, patientId: chosen, type: "visit_note", title: "Visit conversation (live transcript)", sourceName: "Visit conversation (live transcript)", occurredAt: today });
+      await apiPost(`/api/documents/${doc.id}/confirm`, actor, { patientId: chosen, type: "visit_note" });
+      await new Promise((r) => setTimeout(r, 2500));
+      await load();
+      bump();
+      setPhase("done");
+      toast({ tone: "info", text: "Sent to CareThread. Reading a new conversation needs the AI model (API key); the sample visit works now." });
+    } catch (e) {
+      setPhase("idle");
+      toast({ tone: "error", text: e instanceof Error ? e.message : String(e) });
+    }
+  };
+
+  const caught = useMemo(() => (state ? analyze(state) : null), [state]);
+
+  return (
+    <div className="mx-auto max-w-[1400px]">
+      <div className="mb-3 flex flex-wrap items-center gap-3">
+        <div>
+          <h1 className="text-[18px] font-semibold tracking-tight">Visit mode</h1>
+          <p className="text-[12px] text-ink-3">Promises made out loud in the exam room become tracked follow-ups, and anything said but never ordered is flagged.</p>
+        </div>
+        <div className="ml-auto flex items-center gap-2">
+          <span className="text-[12px] text-ink-3">Patient</span>
+          <Dropdown value={chosen} width={220} options={(patients.data ?? []).map((x) => ({ value: x.id, label: x.name, icon: <Avatar id={x.id} name={x.name} size={18} /> }))} onChange={(v) => { setPid(v); setLines([]); setPhase("idle"); }} />
+        </div>
+      </div>
+
+      <div className="grid items-start gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+        {/* the exam room */}
+        <div className="card flex flex-col overflow-hidden" style={{ height: "calc(100vh - 150px)" }}>
+          <div className="card-head">
+            Exam room
+            {(playing || recording) && (
+              <span className="flex items-center gap-1.5 font-normal text-ink-3">
+                <span className="live-dot" style={{ "--c": "#dc2626" } as React.CSSProperties} /> {recording ? "Recording" : "Visit in progress"}
+              </span>
+            )}
+            <span className="ml-auto flex items-center gap-1.5 font-normal">
+              <button className="btn btn-ghost h-7" onClick={() => setVoice(!voice)} title="Read the sample aloud">
+                {voice ? <Volume2 size={13} /> : <VolumeX size={13} />} {voice ? "Voice on" : "Voice off"}
+              </button>
+            </span>
+          </div>
+          <div ref={box} className="scroll-thin min-h-0 flex-1 overflow-auto px-4 py-3">
+            {!lines.length && phase === "idle" && (
+              <Empty icon={<Mic size={22} />} title="Nothing recorded yet">
+                {sampleAvailable ? "Play the sample visit, or record your own (with the patient’s consent)." : chosen === SAMPLE_PATIENT ? "The sample visit has already been read. Reset the demo to play it again, or record your own." : "Record a visit, or pick Dennis Kowalski to play the sample visit."}
+              </Empty>
+            )}
+            {lines.map((l, i) => (
+              <div key={i} className="fade mb-2.5 grid grid-cols-[44px_1fr] gap-2">
+                <span className="mono pt-0.5 text-[11px] text-ink-4">{l.t}</span>
+                <div>
+                  <span className={`text-[11.5px] font-semibold ${l.who.startsWith("Dr") ? "text-[var(--accent)]" : "text-ink-2"}`}>{l.who}</span>
+                  <p className="text-[13.5px] leading-relaxed">{l.text}</p>
+                </div>
+              </div>
+            ))}
+            {phase === "reading" && <div className="fade mt-2 flex items-center gap-2 text-[12.5px] text-ink-3"><span className="live-dot" /> Reading the conversation, matching it against orders and the signed note…</div>}
+          </div>
+          <div className="flex flex-wrap items-center gap-2 border-t border-[var(--line)] px-4 py-2.5">
+            {playing ? (
+              <button className="btn" onClick={() => { stop.current = true; window.speechSynthesis?.cancel(); }}>
+                <Square size={12} /> Stop
+              </button>
+            ) : (
+              <button className="btn btn-primary" disabled={!sampleAvailable || recording || phase === "reading"} onClick={playSample}>
+                <Play size={12} /> Play the sample visit
+              </button>
+            )}
+            {recording ? (
+              <button className="btn" onClick={sendRecording}>
+                <MicOff size={12} /> Stop and send to CareThread
+              </button>
+            ) : (
+              <button className="btn" disabled={playing || phase === "reading" || !chosen} onClick={startRecording}>
+                <Mic size={12} /> Record a visit
+              </button>
+            )}
+            <span className="ml-auto text-[11px] text-ink-3">Fictional demo. Only record with consent.</span>
+          </div>
+        </div>
+
+        {/* what CareThread caught */}
+        <div className="flex flex-col gap-3">
+          <div className="card overflow-hidden">
+            <div className="card-head">
+              What CareThread caught
+              {state && (
+                <Link href={`/app/cases/${state.patient.id}`} className="btn btn-ghost ml-auto h-7 font-normal">
+                  Open case <ArrowUpRight size={12} />
+                </Link>
+              )}
+            </div>
+            {!caught || !caught.hasConversation ? (
+              <Empty icon={<Check size={22} />} title="Waiting for a conversation">
+                After the visit, every test or plan that was said out loud shows up here, next to what was actually ordered and written in the note.
+              </Empty>
+            ) : (
+              <div className="fade">
+                <table className="tbl">
+                  <thead>
+                    <tr>
+                      <th>Said in the room</th>
+                      <th className="w-[230px]">In the record</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {caught.rows.map((r) => (
+                      <tr key={r.key} className="!cursor-default">
+                        <td className="max-w-0">
+                          <div className="mb-0.5 flex items-center gap-1.5">
+                            <span className="font-semibold">{r.what}</span>
+                            {r.time && <span className="mono text-[10.5px] text-ink-4">at {r.time}</span>}
+                          </div>
+                          <div className="text-[12px] text-ink-2 italic">“{r.quote}”</div>
+                        </td>
+                        <td>
+                          {r.status === "missing" ? (
+                            <div>
+                              <Chip tone="orange">
+                                <CircleAlert size={10} /> Never ordered
+                              </Chip>
+                              <div className="mt-1 text-[11.5px] text-ink-3">No order and no mention in the signed note.</div>
+                            </div>
+                          ) : r.status === "plan" ? (
+                            <div>
+                              <Chip tone="sky">Tracked follow-up</Chip>
+                              <div className="mt-1 text-[11.5px] text-ink-3">{r.detail}</div>
+                            </div>
+                          ) : (
+                            <div>
+                              <Chip tone="emerald">
+                                <Check size={10} /> Written down
+                              </Chip>
+                              <div className="mt-1 text-[11.5px] text-ink-3">{r.detail}</div>
+                            </div>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+          {caught?.hasConversation && caught.missing > 0 && (
+            <div className="card fade border-orange-200 bg-orange-50/60 p-3.5 text-[12.5px]">
+              <div className="mb-1 font-semibold text-orange">
+                {caught.missing} thing{caught.missing > 1 ? "s" : ""} said in the visit never made it into an order
+              </div>
+              <div className="text-ink-2">CareThread opened a follow-up for each, in the clinician’s queue, quoting the exact words and the time they were said. It closes as soon as an order or the signed note names it.</div>
+            </div>
+          )}
+          <div className="card p-3.5 text-[12px] text-ink-2">
+            <div className="mb-1 font-semibold text-ink">Why this matters</div>
+            Ambient scribes write the note and stop there. Plans said out loud (“I’ll order an MRI”, “let’s recheck in three months”) are the easiest to lose, because they never become an order. CareThread keeps each one open until the record proves it happened.
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Said vs written: every order or plan cited in a visit conversation, and whether the record backs it. */
+function analyze(s: CaseState) {
+  const convs = s.documents.filter(isConversation);
+  const ids = new Set(convs.map((d) => d.id));
+  const stampOf = (docId: string, start: number) => s.documents.find((d) => d.id === docId)?.text.slice(0, start).match(/\[(\d{1,2}:\d{2})\][^[]*$/)?.[1];
+  const rows: { key: string; what: string; quote: string; time?: string; status: "missing" | "written" | "plan"; detail?: string }[] = [];
+  for (const o of s.orders) {
+    const said = o.citations.find((c) => ids.has(c.documentId));
+    if (!said) continue;
+    const written = o.citations.find((c) => !ids.has(c.documentId));
+    const spoken = s.tasks.find((t) => t.orderId === o.id && /said in the visit/i.test(t.title) && !["verified"].includes(t.outcome));
+    rows.push({
+      key: o.id,
+      what: o.label,
+      quote: said.quote,
+      time: stampOf(said.documentId, said.start),
+      status: spoken || !written ? "missing" : "written",
+      detail: written ? `${s.documents.find((d) => d.id === written.documentId)?.title} · ${fmtDate(o.orderedAt)}` : undefined,
+    });
+  }
+  for (const f of s.findings) {
+    const c = f.recommendation?.citations.find((x) => ids.has(x.documentId));
+    if (!c) continue;
+    const t = s.tasks.find((x) => x.recommendationOf === f.id);
+    rows.push({ key: f.id, what: t?.title.replace(/\s*\(.*\)$/, "") ?? f.recommendation!.text, quote: c.quote, time: stampOf(c.documentId, c.start), status: "plan", detail: t ? t.due.why.split(".")[0] : "Tracked" });
+  }
+  return { hasConversation: convs.length > 0, rows, missing: rows.filter((r) => r.status === "missing").length };
+}

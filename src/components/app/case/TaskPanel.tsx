@@ -8,6 +8,7 @@ import { dueWindow, timingWords } from "@/ui/timing";
 import { isClosed } from "@/ui/data";
 import { Avatar, Chip, Dropdown, Empty } from "../ui";
 import { Cite, useCase } from "./context";
+import { CallPanel, ExplainPanel } from "./PatientComms";
 
 export function TaskList({ selected, onSelect }: { selected: string | null; onSelect: (id: string) => void }) {
   const { state } = useCase();
@@ -481,6 +482,7 @@ function Decisions({ task }: { task: Task }) {
   ];
   const nameOf = (id: string | null) => people.find((p) => p.value === id)?.label ?? id ?? "";
   const [fhir, setFhir] = useState<string | null>(null);
+  const [comm, setComm] = useState<null | "explain" | "call">(null);
   const finding = task.recommendationOf ? state.findings.find((f) => f.id === task.recommendationOf) : undefined;
   const report = finding ? state.documents.find((d) => d.id === finding.citations[0]?.documentId) : undefined;
   const alreadyToldRadiologist = state.actions.some((a) => a.taskId === task.id && a.kind === "message_clinic" && /radiologist/i.test(a.what));
@@ -568,6 +570,16 @@ function Decisions({ task }: { task: Task }) {
             <Undo2 size={12} /> Reopen
           </button>
         )}
+        {!closed && (
+          <>
+            <button className={`btn ${comm === "explain" ? "" : "btn-ghost"}`} onClick={() => setComm(comm === "explain" ? null : "explain")}>
+              Explain to patient
+            </button>
+            <button className={`btn ${comm === "call" ? "" : "btn-ghost"}`} onClick={() => setComm(comm === "call" ? null : "call")}>
+              Call patient
+            </button>
+          </>
+        )}
         {!closed && finding?.recommendation && report?.author && !alreadyToldRadiologist && (task.due.state === "overdue" || task.due.state === "due") && (
           <button className="btn btn-ghost" disabled={!!busy} onClick={tellRadiologist}>
             Loop in the reporting radiologist
@@ -584,6 +596,8 @@ function Decisions({ task }: { task: Task }) {
           {fhir ? "Hide FHIR" : "FHIR Task"}
         </button>
       </div>
+      {comm === "explain" && <ExplainPanel task={task} onDone={() => setComm(null)} />}
+      {comm === "call" && <CallPanel task={task} onDone={() => setTimeout(() => setComm(null), 1500)} />}
       {fhir && (
         <div className="fade mt-2">
           <div className="mb-1 text-[11px] text-ink-3">This follow-up as a standard FHIR R4 Task: any EHR or agent platform can track it.</div>

@@ -10,6 +10,7 @@ import { Avatar } from "./ui";
 
 const NAV = [
   { href: "/app", label: "Worklist" },
+  { href: "/app/visit", label: "Visit mode" },
   { href: "/app/loops", label: "Loop tracker" },
   { href: "/app/patients", label: "Patients" },
   { href: "/app/intake", label: "Intake" },
