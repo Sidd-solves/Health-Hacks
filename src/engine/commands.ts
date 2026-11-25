@@ -25,6 +25,7 @@ import { appendEvent, appendEvents } from "./events/append";
 import { assertAllowed, permissionForDecision } from "./permissions";
 import { loadCase } from "./service/caseStore";
 import { canVerify } from "./rules/completion";
+import { isClosed } from "./projector/project";
 import { processDocument, rulesPass } from "./pipeline/orchestrator";
 import * as S from "./schemas/contract";
 import { withPatientLock } from "./service/locks";
@@ -269,6 +270,9 @@ export async function changeOwner(
 
 // ---------------- actions ----------------
 
+/** Kinds that still make sense on a closed task (explaining a finished item; noting it for a visit). */
+const CLOSED_TASK_OK = new Set<ProposedAction["kind"]>(["patient_explanation", "agenda_item"]);
+
 /** Sidd's AI proposes through this; the engine validates and records it. */
 export async function proposeAction(action: ProposedAction, actor: Actor, patientId: string, idempotencyKey?: string): Promise<ProposedAction> {
   return withPatientLock(patientId, async () => {
@@ -278,7 +282,10 @@ export async function proposeAction(action: ProposedAction, actor: Actor, patien
   if (!parsed.success) throw new EngineError("validation_error", "Invalid proposed action", parsed.error.issues);
   await assertRealRun(actor);
   const { state } = await loadCase(patientId);
-  if (parsed.data.taskId && !state.tasks.some((t) => t.id === parsed.data.taskId)) throw notFound("Task", parsed.data.taskId);
+  const forTask = parsed.data.taskId ? state.tasks.find((t) => t.id === parsed.data.taskId) : undefined;
+  if (parsed.data.taskId && !forTask) throw notFound("Task", parsed.data.taskId);
+  if (forTask && isClosed(forTask, state.asOf) && !CLOSED_TASK_OK.has(parsed.data.kind))
+    throw new EngineError("conflict", `This follow-up is already ${forTask.outcome}; reopen it before proposing new work on it.`);
   if (state.actions.some((a) => a.id === parsed.data.id)) throw new EngineError("conflict", "An action with this id already exists; propose a new one instead of overwriting it.");
   // Every citation must point at real text (no citation drift from drafting).
   const docs = new Map(state.documents.map((d) => [d.id, d.text]));
@@ -305,6 +312,11 @@ export async function decideAction(actionId: string, patientId: string, decision
   if (decision.decision === "reject" && action.state === "rejected") return action;
   // Once sent (or rejected) an action is final: a draft cannot be rewritten after the fact.
   if (terminal) throw new EngineError("conflict", `This action is already ${action.state}; propose a new action instead.`);
+  if (decision.decision === "approve" && action.taskId && !CLOSED_TASK_OK.has(action.kind)) {
+    const task = state.tasks.find((t) => t.id === action.taskId);
+    if (task && isClosed(task, state.asOf))
+      throw new EngineError("conflict", `This follow-up is already ${task.outcome}; nothing will be sent for it. Reopen it first if it is still needed.`);
+  }
   const at = await now();
   const events: Parameters<typeof appendEvents>[0] = [
     { patientId, type: "action.decided", actor, payload: { actionId, decision, by: decisionOf(actor, at, "note" in decision ? decision.note : undefined) }, idempotencyKey: idem(idempotencyKey, "decided") },
@@ -335,9 +347,17 @@ export async function decideEdge(edgeId: string, patientId: string, status: "acc
   const { state } = await loadCase(patientId);
   const edge = state.edges.find((e) => e.id === edgeId);
   if (!edge) throw notFound("Relationship", edgeId);
-  // These links mirror recorded facts; change the fact instead (ownership, review, decision).
-  if (edge.kind === "assigned_to" || edge.kind === "reviewed_in" || edge.kind === "replaced_by")
-    throw businessRule(`This "${edge.kind.replace(/_/g, " ")}" link follows a recorded decision; change the owner or the decision instead.`);
+  const stored = (await getStore().listEvents(patientId, { types: ["edge.proposed"] })).some((e) => (e.payload as { edge: { id: string } }).edge.id === edgeId);
+  if (!stored) {
+    // Derived links mirror recorded facts; change the fact instead (ownership, review, decision).
+    const task = state.tasks.find((t) => t.id === edge.from);
+    if (edge.kind === "assigned_to" && edge.status === "proposed" && status === "accepted" && task?.owner.state === "suggested" && task.owner.userId) {
+      await changeOwner(task.id, patientId, { op: "assign", to: task.owner.userId }, actor, idempotencyKey);
+      return (await loadCase(patientId)).state.edges.find((e) => e.id === edgeId) ?? edge;
+    }
+    if (edge.kind === "assigned_to" || edge.kind === "reviewed_in" || edge.kind === "replaced_by" || edge.kind === "completed_by")
+      throw businessRule(`This "${edge.kind.replace(/_/g, " ")}" link follows a recorded decision; change the owner or the decision instead.`);
+  }
   await appendEvent({ patientId, type: status === "accepted" ? "edge.accepted" : "edge.rejected", actor, payload: { edgeId, decision: decisionOf(actor, await now(), note) }, idempotencyKey });
   return (await loadCase(patientId)).state.edges.find((e) => e.id === edgeId)!;
   });
@@ -359,6 +379,7 @@ export async function recordBarrier(patientId: string, body: { taskId: string; k
   assertAllowed(actor, "record_barrier", { patientId });
   const { state } = await loadCase(patientId);
   assertOnRecord(actor, state.patient);
+  assertCaregiverScope(actor, state.patient);
   if (!state.tasks.some((t) => t.id === body.taskId)) throw notFound("Task", body.taskId);
   const docs = new Map(state.documents.map((d) => [d.id, d.text]));
   for (const c of body.citations ?? [])
@@ -459,6 +480,7 @@ export async function answerQuestion(questionId: string, patientId: string, answ
   const q = state.questions.find((x) => x.id === questionId);
   if (!q) throw notFound("Question", questionId);
   assertOnRecord(actor, state.patient);
+  assertCaregiverScope(actor, state.patient);
   const patientSide = actor.kind === "patient" || actor.kind === "caregiver";
   if (patientSide && q.askedOf && q.askedOf !== "patient" && q.askedOf !== "caregiver")
     throw new EngineError("forbidden", "This question is for the care team.");
@@ -557,10 +579,7 @@ export async function patientUpdate(
   return withPatientLock(patientId, async () => {
     const { state } = await loadCase(patientId);
     assertOnRecord(actor, state.patient);
-    if (actor.kind === "caregiver") {
-      const cg = state.patient.caregivers.find((c) => c.name === actor.name);
-      if (!cg?.scope.some((x) => /message|update|all/i.test(x))) throw new EngineError("forbidden", "This caregiver is not authorized to send updates.");
-    }
+    assertCaregiverScope(actor, state.patient);
     if (body.taskId && !state.tasks.some((t) => t.id === body.taskId)) throw new EngineError("validation_error", "Unknown item.");
     const who = actor.kind === "caregiver" ? `${actor.name} (caregiver for ${state.patient.name})` : `${state.patient.name} (patient)`;
     const label = { question: "Question", barrier: "Something is in the way", already_done: "This may already have happened" }[body.kind];
@@ -595,4 +614,11 @@ export async function patientUpdate(
       });
     return { document: doc, nextStep: "The care team will review this message. Nothing changes in your record until they do." };
   });
+}
+
+/** A caregiver may write on the patient's behalf only within the scope the patient granted. */
+function assertCaregiverScope(actor: Actor, patient: Patient) {
+  if (actor.kind !== "caregiver") return;
+  const cg = patient.caregivers.find((c) => c.name === actor.name);
+  if (!cg?.scope.some((x) => /message|update|all/i.test(x))) throw new EngineError("forbidden", "This caregiver is not authorized to send updates.");
 }

@@ -186,6 +186,8 @@ export function project(input: ProjectInput): ProjectedCase {
   const deadlineSet = new Set<string>();
   /** Barriers whose status a person changed: re-extraction never resets them. */
   const humanBarrier = new Set<string>();
+  /** State of each action just before a system withdrawal (restored exactly if the task reopens). */
+  const preWithdraw = new Map<string, { state: ProposedAction["state"]; decidedBy?: ProposedAction["decidedBy"] }>();
 
   const touchTask = (taskId: string, text: string, at: string) => {
     const t = extras.taskTimeline[taskId] ?? { createdAt: at, lastChange: { text, at } };
@@ -385,8 +387,11 @@ export function project(input: ProjectInput): ProjectedCase {
           // Proposals withdrawn only because the task closed come back.
           for (const a of actions.values())
             if (a.taskId === t.id && a.state === "rejected" && a.decidedBy?.by.kind === "system" && a.decidedBy.by.rule === WITHDRAW_RULE) {
-              a.state = "proposed";
-              delete a.decidedBy;
+              const prior = preWithdraw.get(a.id);
+              a.state = prior?.state ?? "proposed";
+              if (prior?.decidedBy) a.decidedBy = prior.decidedBy;
+              else delete a.decidedBy;
+              preWithdraw.delete(a.id);
               delete extras.rejectedActions[a.id];
             }
           const drop = new Set(p.excludeEvidenceFrom ?? t.evidence.filter((x) => x.supports !== "against").map((x) => x.documentId));
@@ -502,6 +507,11 @@ export function project(input: ProjectInput): ProjectedCase {
       case "action.decided": {
         const p = e.payload as PayloadOf<"action.decided">;
         const a = actions.get(p.actionId);
+        const systemWithdrawal = p.by.by.kind === "system" && p.by.by.rule === WITHDRAW_RULE;
+        // A withdrawal never overrides a human decision recorded first (e.g. two servers racing:
+        // approve on one, verify on the other). It applies only to live proposals.
+        if (a && systemWithdrawal && a.state !== "proposed" && a.state !== "edited") break;
+        if (a && systemWithdrawal) preWithdraw.set(a.id, { state: a.state, ...(a.decidedBy ? { decidedBy: a.decidedBy } : {}) });
         if (a) {
           a.decidedBy = p.by;
           switch (p.decision.decision) {

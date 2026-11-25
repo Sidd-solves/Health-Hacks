@@ -164,7 +164,6 @@ async function main() {
   fs.mkdirSync(dir, { recursive: true });
   const file = path.join(dir, `${report.generatedAt.replace(/[:.]/g, "-")}-${MODE}.json`);
   fs.writeFileSync(file, JSON.stringify(report, null, 2));
-  // latest.json (what the evaluation page shows) is only overwritten by real-model runs.
   // latest.json (what the evaluation page shows) is only written from real model outputs.
   if (actualMode === "live" || actualMode === "recorded") fs.writeFileSync(path.join(process.cwd(), "evals", "latest.json"), JSON.stringify(report, null, 2));
   else console.log(`\nNot writing evals/latest.json: outputs came from "${actualMode}", not a model.`);
