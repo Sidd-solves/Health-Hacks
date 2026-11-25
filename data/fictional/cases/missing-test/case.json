@@ -67,20 +67,5 @@
       "sourceName": "Patient portal (demo data)"
     }
   ],
-  "notes": "Scenario 8. TSH, CMP and fasting lipid panel ordered together; the lab report contains only TSH and CMP. The lipid panel must surface as a missing result. The patient's message corroborates (patient_reported) but is not needed to detect the gap.",
-  "seedActions": [
-    {
-      "at": "2026-06-26T15:00:00.000Z",
-      "op": "assign",
-      "taskTitleIncludes": "lipid",
-      "by": "usr_samir_chaudhry",
-      "to": "usr_jordan_pike"
-    },
-    {
-      "at": "2026-06-26T16:00:00.000Z",
-      "op": "acknowledge",
-      "taskTitleIncludes": "lipid",
-      "by": "usr_jordan_pike"
-    }
-  ]
+  "notes": "Scenario 8. TSH, CMP and fasting lipid panel ordered together; the lab report contains only TSH and CMP. The lipid panel must surface as a missing result. The patient's message corroborates (patient_reported) but is not needed to detect the gap."
 }

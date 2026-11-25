@@ -94,6 +94,9 @@ function setPath(target: Record<string, unknown>, field: string, value: unknown)
   else cur[last] = structuredClone(value);
 }
 
+/** Rule name of the system withdrawal of proposals when a task closes (restored on reopen). */
+export const WITHDRAW_RULE = "tasks.closedWithdrawsProposals";
+
 /** A run still "running" after this long never finished (crash/timeout); it is shown as failed (R16). */
 const STALE_RUN_MS = 15 * 60_000;
 
@@ -379,6 +382,13 @@ export function project(input: ProjectInput): ProjectedCase {
           delete t.decision;
           delete t.reviewAt;
           // Evidence the reopen rejected no longer counts (so the next rules pass cannot undo the reopen).
+          // Proposals withdrawn only because the task closed come back.
+          for (const a of actions.values())
+            if (a.taskId === t.id && a.state === "rejected" && a.decidedBy?.by.kind === "system" && a.decidedBy.by.rule === WITHDRAW_RULE) {
+              a.state = "proposed";
+              delete a.decidedBy;
+              delete extras.rejectedActions[a.id];
+            }
           const drop = new Set(p.excludeEvidenceFrom ?? t.evidence.filter((x) => x.supports !== "against").map((x) => x.documentId));
           t.evidence = t.evidence.filter((x) => !drop.has(x.documentId) || x.supports === "against");
           exclude(t.id, [...drop]);
@@ -500,7 +510,8 @@ export function project(input: ProjectInput): ProjectedCase {
               break;
             case "reject":
               a.state = "rejected";
-              extras.rejectedActions[a.id] = at;
+              // A system withdrawal (task closed) is not a person rejecting an escalation: no cooldown.
+              if (!(p.by.by.kind === "system" && p.by.by.rule === WITHDRAW_RULE)) extras.rejectedActions[a.id] = at;
               break;
             case "defer":
               a.state = "deferred";
@@ -679,7 +690,8 @@ function deriveEdges(m: { tasks: Map<string, Task>; results: Map<string, Result>
     if (!prev || prev.status === "proposed") m.edges.set(e.id, e);
   };
   for (const t of m.tasks.values()) {
-    if (t.owner.userId && t.owner.state !== "none") {
+    const transferPending = Boolean(t.owner.transfer && !t.owner.transfer.acceptedBy);
+    if (t.owner.userId && t.owner.state !== "none" && t.owner.state !== "waiting_on_other_team" && !transferPending) {
       add({
         id: stableId("edge", t.id, t.owner.userId, "assigned_to"),
         from: t.id,
@@ -706,7 +718,7 @@ function deriveEdges(m: { tasks: Map<string, Task>; results: Map<string, Result>
         });
     }
     if (t.outcome === "verified") {
-      for (const ev of t.evidence.filter((x) => x.supports === "completion")) {
+      for (const ev of t.evidence.filter((x) => x.supports === "completion" && x.provenance !== "patient_reported")) {
         const id = stableId("edge", t.id, ev.documentId, "completed_by");
         const prev = m.edges.get(id);
         if (prev && prev.status === "rejected") continue;

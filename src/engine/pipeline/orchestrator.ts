@@ -21,7 +21,7 @@ import { stableId } from "../ids";
 import { appendEvents, type EventInput } from "../events/append";
 import { loadCase } from "../service/caseStore";
 import type { ProjectedCase } from "../projector/project";
-import { isClosed } from "../projector/project";
+import { isClosed, WITHDRAW_RULE } from "../projector/project";
 import { CONFIG } from "../config";
 import { runExtractConcerns } from "./steps/extractConcerns";
 import { runContextualizeResult, type ResultDescriptor } from "./steps/contextualizeResult";
@@ -607,7 +607,8 @@ async function rulesPassInner(patientId: string, trigger: string, ctx: RulesCont
     await write([{ patientId, type: "document.amended", actor: sys("amendments.reassess"), payload: { documentId: doc.id, amends: doc.amends } }, ...reopen]);
   }
 
-  // 6b. A closed task leaves nothing live behind: open proposals are withdrawn and its barriers stop blocking.
+  // 6b. A closed task leaves nothing live behind: open proposals are withdrawn (restored if the task is
+  // reopened). Barriers are NOT changed: the obstacle may still exist; they just stop counting for a closed task.
   pc = await loadCase(patientId);
   state = pc.state;
   const tidy: EventInput[] = [];
@@ -616,15 +617,8 @@ async function rulesPassInner(patientId: string, trigger: string, ctx: RulesCont
       tidy.push({
         patientId,
         type: "action.decided",
-        actor: sys("tasks.closedWithdrawsProposals"),
-        payload: { actionId: a.id, decision: { decision: "reject", note: `Withdrawn automatically: the task is ${task.outcome}.` }, by: { by: sys("tasks.closedWithdrawsProposals"), at: t, note: `Withdrawn: task ${task.outcome}`, citations: [] } },
-      });
-    for (const b of state.barriers.filter((x) => x.taskId === task.id && x.status !== "addressed"))
-      tidy.push({
-        patientId,
-        type: "barrier.updated",
-        actor: sys("tasks.closedResolvesBlockers"),
-        payload: { barrierId: b.id, patch: { status: "addressed", nextAction: `No longer blocking: the follow-up is ${task.outcome}.` }, note: "Task closed" },
+        actor: sys(WITHDRAW_RULE),
+        payload: { actionId: a.id, decision: { decision: "reject", note: `Withdrawn automatically: the task is ${task.outcome}.` }, by: { by: sys(WITHDRAW_RULE), at: t, note: `Withdrawn: task ${task.outcome}`, citations: [] } },
       });
   }
   await write(tidy);

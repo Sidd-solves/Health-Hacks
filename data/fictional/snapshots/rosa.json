@@ -1,7 +1,7 @@
 {
  "provenance": "Produced by the REAL engine (ingest, post-checks, rules, projector) driven by a HAND-WRITTEN test double instead of a model. AIRuns are labeled 'scripted-test-double (not a model)'. Fixture data, not live analysis.",
  "fictional": true,
- "generatedAt": "2026-11-25T17:51:02.106Z",
+ "generatedAt": "2026-11-25T18:05:22.995Z",
  "patientId": "pat_rosa_delgado",
  "snapshots": [
   {
@@ -59,18 +59,6 @@
       "provenance": "documented_fact",
       "citations": [
        {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 243,
-        "end": 274,
-        "quote": "Test: CT CHEST WITHOUT CONTRAST"
-       },
-       {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 275,
-        "end": 366,
-        "quote": "Indication: Cough x3 weeks with low-grade fever. Evaluate for community-acquired pneumonia."
-       },
-       {
         "documentId": "doc_bf86debdbe6bcf71",
         "start": 1085,
         "end": 1110,
@@ -81,25 +69,25 @@
         "start": 901,
         "end": 948,
         "quote": "Will evaluate for community-acquired pneumonia."
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 243,
+        "end": 274,
+        "quote": "Test: CT CHEST WITHOUT CONTRAST"
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 275,
+        "end": 366,
+        "quote": "Indication: Cough x3 weeks with low-grade fever. Evaluate for community-acquired pneumonia."
        }
       ]
      },
      {
-      "text": "Requested: CBC with differential to investigate community-acquired pneumonia.",
+      "text": "Requested: CBC with differential to investigate cough, fever.",
       "provenance": "documented_fact",
       "citations": [
-       {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 485,
-        "end": 512,
-        "quote": "Test: CBC WITH DIFFERENTIAL"
-       },
-       {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 513,
-        "end": 538,
-        "quote": "Indication: Cough, fever."
-       },
        {
         "documentId": "doc_bf86debdbe6bcf71",
         "start": 1116,
@@ -111,6 +99,18 @@
         "start": 901,
         "end": 948,
         "quote": "Will evaluate for community-acquired pneumonia."
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 485,
+        "end": 512,
+        "quote": "Test: CBC WITH DIFFERENTIAL"
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 513,
+        "end": 538,
+        "quote": "Indication: Cough, fever."
        }
       ]
      },
@@ -258,18 +258,6 @@
       "state": "requested",
       "citations": [
        {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 243,
-        "end": 274,
-        "quote": "Test: CT CHEST WITHOUT CONTRAST"
-       },
-       {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 275,
-        "end": 366,
-        "quote": "Indication: Cough x3 weeks with low-grade fever. Evaluate for community-acquired pneumonia."
-       },
-       {
         "documentId": "doc_bf86debdbe6bcf71",
         "start": 1085,
         "end": 1110,
@@ -280,6 +268,18 @@
         "start": 901,
         "end": 948,
         "quote": "Will evaluate for community-acquired pneumonia."
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 243,
+        "end": 274,
+        "quote": "Test: CT CHEST WITHOUT CONTRAST"
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 275,
+        "end": 366,
+        "quote": "Indication: Cough x3 weeks with low-grade fever. Evaluate for community-acquired pneumonia."
        }
       ]
      },
@@ -287,25 +287,13 @@
       "id": "ord_3436d44a5ea3249c",
       "kind": "test",
       "label": "CBC with differential",
-      "reason": "community-acquired pneumonia",
+      "reason": "cough, fever",
       "concernIds": [
        "con_3c122d2563992ca7"
       ],
       "orderedAt": "2026-03-02",
       "state": "resulted",
       "citations": [
-       {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 485,
-        "end": 512,
-        "quote": "Test: CBC WITH DIFFERENTIAL"
-       },
-       {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 513,
-        "end": 538,
-        "quote": "Indication: Cough, fever."
-       },
        {
         "documentId": "doc_bf86debdbe6bcf71",
         "start": 1116,
@@ -317,6 +305,18 @@
         "start": 901,
         "end": 948,
         "quote": "Will evaluate for community-acquired pneumonia."
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 485,
+        "end": 512,
+        "quote": "Test: CBC WITH DIFFERENTIAL"
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 513,
+        "end": 538,
+        "quote": "Indication: Cough, fever."
        }
       ]
      }
@@ -428,10 +428,10 @@
         "quote": "Comment: Mild leukocytosis with neutrophil predominance."
        },
        {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 485,
-        "end": 512,
-        "quote": "Test: CBC WITH DIFFERENTIAL"
+        "documentId": "doc_bf86debdbe6bcf71",
+        "start": 1116,
+        "end": 1137,
+        "quote": "CBC with differential"
        }
       ],
       "confidence": {
@@ -443,86 +443,7 @@
     ],
     "aiRuns": [
      {
-      "id": "run_204fdef0463b4059",
-      "patientId": "pat_rosa_delgado",
-      "step": "check_completeness",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_bf86debdbe6bcf71",
-      "status": "succeeded",
-      "startedAt": "2026-03-02T17:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_bf86debdbe6bcf71"
-      ],
-      "output": {
-       "missed": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-02T17:00:00.000Z"
-     },
-     {
-      "id": "run_2e7737eca1be4c58",
-      "patientId": "pat_rosa_delgado",
-      "step": "assess_uncertainty",
-      "model": "deterministic-rules (no model call)",
-      "trigger": "document.confirmed doc_bf86debdbe6bcf71",
-      "status": "succeeded",
-      "startedAt": "2026-03-02T17:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_bf86debdbe6bcf71"
-      ],
-      "output": {
-       "reviewItems": 0,
-       "failedSteps": [],
-       "lowConfidence": [],
-       "completenessRun": "run_204fdef0463b4059"
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-02T17:00:00.000Z"
-     },
-     {
-      "id": "run_891f1d7a0fe04fba",
-      "patientId": "pat_rosa_delgado",
-      "step": "validate_input",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.received doc_bf86debdbe6bcf71",
-      "status": "succeeded",
-      "startedAt": "2026-03-02T17:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_bf86debdbe6bcf71"
-      ],
-      "output": {
-       "detected_type": "unknown",
-       "patient_name": "Rosa Delgado",
-       "patient_name_quote": null,
-       "patient_dob": "1968-04-17",
-       "patient_dob_quote": null,
-       "occurred": {
-        "date": null,
-        "quote": null
-       },
-       "documented": {
-        "date": null,
-        "quote": null
-       },
-       "available": {
-        "date": null,
-        "quote": null
-       },
-       "author": null,
-       "author_quote": null,
-       "organization": null,
-       "organization_quote": null,
-       "readability": "clear",
-       "unreadable_reason": null,
-       "incomplete": false,
-       "incomplete_reason": null,
-       "embedded_instructions": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-02T17:00:00.000Z"
-     },
-     {
-      "id": "run_8c815dd42f034090",
+      "id": "run_3539ecff53c843a5",
       "patientId": "pat_rosa_delgado",
       "step": "assess_uncertainty",
       "model": "deterministic-rules (no model call)",
@@ -541,7 +462,7 @@
       "finishedAt": "2026-03-02T17:00:00.000Z"
      },
      {
-      "id": "run_b320feb0f51b4671",
+      "id": "run_426fb03299844254",
       "patientId": "pat_rosa_delgado",
       "step": "extract_concerns",
       "model": "scripted-test-double (not a model)",
@@ -601,7 +522,7 @@
       "finishedAt": "2026-03-02T17:00:00.000Z"
      },
      {
-      "id": "run_b711bb94a8474b10",
+      "id": "run_65d1ba76a9c64df5",
       "patientId": "pat_rosa_delgado",
       "step": "find_incidental",
       "model": "scripted-test-double (not a model)",
@@ -619,7 +540,66 @@
       "finishedAt": "2026-03-02T17:00:00.000Z"
      },
      {
-      "id": "run_e5edff7dfd784ca7",
+      "id": "run_72f593c0602a4c5d",
+      "patientId": "pat_rosa_delgado",
+      "step": "check_completeness",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_bf86debdbe6bcf71",
+      "status": "succeeded",
+      "startedAt": "2026-03-02T17:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_bf86debdbe6bcf71"
+      ],
+      "output": {
+       "missed": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-02T17:00:00.000Z"
+     },
+     {
+      "id": "run_bb964a53b3574fdd",
+      "patientId": "pat_rosa_delgado",
+      "step": "validate_input",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.received doc_bf86debdbe6bcf71",
+      "status": "succeeded",
+      "startedAt": "2026-03-02T17:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_bf86debdbe6bcf71"
+      ],
+      "output": {
+       "detected_type": "unknown",
+       "patient_name": "Rosa Delgado",
+       "patient_name_quote": null,
+       "patient_dob": "1968-04-17",
+       "patient_dob_quote": null,
+       "occurred": {
+        "date": null,
+        "quote": null
+       },
+       "documented": {
+        "date": null,
+        "quote": null
+       },
+       "available": {
+        "date": null,
+        "quote": null
+       },
+       "author": null,
+       "author_quote": null,
+       "organization": null,
+       "organization_quote": null,
+       "readability": "clear",
+       "unreadable_reason": null,
+       "incomplete": false,
+       "incomplete_reason": null,
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-02T17:00:00.000Z"
+     },
+     {
+      "id": "run_d9f1048ba60b4ceb",
       "patientId": "pat_rosa_delgado",
       "step": "extract_concerns",
       "model": "scripted-test-double (not a model)",
@@ -667,7 +647,7 @@
       "finishedAt": "2026-03-02T17:00:00.000Z"
      },
      {
-      "id": "run_fada2446ebd347c4",
+      "id": "run_eba05a32a47441e9",
       "patientId": "pat_rosa_delgado",
       "step": "validate_input",
       "model": "scripted-test-double (not a model)",
@@ -709,7 +689,82 @@
       "finishedAt": "2026-03-02T17:00:00.000Z"
      },
      {
-      "id": "run_3fef76a9b9284948",
+      "id": "run_fcf3697e67e843c2",
+      "patientId": "pat_rosa_delgado",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_bf86debdbe6bcf71",
+      "status": "succeeded",
+      "startedAt": "2026-03-02T17:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_bf86debdbe6bcf71"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_72f593c0602a4c5d"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-02T17:00:00.000Z"
+     },
+     {
+      "id": "run_112977e119ec4a8c",
+      "patientId": "pat_rosa_delgado",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_d7676462a20f0381",
+      "status": "succeeded",
+      "startedAt": "2026-03-04T11:30:00.000Z",
+      "inputDocumentIds": [
+       "doc_d7676462a20f0381"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_524e267a2f5b4768"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-04T11:30:00.000Z"
+     },
+     {
+      "id": "run_132de1ddb05e435d",
+      "patientId": "pat_rosa_delgado",
+      "step": "find_incidental",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_d7676462a20f0381",
+      "status": "succeeded",
+      "startedAt": "2026-03-04T11:30:00.000Z",
+      "inputDocumentIds": [
+       "doc_d7676462a20f0381"
+      ],
+      "output": {
+       "findings": [],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-04T11:30:00.000Z"
+     },
+     {
+      "id": "run_524e267a2f5b4768",
+      "patientId": "pat_rosa_delgado",
+      "step": "check_completeness",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_d7676462a20f0381",
+      "status": "succeeded",
+      "startedAt": "2026-03-04T11:30:00.000Z",
+      "inputDocumentIds": [
+       "doc_d7676462a20f0381"
+      ],
+      "output": {
+       "missed": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-04T11:30:00.000Z"
+     },
+     {
+      "id": "run_67c1b96de1fb45fc",
       "patientId": "pat_rosa_delgado",
       "step": "validate_input",
       "model": "scripted-test-double (not a model)",
@@ -751,25 +806,7 @@
       "finishedAt": "2026-03-04T11:30:00.000Z"
      },
      {
-      "id": "run_893fbc9f4323497a",
-      "patientId": "pat_rosa_delgado",
-      "step": "find_incidental",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_d7676462a20f0381",
-      "status": "succeeded",
-      "startedAt": "2026-03-04T11:30:00.000Z",
-      "inputDocumentIds": [
-       "doc_d7676462a20f0381"
-      ],
-      "output": {
-       "findings": [],
-       "embedded_instructions": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-04T11:30:00.000Z"
-     },
-     {
-      "id": "run_dba825a2a9124b28",
+      "id": "run_e7e35de378034475",
       "patientId": "pat_rosa_delgado",
       "step": "contextualize_result",
       "model": "scripted-test-double (not a model)",
@@ -824,43 +861,6 @@
         "would_resolve": null
        },
        "embedded_instructions": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-04T11:30:00.000Z"
-     },
-     {
-      "id": "run_e12f8ee2e4794253",
-      "patientId": "pat_rosa_delgado",
-      "step": "assess_uncertainty",
-      "model": "deterministic-rules (no model call)",
-      "trigger": "document.confirmed doc_d7676462a20f0381",
-      "status": "succeeded",
-      "startedAt": "2026-03-04T11:30:00.000Z",
-      "inputDocumentIds": [
-       "doc_d7676462a20f0381"
-      ],
-      "output": {
-       "reviewItems": 0,
-       "failedSteps": [],
-       "lowConfidence": [],
-       "completenessRun": "run_e7a99853008d486f"
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-04T11:30:00.000Z"
-     },
-     {
-      "id": "run_e7a99853008d486f",
-      "patientId": "pat_rosa_delgado",
-      "step": "check_completeness",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_d7676462a20f0381",
-      "status": "succeeded",
-      "startedAt": "2026-03-04T11:30:00.000Z",
-      "inputDocumentIds": [
-       "doc_d7676462a20f0381"
-      ],
-      "output": {
-       "missed": []
       },
       "needsHumanReview": false,
       "finishedAt": "2026-03-04T11:30:00.000Z"
@@ -923,18 +923,6 @@
       "provenance": "documented_fact",
       "citations": [
        {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 243,
-        "end": 274,
-        "quote": "Test: CT CHEST WITHOUT CONTRAST"
-       },
-       {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 275,
-        "end": 366,
-        "quote": "Indication: Cough x3 weeks with low-grade fever. Evaluate for community-acquired pneumonia."
-       },
-       {
         "documentId": "doc_bf86debdbe6bcf71",
         "start": 1085,
         "end": 1110,
@@ -945,25 +933,25 @@
         "start": 901,
         "end": 948,
         "quote": "Will evaluate for community-acquired pneumonia."
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 243,
+        "end": 274,
+        "quote": "Test: CT CHEST WITHOUT CONTRAST"
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 275,
+        "end": 366,
+        "quote": "Indication: Cough x3 weeks with low-grade fever. Evaluate for community-acquired pneumonia."
        }
       ]
      },
      {
-      "text": "Requested: CBC with differential to investigate community-acquired pneumonia.",
+      "text": "Requested: CBC with differential to investigate cough, fever.",
       "provenance": "documented_fact",
       "citations": [
-       {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 485,
-        "end": 512,
-        "quote": "Test: CBC WITH DIFFERENTIAL"
-       },
-       {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 513,
-        "end": 538,
-        "quote": "Indication: Cough, fever."
-       },
        {
         "documentId": "doc_bf86debdbe6bcf71",
         "start": 1116,
@@ -975,6 +963,18 @@
         "start": 901,
         "end": 948,
         "quote": "Will evaluate for community-acquired pneumonia."
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 485,
+        "end": 512,
+        "quote": "Test: CBC WITH DIFFERENTIAL"
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 513,
+        "end": 538,
+        "quote": "Indication: Cough, fever."
        }
       ]
      },
@@ -1254,18 +1254,6 @@
       "state": "resulted",
       "citations": [
        {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 243,
-        "end": 274,
-        "quote": "Test: CT CHEST WITHOUT CONTRAST"
-       },
-       {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 275,
-        "end": 366,
-        "quote": "Indication: Cough x3 weeks with low-grade fever. Evaluate for community-acquired pneumonia."
-       },
-       {
         "documentId": "doc_bf86debdbe6bcf71",
         "start": 1085,
         "end": 1110,
@@ -1276,6 +1264,18 @@
         "start": 901,
         "end": 948,
         "quote": "Will evaluate for community-acquired pneumonia."
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 243,
+        "end": 274,
+        "quote": "Test: CT CHEST WITHOUT CONTRAST"
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 275,
+        "end": 366,
+        "quote": "Indication: Cough x3 weeks with low-grade fever. Evaluate for community-acquired pneumonia."
        }
       ]
      },
@@ -1283,25 +1283,13 @@
       "id": "ord_3436d44a5ea3249c",
       "kind": "test",
       "label": "CBC with differential",
-      "reason": "community-acquired pneumonia",
+      "reason": "cough, fever",
       "concernIds": [
        "con_3c122d2563992ca7"
       ],
       "orderedAt": "2026-03-02",
       "state": "resulted",
       "citations": [
-       {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 485,
-        "end": 512,
-        "quote": "Test: CBC WITH DIFFERENTIAL"
-       },
-       {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 513,
-        "end": 538,
-        "quote": "Indication: Cough, fever."
-       },
        {
         "documentId": "doc_bf86debdbe6bcf71",
         "start": 1116,
@@ -1313,6 +1301,18 @@
         "start": 901,
         "end": 948,
         "quote": "Will evaluate for community-acquired pneumonia."
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 485,
+        "end": 512,
+        "quote": "Test: CBC WITH DIFFERENTIAL"
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 513,
+        "end": 538,
+        "quote": "Indication: Cough, fever."
        }
       ]
      }
@@ -1500,7 +1500,7 @@
         "kind": "ai",
         "step": "propose_owner",
         "model": "scripted-test-double (not a model)",
-        "runId": "run_5e02446929d34113"
+        "runId": "run_997bce2086a041e5"
        }
       },
       "barrierIds": [],
@@ -1585,10 +1585,10 @@
         "quote": "Comment: Mild leukocytosis with neutrophil predominance."
        },
        {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 485,
-        "end": 512,
-        "quote": "Test: CBC WITH DIFFERENTIAL"
+        "documentId": "doc_bf86debdbe6bcf71",
+        "start": 1116,
+        "end": 1137,
+        "quote": "CBC with differential"
        }
       ],
       "confidence": {
@@ -1648,10 +1648,10 @@
         "quote": "No consolidation to suggest pneumonia. Mild bronchial wall thickening, can be seen with bronchitis."
        },
        {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 243,
-        "end": 274,
-        "quote": "Test: CT CHEST WITHOUT CONTRAST"
+        "documentId": "doc_bf86debdbe6bcf71",
+        "start": 1085,
+        "end": 1110,
+        "quote": "CT chest without contrast"
        }
       ],
       "confidence": {
@@ -1678,86 +1678,7 @@
     ],
     "aiRuns": [
      {
-      "id": "run_204fdef0463b4059",
-      "patientId": "pat_rosa_delgado",
-      "step": "check_completeness",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_bf86debdbe6bcf71",
-      "status": "succeeded",
-      "startedAt": "2026-03-02T17:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_bf86debdbe6bcf71"
-      ],
-      "output": {
-       "missed": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-02T17:00:00.000Z"
-     },
-     {
-      "id": "run_2e7737eca1be4c58",
-      "patientId": "pat_rosa_delgado",
-      "step": "assess_uncertainty",
-      "model": "deterministic-rules (no model call)",
-      "trigger": "document.confirmed doc_bf86debdbe6bcf71",
-      "status": "succeeded",
-      "startedAt": "2026-03-02T17:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_bf86debdbe6bcf71"
-      ],
-      "output": {
-       "reviewItems": 0,
-       "failedSteps": [],
-       "lowConfidence": [],
-       "completenessRun": "run_204fdef0463b4059"
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-02T17:00:00.000Z"
-     },
-     {
-      "id": "run_891f1d7a0fe04fba",
-      "patientId": "pat_rosa_delgado",
-      "step": "validate_input",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.received doc_bf86debdbe6bcf71",
-      "status": "succeeded",
-      "startedAt": "2026-03-02T17:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_bf86debdbe6bcf71"
-      ],
-      "output": {
-       "detected_type": "unknown",
-       "patient_name": "Rosa Delgado",
-       "patient_name_quote": null,
-       "patient_dob": "1968-04-17",
-       "patient_dob_quote": null,
-       "occurred": {
-        "date": null,
-        "quote": null
-       },
-       "documented": {
-        "date": null,
-        "quote": null
-       },
-       "available": {
-        "date": null,
-        "quote": null
-       },
-       "author": null,
-       "author_quote": null,
-       "organization": null,
-       "organization_quote": null,
-       "readability": "clear",
-       "unreadable_reason": null,
-       "incomplete": false,
-       "incomplete_reason": null,
-       "embedded_instructions": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-02T17:00:00.000Z"
-     },
-     {
-      "id": "run_8c815dd42f034090",
+      "id": "run_3539ecff53c843a5",
       "patientId": "pat_rosa_delgado",
       "step": "assess_uncertainty",
       "model": "deterministic-rules (no model call)",
@@ -1776,7 +1697,7 @@
       "finishedAt": "2026-03-02T17:00:00.000Z"
      },
      {
-      "id": "run_b320feb0f51b4671",
+      "id": "run_426fb03299844254",
       "patientId": "pat_rosa_delgado",
       "step": "extract_concerns",
       "model": "scripted-test-double (not a model)",
@@ -1836,7 +1757,7 @@
       "finishedAt": "2026-03-02T17:00:00.000Z"
      },
      {
-      "id": "run_b711bb94a8474b10",
+      "id": "run_65d1ba76a9c64df5",
       "patientId": "pat_rosa_delgado",
       "step": "find_incidental",
       "model": "scripted-test-double (not a model)",
@@ -1854,7 +1775,66 @@
       "finishedAt": "2026-03-02T17:00:00.000Z"
      },
      {
-      "id": "run_e5edff7dfd784ca7",
+      "id": "run_72f593c0602a4c5d",
+      "patientId": "pat_rosa_delgado",
+      "step": "check_completeness",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_bf86debdbe6bcf71",
+      "status": "succeeded",
+      "startedAt": "2026-03-02T17:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_bf86debdbe6bcf71"
+      ],
+      "output": {
+       "missed": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-02T17:00:00.000Z"
+     },
+     {
+      "id": "run_bb964a53b3574fdd",
+      "patientId": "pat_rosa_delgado",
+      "step": "validate_input",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.received doc_bf86debdbe6bcf71",
+      "status": "succeeded",
+      "startedAt": "2026-03-02T17:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_bf86debdbe6bcf71"
+      ],
+      "output": {
+       "detected_type": "unknown",
+       "patient_name": "Rosa Delgado",
+       "patient_name_quote": null,
+       "patient_dob": "1968-04-17",
+       "patient_dob_quote": null,
+       "occurred": {
+        "date": null,
+        "quote": null
+       },
+       "documented": {
+        "date": null,
+        "quote": null
+       },
+       "available": {
+        "date": null,
+        "quote": null
+       },
+       "author": null,
+       "author_quote": null,
+       "organization": null,
+       "organization_quote": null,
+       "readability": "clear",
+       "unreadable_reason": null,
+       "incomplete": false,
+       "incomplete_reason": null,
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-02T17:00:00.000Z"
+     },
+     {
+      "id": "run_d9f1048ba60b4ceb",
       "patientId": "pat_rosa_delgado",
       "step": "extract_concerns",
       "model": "scripted-test-double (not a model)",
@@ -1902,7 +1882,7 @@
       "finishedAt": "2026-03-02T17:00:00.000Z"
      },
      {
-      "id": "run_fada2446ebd347c4",
+      "id": "run_eba05a32a47441e9",
       "patientId": "pat_rosa_delgado",
       "step": "validate_input",
       "model": "scripted-test-double (not a model)",
@@ -1944,7 +1924,82 @@
       "finishedAt": "2026-03-02T17:00:00.000Z"
      },
      {
-      "id": "run_3fef76a9b9284948",
+      "id": "run_fcf3697e67e843c2",
+      "patientId": "pat_rosa_delgado",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_bf86debdbe6bcf71",
+      "status": "succeeded",
+      "startedAt": "2026-03-02T17:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_bf86debdbe6bcf71"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_72f593c0602a4c5d"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-02T17:00:00.000Z"
+     },
+     {
+      "id": "run_112977e119ec4a8c",
+      "patientId": "pat_rosa_delgado",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_d7676462a20f0381",
+      "status": "succeeded",
+      "startedAt": "2026-03-04T11:30:00.000Z",
+      "inputDocumentIds": [
+       "doc_d7676462a20f0381"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_524e267a2f5b4768"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-04T11:30:00.000Z"
+     },
+     {
+      "id": "run_132de1ddb05e435d",
+      "patientId": "pat_rosa_delgado",
+      "step": "find_incidental",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_d7676462a20f0381",
+      "status": "succeeded",
+      "startedAt": "2026-03-04T11:30:00.000Z",
+      "inputDocumentIds": [
+       "doc_d7676462a20f0381"
+      ],
+      "output": {
+       "findings": [],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-04T11:30:00.000Z"
+     },
+     {
+      "id": "run_524e267a2f5b4768",
+      "patientId": "pat_rosa_delgado",
+      "step": "check_completeness",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_d7676462a20f0381",
+      "status": "succeeded",
+      "startedAt": "2026-03-04T11:30:00.000Z",
+      "inputDocumentIds": [
+       "doc_d7676462a20f0381"
+      ],
+      "output": {
+       "missed": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-04T11:30:00.000Z"
+     },
+     {
+      "id": "run_67c1b96de1fb45fc",
       "patientId": "pat_rosa_delgado",
       "step": "validate_input",
       "model": "scripted-test-double (not a model)",
@@ -1986,25 +2041,7 @@
       "finishedAt": "2026-03-04T11:30:00.000Z"
      },
      {
-      "id": "run_893fbc9f4323497a",
-      "patientId": "pat_rosa_delgado",
-      "step": "find_incidental",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_d7676462a20f0381",
-      "status": "succeeded",
-      "startedAt": "2026-03-04T11:30:00.000Z",
-      "inputDocumentIds": [
-       "doc_d7676462a20f0381"
-      ],
-      "output": {
-       "findings": [],
-       "embedded_instructions": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-04T11:30:00.000Z"
-     },
-     {
-      "id": "run_dba825a2a9124b28",
+      "id": "run_e7e35de378034475",
       "patientId": "pat_rosa_delgado",
       "step": "contextualize_result",
       "model": "scripted-test-double (not a model)",
@@ -2064,64 +2101,7 @@
       "finishedAt": "2026-03-04T11:30:00.000Z"
      },
      {
-      "id": "run_e12f8ee2e4794253",
-      "patientId": "pat_rosa_delgado",
-      "step": "assess_uncertainty",
-      "model": "deterministic-rules (no model call)",
-      "trigger": "document.confirmed doc_d7676462a20f0381",
-      "status": "succeeded",
-      "startedAt": "2026-03-04T11:30:00.000Z",
-      "inputDocumentIds": [
-       "doc_d7676462a20f0381"
-      ],
-      "output": {
-       "reviewItems": 0,
-       "failedSteps": [],
-       "lowConfidence": [],
-       "completenessRun": "run_e7a99853008d486f"
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-04T11:30:00.000Z"
-     },
-     {
-      "id": "run_e7a99853008d486f",
-      "patientId": "pat_rosa_delgado",
-      "step": "check_completeness",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_d7676462a20f0381",
-      "status": "succeeded",
-      "startedAt": "2026-03-04T11:30:00.000Z",
-      "inputDocumentIds": [
-       "doc_d7676462a20f0381"
-      ],
-      "output": {
-       "missed": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-04T11:30:00.000Z"
-     },
-     {
-      "id": "run_0523a57676514552",
-      "patientId": "pat_rosa_delgado",
-      "step": "assess_uncertainty",
-      "model": "deterministic-rules (no model call)",
-      "trigger": "document.confirmed doc_4585a57d1a8c0c86",
-      "status": "succeeded",
-      "startedAt": "2026-03-09T14:30:00.000Z",
-      "inputDocumentIds": [
-       "doc_4585a57d1a8c0c86"
-      ],
-      "output": {
-       "reviewItems": 0,
-       "failedSteps": [],
-       "lowConfidence": [],
-       "completenessRun": "run_7bff54a05b294cfd"
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-09T14:30:00.000Z"
-     },
-     {
-      "id": "run_2d78c63c338c4dca",
+      "id": "run_23607c44fd5044eb",
       "patientId": "pat_rosa_delgado",
       "step": "contextualize_result",
       "model": "scripted-test-double (not a model)",
@@ -2170,29 +2150,7 @@
       "finishedAt": "2026-03-09T14:30:00.000Z"
      },
      {
-      "id": "run_5e02446929d34113",
-      "patientId": "pat_rosa_delgado",
-      "step": "propose_owner",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_4585a57d1a8c0c86",
-      "status": "succeeded",
-      "startedAt": "2026-03-09T14:30:00.000Z",
-      "inputDocumentIds": [
-       "doc_4585a57d1a8c0c86",
-       "doc_bf86debdbe6bcf71",
-       "doc_31b51027ce3f3d16"
-      ],
-      "output": {
-       "user_id": "usr_amara_chen",
-       "team": null,
-       "reason": "Ordering clinician for the original study",
-       "quote": null
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-09T14:30:00.000Z"
-     },
-     {
-      "id": "run_7bff54a05b294cfd",
+      "id": "run_40c39eee23ce4c56",
       "patientId": "pat_rosa_delgado",
       "step": "check_completeness",
       "model": "scripted-test-double (not a model)",
@@ -2209,7 +2167,7 @@
       "finishedAt": "2026-03-09T14:30:00.000Z"
      },
      {
-      "id": "run_86ea8685adf94909",
+      "id": "run_987f5c8cf20641fe",
       "patientId": "pat_rosa_delgado",
       "step": "validate_input",
       "model": "scripted-test-double (not a model)",
@@ -2251,7 +2209,49 @@
       "finishedAt": "2026-03-09T14:30:00.000Z"
      },
      {
-      "id": "run_e6311c8888f445c6",
+      "id": "run_997bce2086a041e5",
+      "patientId": "pat_rosa_delgado",
+      "step": "propose_owner",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_4585a57d1a8c0c86",
+      "status": "succeeded",
+      "startedAt": "2026-03-09T14:30:00.000Z",
+      "inputDocumentIds": [
+       "doc_4585a57d1a8c0c86",
+       "doc_bf86debdbe6bcf71",
+       "doc_31b51027ce3f3d16"
+      ],
+      "output": {
+       "user_id": "usr_amara_chen",
+       "team": null,
+       "reason": "Ordering clinician for the original study",
+       "quote": null
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-09T14:30:00.000Z"
+     },
+     {
+      "id": "run_adaf91af8ef1406d",
+      "patientId": "pat_rosa_delgado",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_4585a57d1a8c0c86",
+      "status": "succeeded",
+      "startedAt": "2026-03-09T14:30:00.000Z",
+      "inputDocumentIds": [
+       "doc_4585a57d1a8c0c86"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_40c39eee23ce4c56"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-09T14:30:00.000Z"
+     },
+     {
+      "id": "run_de6e894dfdd84648",
       "patientId": "pat_rosa_delgado",
       "step": "find_incidental",
       "model": "scripted-test-double (not a model)",
@@ -2303,9 +2303,9 @@
       "finishedAt": "2026-03-09T14:30:00.000Z"
      },
      {
-      "id": "run_48d4718eb4fb42ec",
+      "id": "run_21fcd3859cbe49bf",
       "patientId": "pat_rosa_delgado",
-      "step": "review_completion",
+      "step": "check_completeness",
       "model": "scripted-test-double (not a model)",
       "trigger": "document.confirmed doc_58443b0a234118a0",
       "status": "succeeded",
@@ -2314,34 +2314,13 @@
        "doc_58443b0a234118a0"
       ],
       "output": {
-       "assessments": [],
-       "embedded_instructions": []
+       "missed": []
       },
       "needsHumanReview": false,
       "finishedAt": "2026-03-12T18:00:00.000Z"
      },
      {
-      "id": "run_83e5eae64043485e",
-      "patientId": "pat_rosa_delgado",
-      "step": "assess_uncertainty",
-      "model": "deterministic-rules (no model call)",
-      "trigger": "document.confirmed doc_58443b0a234118a0",
-      "status": "succeeded",
-      "startedAt": "2026-03-12T18:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_58443b0a234118a0"
-      ],
-      "output": {
-       "reviewItems": 0,
-       "failedSteps": [],
-       "lowConfidence": [],
-       "completenessRun": "run_e7991cd3b08f4b41"
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-12T18:00:00.000Z"
-     },
-     {
-      "id": "run_9762b035bf0f4438",
+      "id": "run_6355f4d4e4d64cc5",
       "patientId": "pat_rosa_delgado",
       "step": "find_incidental",
       "model": "scripted-test-double (not a model)",
@@ -2359,7 +2338,27 @@
       "finishedAt": "2026-03-12T18:00:00.000Z"
      },
      {
-      "id": "run_a08bb73160a24156",
+      "id": "run_654620f1cbdd4b5f",
+      "patientId": "pat_rosa_delgado",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_58443b0a234118a0",
+      "status": "succeeded",
+      "startedAt": "2026-03-12T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_58443b0a234118a0"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_21fcd3859cbe49bf"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-12T18:00:00.000Z"
+     },
+     {
+      "id": "run_9b65846d406b4db8",
       "patientId": "pat_rosa_delgado",
       "step": "find_barriers",
       "model": "scripted-test-double (not a model)",
@@ -2379,9 +2378,9 @@
       "finishedAt": "2026-03-12T18:00:00.000Z"
      },
      {
-      "id": "run_aae1aa9355a4418b",
+      "id": "run_dcc1931a9c4141ab",
       "patientId": "pat_rosa_delgado",
-      "step": "extract_concerns",
+      "step": "review_completion",
       "model": "scripted-test-double (not a model)",
       "trigger": "document.confirmed doc_58443b0a234118a0",
       "status": "succeeded",
@@ -2390,34 +2389,14 @@
        "doc_58443b0a234118a0"
       ],
       "output": {
-       "concerns": [],
-       "orders": [],
-       "appointments": [],
-       "suggested_reasons": [],
+       "assessments": [],
        "embedded_instructions": []
       },
       "needsHumanReview": false,
       "finishedAt": "2026-03-12T18:00:00.000Z"
      },
      {
-      "id": "run_e7991cd3b08f4b41",
-      "patientId": "pat_rosa_delgado",
-      "step": "check_completeness",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_58443b0a234118a0",
-      "status": "succeeded",
-      "startedAt": "2026-03-12T18:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_58443b0a234118a0"
-      ],
-      "output": {
-       "missed": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-12T18:00:00.000Z"
-     },
-     {
-      "id": "run_f58a967deaf948ee",
+      "id": "run_e240f3e5ca9d4ba1",
       "patientId": "pat_rosa_delgado",
       "step": "validate_input",
       "model": "scripted-test-double (not a model)",
@@ -2459,7 +2438,28 @@
       "finishedAt": "2026-03-12T18:00:00.000Z"
      },
      {
-      "id": "run_5356d0f847a34593",
+      "id": "run_ee6c141031a14e72",
+      "patientId": "pat_rosa_delgado",
+      "step": "extract_concerns",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_58443b0a234118a0",
+      "status": "succeeded",
+      "startedAt": "2026-03-12T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_58443b0a234118a0"
+      ],
+      "output": {
+       "concerns": [],
+       "orders": [],
+       "appointments": [],
+       "suggested_reasons": [],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-12T18:00:00.000Z"
+     },
+     {
+      "id": "run_07bf565cb4224d02",
       "patientId": "pat_rosa_delgado",
       "step": "validate_input",
       "model": "scripted-test-double (not a model)",
@@ -2501,7 +2501,7 @@
       "finishedAt": "2026-05-20T12:00:00.000Z"
      },
      {
-      "id": "run_a801af3a91664c3b",
+      "id": "run_2a8d831c2ea64509",
       "patientId": "pat_rosa_delgado",
       "step": "assess_uncertainty",
       "model": "deterministic-rules (no model call)",
@@ -2520,7 +2520,7 @@
       "finishedAt": "2026-05-20T12:00:00.000Z"
      },
      {
-      "id": "run_c3aca58ccc254532",
+      "id": "run_4ea3a1d7b83445de",
       "patientId": "pat_rosa_delgado",
       "step": "extract_concerns",
       "model": "scripted-test-double (not a model)",
@@ -2552,7 +2552,7 @@
       "finishedAt": "2026-05-20T12:00:00.000Z"
      },
      {
-      "id": "run_dcad4032b5a0472e",
+      "id": "run_e717650fa584478f",
       "patientId": "pat_rosa_delgado",
       "step": "review_completion",
       "model": "scripted-test-double (not a model)",
@@ -2639,18 +2639,6 @@
       "provenance": "documented_fact",
       "citations": [
        {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 243,
-        "end": 274,
-        "quote": "Test: CT CHEST WITHOUT CONTRAST"
-       },
-       {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 275,
-        "end": 366,
-        "quote": "Indication: Cough x3 weeks with low-grade fever. Evaluate for community-acquired pneumonia."
-       },
-       {
         "documentId": "doc_bf86debdbe6bcf71",
         "start": 1085,
         "end": 1110,
@@ -2661,25 +2649,25 @@
         "start": 901,
         "end": 948,
         "quote": "Will evaluate for community-acquired pneumonia."
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 243,
+        "end": 274,
+        "quote": "Test: CT CHEST WITHOUT CONTRAST"
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 275,
+        "end": 366,
+        "quote": "Indication: Cough x3 weeks with low-grade fever. Evaluate for community-acquired pneumonia."
        }
       ]
      },
      {
-      "text": "Requested: CBC with differential to investigate community-acquired pneumonia.",
+      "text": "Requested: CBC with differential to investigate cough, fever.",
       "provenance": "documented_fact",
       "citations": [
-       {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 485,
-        "end": 512,
-        "quote": "Test: CBC WITH DIFFERENTIAL"
-       },
-       {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 513,
-        "end": 538,
-        "quote": "Indication: Cough, fever."
-       },
        {
         "documentId": "doc_bf86debdbe6bcf71",
         "start": 1116,
@@ -2691,6 +2679,18 @@
         "start": 901,
         "end": 948,
         "quote": "Will evaluate for community-acquired pneumonia."
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 485,
+        "end": 512,
+        "quote": "Test: CBC WITH DIFFERENTIAL"
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 513,
+        "end": 538,
+        "quote": "Indication: Cough, fever."
        }
       ]
      },
@@ -3014,18 +3014,6 @@
       "state": "resulted",
       "citations": [
        {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 243,
-        "end": 274,
-        "quote": "Test: CT CHEST WITHOUT CONTRAST"
-       },
-       {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 275,
-        "end": 366,
-        "quote": "Indication: Cough x3 weeks with low-grade fever. Evaluate for community-acquired pneumonia."
-       },
-       {
         "documentId": "doc_bf86debdbe6bcf71",
         "start": 1085,
         "end": 1110,
@@ -3036,6 +3024,18 @@
         "start": 901,
         "end": 948,
         "quote": "Will evaluate for community-acquired pneumonia."
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 243,
+        "end": 274,
+        "quote": "Test: CT CHEST WITHOUT CONTRAST"
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 275,
+        "end": 366,
+        "quote": "Indication: Cough x3 weeks with low-grade fever. Evaluate for community-acquired pneumonia."
        }
       ]
      },
@@ -3043,25 +3043,13 @@
       "id": "ord_3436d44a5ea3249c",
       "kind": "test",
       "label": "CBC with differential",
-      "reason": "community-acquired pneumonia",
+      "reason": "cough, fever",
       "concernIds": [
        "con_3c122d2563992ca7"
       ],
       "orderedAt": "2026-03-02",
       "state": "resulted",
       "citations": [
-       {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 485,
-        "end": 512,
-        "quote": "Test: CBC WITH DIFFERENTIAL"
-       },
-       {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 513,
-        "end": 538,
-        "quote": "Indication: Cough, fever."
-       },
        {
         "documentId": "doc_bf86debdbe6bcf71",
         "start": 1116,
@@ -3073,6 +3061,18 @@
         "start": 901,
         "end": 948,
         "quote": "Will evaluate for community-acquired pneumonia."
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 485,
+        "end": 512,
+        "quote": "Test: CBC WITH DIFFERENTIAL"
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 513,
+        "end": 538,
+        "quote": "Indication: Cough, fever."
        }
       ]
      }
@@ -3260,7 +3260,7 @@
         "kind": "ai",
         "step": "propose_owner",
         "model": "scripted-test-double (not a model)",
-        "runId": "run_5e02446929d34113"
+        "runId": "run_997bce2086a041e5"
        }
       },
       "barrierIds": [
@@ -3388,10 +3388,10 @@
         "quote": "Comment: Mild leukocytosis with neutrophil predominance."
        },
        {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 485,
-        "end": 512,
-        "quote": "Test: CBC WITH DIFFERENTIAL"
+        "documentId": "doc_bf86debdbe6bcf71",
+        "start": 1116,
+        "end": 1137,
+        "quote": "CBC with differential"
        }
       ],
       "confidence": {
@@ -3451,10 +3451,10 @@
         "quote": "No consolidation to suggest pneumonia. Mild bronchial wall thickening, can be seen with bronchitis."
        },
        {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 243,
-        "end": 274,
-        "quote": "Test: CT CHEST WITHOUT CONTRAST"
+        "documentId": "doc_bf86debdbe6bcf71",
+        "start": 1085,
+        "end": 1110,
+        "quote": "CT chest without contrast"
        }
       ],
       "confidence": {
@@ -3500,86 +3500,7 @@
     ],
     "aiRuns": [
      {
-      "id": "run_204fdef0463b4059",
-      "patientId": "pat_rosa_delgado",
-      "step": "check_completeness",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_bf86debdbe6bcf71",
-      "status": "succeeded",
-      "startedAt": "2026-03-02T17:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_bf86debdbe6bcf71"
-      ],
-      "output": {
-       "missed": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-02T17:00:00.000Z"
-     },
-     {
-      "id": "run_2e7737eca1be4c58",
-      "patientId": "pat_rosa_delgado",
-      "step": "assess_uncertainty",
-      "model": "deterministic-rules (no model call)",
-      "trigger": "document.confirmed doc_bf86debdbe6bcf71",
-      "status": "succeeded",
-      "startedAt": "2026-03-02T17:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_bf86debdbe6bcf71"
-      ],
-      "output": {
-       "reviewItems": 0,
-       "failedSteps": [],
-       "lowConfidence": [],
-       "completenessRun": "run_204fdef0463b4059"
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-02T17:00:00.000Z"
-     },
-     {
-      "id": "run_891f1d7a0fe04fba",
-      "patientId": "pat_rosa_delgado",
-      "step": "validate_input",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.received doc_bf86debdbe6bcf71",
-      "status": "succeeded",
-      "startedAt": "2026-03-02T17:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_bf86debdbe6bcf71"
-      ],
-      "output": {
-       "detected_type": "unknown",
-       "patient_name": "Rosa Delgado",
-       "patient_name_quote": null,
-       "patient_dob": "1968-04-17",
-       "patient_dob_quote": null,
-       "occurred": {
-        "date": null,
-        "quote": null
-       },
-       "documented": {
-        "date": null,
-        "quote": null
-       },
-       "available": {
-        "date": null,
-        "quote": null
-       },
-       "author": null,
-       "author_quote": null,
-       "organization": null,
-       "organization_quote": null,
-       "readability": "clear",
-       "unreadable_reason": null,
-       "incomplete": false,
-       "incomplete_reason": null,
-       "embedded_instructions": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-02T17:00:00.000Z"
-     },
-     {
-      "id": "run_8c815dd42f034090",
+      "id": "run_3539ecff53c843a5",
       "patientId": "pat_rosa_delgado",
       "step": "assess_uncertainty",
       "model": "deterministic-rules (no model call)",
@@ -3598,7 +3519,7 @@
       "finishedAt": "2026-03-02T17:00:00.000Z"
      },
      {
-      "id": "run_b320feb0f51b4671",
+      "id": "run_426fb03299844254",
       "patientId": "pat_rosa_delgado",
       "step": "extract_concerns",
       "model": "scripted-test-double (not a model)",
@@ -3658,7 +3579,7 @@
       "finishedAt": "2026-03-02T17:00:00.000Z"
      },
      {
-      "id": "run_b711bb94a8474b10",
+      "id": "run_65d1ba76a9c64df5",
       "patientId": "pat_rosa_delgado",
       "step": "find_incidental",
       "model": "scripted-test-double (not a model)",
@@ -3676,7 +3597,66 @@
       "finishedAt": "2026-03-02T17:00:00.000Z"
      },
      {
-      "id": "run_e5edff7dfd784ca7",
+      "id": "run_72f593c0602a4c5d",
+      "patientId": "pat_rosa_delgado",
+      "step": "check_completeness",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_bf86debdbe6bcf71",
+      "status": "succeeded",
+      "startedAt": "2026-03-02T17:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_bf86debdbe6bcf71"
+      ],
+      "output": {
+       "missed": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-02T17:00:00.000Z"
+     },
+     {
+      "id": "run_bb964a53b3574fdd",
+      "patientId": "pat_rosa_delgado",
+      "step": "validate_input",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.received doc_bf86debdbe6bcf71",
+      "status": "succeeded",
+      "startedAt": "2026-03-02T17:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_bf86debdbe6bcf71"
+      ],
+      "output": {
+       "detected_type": "unknown",
+       "patient_name": "Rosa Delgado",
+       "patient_name_quote": null,
+       "patient_dob": "1968-04-17",
+       "patient_dob_quote": null,
+       "occurred": {
+        "date": null,
+        "quote": null
+       },
+       "documented": {
+        "date": null,
+        "quote": null
+       },
+       "available": {
+        "date": null,
+        "quote": null
+       },
+       "author": null,
+       "author_quote": null,
+       "organization": null,
+       "organization_quote": null,
+       "readability": "clear",
+       "unreadable_reason": null,
+       "incomplete": false,
+       "incomplete_reason": null,
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-02T17:00:00.000Z"
+     },
+     {
+      "id": "run_d9f1048ba60b4ceb",
       "patientId": "pat_rosa_delgado",
       "step": "extract_concerns",
       "model": "scripted-test-double (not a model)",
@@ -3724,7 +3704,7 @@
       "finishedAt": "2026-03-02T17:00:00.000Z"
      },
      {
-      "id": "run_fada2446ebd347c4",
+      "id": "run_eba05a32a47441e9",
       "patientId": "pat_rosa_delgado",
       "step": "validate_input",
       "model": "scripted-test-double (not a model)",
@@ -3766,7 +3746,82 @@
       "finishedAt": "2026-03-02T17:00:00.000Z"
      },
      {
-      "id": "run_3fef76a9b9284948",
+      "id": "run_fcf3697e67e843c2",
+      "patientId": "pat_rosa_delgado",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_bf86debdbe6bcf71",
+      "status": "succeeded",
+      "startedAt": "2026-03-02T17:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_bf86debdbe6bcf71"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_72f593c0602a4c5d"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-02T17:00:00.000Z"
+     },
+     {
+      "id": "run_112977e119ec4a8c",
+      "patientId": "pat_rosa_delgado",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_d7676462a20f0381",
+      "status": "succeeded",
+      "startedAt": "2026-03-04T11:30:00.000Z",
+      "inputDocumentIds": [
+       "doc_d7676462a20f0381"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_524e267a2f5b4768"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-04T11:30:00.000Z"
+     },
+     {
+      "id": "run_132de1ddb05e435d",
+      "patientId": "pat_rosa_delgado",
+      "step": "find_incidental",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_d7676462a20f0381",
+      "status": "succeeded",
+      "startedAt": "2026-03-04T11:30:00.000Z",
+      "inputDocumentIds": [
+       "doc_d7676462a20f0381"
+      ],
+      "output": {
+       "findings": [],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-04T11:30:00.000Z"
+     },
+     {
+      "id": "run_524e267a2f5b4768",
+      "patientId": "pat_rosa_delgado",
+      "step": "check_completeness",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_d7676462a20f0381",
+      "status": "succeeded",
+      "startedAt": "2026-03-04T11:30:00.000Z",
+      "inputDocumentIds": [
+       "doc_d7676462a20f0381"
+      ],
+      "output": {
+       "missed": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-04T11:30:00.000Z"
+     },
+     {
+      "id": "run_67c1b96de1fb45fc",
       "patientId": "pat_rosa_delgado",
       "step": "validate_input",
       "model": "scripted-test-double (not a model)",
@@ -3808,25 +3863,7 @@
       "finishedAt": "2026-03-04T11:30:00.000Z"
      },
      {
-      "id": "run_893fbc9f4323497a",
-      "patientId": "pat_rosa_delgado",
-      "step": "find_incidental",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_d7676462a20f0381",
-      "status": "succeeded",
-      "startedAt": "2026-03-04T11:30:00.000Z",
-      "inputDocumentIds": [
-       "doc_d7676462a20f0381"
-      ],
-      "output": {
-       "findings": [],
-       "embedded_instructions": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-04T11:30:00.000Z"
-     },
-     {
-      "id": "run_dba825a2a9124b28",
+      "id": "run_e7e35de378034475",
       "patientId": "pat_rosa_delgado",
       "step": "contextualize_result",
       "model": "scripted-test-double (not a model)",
@@ -3886,64 +3923,7 @@
       "finishedAt": "2026-03-04T11:30:00.000Z"
      },
      {
-      "id": "run_e12f8ee2e4794253",
-      "patientId": "pat_rosa_delgado",
-      "step": "assess_uncertainty",
-      "model": "deterministic-rules (no model call)",
-      "trigger": "document.confirmed doc_d7676462a20f0381",
-      "status": "succeeded",
-      "startedAt": "2026-03-04T11:30:00.000Z",
-      "inputDocumentIds": [
-       "doc_d7676462a20f0381"
-      ],
-      "output": {
-       "reviewItems": 0,
-       "failedSteps": [],
-       "lowConfidence": [],
-       "completenessRun": "run_e7a99853008d486f"
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-04T11:30:00.000Z"
-     },
-     {
-      "id": "run_e7a99853008d486f",
-      "patientId": "pat_rosa_delgado",
-      "step": "check_completeness",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_d7676462a20f0381",
-      "status": "succeeded",
-      "startedAt": "2026-03-04T11:30:00.000Z",
-      "inputDocumentIds": [
-       "doc_d7676462a20f0381"
-      ],
-      "output": {
-       "missed": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-04T11:30:00.000Z"
-     },
-     {
-      "id": "run_0523a57676514552",
-      "patientId": "pat_rosa_delgado",
-      "step": "assess_uncertainty",
-      "model": "deterministic-rules (no model call)",
-      "trigger": "document.confirmed doc_4585a57d1a8c0c86",
-      "status": "succeeded",
-      "startedAt": "2026-03-09T14:30:00.000Z",
-      "inputDocumentIds": [
-       "doc_4585a57d1a8c0c86"
-      ],
-      "output": {
-       "reviewItems": 0,
-       "failedSteps": [],
-       "lowConfidence": [],
-       "completenessRun": "run_7bff54a05b294cfd"
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-09T14:30:00.000Z"
-     },
-     {
-      "id": "run_2d78c63c338c4dca",
+      "id": "run_23607c44fd5044eb",
       "patientId": "pat_rosa_delgado",
       "step": "contextualize_result",
       "model": "scripted-test-double (not a model)",
@@ -3992,29 +3972,7 @@
       "finishedAt": "2026-03-09T14:30:00.000Z"
      },
      {
-      "id": "run_5e02446929d34113",
-      "patientId": "pat_rosa_delgado",
-      "step": "propose_owner",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_4585a57d1a8c0c86",
-      "status": "succeeded",
-      "startedAt": "2026-03-09T14:30:00.000Z",
-      "inputDocumentIds": [
-       "doc_4585a57d1a8c0c86",
-       "doc_bf86debdbe6bcf71",
-       "doc_31b51027ce3f3d16"
-      ],
-      "output": {
-       "user_id": "usr_amara_chen",
-       "team": null,
-       "reason": "Ordering clinician for the original study",
-       "quote": null
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-09T14:30:00.000Z"
-     },
-     {
-      "id": "run_7bff54a05b294cfd",
+      "id": "run_40c39eee23ce4c56",
       "patientId": "pat_rosa_delgado",
       "step": "check_completeness",
       "model": "scripted-test-double (not a model)",
@@ -4031,7 +3989,7 @@
       "finishedAt": "2026-03-09T14:30:00.000Z"
      },
      {
-      "id": "run_86ea8685adf94909",
+      "id": "run_987f5c8cf20641fe",
       "patientId": "pat_rosa_delgado",
       "step": "validate_input",
       "model": "scripted-test-double (not a model)",
@@ -4073,7 +4031,49 @@
       "finishedAt": "2026-03-09T14:30:00.000Z"
      },
      {
-      "id": "run_e6311c8888f445c6",
+      "id": "run_997bce2086a041e5",
+      "patientId": "pat_rosa_delgado",
+      "step": "propose_owner",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_4585a57d1a8c0c86",
+      "status": "succeeded",
+      "startedAt": "2026-03-09T14:30:00.000Z",
+      "inputDocumentIds": [
+       "doc_4585a57d1a8c0c86",
+       "doc_bf86debdbe6bcf71",
+       "doc_31b51027ce3f3d16"
+      ],
+      "output": {
+       "user_id": "usr_amara_chen",
+       "team": null,
+       "reason": "Ordering clinician for the original study",
+       "quote": null
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-09T14:30:00.000Z"
+     },
+     {
+      "id": "run_adaf91af8ef1406d",
+      "patientId": "pat_rosa_delgado",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_4585a57d1a8c0c86",
+      "status": "succeeded",
+      "startedAt": "2026-03-09T14:30:00.000Z",
+      "inputDocumentIds": [
+       "doc_4585a57d1a8c0c86"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_40c39eee23ce4c56"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-09T14:30:00.000Z"
+     },
+     {
+      "id": "run_de6e894dfdd84648",
       "patientId": "pat_rosa_delgado",
       "step": "find_incidental",
       "model": "scripted-test-double (not a model)",
@@ -4125,9 +4125,9 @@
       "finishedAt": "2026-03-09T14:30:00.000Z"
      },
      {
-      "id": "run_48d4718eb4fb42ec",
+      "id": "run_21fcd3859cbe49bf",
       "patientId": "pat_rosa_delgado",
-      "step": "review_completion",
+      "step": "check_completeness",
       "model": "scripted-test-double (not a model)",
       "trigger": "document.confirmed doc_58443b0a234118a0",
       "status": "succeeded",
@@ -4136,34 +4136,13 @@
        "doc_58443b0a234118a0"
       ],
       "output": {
-       "assessments": [],
-       "embedded_instructions": []
+       "missed": []
       },
       "needsHumanReview": false,
       "finishedAt": "2026-03-12T18:00:00.000Z"
      },
      {
-      "id": "run_83e5eae64043485e",
-      "patientId": "pat_rosa_delgado",
-      "step": "assess_uncertainty",
-      "model": "deterministic-rules (no model call)",
-      "trigger": "document.confirmed doc_58443b0a234118a0",
-      "status": "succeeded",
-      "startedAt": "2026-03-12T18:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_58443b0a234118a0"
-      ],
-      "output": {
-       "reviewItems": 0,
-       "failedSteps": [],
-       "lowConfidence": [],
-       "completenessRun": "run_e7991cd3b08f4b41"
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-12T18:00:00.000Z"
-     },
-     {
-      "id": "run_9762b035bf0f4438",
+      "id": "run_6355f4d4e4d64cc5",
       "patientId": "pat_rosa_delgado",
       "step": "find_incidental",
       "model": "scripted-test-double (not a model)",
@@ -4181,7 +4160,27 @@
       "finishedAt": "2026-03-12T18:00:00.000Z"
      },
      {
-      "id": "run_a08bb73160a24156",
+      "id": "run_654620f1cbdd4b5f",
+      "patientId": "pat_rosa_delgado",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_58443b0a234118a0",
+      "status": "succeeded",
+      "startedAt": "2026-03-12T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_58443b0a234118a0"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_21fcd3859cbe49bf"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-12T18:00:00.000Z"
+     },
+     {
+      "id": "run_9b65846d406b4db8",
       "patientId": "pat_rosa_delgado",
       "step": "find_barriers",
       "model": "scripted-test-double (not a model)",
@@ -4201,9 +4200,9 @@
       "finishedAt": "2026-03-12T18:00:00.000Z"
      },
      {
-      "id": "run_aae1aa9355a4418b",
+      "id": "run_dcc1931a9c4141ab",
       "patientId": "pat_rosa_delgado",
-      "step": "extract_concerns",
+      "step": "review_completion",
       "model": "scripted-test-double (not a model)",
       "trigger": "document.confirmed doc_58443b0a234118a0",
       "status": "succeeded",
@@ -4212,34 +4211,14 @@
        "doc_58443b0a234118a0"
       ],
       "output": {
-       "concerns": [],
-       "orders": [],
-       "appointments": [],
-       "suggested_reasons": [],
+       "assessments": [],
        "embedded_instructions": []
       },
       "needsHumanReview": false,
       "finishedAt": "2026-03-12T18:00:00.000Z"
      },
      {
-      "id": "run_e7991cd3b08f4b41",
-      "patientId": "pat_rosa_delgado",
-      "step": "check_completeness",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_58443b0a234118a0",
-      "status": "succeeded",
-      "startedAt": "2026-03-12T18:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_58443b0a234118a0"
-      ],
-      "output": {
-       "missed": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-12T18:00:00.000Z"
-     },
-     {
-      "id": "run_f58a967deaf948ee",
+      "id": "run_e240f3e5ca9d4ba1",
       "patientId": "pat_rosa_delgado",
       "step": "validate_input",
       "model": "scripted-test-double (not a model)",
@@ -4281,7 +4260,28 @@
       "finishedAt": "2026-03-12T18:00:00.000Z"
      },
      {
-      "id": "run_5356d0f847a34593",
+      "id": "run_ee6c141031a14e72",
+      "patientId": "pat_rosa_delgado",
+      "step": "extract_concerns",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_58443b0a234118a0",
+      "status": "succeeded",
+      "startedAt": "2026-03-12T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_58443b0a234118a0"
+      ],
+      "output": {
+       "concerns": [],
+       "orders": [],
+       "appointments": [],
+       "suggested_reasons": [],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-12T18:00:00.000Z"
+     },
+     {
+      "id": "run_07bf565cb4224d02",
       "patientId": "pat_rosa_delgado",
       "step": "validate_input",
       "model": "scripted-test-double (not a model)",
@@ -4323,7 +4323,7 @@
       "finishedAt": "2026-05-20T12:00:00.000Z"
      },
      {
-      "id": "run_a801af3a91664c3b",
+      "id": "run_2a8d831c2ea64509",
       "patientId": "pat_rosa_delgado",
       "step": "assess_uncertainty",
       "model": "deterministic-rules (no model call)",
@@ -4342,7 +4342,7 @@
       "finishedAt": "2026-05-20T12:00:00.000Z"
      },
      {
-      "id": "run_c3aca58ccc254532",
+      "id": "run_4ea3a1d7b83445de",
       "patientId": "pat_rosa_delgado",
       "step": "extract_concerns",
       "model": "scripted-test-double (not a model)",
@@ -4374,7 +4374,7 @@
       "finishedAt": "2026-05-20T12:00:00.000Z"
      },
      {
-      "id": "run_dcad4032b5a0472e",
+      "id": "run_e717650fa584478f",
       "patientId": "pat_rosa_delgado",
       "step": "review_completion",
       "model": "scripted-test-double (not a model)",
@@ -4404,25 +4404,7 @@
       "finishedAt": "2026-05-20T12:00:00.000Z"
      },
      {
-      "id": "run_0b7aa2f960334700",
-      "patientId": "pat_rosa_delgado",
-      "step": "review_completion",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_1be99a06639c37e6",
-      "status": "succeeded",
-      "startedAt": "2026-09-15T19:50:00.000Z",
-      "inputDocumentIds": [
-       "doc_1be99a06639c37e6"
-      ],
-      "output": {
-       "assessments": [],
-       "embedded_instructions": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-09-15T19:50:00.000Z"
-     },
-     {
-      "id": "run_58774ce0f0004afa",
+      "id": "run_4957f3569145408b",
       "patientId": "pat_rosa_delgado",
       "step": "find_barriers",
       "model": "scripted-test-double (not a model)",
@@ -4454,7 +4436,25 @@
       "finishedAt": "2026-09-15T19:50:00.000Z"
      },
      {
-      "id": "run_5cccceb973a049e2",
+      "id": "run_6888928c7ebf48ce",
+      "patientId": "pat_rosa_delgado",
+      "step": "review_completion",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_1be99a06639c37e6",
+      "status": "succeeded",
+      "startedAt": "2026-09-15T19:50:00.000Z",
+      "inputDocumentIds": [
+       "doc_1be99a06639c37e6"
+      ],
+      "output": {
+       "assessments": [],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-09-15T19:50:00.000Z"
+     },
+     {
+      "id": "run_cbde0175f92844e3",
       "patientId": "pat_rosa_delgado",
       "step": "validate_input",
       "model": "scripted-test-double (not a model)",
@@ -4496,7 +4496,7 @@
       "finishedAt": "2026-09-15T19:50:00.000Z"
      },
      {
-      "id": "run_8c73ec538f2040a2",
+      "id": "run_ec4e8a6a8f0945eb",
       "patientId": "pat_rosa_delgado",
       "step": "assess_uncertainty",
       "model": "deterministic-rules (no model call)",
@@ -4572,18 +4572,6 @@
       "provenance": "documented_fact",
       "citations": [
        {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 243,
-        "end": 274,
-        "quote": "Test: CT CHEST WITHOUT CONTRAST"
-       },
-       {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 275,
-        "end": 366,
-        "quote": "Indication: Cough x3 weeks with low-grade fever. Evaluate for community-acquired pneumonia."
-       },
-       {
         "documentId": "doc_bf86debdbe6bcf71",
         "start": 1085,
         "end": 1110,
@@ -4594,25 +4582,25 @@
         "start": 901,
         "end": 948,
         "quote": "Will evaluate for community-acquired pneumonia."
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 243,
+        "end": 274,
+        "quote": "Test: CT CHEST WITHOUT CONTRAST"
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 275,
+        "end": 366,
+        "quote": "Indication: Cough x3 weeks with low-grade fever. Evaluate for community-acquired pneumonia."
        }
       ]
      },
      {
-      "text": "Requested: CBC with differential to investigate community-acquired pneumonia.",
+      "text": "Requested: CBC with differential to investigate cough, fever.",
       "provenance": "documented_fact",
       "citations": [
-       {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 485,
-        "end": 512,
-        "quote": "Test: CBC WITH DIFFERENTIAL"
-       },
-       {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 513,
-        "end": 538,
-        "quote": "Indication: Cough, fever."
-       },
        {
         "documentId": "doc_bf86debdbe6bcf71",
         "start": 1116,
@@ -4624,6 +4612,18 @@
         "start": 901,
         "end": 948,
         "quote": "Will evaluate for community-acquired pneumonia."
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 485,
+        "end": 512,
+        "quote": "Test: CBC WITH DIFFERENTIAL"
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 513,
+        "end": 538,
+        "quote": "Indication: Cough, fever."
        }
       ]
      },
@@ -4947,18 +4947,6 @@
       "state": "resulted",
       "citations": [
        {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 243,
-        "end": 274,
-        "quote": "Test: CT CHEST WITHOUT CONTRAST"
-       },
-       {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 275,
-        "end": 366,
-        "quote": "Indication: Cough x3 weeks with low-grade fever. Evaluate for community-acquired pneumonia."
-       },
-       {
         "documentId": "doc_bf86debdbe6bcf71",
         "start": 1085,
         "end": 1110,
@@ -4969,6 +4957,18 @@
         "start": 901,
         "end": 948,
         "quote": "Will evaluate for community-acquired pneumonia."
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 243,
+        "end": 274,
+        "quote": "Test: CT CHEST WITHOUT CONTRAST"
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 275,
+        "end": 366,
+        "quote": "Indication: Cough x3 weeks with low-grade fever. Evaluate for community-acquired pneumonia."
        }
       ]
      },
@@ -4976,25 +4976,13 @@
       "id": "ord_3436d44a5ea3249c",
       "kind": "test",
       "label": "CBC with differential",
-      "reason": "community-acquired pneumonia",
+      "reason": "cough, fever",
       "concernIds": [
        "con_3c122d2563992ca7"
       ],
       "orderedAt": "2026-03-02",
       "state": "resulted",
       "citations": [
-       {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 485,
-        "end": 512,
-        "quote": "Test: CBC WITH DIFFERENTIAL"
-       },
-       {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 513,
-        "end": 538,
-        "quote": "Indication: Cough, fever."
-       },
        {
         "documentId": "doc_bf86debdbe6bcf71",
         "start": 1116,
@@ -5006,6 +4994,18 @@
         "start": 901,
         "end": 948,
         "quote": "Will evaluate for community-acquired pneumonia."
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 485,
+        "end": 512,
+        "quote": "Test: CBC WITH DIFFERENTIAL"
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 513,
+        "end": 538,
+        "quote": "Indication: Cough, fever."
        }
       ]
      }
@@ -5193,7 +5193,7 @@
         "kind": "ai",
         "step": "propose_owner",
         "model": "scripted-test-double (not a model)",
-        "runId": "run_5e02446929d34113"
+        "runId": "run_997bce2086a041e5"
        }
       },
       "barrierIds": [
@@ -5337,10 +5337,10 @@
         "quote": "Comment: Mild leukocytosis with neutrophil predominance."
        },
        {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 485,
-        "end": 512,
-        "quote": "Test: CBC WITH DIFFERENTIAL"
+        "documentId": "doc_bf86debdbe6bcf71",
+        "start": 1116,
+        "end": 1137,
+        "quote": "CBC with differential"
        }
       ],
       "confidence": {
@@ -5400,10 +5400,10 @@
         "quote": "No consolidation to suggest pneumonia. Mild bronchial wall thickening, can be seen with bronchitis."
        },
        {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 243,
-        "end": 274,
-        "quote": "Test: CT CHEST WITHOUT CONTRAST"
+        "documentId": "doc_bf86debdbe6bcf71",
+        "start": 1085,
+        "end": 1110,
+        "quote": "CT chest without contrast"
        }
       ],
       "confidence": {
@@ -5449,86 +5449,7 @@
     ],
     "aiRuns": [
      {
-      "id": "run_204fdef0463b4059",
-      "patientId": "pat_rosa_delgado",
-      "step": "check_completeness",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_bf86debdbe6bcf71",
-      "status": "succeeded",
-      "startedAt": "2026-03-02T17:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_bf86debdbe6bcf71"
-      ],
-      "output": {
-       "missed": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-02T17:00:00.000Z"
-     },
-     {
-      "id": "run_2e7737eca1be4c58",
-      "patientId": "pat_rosa_delgado",
-      "step": "assess_uncertainty",
-      "model": "deterministic-rules (no model call)",
-      "trigger": "document.confirmed doc_bf86debdbe6bcf71",
-      "status": "succeeded",
-      "startedAt": "2026-03-02T17:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_bf86debdbe6bcf71"
-      ],
-      "output": {
-       "reviewItems": 0,
-       "failedSteps": [],
-       "lowConfidence": [],
-       "completenessRun": "run_204fdef0463b4059"
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-02T17:00:00.000Z"
-     },
-     {
-      "id": "run_891f1d7a0fe04fba",
-      "patientId": "pat_rosa_delgado",
-      "step": "validate_input",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.received doc_bf86debdbe6bcf71",
-      "status": "succeeded",
-      "startedAt": "2026-03-02T17:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_bf86debdbe6bcf71"
-      ],
-      "output": {
-       "detected_type": "unknown",
-       "patient_name": "Rosa Delgado",
-       "patient_name_quote": null,
-       "patient_dob": "1968-04-17",
-       "patient_dob_quote": null,
-       "occurred": {
-        "date": null,
-        "quote": null
-       },
-       "documented": {
-        "date": null,
-        "quote": null
-       },
-       "available": {
-        "date": null,
-        "quote": null
-       },
-       "author": null,
-       "author_quote": null,
-       "organization": null,
-       "organization_quote": null,
-       "readability": "clear",
-       "unreadable_reason": null,
-       "incomplete": false,
-       "incomplete_reason": null,
-       "embedded_instructions": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-02T17:00:00.000Z"
-     },
-     {
-      "id": "run_8c815dd42f034090",
+      "id": "run_3539ecff53c843a5",
       "patientId": "pat_rosa_delgado",
       "step": "assess_uncertainty",
       "model": "deterministic-rules (no model call)",
@@ -5547,7 +5468,7 @@
       "finishedAt": "2026-03-02T17:00:00.000Z"
      },
      {
-      "id": "run_b320feb0f51b4671",
+      "id": "run_426fb03299844254",
       "patientId": "pat_rosa_delgado",
       "step": "extract_concerns",
       "model": "scripted-test-double (not a model)",
@@ -5607,7 +5528,7 @@
       "finishedAt": "2026-03-02T17:00:00.000Z"
      },
      {
-      "id": "run_b711bb94a8474b10",
+      "id": "run_65d1ba76a9c64df5",
       "patientId": "pat_rosa_delgado",
       "step": "find_incidental",
       "model": "scripted-test-double (not a model)",
@@ -5625,7 +5546,66 @@
       "finishedAt": "2026-03-02T17:00:00.000Z"
      },
      {
-      "id": "run_e5edff7dfd784ca7",
+      "id": "run_72f593c0602a4c5d",
+      "patientId": "pat_rosa_delgado",
+      "step": "check_completeness",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_bf86debdbe6bcf71",
+      "status": "succeeded",
+      "startedAt": "2026-03-02T17:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_bf86debdbe6bcf71"
+      ],
+      "output": {
+       "missed": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-02T17:00:00.000Z"
+     },
+     {
+      "id": "run_bb964a53b3574fdd",
+      "patientId": "pat_rosa_delgado",
+      "step": "validate_input",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.received doc_bf86debdbe6bcf71",
+      "status": "succeeded",
+      "startedAt": "2026-03-02T17:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_bf86debdbe6bcf71"
+      ],
+      "output": {
+       "detected_type": "unknown",
+       "patient_name": "Rosa Delgado",
+       "patient_name_quote": null,
+       "patient_dob": "1968-04-17",
+       "patient_dob_quote": null,
+       "occurred": {
+        "date": null,
+        "quote": null
+       },
+       "documented": {
+        "date": null,
+        "quote": null
+       },
+       "available": {
+        "date": null,
+        "quote": null
+       },
+       "author": null,
+       "author_quote": null,
+       "organization": null,
+       "organization_quote": null,
+       "readability": "clear",
+       "unreadable_reason": null,
+       "incomplete": false,
+       "incomplete_reason": null,
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-02T17:00:00.000Z"
+     },
+     {
+      "id": "run_d9f1048ba60b4ceb",
       "patientId": "pat_rosa_delgado",
       "step": "extract_concerns",
       "model": "scripted-test-double (not a model)",
@@ -5673,7 +5653,7 @@
       "finishedAt": "2026-03-02T17:00:00.000Z"
      },
      {
-      "id": "run_fada2446ebd347c4",
+      "id": "run_eba05a32a47441e9",
       "patientId": "pat_rosa_delgado",
       "step": "validate_input",
       "model": "scripted-test-double (not a model)",
@@ -5715,7 +5695,82 @@
       "finishedAt": "2026-03-02T17:00:00.000Z"
      },
      {
-      "id": "run_3fef76a9b9284948",
+      "id": "run_fcf3697e67e843c2",
+      "patientId": "pat_rosa_delgado",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_bf86debdbe6bcf71",
+      "status": "succeeded",
+      "startedAt": "2026-03-02T17:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_bf86debdbe6bcf71"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_72f593c0602a4c5d"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-02T17:00:00.000Z"
+     },
+     {
+      "id": "run_112977e119ec4a8c",
+      "patientId": "pat_rosa_delgado",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_d7676462a20f0381",
+      "status": "succeeded",
+      "startedAt": "2026-03-04T11:30:00.000Z",
+      "inputDocumentIds": [
+       "doc_d7676462a20f0381"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_524e267a2f5b4768"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-04T11:30:00.000Z"
+     },
+     {
+      "id": "run_132de1ddb05e435d",
+      "patientId": "pat_rosa_delgado",
+      "step": "find_incidental",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_d7676462a20f0381",
+      "status": "succeeded",
+      "startedAt": "2026-03-04T11:30:00.000Z",
+      "inputDocumentIds": [
+       "doc_d7676462a20f0381"
+      ],
+      "output": {
+       "findings": [],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-04T11:30:00.000Z"
+     },
+     {
+      "id": "run_524e267a2f5b4768",
+      "patientId": "pat_rosa_delgado",
+      "step": "check_completeness",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_d7676462a20f0381",
+      "status": "succeeded",
+      "startedAt": "2026-03-04T11:30:00.000Z",
+      "inputDocumentIds": [
+       "doc_d7676462a20f0381"
+      ],
+      "output": {
+       "missed": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-04T11:30:00.000Z"
+     },
+     {
+      "id": "run_67c1b96de1fb45fc",
       "patientId": "pat_rosa_delgado",
       "step": "validate_input",
       "model": "scripted-test-double (not a model)",
@@ -5757,25 +5812,7 @@
       "finishedAt": "2026-03-04T11:30:00.000Z"
      },
      {
-      "id": "run_893fbc9f4323497a",
-      "patientId": "pat_rosa_delgado",
-      "step": "find_incidental",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_d7676462a20f0381",
-      "status": "succeeded",
-      "startedAt": "2026-03-04T11:30:00.000Z",
-      "inputDocumentIds": [
-       "doc_d7676462a20f0381"
-      ],
-      "output": {
-       "findings": [],
-       "embedded_instructions": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-04T11:30:00.000Z"
-     },
-     {
-      "id": "run_dba825a2a9124b28",
+      "id": "run_e7e35de378034475",
       "patientId": "pat_rosa_delgado",
       "step": "contextualize_result",
       "model": "scripted-test-double (not a model)",
@@ -5835,64 +5872,7 @@
       "finishedAt": "2026-03-04T11:30:00.000Z"
      },
      {
-      "id": "run_e12f8ee2e4794253",
-      "patientId": "pat_rosa_delgado",
-      "step": "assess_uncertainty",
-      "model": "deterministic-rules (no model call)",
-      "trigger": "document.confirmed doc_d7676462a20f0381",
-      "status": "succeeded",
-      "startedAt": "2026-03-04T11:30:00.000Z",
-      "inputDocumentIds": [
-       "doc_d7676462a20f0381"
-      ],
-      "output": {
-       "reviewItems": 0,
-       "failedSteps": [],
-       "lowConfidence": [],
-       "completenessRun": "run_e7a99853008d486f"
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-04T11:30:00.000Z"
-     },
-     {
-      "id": "run_e7a99853008d486f",
-      "patientId": "pat_rosa_delgado",
-      "step": "check_completeness",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_d7676462a20f0381",
-      "status": "succeeded",
-      "startedAt": "2026-03-04T11:30:00.000Z",
-      "inputDocumentIds": [
-       "doc_d7676462a20f0381"
-      ],
-      "output": {
-       "missed": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-04T11:30:00.000Z"
-     },
-     {
-      "id": "run_0523a57676514552",
-      "patientId": "pat_rosa_delgado",
-      "step": "assess_uncertainty",
-      "model": "deterministic-rules (no model call)",
-      "trigger": "document.confirmed doc_4585a57d1a8c0c86",
-      "status": "succeeded",
-      "startedAt": "2026-03-09T14:30:00.000Z",
-      "inputDocumentIds": [
-       "doc_4585a57d1a8c0c86"
-      ],
-      "output": {
-       "reviewItems": 0,
-       "failedSteps": [],
-       "lowConfidence": [],
-       "completenessRun": "run_7bff54a05b294cfd"
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-09T14:30:00.000Z"
-     },
-     {
-      "id": "run_2d78c63c338c4dca",
+      "id": "run_23607c44fd5044eb",
       "patientId": "pat_rosa_delgado",
       "step": "contextualize_result",
       "model": "scripted-test-double (not a model)",
@@ -5941,29 +5921,7 @@
       "finishedAt": "2026-03-09T14:30:00.000Z"
      },
      {
-      "id": "run_5e02446929d34113",
-      "patientId": "pat_rosa_delgado",
-      "step": "propose_owner",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_4585a57d1a8c0c86",
-      "status": "succeeded",
-      "startedAt": "2026-03-09T14:30:00.000Z",
-      "inputDocumentIds": [
-       "doc_4585a57d1a8c0c86",
-       "doc_bf86debdbe6bcf71",
-       "doc_31b51027ce3f3d16"
-      ],
-      "output": {
-       "user_id": "usr_amara_chen",
-       "team": null,
-       "reason": "Ordering clinician for the original study",
-       "quote": null
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-09T14:30:00.000Z"
-     },
-     {
-      "id": "run_7bff54a05b294cfd",
+      "id": "run_40c39eee23ce4c56",
       "patientId": "pat_rosa_delgado",
       "step": "check_completeness",
       "model": "scripted-test-double (not a model)",
@@ -5980,7 +5938,7 @@
       "finishedAt": "2026-03-09T14:30:00.000Z"
      },
      {
-      "id": "run_86ea8685adf94909",
+      "id": "run_987f5c8cf20641fe",
       "patientId": "pat_rosa_delgado",
       "step": "validate_input",
       "model": "scripted-test-double (not a model)",
@@ -6022,7 +5980,49 @@
       "finishedAt": "2026-03-09T14:30:00.000Z"
      },
      {
-      "id": "run_e6311c8888f445c6",
+      "id": "run_997bce2086a041e5",
+      "patientId": "pat_rosa_delgado",
+      "step": "propose_owner",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_4585a57d1a8c0c86",
+      "status": "succeeded",
+      "startedAt": "2026-03-09T14:30:00.000Z",
+      "inputDocumentIds": [
+       "doc_4585a57d1a8c0c86",
+       "doc_bf86debdbe6bcf71",
+       "doc_31b51027ce3f3d16"
+      ],
+      "output": {
+       "user_id": "usr_amara_chen",
+       "team": null,
+       "reason": "Ordering clinician for the original study",
+       "quote": null
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-09T14:30:00.000Z"
+     },
+     {
+      "id": "run_adaf91af8ef1406d",
+      "patientId": "pat_rosa_delgado",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_4585a57d1a8c0c86",
+      "status": "succeeded",
+      "startedAt": "2026-03-09T14:30:00.000Z",
+      "inputDocumentIds": [
+       "doc_4585a57d1a8c0c86"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_40c39eee23ce4c56"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-09T14:30:00.000Z"
+     },
+     {
+      "id": "run_de6e894dfdd84648",
       "patientId": "pat_rosa_delgado",
       "step": "find_incidental",
       "model": "scripted-test-double (not a model)",
@@ -6074,9 +6074,9 @@
       "finishedAt": "2026-03-09T14:30:00.000Z"
      },
      {
-      "id": "run_48d4718eb4fb42ec",
+      "id": "run_21fcd3859cbe49bf",
       "patientId": "pat_rosa_delgado",
-      "step": "review_completion",
+      "step": "check_completeness",
       "model": "scripted-test-double (not a model)",
       "trigger": "document.confirmed doc_58443b0a234118a0",
       "status": "succeeded",
@@ -6085,34 +6085,13 @@
        "doc_58443b0a234118a0"
       ],
       "output": {
-       "assessments": [],
-       "embedded_instructions": []
+       "missed": []
       },
       "needsHumanReview": false,
       "finishedAt": "2026-03-12T18:00:00.000Z"
      },
      {
-      "id": "run_83e5eae64043485e",
-      "patientId": "pat_rosa_delgado",
-      "step": "assess_uncertainty",
-      "model": "deterministic-rules (no model call)",
-      "trigger": "document.confirmed doc_58443b0a234118a0",
-      "status": "succeeded",
-      "startedAt": "2026-03-12T18:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_58443b0a234118a0"
-      ],
-      "output": {
-       "reviewItems": 0,
-       "failedSteps": [],
-       "lowConfidence": [],
-       "completenessRun": "run_e7991cd3b08f4b41"
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-12T18:00:00.000Z"
-     },
-     {
-      "id": "run_9762b035bf0f4438",
+      "id": "run_6355f4d4e4d64cc5",
       "patientId": "pat_rosa_delgado",
       "step": "find_incidental",
       "model": "scripted-test-double (not a model)",
@@ -6130,7 +6109,27 @@
       "finishedAt": "2026-03-12T18:00:00.000Z"
      },
      {
-      "id": "run_a08bb73160a24156",
+      "id": "run_654620f1cbdd4b5f",
+      "patientId": "pat_rosa_delgado",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_58443b0a234118a0",
+      "status": "succeeded",
+      "startedAt": "2026-03-12T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_58443b0a234118a0"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_21fcd3859cbe49bf"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-12T18:00:00.000Z"
+     },
+     {
+      "id": "run_9b65846d406b4db8",
       "patientId": "pat_rosa_delgado",
       "step": "find_barriers",
       "model": "scripted-test-double (not a model)",
@@ -6150,9 +6149,9 @@
       "finishedAt": "2026-03-12T18:00:00.000Z"
      },
      {
-      "id": "run_aae1aa9355a4418b",
+      "id": "run_dcc1931a9c4141ab",
       "patientId": "pat_rosa_delgado",
-      "step": "extract_concerns",
+      "step": "review_completion",
       "model": "scripted-test-double (not a model)",
       "trigger": "document.confirmed doc_58443b0a234118a0",
       "status": "succeeded",
@@ -6161,34 +6160,14 @@
        "doc_58443b0a234118a0"
       ],
       "output": {
-       "concerns": [],
-       "orders": [],
-       "appointments": [],
-       "suggested_reasons": [],
+       "assessments": [],
        "embedded_instructions": []
       },
       "needsHumanReview": false,
       "finishedAt": "2026-03-12T18:00:00.000Z"
      },
      {
-      "id": "run_e7991cd3b08f4b41",
-      "patientId": "pat_rosa_delgado",
-      "step": "check_completeness",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_58443b0a234118a0",
-      "status": "succeeded",
-      "startedAt": "2026-03-12T18:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_58443b0a234118a0"
-      ],
-      "output": {
-       "missed": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-12T18:00:00.000Z"
-     },
-     {
-      "id": "run_f58a967deaf948ee",
+      "id": "run_e240f3e5ca9d4ba1",
       "patientId": "pat_rosa_delgado",
       "step": "validate_input",
       "model": "scripted-test-double (not a model)",
@@ -6230,7 +6209,28 @@
       "finishedAt": "2026-03-12T18:00:00.000Z"
      },
      {
-      "id": "run_5356d0f847a34593",
+      "id": "run_ee6c141031a14e72",
+      "patientId": "pat_rosa_delgado",
+      "step": "extract_concerns",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_58443b0a234118a0",
+      "status": "succeeded",
+      "startedAt": "2026-03-12T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_58443b0a234118a0"
+      ],
+      "output": {
+       "concerns": [],
+       "orders": [],
+       "appointments": [],
+       "suggested_reasons": [],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-12T18:00:00.000Z"
+     },
+     {
+      "id": "run_07bf565cb4224d02",
       "patientId": "pat_rosa_delgado",
       "step": "validate_input",
       "model": "scripted-test-double (not a model)",
@@ -6272,7 +6272,7 @@
       "finishedAt": "2026-05-20T12:00:00.000Z"
      },
      {
-      "id": "run_a801af3a91664c3b",
+      "id": "run_2a8d831c2ea64509",
       "patientId": "pat_rosa_delgado",
       "step": "assess_uncertainty",
       "model": "deterministic-rules (no model call)",
@@ -6291,7 +6291,7 @@
       "finishedAt": "2026-05-20T12:00:00.000Z"
      },
      {
-      "id": "run_c3aca58ccc254532",
+      "id": "run_4ea3a1d7b83445de",
       "patientId": "pat_rosa_delgado",
       "step": "extract_concerns",
       "model": "scripted-test-double (not a model)",
@@ -6323,7 +6323,7 @@
       "finishedAt": "2026-05-20T12:00:00.000Z"
      },
      {
-      "id": "run_dcad4032b5a0472e",
+      "id": "run_e717650fa584478f",
       "patientId": "pat_rosa_delgado",
       "step": "review_completion",
       "model": "scripted-test-double (not a model)",
@@ -6353,25 +6353,7 @@
       "finishedAt": "2026-05-20T12:00:00.000Z"
      },
      {
-      "id": "run_0b7aa2f960334700",
-      "patientId": "pat_rosa_delgado",
-      "step": "review_completion",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_1be99a06639c37e6",
-      "status": "succeeded",
-      "startedAt": "2026-09-15T19:50:00.000Z",
-      "inputDocumentIds": [
-       "doc_1be99a06639c37e6"
-      ],
-      "output": {
-       "assessments": [],
-       "embedded_instructions": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-09-15T19:50:00.000Z"
-     },
-     {
-      "id": "run_58774ce0f0004afa",
+      "id": "run_4957f3569145408b",
       "patientId": "pat_rosa_delgado",
       "step": "find_barriers",
       "model": "scripted-test-double (not a model)",
@@ -6403,7 +6385,25 @@
       "finishedAt": "2026-09-15T19:50:00.000Z"
      },
      {
-      "id": "run_5cccceb973a049e2",
+      "id": "run_6888928c7ebf48ce",
+      "patientId": "pat_rosa_delgado",
+      "step": "review_completion",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_1be99a06639c37e6",
+      "status": "succeeded",
+      "startedAt": "2026-09-15T19:50:00.000Z",
+      "inputDocumentIds": [
+       "doc_1be99a06639c37e6"
+      ],
+      "output": {
+       "assessments": [],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-09-15T19:50:00.000Z"
+     },
+     {
+      "id": "run_cbde0175f92844e3",
       "patientId": "pat_rosa_delgado",
       "step": "validate_input",
       "model": "scripted-test-double (not a model)",
@@ -6445,7 +6445,7 @@
       "finishedAt": "2026-09-15T19:50:00.000Z"
      },
      {
-      "id": "run_8c73ec538f2040a2",
+      "id": "run_ec4e8a6a8f0945eb",
       "patientId": "pat_rosa_delgado",
       "step": "assess_uncertainty",
       "model": "deterministic-rules (no model call)",
@@ -6521,18 +6521,6 @@
       "provenance": "documented_fact",
       "citations": [
        {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 243,
-        "end": 274,
-        "quote": "Test: CT CHEST WITHOUT CONTRAST"
-       },
-       {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 275,
-        "end": 366,
-        "quote": "Indication: Cough x3 weeks with low-grade fever. Evaluate for community-acquired pneumonia."
-       },
-       {
         "documentId": "doc_bf86debdbe6bcf71",
         "start": 1085,
         "end": 1110,
@@ -6543,25 +6531,25 @@
         "start": 901,
         "end": 948,
         "quote": "Will evaluate for community-acquired pneumonia."
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 243,
+        "end": 274,
+        "quote": "Test: CT CHEST WITHOUT CONTRAST"
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 275,
+        "end": 366,
+        "quote": "Indication: Cough x3 weeks with low-grade fever. Evaluate for community-acquired pneumonia."
        }
       ]
      },
      {
-      "text": "Requested: CBC with differential to investigate community-acquired pneumonia.",
+      "text": "Requested: CBC with differential to investigate cough, fever.",
       "provenance": "documented_fact",
       "citations": [
-       {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 485,
-        "end": 512,
-        "quote": "Test: CBC WITH DIFFERENTIAL"
-       },
-       {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 513,
-        "end": 538,
-        "quote": "Indication: Cough, fever."
-       },
        {
         "documentId": "doc_bf86debdbe6bcf71",
         "start": 1116,
@@ -6573,6 +6561,18 @@
         "start": 901,
         "end": 948,
         "quote": "Will evaluate for community-acquired pneumonia."
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 485,
+        "end": 512,
+        "quote": "Test: CBC WITH DIFFERENTIAL"
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 513,
+        "end": 538,
+        "quote": "Indication: Cough, fever."
        }
       ]
      },
@@ -6964,18 +6964,6 @@
       "state": "resulted",
       "citations": [
        {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 243,
-        "end": 274,
-        "quote": "Test: CT CHEST WITHOUT CONTRAST"
-       },
-       {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 275,
-        "end": 366,
-        "quote": "Indication: Cough x3 weeks with low-grade fever. Evaluate for community-acquired pneumonia."
-       },
-       {
         "documentId": "doc_bf86debdbe6bcf71",
         "start": 1085,
         "end": 1110,
@@ -6986,6 +6974,18 @@
         "start": 901,
         "end": 948,
         "quote": "Will evaluate for community-acquired pneumonia."
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 243,
+        "end": 274,
+        "quote": "Test: CT CHEST WITHOUT CONTRAST"
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 275,
+        "end": 366,
+        "quote": "Indication: Cough x3 weeks with low-grade fever. Evaluate for community-acquired pneumonia."
        }
       ]
      },
@@ -6993,25 +6993,13 @@
       "id": "ord_3436d44a5ea3249c",
       "kind": "test",
       "label": "CBC with differential",
-      "reason": "community-acquired pneumonia",
+      "reason": "cough, fever",
       "concernIds": [
        "con_3c122d2563992ca7"
       ],
       "orderedAt": "2026-03-02",
       "state": "resulted",
       "citations": [
-       {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 485,
-        "end": 512,
-        "quote": "Test: CBC WITH DIFFERENTIAL"
-       },
-       {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 513,
-        "end": 538,
-        "quote": "Indication: Cough, fever."
-       },
        {
         "documentId": "doc_bf86debdbe6bcf71",
         "start": 1116,
@@ -7023,6 +7011,18 @@
         "start": 901,
         "end": 948,
         "quote": "Will evaluate for community-acquired pneumonia."
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 485,
+        "end": 512,
+        "quote": "Test: CBC WITH DIFFERENTIAL"
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 513,
+        "end": 538,
+        "quote": "Indication: Cough, fever."
        }
       ]
      }
@@ -7224,7 +7224,7 @@
         "kind": "ai",
         "step": "propose_owner",
         "model": "scripted-test-double (not a model)",
-        "runId": "run_5e02446929d34113"
+        "runId": "run_997bce2086a041e5"
        }
       },
       "barrierIds": [
@@ -7388,10 +7388,10 @@
         "quote": "Comment: Mild leukocytosis with neutrophil predominance."
        },
        {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 485,
-        "end": 512,
-        "quote": "Test: CBC WITH DIFFERENTIAL"
+        "documentId": "doc_bf86debdbe6bcf71",
+        "start": 1116,
+        "end": 1137,
+        "quote": "CBC with differential"
        }
       ],
       "confidence": {
@@ -7451,10 +7451,10 @@
         "quote": "No consolidation to suggest pneumonia. Mild bronchial wall thickening, can be seen with bronchitis."
        },
        {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 243,
-        "end": 274,
-        "quote": "Test: CT CHEST WITHOUT CONTRAST"
+        "documentId": "doc_bf86debdbe6bcf71",
+        "start": 1085,
+        "end": 1110,
+        "quote": "CT chest without contrast"
        }
       ],
       "confidence": {
@@ -7525,86 +7525,7 @@
     ],
     "aiRuns": [
      {
-      "id": "run_204fdef0463b4059",
-      "patientId": "pat_rosa_delgado",
-      "step": "check_completeness",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_bf86debdbe6bcf71",
-      "status": "succeeded",
-      "startedAt": "2026-03-02T17:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_bf86debdbe6bcf71"
-      ],
-      "output": {
-       "missed": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-02T17:00:00.000Z"
-     },
-     {
-      "id": "run_2e7737eca1be4c58",
-      "patientId": "pat_rosa_delgado",
-      "step": "assess_uncertainty",
-      "model": "deterministic-rules (no model call)",
-      "trigger": "document.confirmed doc_bf86debdbe6bcf71",
-      "status": "succeeded",
-      "startedAt": "2026-03-02T17:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_bf86debdbe6bcf71"
-      ],
-      "output": {
-       "reviewItems": 0,
-       "failedSteps": [],
-       "lowConfidence": [],
-       "completenessRun": "run_204fdef0463b4059"
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-02T17:00:00.000Z"
-     },
-     {
-      "id": "run_891f1d7a0fe04fba",
-      "patientId": "pat_rosa_delgado",
-      "step": "validate_input",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.received doc_bf86debdbe6bcf71",
-      "status": "succeeded",
-      "startedAt": "2026-03-02T17:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_bf86debdbe6bcf71"
-      ],
-      "output": {
-       "detected_type": "unknown",
-       "patient_name": "Rosa Delgado",
-       "patient_name_quote": null,
-       "patient_dob": "1968-04-17",
-       "patient_dob_quote": null,
-       "occurred": {
-        "date": null,
-        "quote": null
-       },
-       "documented": {
-        "date": null,
-        "quote": null
-       },
-       "available": {
-        "date": null,
-        "quote": null
-       },
-       "author": null,
-       "author_quote": null,
-       "organization": null,
-       "organization_quote": null,
-       "readability": "clear",
-       "unreadable_reason": null,
-       "incomplete": false,
-       "incomplete_reason": null,
-       "embedded_instructions": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-02T17:00:00.000Z"
-     },
-     {
-      "id": "run_8c815dd42f034090",
+      "id": "run_3539ecff53c843a5",
       "patientId": "pat_rosa_delgado",
       "step": "assess_uncertainty",
       "model": "deterministic-rules (no model call)",
@@ -7623,7 +7544,7 @@
       "finishedAt": "2026-03-02T17:00:00.000Z"
      },
      {
-      "id": "run_b320feb0f51b4671",
+      "id": "run_426fb03299844254",
       "patientId": "pat_rosa_delgado",
       "step": "extract_concerns",
       "model": "scripted-test-double (not a model)",
@@ -7683,7 +7604,7 @@
       "finishedAt": "2026-03-02T17:00:00.000Z"
      },
      {
-      "id": "run_b711bb94a8474b10",
+      "id": "run_65d1ba76a9c64df5",
       "patientId": "pat_rosa_delgado",
       "step": "find_incidental",
       "model": "scripted-test-double (not a model)",
@@ -7701,7 +7622,66 @@
       "finishedAt": "2026-03-02T17:00:00.000Z"
      },
      {
-      "id": "run_e5edff7dfd784ca7",
+      "id": "run_72f593c0602a4c5d",
+      "patientId": "pat_rosa_delgado",
+      "step": "check_completeness",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_bf86debdbe6bcf71",
+      "status": "succeeded",
+      "startedAt": "2026-03-02T17:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_bf86debdbe6bcf71"
+      ],
+      "output": {
+       "missed": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-02T17:00:00.000Z"
+     },
+     {
+      "id": "run_bb964a53b3574fdd",
+      "patientId": "pat_rosa_delgado",
+      "step": "validate_input",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.received doc_bf86debdbe6bcf71",
+      "status": "succeeded",
+      "startedAt": "2026-03-02T17:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_bf86debdbe6bcf71"
+      ],
+      "output": {
+       "detected_type": "unknown",
+       "patient_name": "Rosa Delgado",
+       "patient_name_quote": null,
+       "patient_dob": "1968-04-17",
+       "patient_dob_quote": null,
+       "occurred": {
+        "date": null,
+        "quote": null
+       },
+       "documented": {
+        "date": null,
+        "quote": null
+       },
+       "available": {
+        "date": null,
+        "quote": null
+       },
+       "author": null,
+       "author_quote": null,
+       "organization": null,
+       "organization_quote": null,
+       "readability": "clear",
+       "unreadable_reason": null,
+       "incomplete": false,
+       "incomplete_reason": null,
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-02T17:00:00.000Z"
+     },
+     {
+      "id": "run_d9f1048ba60b4ceb",
       "patientId": "pat_rosa_delgado",
       "step": "extract_concerns",
       "model": "scripted-test-double (not a model)",
@@ -7749,7 +7729,7 @@
       "finishedAt": "2026-03-02T17:00:00.000Z"
      },
      {
-      "id": "run_fada2446ebd347c4",
+      "id": "run_eba05a32a47441e9",
       "patientId": "pat_rosa_delgado",
       "step": "validate_input",
       "model": "scripted-test-double (not a model)",
@@ -7791,7 +7771,82 @@
       "finishedAt": "2026-03-02T17:00:00.000Z"
      },
      {
-      "id": "run_3fef76a9b9284948",
+      "id": "run_fcf3697e67e843c2",
+      "patientId": "pat_rosa_delgado",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_bf86debdbe6bcf71",
+      "status": "succeeded",
+      "startedAt": "2026-03-02T17:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_bf86debdbe6bcf71"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_72f593c0602a4c5d"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-02T17:00:00.000Z"
+     },
+     {
+      "id": "run_112977e119ec4a8c",
+      "patientId": "pat_rosa_delgado",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_d7676462a20f0381",
+      "status": "succeeded",
+      "startedAt": "2026-03-04T11:30:00.000Z",
+      "inputDocumentIds": [
+       "doc_d7676462a20f0381"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_524e267a2f5b4768"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-04T11:30:00.000Z"
+     },
+     {
+      "id": "run_132de1ddb05e435d",
+      "patientId": "pat_rosa_delgado",
+      "step": "find_incidental",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_d7676462a20f0381",
+      "status": "succeeded",
+      "startedAt": "2026-03-04T11:30:00.000Z",
+      "inputDocumentIds": [
+       "doc_d7676462a20f0381"
+      ],
+      "output": {
+       "findings": [],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-04T11:30:00.000Z"
+     },
+     {
+      "id": "run_524e267a2f5b4768",
+      "patientId": "pat_rosa_delgado",
+      "step": "check_completeness",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_d7676462a20f0381",
+      "status": "succeeded",
+      "startedAt": "2026-03-04T11:30:00.000Z",
+      "inputDocumentIds": [
+       "doc_d7676462a20f0381"
+      ],
+      "output": {
+       "missed": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-04T11:30:00.000Z"
+     },
+     {
+      "id": "run_67c1b96de1fb45fc",
       "patientId": "pat_rosa_delgado",
       "step": "validate_input",
       "model": "scripted-test-double (not a model)",
@@ -7833,25 +7888,7 @@
       "finishedAt": "2026-03-04T11:30:00.000Z"
      },
      {
-      "id": "run_893fbc9f4323497a",
-      "patientId": "pat_rosa_delgado",
-      "step": "find_incidental",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_d7676462a20f0381",
-      "status": "succeeded",
-      "startedAt": "2026-03-04T11:30:00.000Z",
-      "inputDocumentIds": [
-       "doc_d7676462a20f0381"
-      ],
-      "output": {
-       "findings": [],
-       "embedded_instructions": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-04T11:30:00.000Z"
-     },
-     {
-      "id": "run_dba825a2a9124b28",
+      "id": "run_e7e35de378034475",
       "patientId": "pat_rosa_delgado",
       "step": "contextualize_result",
       "model": "scripted-test-double (not a model)",
@@ -7911,64 +7948,7 @@
       "finishedAt": "2026-03-04T11:30:00.000Z"
      },
      {
-      "id": "run_e12f8ee2e4794253",
-      "patientId": "pat_rosa_delgado",
-      "step": "assess_uncertainty",
-      "model": "deterministic-rules (no model call)",
-      "trigger": "document.confirmed doc_d7676462a20f0381",
-      "status": "succeeded",
-      "startedAt": "2026-03-04T11:30:00.000Z",
-      "inputDocumentIds": [
-       "doc_d7676462a20f0381"
-      ],
-      "output": {
-       "reviewItems": 0,
-       "failedSteps": [],
-       "lowConfidence": [],
-       "completenessRun": "run_e7a99853008d486f"
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-04T11:30:00.000Z"
-     },
-     {
-      "id": "run_e7a99853008d486f",
-      "patientId": "pat_rosa_delgado",
-      "step": "check_completeness",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_d7676462a20f0381",
-      "status": "succeeded",
-      "startedAt": "2026-03-04T11:30:00.000Z",
-      "inputDocumentIds": [
-       "doc_d7676462a20f0381"
-      ],
-      "output": {
-       "missed": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-04T11:30:00.000Z"
-     },
-     {
-      "id": "run_0523a57676514552",
-      "patientId": "pat_rosa_delgado",
-      "step": "assess_uncertainty",
-      "model": "deterministic-rules (no model call)",
-      "trigger": "document.confirmed doc_4585a57d1a8c0c86",
-      "status": "succeeded",
-      "startedAt": "2026-03-09T14:30:00.000Z",
-      "inputDocumentIds": [
-       "doc_4585a57d1a8c0c86"
-      ],
-      "output": {
-       "reviewItems": 0,
-       "failedSteps": [],
-       "lowConfidence": [],
-       "completenessRun": "run_7bff54a05b294cfd"
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-09T14:30:00.000Z"
-     },
-     {
-      "id": "run_2d78c63c338c4dca",
+      "id": "run_23607c44fd5044eb",
       "patientId": "pat_rosa_delgado",
       "step": "contextualize_result",
       "model": "scripted-test-double (not a model)",
@@ -8017,29 +7997,7 @@
       "finishedAt": "2026-03-09T14:30:00.000Z"
      },
      {
-      "id": "run_5e02446929d34113",
-      "patientId": "pat_rosa_delgado",
-      "step": "propose_owner",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_4585a57d1a8c0c86",
-      "status": "succeeded",
-      "startedAt": "2026-03-09T14:30:00.000Z",
-      "inputDocumentIds": [
-       "doc_4585a57d1a8c0c86",
-       "doc_bf86debdbe6bcf71",
-       "doc_31b51027ce3f3d16"
-      ],
-      "output": {
-       "user_id": "usr_amara_chen",
-       "team": null,
-       "reason": "Ordering clinician for the original study",
-       "quote": null
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-09T14:30:00.000Z"
-     },
-     {
-      "id": "run_7bff54a05b294cfd",
+      "id": "run_40c39eee23ce4c56",
       "patientId": "pat_rosa_delgado",
       "step": "check_completeness",
       "model": "scripted-test-double (not a model)",
@@ -8056,7 +8014,7 @@
       "finishedAt": "2026-03-09T14:30:00.000Z"
      },
      {
-      "id": "run_86ea8685adf94909",
+      "id": "run_987f5c8cf20641fe",
       "patientId": "pat_rosa_delgado",
       "step": "validate_input",
       "model": "scripted-test-double (not a model)",
@@ -8098,7 +8056,49 @@
       "finishedAt": "2026-03-09T14:30:00.000Z"
      },
      {
-      "id": "run_e6311c8888f445c6",
+      "id": "run_997bce2086a041e5",
+      "patientId": "pat_rosa_delgado",
+      "step": "propose_owner",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_4585a57d1a8c0c86",
+      "status": "succeeded",
+      "startedAt": "2026-03-09T14:30:00.000Z",
+      "inputDocumentIds": [
+       "doc_4585a57d1a8c0c86",
+       "doc_bf86debdbe6bcf71",
+       "doc_31b51027ce3f3d16"
+      ],
+      "output": {
+       "user_id": "usr_amara_chen",
+       "team": null,
+       "reason": "Ordering clinician for the original study",
+       "quote": null
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-09T14:30:00.000Z"
+     },
+     {
+      "id": "run_adaf91af8ef1406d",
+      "patientId": "pat_rosa_delgado",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_4585a57d1a8c0c86",
+      "status": "succeeded",
+      "startedAt": "2026-03-09T14:30:00.000Z",
+      "inputDocumentIds": [
+       "doc_4585a57d1a8c0c86"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_40c39eee23ce4c56"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-09T14:30:00.000Z"
+     },
+     {
+      "id": "run_de6e894dfdd84648",
       "patientId": "pat_rosa_delgado",
       "step": "find_incidental",
       "model": "scripted-test-double (not a model)",
@@ -8150,9 +8150,9 @@
       "finishedAt": "2026-03-09T14:30:00.000Z"
      },
      {
-      "id": "run_48d4718eb4fb42ec",
+      "id": "run_21fcd3859cbe49bf",
       "patientId": "pat_rosa_delgado",
-      "step": "review_completion",
+      "step": "check_completeness",
       "model": "scripted-test-double (not a model)",
       "trigger": "document.confirmed doc_58443b0a234118a0",
       "status": "succeeded",
@@ -8161,34 +8161,13 @@
        "doc_58443b0a234118a0"
       ],
       "output": {
-       "assessments": [],
-       "embedded_instructions": []
+       "missed": []
       },
       "needsHumanReview": false,
       "finishedAt": "2026-03-12T18:00:00.000Z"
      },
      {
-      "id": "run_83e5eae64043485e",
-      "patientId": "pat_rosa_delgado",
-      "step": "assess_uncertainty",
-      "model": "deterministic-rules (no model call)",
-      "trigger": "document.confirmed doc_58443b0a234118a0",
-      "status": "succeeded",
-      "startedAt": "2026-03-12T18:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_58443b0a234118a0"
-      ],
-      "output": {
-       "reviewItems": 0,
-       "failedSteps": [],
-       "lowConfidence": [],
-       "completenessRun": "run_e7991cd3b08f4b41"
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-12T18:00:00.000Z"
-     },
-     {
-      "id": "run_9762b035bf0f4438",
+      "id": "run_6355f4d4e4d64cc5",
       "patientId": "pat_rosa_delgado",
       "step": "find_incidental",
       "model": "scripted-test-double (not a model)",
@@ -8206,7 +8185,27 @@
       "finishedAt": "2026-03-12T18:00:00.000Z"
      },
      {
-      "id": "run_a08bb73160a24156",
+      "id": "run_654620f1cbdd4b5f",
+      "patientId": "pat_rosa_delgado",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_58443b0a234118a0",
+      "status": "succeeded",
+      "startedAt": "2026-03-12T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_58443b0a234118a0"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_21fcd3859cbe49bf"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-12T18:00:00.000Z"
+     },
+     {
+      "id": "run_9b65846d406b4db8",
       "patientId": "pat_rosa_delgado",
       "step": "find_barriers",
       "model": "scripted-test-double (not a model)",
@@ -8226,9 +8225,9 @@
       "finishedAt": "2026-03-12T18:00:00.000Z"
      },
      {
-      "id": "run_aae1aa9355a4418b",
+      "id": "run_dcc1931a9c4141ab",
       "patientId": "pat_rosa_delgado",
-      "step": "extract_concerns",
+      "step": "review_completion",
       "model": "scripted-test-double (not a model)",
       "trigger": "document.confirmed doc_58443b0a234118a0",
       "status": "succeeded",
@@ -8237,34 +8236,14 @@
        "doc_58443b0a234118a0"
       ],
       "output": {
-       "concerns": [],
-       "orders": [],
-       "appointments": [],
-       "suggested_reasons": [],
+       "assessments": [],
        "embedded_instructions": []
       },
       "needsHumanReview": false,
       "finishedAt": "2026-03-12T18:00:00.000Z"
      },
      {
-      "id": "run_e7991cd3b08f4b41",
-      "patientId": "pat_rosa_delgado",
-      "step": "check_completeness",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_58443b0a234118a0",
-      "status": "succeeded",
-      "startedAt": "2026-03-12T18:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_58443b0a234118a0"
-      ],
-      "output": {
-       "missed": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-12T18:00:00.000Z"
-     },
-     {
-      "id": "run_f58a967deaf948ee",
+      "id": "run_e240f3e5ca9d4ba1",
       "patientId": "pat_rosa_delgado",
       "step": "validate_input",
       "model": "scripted-test-double (not a model)",
@@ -8306,7 +8285,28 @@
       "finishedAt": "2026-03-12T18:00:00.000Z"
      },
      {
-      "id": "run_5356d0f847a34593",
+      "id": "run_ee6c141031a14e72",
+      "patientId": "pat_rosa_delgado",
+      "step": "extract_concerns",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_58443b0a234118a0",
+      "status": "succeeded",
+      "startedAt": "2026-03-12T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_58443b0a234118a0"
+      ],
+      "output": {
+       "concerns": [],
+       "orders": [],
+       "appointments": [],
+       "suggested_reasons": [],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-12T18:00:00.000Z"
+     },
+     {
+      "id": "run_07bf565cb4224d02",
       "patientId": "pat_rosa_delgado",
       "step": "validate_input",
       "model": "scripted-test-double (not a model)",
@@ -8348,7 +8348,7 @@
       "finishedAt": "2026-05-20T12:00:00.000Z"
      },
      {
-      "id": "run_a801af3a91664c3b",
+      "id": "run_2a8d831c2ea64509",
       "patientId": "pat_rosa_delgado",
       "step": "assess_uncertainty",
       "model": "deterministic-rules (no model call)",
@@ -8367,7 +8367,7 @@
       "finishedAt": "2026-05-20T12:00:00.000Z"
      },
      {
-      "id": "run_c3aca58ccc254532",
+      "id": "run_4ea3a1d7b83445de",
       "patientId": "pat_rosa_delgado",
       "step": "extract_concerns",
       "model": "scripted-test-double (not a model)",
@@ -8399,7 +8399,7 @@
       "finishedAt": "2026-05-20T12:00:00.000Z"
      },
      {
-      "id": "run_dcad4032b5a0472e",
+      "id": "run_e717650fa584478f",
       "patientId": "pat_rosa_delgado",
       "step": "review_completion",
       "model": "scripted-test-double (not a model)",
@@ -8429,25 +8429,7 @@
       "finishedAt": "2026-05-20T12:00:00.000Z"
      },
      {
-      "id": "run_0b7aa2f960334700",
-      "patientId": "pat_rosa_delgado",
-      "step": "review_completion",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_1be99a06639c37e6",
-      "status": "succeeded",
-      "startedAt": "2026-09-15T19:50:00.000Z",
-      "inputDocumentIds": [
-       "doc_1be99a06639c37e6"
-      ],
-      "output": {
-       "assessments": [],
-       "embedded_instructions": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-09-15T19:50:00.000Z"
-     },
-     {
-      "id": "run_58774ce0f0004afa",
+      "id": "run_4957f3569145408b",
       "patientId": "pat_rosa_delgado",
       "step": "find_barriers",
       "model": "scripted-test-double (not a model)",
@@ -8479,7 +8461,25 @@
       "finishedAt": "2026-09-15T19:50:00.000Z"
      },
      {
-      "id": "run_5cccceb973a049e2",
+      "id": "run_6888928c7ebf48ce",
+      "patientId": "pat_rosa_delgado",
+      "step": "review_completion",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_1be99a06639c37e6",
+      "status": "succeeded",
+      "startedAt": "2026-09-15T19:50:00.000Z",
+      "inputDocumentIds": [
+       "doc_1be99a06639c37e6"
+      ],
+      "output": {
+       "assessments": [],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-09-15T19:50:00.000Z"
+     },
+     {
+      "id": "run_cbde0175f92844e3",
       "patientId": "pat_rosa_delgado",
       "step": "validate_input",
       "model": "scripted-test-double (not a model)",
@@ -8521,7 +8521,7 @@
       "finishedAt": "2026-09-15T19:50:00.000Z"
      },
      {
-      "id": "run_8c73ec538f2040a2",
+      "id": "run_ec4e8a6a8f0945eb",
       "patientId": "pat_rosa_delgado",
       "step": "assess_uncertainty",
       "model": "deterministic-rules (no model call)",
@@ -8540,9 +8540,9 @@
       "finishedAt": "2026-09-15T19:50:00.000Z"
      },
      {
-      "id": "run_2ed05598252045d0",
+      "id": "run_6143db530e0b45fe",
       "patientId": "pat_rosa_delgado",
-      "step": "find_incidental",
+      "step": "review_completion",
       "model": "scripted-test-double (not a model)",
       "trigger": "document.confirmed doc_85c87958f8bd5dc9",
       "status": "succeeded",
@@ -8551,14 +8551,26 @@
        "doc_85c87958f8bd5dc9"
       ],
       "output": {
-       "findings": [],
+       "assessments": [
+        {
+         "task_id": "task_7a4d41366b39c151",
+         "relation": "satisfies",
+         "quotes": [
+          "Exam: CT CHEST WITHOUT CONTRAST (low dose)",
+          "Right upper lobe nodule measures 8 mm, unchanged compared with 03/09/2026."
+         ],
+         "explanation": "Follow-up chest CT performed 10/20/2026; the right upper lobe nodule was re-measured (8 mm, unchanged).",
+         "performed_date": "2026-10-20",
+         "review_date": null
+        }
+       ],
        "embedded_instructions": []
       },
       "needsHumanReview": false,
       "finishedAt": "2026-10-21T15:00:00.000Z"
      },
      {
-      "id": "run_3e62054da688433e",
+      "id": "run_6993dad4b92b455c",
       "patientId": "pat_rosa_delgado",
       "step": "assess_uncertainty",
       "model": "deterministic-rules (no model call)",
@@ -8572,72 +8584,13 @@
        "reviewItems": 0,
        "failedSteps": [],
        "lowConfidence": [],
-       "completenessRun": "run_aa46769f7ada48ee"
+       "completenessRun": "run_c16ac5a249484296"
       },
       "needsHumanReview": false,
       "finishedAt": "2026-10-21T15:00:00.000Z"
      },
      {
-      "id": "run_5a9304b880d449e3",
-      "patientId": "pat_rosa_delgado",
-      "step": "validate_input",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.received doc_85c87958f8bd5dc9",
-      "status": "succeeded",
-      "startedAt": "2026-10-21T15:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_85c87958f8bd5dc9"
-      ],
-      "output": {
-       "detected_type": "unknown",
-       "patient_name": "Rosa Delgado",
-       "patient_name_quote": null,
-       "patient_dob": "1968-04-17",
-       "patient_dob_quote": null,
-       "occurred": {
-        "date": null,
-        "quote": null
-       },
-       "documented": {
-        "date": null,
-        "quote": null
-       },
-       "available": {
-        "date": null,
-        "quote": null
-       },
-       "author": null,
-       "author_quote": null,
-       "organization": null,
-       "organization_quote": null,
-       "readability": "clear",
-       "unreadable_reason": null,
-       "incomplete": false,
-       "incomplete_reason": null,
-       "embedded_instructions": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-10-21T15:00:00.000Z"
-     },
-     {
-      "id": "run_aa46769f7ada48ee",
-      "patientId": "pat_rosa_delgado",
-      "step": "check_completeness",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_85c87958f8bd5dc9",
-      "status": "succeeded",
-      "startedAt": "2026-10-21T15:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_85c87958f8bd5dc9"
-      ],
-      "output": {
-       "missed": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-10-21T15:00:00.000Z"
-     },
-     {
-      "id": "run_c068fb50dbbd4972",
+      "id": "run_84284c85fe9a4c45",
       "patientId": "pat_rosa_delgado",
       "step": "contextualize_result",
       "model": "scripted-test-double (not a model)",
@@ -8686,9 +8639,9 @@
       "finishedAt": "2026-10-21T15:00:00.000Z"
      },
      {
-      "id": "run_fb4eb886ed2146e9",
+      "id": "run_86422bb6c7c34052",
       "patientId": "pat_rosa_delgado",
-      "step": "review_completion",
+      "step": "find_incidental",
       "model": "scripted-test-double (not a model)",
       "trigger": "document.confirmed doc_85c87958f8bd5dc9",
       "status": "succeeded",
@@ -8697,19 +8650,66 @@
        "doc_85c87958f8bd5dc9"
       ],
       "output": {
-       "assessments": [
-        {
-         "task_id": "task_7a4d41366b39c151",
-         "relation": "satisfies",
-         "quotes": [
-          "Exam: CT CHEST WITHOUT CONTRAST (low dose)",
-          "Right upper lobe nodule measures 8 mm, unchanged compared with 03/09/2026."
-         ],
-         "explanation": "Follow-up chest CT performed 10/20/2026; the right upper lobe nodule was re-measured (8 mm, unchanged).",
-         "performed_date": "2026-10-20",
-         "review_date": null
-        }
-       ],
+       "findings": [],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-10-21T15:00:00.000Z"
+     },
+     {
+      "id": "run_c16ac5a249484296",
+      "patientId": "pat_rosa_delgado",
+      "step": "check_completeness",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_85c87958f8bd5dc9",
+      "status": "succeeded",
+      "startedAt": "2026-10-21T15:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_85c87958f8bd5dc9"
+      ],
+      "output": {
+       "missed": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-10-21T15:00:00.000Z"
+     },
+     {
+      "id": "run_f6295b88e4be425b",
+      "patientId": "pat_rosa_delgado",
+      "step": "validate_input",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.received doc_85c87958f8bd5dc9",
+      "status": "succeeded",
+      "startedAt": "2026-10-21T15:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_85c87958f8bd5dc9"
+      ],
+      "output": {
+       "detected_type": "unknown",
+       "patient_name": "Rosa Delgado",
+       "patient_name_quote": null,
+       "patient_dob": "1968-04-17",
+       "patient_dob_quote": null,
+       "occurred": {
+        "date": null,
+        "quote": null
+       },
+       "documented": {
+        "date": null,
+        "quote": null
+       },
+       "available": {
+        "date": null,
+        "quote": null
+       },
+       "author": null,
+       "author_quote": null,
+       "organization": null,
+       "organization_quote": null,
+       "readability": "clear",
+       "unreadable_reason": null,
+       "incomplete": false,
+       "incomplete_reason": null,
        "embedded_instructions": []
       },
       "needsHumanReview": false,
@@ -8773,18 +8773,6 @@
       "provenance": "documented_fact",
       "citations": [
        {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 243,
-        "end": 274,
-        "quote": "Test: CT CHEST WITHOUT CONTRAST"
-       },
-       {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 275,
-        "end": 366,
-        "quote": "Indication: Cough x3 weeks with low-grade fever. Evaluate for community-acquired pneumonia."
-       },
-       {
         "documentId": "doc_bf86debdbe6bcf71",
         "start": 1085,
         "end": 1110,
@@ -8795,25 +8783,25 @@
         "start": 901,
         "end": 948,
         "quote": "Will evaluate for community-acquired pneumonia."
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 243,
+        "end": 274,
+        "quote": "Test: CT CHEST WITHOUT CONTRAST"
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 275,
+        "end": 366,
+        "quote": "Indication: Cough x3 weeks with low-grade fever. Evaluate for community-acquired pneumonia."
        }
       ]
      },
      {
-      "text": "Requested: CBC with differential to investigate community-acquired pneumonia.",
+      "text": "Requested: CBC with differential to investigate cough, fever.",
       "provenance": "documented_fact",
       "citations": [
-       {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 485,
-        "end": 512,
-        "quote": "Test: CBC WITH DIFFERENTIAL"
-       },
-       {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 513,
-        "end": 538,
-        "quote": "Indication: Cough, fever."
-       },
        {
         "documentId": "doc_bf86debdbe6bcf71",
         "start": 1116,
@@ -8825,6 +8813,18 @@
         "start": 901,
         "end": 948,
         "quote": "Will evaluate for community-acquired pneumonia."
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 485,
+        "end": 512,
+        "quote": "Test: CBC WITH DIFFERENTIAL"
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 513,
+        "end": 538,
+        "quote": "Indication: Cough, fever."
        }
       ]
      },
@@ -8915,18 +8915,6 @@
         "start": 433,
         "end": 507,
         "quote": "Right upper lobe nodule measures 8 mm, unchanged compared with 03/09/2026."
-       }
-      ]
-     },
-     {
-      "text": "Barrier (patient-reported): transportation.",
-      "provenance": "patient_reported",
-      "citations": [
-       {
-        "documentId": "doc_1be99a06639c37e6",
-        "start": 407,
-        "end": 564,
-        "quote": "Also I don't really have a way to get there right now. My daughter used to drive me but she moved to Phoenix in August and the imaging center is across town."
        }
       ]
      }
@@ -9222,18 +9210,6 @@
       "state": "resulted",
       "citations": [
        {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 243,
-        "end": 274,
-        "quote": "Test: CT CHEST WITHOUT CONTRAST"
-       },
-       {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 275,
-        "end": 366,
-        "quote": "Indication: Cough x3 weeks with low-grade fever. Evaluate for community-acquired pneumonia."
-       },
-       {
         "documentId": "doc_bf86debdbe6bcf71",
         "start": 1085,
         "end": 1110,
@@ -9244,6 +9220,18 @@
         "start": 901,
         "end": 948,
         "quote": "Will evaluate for community-acquired pneumonia."
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 243,
+        "end": 274,
+        "quote": "Test: CT CHEST WITHOUT CONTRAST"
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 275,
+        "end": 366,
+        "quote": "Indication: Cough x3 weeks with low-grade fever. Evaluate for community-acquired pneumonia."
        }
       ]
      },
@@ -9251,25 +9239,13 @@
       "id": "ord_3436d44a5ea3249c",
       "kind": "test",
       "label": "CBC with differential",
-      "reason": "community-acquired pneumonia",
+      "reason": "cough, fever",
       "concernIds": [
        "con_3c122d2563992ca7"
       ],
       "orderedAt": "2026-03-02",
       "state": "resulted",
       "citations": [
-       {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 485,
-        "end": 512,
-        "quote": "Test: CBC WITH DIFFERENTIAL"
-       },
-       {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 513,
-        "end": 538,
-        "quote": "Indication: Cough, fever."
-       },
        {
         "documentId": "doc_bf86debdbe6bcf71",
         "start": 1116,
@@ -9281,6 +9257,18 @@
         "start": 901,
         "end": 948,
         "quote": "Will evaluate for community-acquired pneumonia."
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 485,
+        "end": 512,
+        "quote": "Test: CBC WITH DIFFERENTIAL"
+       },
+       {
+        "documentId": "doc_31b51027ce3f3d16",
+        "start": 513,
+        "end": 538,
+        "quote": "Indication: Cough, fever."
        }
       ]
      }
@@ -9482,7 +9470,7 @@
         "kind": "ai",
         "step": "propose_owner",
         "model": "scripted-test-double (not a model)",
-        "runId": "run_5e02446929d34113"
+        "runId": "run_997bce2086a041e5"
        }
       },
       "barrierIds": [
@@ -9670,10 +9658,10 @@
         "quote": "Comment: Mild leukocytosis with neutrophil predominance."
        },
        {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 485,
-        "end": 512,
-        "quote": "Test: CBC WITH DIFFERENTIAL"
+        "documentId": "doc_bf86debdbe6bcf71",
+        "start": 1116,
+        "end": 1137,
+        "quote": "CBC with differential"
        }
       ],
       "confidence": {
@@ -9733,10 +9721,10 @@
         "quote": "No consolidation to suggest pneumonia. Mild bronchial wall thickening, can be seen with bronchitis."
        },
        {
-        "documentId": "doc_31b51027ce3f3d16",
-        "start": 243,
-        "end": 274,
-        "quote": "Test: CT CHEST WITHOUT CONTRAST"
+        "documentId": "doc_bf86debdbe6bcf71",
+        "start": 1085,
+        "end": 1110,
+        "quote": "CT chest without contrast"
        }
       ],
       "confidence": {
@@ -9880,86 +9868,7 @@
     ],
     "aiRuns": [
      {
-      "id": "run_204fdef0463b4059",
-      "patientId": "pat_rosa_delgado",
-      "step": "check_completeness",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_bf86debdbe6bcf71",
-      "status": "succeeded",
-      "startedAt": "2026-03-02T17:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_bf86debdbe6bcf71"
-      ],
-      "output": {
-       "missed": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-02T17:00:00.000Z"
-     },
-     {
-      "id": "run_2e7737eca1be4c58",
-      "patientId": "pat_rosa_delgado",
-      "step": "assess_uncertainty",
-      "model": "deterministic-rules (no model call)",
-      "trigger": "document.confirmed doc_bf86debdbe6bcf71",
-      "status": "succeeded",
-      "startedAt": "2026-03-02T17:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_bf86debdbe6bcf71"
-      ],
-      "output": {
-       "reviewItems": 0,
-       "failedSteps": [],
-       "lowConfidence": [],
-       "completenessRun": "run_204fdef0463b4059"
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-02T17:00:00.000Z"
-     },
-     {
-      "id": "run_891f1d7a0fe04fba",
-      "patientId": "pat_rosa_delgado",
-      "step": "validate_input",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.received doc_bf86debdbe6bcf71",
-      "status": "succeeded",
-      "startedAt": "2026-03-02T17:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_bf86debdbe6bcf71"
-      ],
-      "output": {
-       "detected_type": "unknown",
-       "patient_name": "Rosa Delgado",
-       "patient_name_quote": null,
-       "patient_dob": "1968-04-17",
-       "patient_dob_quote": null,
-       "occurred": {
-        "date": null,
-        "quote": null
-       },
-       "documented": {
-        "date": null,
-        "quote": null
-       },
-       "available": {
-        "date": null,
-        "quote": null
-       },
-       "author": null,
-       "author_quote": null,
-       "organization": null,
-       "organization_quote": null,
-       "readability": "clear",
-       "unreadable_reason": null,
-       "incomplete": false,
-       "incomplete_reason": null,
-       "embedded_instructions": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-02T17:00:00.000Z"
-     },
-     {
-      "id": "run_8c815dd42f034090",
+      "id": "run_3539ecff53c843a5",
       "patientId": "pat_rosa_delgado",
       "step": "assess_uncertainty",
       "model": "deterministic-rules (no model call)",
@@ -9978,7 +9887,7 @@
       "finishedAt": "2026-03-02T17:00:00.000Z"
      },
      {
-      "id": "run_b320feb0f51b4671",
+      "id": "run_426fb03299844254",
       "patientId": "pat_rosa_delgado",
       "step": "extract_concerns",
       "model": "scripted-test-double (not a model)",
@@ -10038,7 +9947,7 @@
       "finishedAt": "2026-03-02T17:00:00.000Z"
      },
      {
-      "id": "run_b711bb94a8474b10",
+      "id": "run_65d1ba76a9c64df5",
       "patientId": "pat_rosa_delgado",
       "step": "find_incidental",
       "model": "scripted-test-double (not a model)",
@@ -10056,7 +9965,66 @@
       "finishedAt": "2026-03-02T17:00:00.000Z"
      },
      {
-      "id": "run_e5edff7dfd784ca7",
+      "id": "run_72f593c0602a4c5d",
+      "patientId": "pat_rosa_delgado",
+      "step": "check_completeness",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_bf86debdbe6bcf71",
+      "status": "succeeded",
+      "startedAt": "2026-03-02T17:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_bf86debdbe6bcf71"
+      ],
+      "output": {
+       "missed": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-02T17:00:00.000Z"
+     },
+     {
+      "id": "run_bb964a53b3574fdd",
+      "patientId": "pat_rosa_delgado",
+      "step": "validate_input",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.received doc_bf86debdbe6bcf71",
+      "status": "succeeded",
+      "startedAt": "2026-03-02T17:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_bf86debdbe6bcf71"
+      ],
+      "output": {
+       "detected_type": "unknown",
+       "patient_name": "Rosa Delgado",
+       "patient_name_quote": null,
+       "patient_dob": "1968-04-17",
+       "patient_dob_quote": null,
+       "occurred": {
+        "date": null,
+        "quote": null
+       },
+       "documented": {
+        "date": null,
+        "quote": null
+       },
+       "available": {
+        "date": null,
+        "quote": null
+       },
+       "author": null,
+       "author_quote": null,
+       "organization": null,
+       "organization_quote": null,
+       "readability": "clear",
+       "unreadable_reason": null,
+       "incomplete": false,
+       "incomplete_reason": null,
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-02T17:00:00.000Z"
+     },
+     {
+      "id": "run_d9f1048ba60b4ceb",
       "patientId": "pat_rosa_delgado",
       "step": "extract_concerns",
       "model": "scripted-test-double (not a model)",
@@ -10104,7 +10072,7 @@
       "finishedAt": "2026-03-02T17:00:00.000Z"
      },
      {
-      "id": "run_fada2446ebd347c4",
+      "id": "run_eba05a32a47441e9",
       "patientId": "pat_rosa_delgado",
       "step": "validate_input",
       "model": "scripted-test-double (not a model)",
@@ -10146,7 +10114,82 @@
       "finishedAt": "2026-03-02T17:00:00.000Z"
      },
      {
-      "id": "run_3fef76a9b9284948",
+      "id": "run_fcf3697e67e843c2",
+      "patientId": "pat_rosa_delgado",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_bf86debdbe6bcf71",
+      "status": "succeeded",
+      "startedAt": "2026-03-02T17:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_bf86debdbe6bcf71"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_72f593c0602a4c5d"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-02T17:00:00.000Z"
+     },
+     {
+      "id": "run_112977e119ec4a8c",
+      "patientId": "pat_rosa_delgado",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_d7676462a20f0381",
+      "status": "succeeded",
+      "startedAt": "2026-03-04T11:30:00.000Z",
+      "inputDocumentIds": [
+       "doc_d7676462a20f0381"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_524e267a2f5b4768"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-04T11:30:00.000Z"
+     },
+     {
+      "id": "run_132de1ddb05e435d",
+      "patientId": "pat_rosa_delgado",
+      "step": "find_incidental",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_d7676462a20f0381",
+      "status": "succeeded",
+      "startedAt": "2026-03-04T11:30:00.000Z",
+      "inputDocumentIds": [
+       "doc_d7676462a20f0381"
+      ],
+      "output": {
+       "findings": [],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-04T11:30:00.000Z"
+     },
+     {
+      "id": "run_524e267a2f5b4768",
+      "patientId": "pat_rosa_delgado",
+      "step": "check_completeness",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_d7676462a20f0381",
+      "status": "succeeded",
+      "startedAt": "2026-03-04T11:30:00.000Z",
+      "inputDocumentIds": [
+       "doc_d7676462a20f0381"
+      ],
+      "output": {
+       "missed": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-04T11:30:00.000Z"
+     },
+     {
+      "id": "run_67c1b96de1fb45fc",
       "patientId": "pat_rosa_delgado",
       "step": "validate_input",
       "model": "scripted-test-double (not a model)",
@@ -10188,25 +10231,7 @@
       "finishedAt": "2026-03-04T11:30:00.000Z"
      },
      {
-      "id": "run_893fbc9f4323497a",
-      "patientId": "pat_rosa_delgado",
-      "step": "find_incidental",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_d7676462a20f0381",
-      "status": "succeeded",
-      "startedAt": "2026-03-04T11:30:00.000Z",
-      "inputDocumentIds": [
-       "doc_d7676462a20f0381"
-      ],
-      "output": {
-       "findings": [],
-       "embedded_instructions": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-04T11:30:00.000Z"
-     },
-     {
-      "id": "run_dba825a2a9124b28",
+      "id": "run_e7e35de378034475",
       "patientId": "pat_rosa_delgado",
       "step": "contextualize_result",
       "model": "scripted-test-double (not a model)",
@@ -10266,64 +10291,7 @@
       "finishedAt": "2026-03-04T11:30:00.000Z"
      },
      {
-      "id": "run_e12f8ee2e4794253",
-      "patientId": "pat_rosa_delgado",
-      "step": "assess_uncertainty",
-      "model": "deterministic-rules (no model call)",
-      "trigger": "document.confirmed doc_d7676462a20f0381",
-      "status": "succeeded",
-      "startedAt": "2026-03-04T11:30:00.000Z",
-      "inputDocumentIds": [
-       "doc_d7676462a20f0381"
-      ],
-      "output": {
-       "reviewItems": 0,
-       "failedSteps": [],
-       "lowConfidence": [],
-       "completenessRun": "run_e7a99853008d486f"
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-04T11:30:00.000Z"
-     },
-     {
-      "id": "run_e7a99853008d486f",
-      "patientId": "pat_rosa_delgado",
-      "step": "check_completeness",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_d7676462a20f0381",
-      "status": "succeeded",
-      "startedAt": "2026-03-04T11:30:00.000Z",
-      "inputDocumentIds": [
-       "doc_d7676462a20f0381"
-      ],
-      "output": {
-       "missed": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-04T11:30:00.000Z"
-     },
-     {
-      "id": "run_0523a57676514552",
-      "patientId": "pat_rosa_delgado",
-      "step": "assess_uncertainty",
-      "model": "deterministic-rules (no model call)",
-      "trigger": "document.confirmed doc_4585a57d1a8c0c86",
-      "status": "succeeded",
-      "startedAt": "2026-03-09T14:30:00.000Z",
-      "inputDocumentIds": [
-       "doc_4585a57d1a8c0c86"
-      ],
-      "output": {
-       "reviewItems": 0,
-       "failedSteps": [],
-       "lowConfidence": [],
-       "completenessRun": "run_7bff54a05b294cfd"
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-09T14:30:00.000Z"
-     },
-     {
-      "id": "run_2d78c63c338c4dca",
+      "id": "run_23607c44fd5044eb",
       "patientId": "pat_rosa_delgado",
       "step": "contextualize_result",
       "model": "scripted-test-double (not a model)",
@@ -10372,29 +10340,7 @@
       "finishedAt": "2026-03-09T14:30:00.000Z"
      },
      {
-      "id": "run_5e02446929d34113",
-      "patientId": "pat_rosa_delgado",
-      "step": "propose_owner",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_4585a57d1a8c0c86",
-      "status": "succeeded",
-      "startedAt": "2026-03-09T14:30:00.000Z",
-      "inputDocumentIds": [
-       "doc_4585a57d1a8c0c86",
-       "doc_bf86debdbe6bcf71",
-       "doc_31b51027ce3f3d16"
-      ],
-      "output": {
-       "user_id": "usr_amara_chen",
-       "team": null,
-       "reason": "Ordering clinician for the original study",
-       "quote": null
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-09T14:30:00.000Z"
-     },
-     {
-      "id": "run_7bff54a05b294cfd",
+      "id": "run_40c39eee23ce4c56",
       "patientId": "pat_rosa_delgado",
       "step": "check_completeness",
       "model": "scripted-test-double (not a model)",
@@ -10411,7 +10357,7 @@
       "finishedAt": "2026-03-09T14:30:00.000Z"
      },
      {
-      "id": "run_86ea8685adf94909",
+      "id": "run_987f5c8cf20641fe",
       "patientId": "pat_rosa_delgado",
       "step": "validate_input",
       "model": "scripted-test-double (not a model)",
@@ -10453,7 +10399,49 @@
       "finishedAt": "2026-03-09T14:30:00.000Z"
      },
      {
-      "id": "run_e6311c8888f445c6",
+      "id": "run_997bce2086a041e5",
+      "patientId": "pat_rosa_delgado",
+      "step": "propose_owner",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_4585a57d1a8c0c86",
+      "status": "succeeded",
+      "startedAt": "2026-03-09T14:30:00.000Z",
+      "inputDocumentIds": [
+       "doc_4585a57d1a8c0c86",
+       "doc_bf86debdbe6bcf71",
+       "doc_31b51027ce3f3d16"
+      ],
+      "output": {
+       "user_id": "usr_amara_chen",
+       "team": null,
+       "reason": "Ordering clinician for the original study",
+       "quote": null
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-09T14:30:00.000Z"
+     },
+     {
+      "id": "run_adaf91af8ef1406d",
+      "patientId": "pat_rosa_delgado",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_4585a57d1a8c0c86",
+      "status": "succeeded",
+      "startedAt": "2026-03-09T14:30:00.000Z",
+      "inputDocumentIds": [
+       "doc_4585a57d1a8c0c86"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_40c39eee23ce4c56"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-09T14:30:00.000Z"
+     },
+     {
+      "id": "run_de6e894dfdd84648",
       "patientId": "pat_rosa_delgado",
       "step": "find_incidental",
       "model": "scripted-test-double (not a model)",
@@ -10505,9 +10493,9 @@
       "finishedAt": "2026-03-09T14:30:00.000Z"
      },
      {
-      "id": "run_48d4718eb4fb42ec",
+      "id": "run_21fcd3859cbe49bf",
       "patientId": "pat_rosa_delgado",
-      "step": "review_completion",
+      "step": "check_completeness",
       "model": "scripted-test-double (not a model)",
       "trigger": "document.confirmed doc_58443b0a234118a0",
       "status": "succeeded",
@@ -10516,34 +10504,13 @@
        "doc_58443b0a234118a0"
       ],
       "output": {
-       "assessments": [],
-       "embedded_instructions": []
+       "missed": []
       },
       "needsHumanReview": false,
       "finishedAt": "2026-03-12T18:00:00.000Z"
      },
      {
-      "id": "run_83e5eae64043485e",
-      "patientId": "pat_rosa_delgado",
-      "step": "assess_uncertainty",
-      "model": "deterministic-rules (no model call)",
-      "trigger": "document.confirmed doc_58443b0a234118a0",
-      "status": "succeeded",
-      "startedAt": "2026-03-12T18:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_58443b0a234118a0"
-      ],
-      "output": {
-       "reviewItems": 0,
-       "failedSteps": [],
-       "lowConfidence": [],
-       "completenessRun": "run_e7991cd3b08f4b41"
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-12T18:00:00.000Z"
-     },
-     {
-      "id": "run_9762b035bf0f4438",
+      "id": "run_6355f4d4e4d64cc5",
       "patientId": "pat_rosa_delgado",
       "step": "find_incidental",
       "model": "scripted-test-double (not a model)",
@@ -10561,7 +10528,27 @@
       "finishedAt": "2026-03-12T18:00:00.000Z"
      },
      {
-      "id": "run_a08bb73160a24156",
+      "id": "run_654620f1cbdd4b5f",
+      "patientId": "pat_rosa_delgado",
+      "step": "assess_uncertainty",
+      "model": "deterministic-rules (no model call)",
+      "trigger": "document.confirmed doc_58443b0a234118a0",
+      "status": "succeeded",
+      "startedAt": "2026-03-12T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_58443b0a234118a0"
+      ],
+      "output": {
+       "reviewItems": 0,
+       "failedSteps": [],
+       "lowConfidence": [],
+       "completenessRun": "run_21fcd3859cbe49bf"
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-12T18:00:00.000Z"
+     },
+     {
+      "id": "run_9b65846d406b4db8",
       "patientId": "pat_rosa_delgado",
       "step": "find_barriers",
       "model": "scripted-test-double (not a model)",
@@ -10581,9 +10568,9 @@
       "finishedAt": "2026-03-12T18:00:00.000Z"
      },
      {
-      "id": "run_aae1aa9355a4418b",
+      "id": "run_dcc1931a9c4141ab",
       "patientId": "pat_rosa_delgado",
-      "step": "extract_concerns",
+      "step": "review_completion",
       "model": "scripted-test-double (not a model)",
       "trigger": "document.confirmed doc_58443b0a234118a0",
       "status": "succeeded",
@@ -10592,34 +10579,14 @@
        "doc_58443b0a234118a0"
       ],
       "output": {
-       "concerns": [],
-       "orders": [],
-       "appointments": [],
-       "suggested_reasons": [],
+       "assessments": [],
        "embedded_instructions": []
       },
       "needsHumanReview": false,
       "finishedAt": "2026-03-12T18:00:00.000Z"
      },
      {
-      "id": "run_e7991cd3b08f4b41",
-      "patientId": "pat_rosa_delgado",
-      "step": "check_completeness",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_58443b0a234118a0",
-      "status": "succeeded",
-      "startedAt": "2026-03-12T18:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_58443b0a234118a0"
-      ],
-      "output": {
-       "missed": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-03-12T18:00:00.000Z"
-     },
-     {
-      "id": "run_f58a967deaf948ee",
+      "id": "run_e240f3e5ca9d4ba1",
       "patientId": "pat_rosa_delgado",
       "step": "validate_input",
       "model": "scripted-test-double (not a model)",
@@ -10661,7 +10628,28 @@
       "finishedAt": "2026-03-12T18:00:00.000Z"
      },
      {
-      "id": "run_5356d0f847a34593",
+      "id": "run_ee6c141031a14e72",
+      "patientId": "pat_rosa_delgado",
+      "step": "extract_concerns",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_58443b0a234118a0",
+      "status": "succeeded",
+      "startedAt": "2026-03-12T18:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_58443b0a234118a0"
+      ],
+      "output": {
+       "concerns": [],
+       "orders": [],
+       "appointments": [],
+       "suggested_reasons": [],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-03-12T18:00:00.000Z"
+     },
+     {
+      "id": "run_07bf565cb4224d02",
       "patientId": "pat_rosa_delgado",
       "step": "validate_input",
       "model": "scripted-test-double (not a model)",
@@ -10703,7 +10691,7 @@
       "finishedAt": "2026-05-20T12:00:00.000Z"
      },
      {
-      "id": "run_a801af3a91664c3b",
+      "id": "run_2a8d831c2ea64509",
       "patientId": "pat_rosa_delgado",
       "step": "assess_uncertainty",
       "model": "deterministic-rules (no model call)",
@@ -10722,7 +10710,7 @@
       "finishedAt": "2026-05-20T12:00:00.000Z"
      },
      {
-      "id": "run_c3aca58ccc254532",
+      "id": "run_4ea3a1d7b83445de",
       "patientId": "pat_rosa_delgado",
       "step": "extract_concerns",
       "model": "scripted-test-double (not a model)",
@@ -10754,7 +10742,7 @@
       "finishedAt": "2026-05-20T12:00:00.000Z"
      },
      {
-      "id": "run_dcad4032b5a0472e",
+      "id": "run_e717650fa584478f",
       "patientId": "pat_rosa_delgado",
       "step": "review_completion",
       "model": "scripted-test-double (not a model)",
@@ -10784,25 +10772,7 @@
       "finishedAt": "2026-05-20T12:00:00.000Z"
      },
      {
-      "id": "run_0b7aa2f960334700",
-      "patientId": "pat_rosa_delgado",
-      "step": "review_completion",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_1be99a06639c37e6",
-      "status": "succeeded",
-      "startedAt": "2026-09-15T19:50:00.000Z",
-      "inputDocumentIds": [
-       "doc_1be99a06639c37e6"
-      ],
-      "output": {
-       "assessments": [],
-       "embedded_instructions": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-09-15T19:50:00.000Z"
-     },
-     {
-      "id": "run_58774ce0f0004afa",
+      "id": "run_4957f3569145408b",
       "patientId": "pat_rosa_delgado",
       "step": "find_barriers",
       "model": "scripted-test-double (not a model)",
@@ -10834,7 +10804,25 @@
       "finishedAt": "2026-09-15T19:50:00.000Z"
      },
      {
-      "id": "run_5cccceb973a049e2",
+      "id": "run_6888928c7ebf48ce",
+      "patientId": "pat_rosa_delgado",
+      "step": "review_completion",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_1be99a06639c37e6",
+      "status": "succeeded",
+      "startedAt": "2026-09-15T19:50:00.000Z",
+      "inputDocumentIds": [
+       "doc_1be99a06639c37e6"
+      ],
+      "output": {
+       "assessments": [],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-09-15T19:50:00.000Z"
+     },
+     {
+      "id": "run_cbde0175f92844e3",
       "patientId": "pat_rosa_delgado",
       "step": "validate_input",
       "model": "scripted-test-double (not a model)",
@@ -10876,7 +10864,7 @@
       "finishedAt": "2026-09-15T19:50:00.000Z"
      },
      {
-      "id": "run_8c73ec538f2040a2",
+      "id": "run_ec4e8a6a8f0945eb",
       "patientId": "pat_rosa_delgado",
       "step": "assess_uncertainty",
       "model": "deterministic-rules (no model call)",
@@ -10895,9 +10883,9 @@
       "finishedAt": "2026-09-15T19:50:00.000Z"
      },
      {
-      "id": "run_2ed05598252045d0",
+      "id": "run_6143db530e0b45fe",
       "patientId": "pat_rosa_delgado",
-      "step": "find_incidental",
+      "step": "review_completion",
       "model": "scripted-test-double (not a model)",
       "trigger": "document.confirmed doc_85c87958f8bd5dc9",
       "status": "succeeded",
@@ -10906,14 +10894,26 @@
        "doc_85c87958f8bd5dc9"
       ],
       "output": {
-       "findings": [],
+       "assessments": [
+        {
+         "task_id": "task_7a4d41366b39c151",
+         "relation": "satisfies",
+         "quotes": [
+          "Exam: CT CHEST WITHOUT CONTRAST (low dose)",
+          "Right upper lobe nodule measures 8 mm, unchanged compared with 03/09/2026."
+         ],
+         "explanation": "Follow-up chest CT performed 10/20/2026; the right upper lobe nodule was re-measured (8 mm, unchanged).",
+         "performed_date": "2026-10-20",
+         "review_date": null
+        }
+       ],
        "embedded_instructions": []
       },
       "needsHumanReview": false,
       "finishedAt": "2026-10-21T15:00:00.000Z"
      },
      {
-      "id": "run_3e62054da688433e",
+      "id": "run_6993dad4b92b455c",
       "patientId": "pat_rosa_delgado",
       "step": "assess_uncertainty",
       "model": "deterministic-rules (no model call)",
@@ -10927,72 +10927,13 @@
        "reviewItems": 0,
        "failedSteps": [],
        "lowConfidence": [],
-       "completenessRun": "run_aa46769f7ada48ee"
+       "completenessRun": "run_c16ac5a249484296"
       },
       "needsHumanReview": false,
       "finishedAt": "2026-10-21T15:00:00.000Z"
      },
      {
-      "id": "run_5a9304b880d449e3",
-      "patientId": "pat_rosa_delgado",
-      "step": "validate_input",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.received doc_85c87958f8bd5dc9",
-      "status": "succeeded",
-      "startedAt": "2026-10-21T15:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_85c87958f8bd5dc9"
-      ],
-      "output": {
-       "detected_type": "unknown",
-       "patient_name": "Rosa Delgado",
-       "patient_name_quote": null,
-       "patient_dob": "1968-04-17",
-       "patient_dob_quote": null,
-       "occurred": {
-        "date": null,
-        "quote": null
-       },
-       "documented": {
-        "date": null,
-        "quote": null
-       },
-       "available": {
-        "date": null,
-        "quote": null
-       },
-       "author": null,
-       "author_quote": null,
-       "organization": null,
-       "organization_quote": null,
-       "readability": "clear",
-       "unreadable_reason": null,
-       "incomplete": false,
-       "incomplete_reason": null,
-       "embedded_instructions": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-10-21T15:00:00.000Z"
-     },
-     {
-      "id": "run_aa46769f7ada48ee",
-      "patientId": "pat_rosa_delgado",
-      "step": "check_completeness",
-      "model": "scripted-test-double (not a model)",
-      "trigger": "document.confirmed doc_85c87958f8bd5dc9",
-      "status": "succeeded",
-      "startedAt": "2026-10-21T15:00:00.000Z",
-      "inputDocumentIds": [
-       "doc_85c87958f8bd5dc9"
-      ],
-      "output": {
-       "missed": []
-      },
-      "needsHumanReview": false,
-      "finishedAt": "2026-10-21T15:00:00.000Z"
-     },
-     {
-      "id": "run_c068fb50dbbd4972",
+      "id": "run_84284c85fe9a4c45",
       "patientId": "pat_rosa_delgado",
       "step": "contextualize_result",
       "model": "scripted-test-double (not a model)",
@@ -11041,9 +10982,9 @@
       "finishedAt": "2026-10-21T15:00:00.000Z"
      },
      {
-      "id": "run_fb4eb886ed2146e9",
+      "id": "run_86422bb6c7c34052",
       "patientId": "pat_rosa_delgado",
-      "step": "review_completion",
+      "step": "find_incidental",
       "model": "scripted-test-double (not a model)",
       "trigger": "document.confirmed doc_85c87958f8bd5dc9",
       "status": "succeeded",
@@ -11052,19 +10993,66 @@
        "doc_85c87958f8bd5dc9"
       ],
       "output": {
-       "assessments": [
-        {
-         "task_id": "task_7a4d41366b39c151",
-         "relation": "satisfies",
-         "quotes": [
-          "Exam: CT CHEST WITHOUT CONTRAST (low dose)",
-          "Right upper lobe nodule measures 8 mm, unchanged compared with 03/09/2026."
-         ],
-         "explanation": "Follow-up chest CT performed 10/20/2026; the right upper lobe nodule was re-measured (8 mm, unchanged).",
-         "performed_date": "2026-10-20",
-         "review_date": null
-        }
-       ],
+       "findings": [],
+       "embedded_instructions": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-10-21T15:00:00.000Z"
+     },
+     {
+      "id": "run_c16ac5a249484296",
+      "patientId": "pat_rosa_delgado",
+      "step": "check_completeness",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.confirmed doc_85c87958f8bd5dc9",
+      "status": "succeeded",
+      "startedAt": "2026-10-21T15:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_85c87958f8bd5dc9"
+      ],
+      "output": {
+       "missed": []
+      },
+      "needsHumanReview": false,
+      "finishedAt": "2026-10-21T15:00:00.000Z"
+     },
+     {
+      "id": "run_f6295b88e4be425b",
+      "patientId": "pat_rosa_delgado",
+      "step": "validate_input",
+      "model": "scripted-test-double (not a model)",
+      "trigger": "document.received doc_85c87958f8bd5dc9",
+      "status": "succeeded",
+      "startedAt": "2026-10-21T15:00:00.000Z",
+      "inputDocumentIds": [
+       "doc_85c87958f8bd5dc9"
+      ],
+      "output": {
+       "detected_type": "unknown",
+       "patient_name": "Rosa Delgado",
+       "patient_name_quote": null,
+       "patient_dob": "1968-04-17",
+       "patient_dob_quote": null,
+       "occurred": {
+        "date": null,
+        "quote": null
+       },
+       "documented": {
+        "date": null,
+        "quote": null
+       },
+       "available": {
+        "date": null,
+        "quote": null
+       },
+       "author": null,
+       "author_quote": null,
+       "organization": null,
+       "organization_quote": null,
+       "readability": "clear",
+       "unreadable_reason": null,
+       "incomplete": false,
+       "incomplete_reason": null,
        "embedded_instructions": []
       },
       "needsHumanReview": false,

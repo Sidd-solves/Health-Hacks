@@ -38,17 +38,17 @@ describe("evaluation round 1", () => {
     expect(s.tasks.find((t) => t.kind === "follow_up_recommendation")!.outcome).toBe("evidence_found");
   });
 
-  it("verifying a task withdraws its leftover proposals and its barriers stop blocking", async () => {
+  it("verifying a task withdraws its leftover proposals right away; barriers stop counting", async () => {
     let s = await getCaseState(ROSA);
     const task = s.tasks.find((t) => t.kind === "follow_up_recommendation")!;
     expect(s.actions.some((a) => a.taskId === task.id && a.state === "proposed")).toBe(true);
     await reviewTask(task.id, ROSA, { outcome: "verified", note: "Stable nodule" }, chen);
-    // The tidy-up runs in the next rules pass (any document, correction or clock advance).
-    const { rulesPass } = await import("../pipeline/orchestrator");
-    await rulesPass(ROSA, "test");
+    // The tidy-up runs immediately (no extra rules pass needed).
     s = await getCaseState(ROSA);
     expect(s.actions.filter((a) => a.taskId === task.id).every((a) => a.state !== "proposed" && a.state !== "edited")).toBe(true);
-    expect(s.barriers.filter((b) => b.taskId === task.id).every((b) => b.status === "addressed")).toBe(true);
+    // Barriers are not rewritten (the obstacle may still exist) but no longer show as current blockers.
+    expect(s.barriers.find((b) => b.taskId === task.id)!.status).toBe("open");
+    expect(s.summary.some((l) => /^Barrier/.test(l.text))).toBe(false);
     // ...and a withdrawn action can no longer be sent.
     const withdrawn = s.actions.find((a) => a.taskId === task.id && a.state === "rejected")!;
     await expect(decideAction(withdrawn.id, ROSA, { decision: "approve" }, jordan)).rejects.toThrow(/already rejected/);
@@ -59,6 +59,13 @@ describe("evaluation round 1", () => {
     const kinds = new Set(s.edges.map((e) => e.kind));
     for (const k of ["investigates", "result_of", "recommended_by", "blocked_by", "completed_by", "reviewed_in", "assigned_to"]) expect(kinds.has(k as never), k).toBe(true);
     expect(s.edges.find((e) => e.kind === "completed_by")!.status).toBe("accepted");
+  });
+
+  it("derived links can't be decided directly (change the fact instead)", async () => {
+    const { decideEdge } = await import("../commands");
+    const s = await getCaseState(ROSA);
+    const derived = s.edges.find((e) => e.kind === "reviewed_in" || e.kind === "assigned_to")!;
+    await expect(decideEdge(derived.id, ROSA, "rejected", chen)).rejects.toThrow(/follows a recorded decision/);
   });
 
   it("a patient can send a question; it reaches the care team, not the case facts", async () => {

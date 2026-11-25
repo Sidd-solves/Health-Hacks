@@ -87,7 +87,8 @@ export function buildSummary(state: CaseState, extras: CaseExtras): Line[] {
     }
   }
 
-  for (const b of state.barriers.filter((x) => x.status !== "addressed")) {
+  const closedTask = new Set(state.tasks.filter((t) => ["verified", "declined", "replaced"].includes(t.outcome)).map((t) => t.id));
+  for (const b of state.barriers.filter((x) => x.status !== "addressed" && !closedTask.has(x.taskId))) {
     push(
       `Barrier (${b.provenance === "patient_reported" ? "patient-reported" : "documented"}): ${b.kind.replace(/_/g, " ")}.`,
       b.provenance,

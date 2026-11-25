@@ -188,6 +188,8 @@ export async function reviewTask(taskId: string, patientId: string, body: { outc
     default:
       throw businessRule(`"${body.outcome}" is set by evidence and rules, not by hand. Use verified, deferred, declined, replaced, undeterminable or open.`);
   }
+  // Leave nothing live behind (withdraw proposals) or restore them on reopen, right away.
+  await rulesPass(patientId, `task.review ${taskId}`);
   return (await loadCase(patientId)).state.tasks.find((t) => t.id === taskId)!;
   });
 }
@@ -331,7 +333,11 @@ export async function decideEdge(edgeId: string, patientId: string, status: "acc
   return withPatientLock(patientId, async () => {
   assertAllowed(actor, "accept_edge", { patientId });
   const { state } = await loadCase(patientId);
-  if (!state.edges.some((e) => e.id === edgeId)) throw notFound("Relationship", edgeId);
+  const edge = state.edges.find((e) => e.id === edgeId);
+  if (!edge) throw notFound("Relationship", edgeId);
+  // These links mirror recorded facts; change the fact instead (ownership, review, decision).
+  if (edge.kind === "assigned_to" || edge.kind === "reviewed_in" || edge.kind === "replaced_by")
+    throw businessRule(`This "${edge.kind.replace(/_/g, " ")}" link follows a recorded decision; change the owner or the decision instead.`);
   await appendEvent({ patientId, type: status === "accepted" ? "edge.accepted" : "edge.rejected", actor, payload: { edgeId, decision: decisionOf(actor, await now(), note) }, idempotencyKey });
   return (await loadCase(patientId)).state.edges.find((e) => e.id === edgeId)!;
   });
@@ -551,7 +557,11 @@ export async function patientUpdate(
   return withPatientLock(patientId, async () => {
     const { state } = await loadCase(patientId);
     assertOnRecord(actor, state.patient);
-    if (body.taskId && !state.tasks.some((t) => t.id === body.taskId)) throw notFound("Task", body.taskId);
+    if (actor.kind === "caregiver") {
+      const cg = state.patient.caregivers.find((c) => c.name === actor.name);
+      if (!cg?.scope.some((x) => /message|update|all/i.test(x))) throw new EngineError("forbidden", "This caregiver is not authorized to send updates.");
+    }
+    if (body.taskId && !state.tasks.some((t) => t.id === body.taskId)) throw new EngineError("validation_error", "Unknown item.");
     const who = actor.kind === "caregiver" ? `${actor.name} (caregiver for ${state.patient.name})` : `${state.patient.name} (patient)`;
     const label = { question: "Question", barrier: "Something is in the way", already_done: "This may already have happened" }[body.kind];
     const { ingestDocument } = await import("./pipeline/ingest");

@@ -110,7 +110,11 @@ export async function resetDemo(
   const steps: Step[] = [
     ...docs.map((x): Step => ({ at: x.d.receivedAt, doc: x })),
     ...cases.flatMap((k) => k.manifest.seedActions.map((a): Step => ({ at: a.at, action: { k, a } }))),
-  ].sort((a, b) => a.at.localeCompare(b.at) || (a.doc ? -1 : 1));
+  ]
+    .map((s, i) => ({ s, i }))
+    // Stable: same-time documents keep their manifest order (e.g. Rosa's visit note before her order record).
+    .sort((a, b) => a.s.at.localeCompare(b.s.at) || (a.s.doc && !b.s.doc ? -1 : !a.s.doc && b.s.doc ? 1 : a.i - b.i))
+    .map((x) => x.s);
   for (const step of steps) {
     if (step.doc) {
       const { k, d } = step.doc;
