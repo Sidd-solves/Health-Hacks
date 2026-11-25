@@ -46,6 +46,19 @@ export async function apiPost<T>(path: string, actor: Actor, body: Record<string
   );
 }
 
+/** Call one MCP tool as the acting person (the same path an outside agent platform uses). */
+export async function mcpCall<T>(actor: Actor, name: string, args: Record<string, unknown>): Promise<T> {
+  const r = await fetch("/api/mcp", {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-carethread-actor": JSON.stringify(actor) },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name, arguments: args } }),
+  });
+  const j = await r.json();
+  if (j.error) throw new ApiError("mcp_error", j.error.message, r.status);
+  if (j.result?.isError) throw new ApiError("tool_error", String(j.result.content?.[0]?.text ?? "Tool failed").replace(/^Error:\s*/, ""), 400);
+  return j.result.structuredContent as T;
+}
+
 // ---------------- session (who is acting) + global refresh ----------------
 
 export interface Session {

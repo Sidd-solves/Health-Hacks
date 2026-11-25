@@ -2,7 +2,7 @@
 import { useState, type ReactNode } from "react";
 import { BadgeCheck, Ban, Bot, CalendarClock, Check, ChevronDown, CircleDashed, Cog, HelpCircle, Lock, Scale, Send, ShieldCheck, Undo2, UserCheck, X } from "lucide-react";
 import type { ProposedAction, Task } from "@/shared/types";
-import { apiPost, useAction, useSession, STAFF } from "@/ui/api";
+import { apiGet, apiPost, mcpCall, useAction, useSession, STAFF } from "@/ui/api";
 import { BARRIER, DUE, EVIDENCE, OUTCOME, PROVENANCE, STEP_LABEL, TASK_KIND, TONE_VAR, fmtDate, relDays } from "@/ui/labels";
 import { dueWindow, timingWords } from "@/ui/timing";
 import { isClosed } from "@/ui/data";
@@ -237,6 +237,7 @@ function Block({ title, icon, children }: { title: string; icon: ReactNode; chil
 
 const LADDER: { key: string; label: string }[] = [
   { key: "agenda_item", label: "Next planned visit" },
+  { key: "radiologist", label: "Reporting radiologist" },
   { key: "owner_reminder", label: "Remind owner" },
   { key: "ownership_clarification", label: "Confirm owner" },
   { key: "coordination_team", label: "Coordination team" },
@@ -256,7 +257,8 @@ function AgentTrail({ task }: { task: Task }) {
   const auditRun = state.aiRuns.find((r) => r.step === "review_completion" && audits.some((e) => r.inputDocumentIds.includes(e.documentId)));
   const esc = state.actions.filter((a) => a.taskId === task.id && ((a.proposedBy.kind === "system" && a.proposedBy.rule.startsWith("escalation.")) || (a.proposedBy.kind === "ai" && a.proposedBy.step === "propose_escalation")));
   const last = esc.at(-1);
-  const escKey = last ? (last.proposedBy.kind === "system" ? last.proposedBy.rule.split(".")[1] : last.kind === "agenda_item" ? "agenda_item" : "owner_reminder") : null;
+  const radiologist = state.actions.find((a) => a.taskId === task.id && a.kind === "message_clinic" && /radiologist/i.test(a.what));
+  const escKey = last ? (last.proposedBy.kind === "system" ? last.proposedBy.rule.split(".")[1] : last.kind === "agenda_item" ? "agenda_item" : "owner_reminder") : radiologist ? "radiologist" : null;
   const closed = isClosed(task.outcome);
   const reportResult = finding ? state.results.find((r) => r.id === finding.resultId) : undefined;
   const scanReason = reportResult ? state.orders.find((o) => o.id === reportResult.orderId)?.reason : undefined;
@@ -312,7 +314,7 @@ function AgentTrail({ task }: { task: Task }) {
     {
       name: "Escalation",
       who: <Who />,
-      text: closed ? "Not needed: closed." : last ? <>Proposed: {LADDER.find((l) => l.key === escKey)?.label ?? last.what}. It never resends an alert that went unanswered.</> : task.due.state === "overdue" ? "Overdue. The next step on the ladder is proposed when the clock advances." : "Not yet: still inside the documented window.",
+      text: closed ? "Not needed: closed." : last ? <>Proposed: {LADDER.find((l) => l.key === escKey)?.label ?? last.what}. It never resends an alert that went unanswered.</> : radiologist ? <>Proposed: tell the reporting radiologist the recommendation is still open ({radiologist.state}).</> : task.due.state === "overdue" ? "Overdue. The next step on the ladder is proposed when the clock advances." : "Not yet: still inside the documented window.",
       done: closed,
     },
   ];
@@ -478,6 +480,26 @@ function Decisions({ task }: { task: Task }) {
     ...STAFF.filter((s) => !state.patient.careTeam.some((m) => m.userId === s.actor.userId)).map((s) => ({ value: s.actor.userId, label: s.actor.name, hint: s.actor.role })),
   ];
   const nameOf = (id: string | null) => people.find((p) => p.value === id)?.label ?? id ?? "";
+  const [fhir, setFhir] = useState<string | null>(null);
+  const finding = task.recommendationOf ? state.findings.find((f) => f.id === task.recommendationOf) : undefined;
+  const report = finding ? state.documents.find((d) => d.id === finding.citations[0]?.documentId) : undefined;
+  const alreadyToldRadiologist = state.actions.some((a) => a.taskId === task.id && a.kind === "message_clinic" && /radiologist/i.test(a.what));
+  const tellRadiologist = () =>
+    run(
+      "rad",
+      (a) =>
+        mcpCall(a, "propose_action", {
+          patientId,
+          taskId: task.id,
+          kind: "message_clinic",
+          what: `Tell ${report!.author} (reporting radiologist) that the follow-up they recommended is still open`,
+          why: `The ${report!.title} on ${fmtDate(report!.occurredAt)} recommended: "${finding!.recommendation!.text}". It has not been done (${dueWords(task, state.asOf)}). The radiologist hears that the recommendation is not done; no new alert to the same inbox.`,
+          performer: me?.name ?? "Care coordination",
+          citations: finding!.recommendation!.citations.slice(0, 1),
+          draft: `Dr. ${report!.author!.replace(/^Dr\.?\s*/i, "").replace(/,?\s*MD$/i, "")}, your ${report!.title.toLowerCase()} for ${state.patient.name} (${fmtDate(report!.occurredAt)}) recommended: "${finding!.recommendation!.text}". As of today this has not been done. The care team is arranging it; sharing so you know the recommendation is still open. (Fictional demo; draft for approval, nothing sent.)`,
+        }),
+      "Proposed: loop in the reporting radiologist. It waits for approval in Proposed next steps.",
+    );
 
   return (
     <div className="border-t border-[var(--line)] pt-3">
@@ -546,7 +568,28 @@ function Decisions({ task }: { task: Task }) {
             <Undo2 size={12} /> Reopen
           </button>
         )}
+        {!closed && finding?.recommendation && report?.author && !alreadyToldRadiologist && (task.due.state === "overdue" || task.due.state === "due") && (
+          <button className="btn btn-ghost" disabled={!!busy} onClick={tellRadiologist}>
+            Loop in the reporting radiologist
+          </button>
+        )}
+        <button
+          className="btn btn-ghost ml-auto"
+          onClick={async () => {
+            if (fhir) return setFhir(null);
+            const b = await apiGet<{ entry: { resource: { id: string } }[] }>(`/api/fhir/tasks/${patientId}`, actor);
+            setFhir(JSON.stringify(b.entry.find((e) => e.resource.id === task.id)?.resource ?? {}, null, 2));
+          }}
+        >
+          {fhir ? "Hide FHIR" : "FHIR Task"}
+        </button>
       </div>
+      {fhir && (
+        <div className="fade mt-2">
+          <div className="mb-1 text-[11px] text-ink-3">This follow-up as a standard FHIR R4 Task: any EHR or agent platform can track it.</div>
+          <pre className="mono scroll-thin max-h-72 overflow-auto rounded-md bg-[#0f172a] p-3 text-[11px] leading-relaxed text-slate-100">{fhir}</pre>
+        </div>
+      )}
 
       {mode && (
         <div className="fade mt-2.5 flex flex-wrap items-center gap-1.5 rounded-md border border-[var(--line)] bg-[var(--surface-2)] p-2">

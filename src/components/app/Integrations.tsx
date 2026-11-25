@@ -60,7 +60,22 @@ export function Integrations() {
   const sample: Record<string, Record<string, unknown>> = {
     get_worklist: {},
     get_case: { patientId: "pat_rosa_delgado" },
-    get_evidence: { patientId: "pat_rosa_delgado", taskId: "" },
+    list_patients: {},
+    get_patient_summary: { patientId: "pat_rosa_delgado" },
+    get_care_team: { patientId: "pat_rosa_delgado" },
+    search_documents: { patientId: "pat_rosa_delgado", type: "imaging_report" },
+    get_open_loops: {},
+    export_fhir_tasks: { patientId: "pat_rosa_delgado" },
+  };
+  const downloadFhir = async () => {
+    if (!pid) return;
+    const r = await fetch(`/api/fhir/tasks/${pid}`, { headers: { "x-carethread-actor": JSON.stringify(actor) } });
+    const blob = new Blob([JSON.stringify(await r.json(), null, 2)], { type: "application/fhir+json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `${pid}-fhir-tasks.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
   };
 
   return (
@@ -103,7 +118,7 @@ export function Integrations() {
                       <Play size={11} /> Run
                     </button>
                   ) : (
-                    <span className="text-[11px] text-ink-3">Proposes only; needs the caller’s identity</span>
+                    <span className="shrink-0 text-[11px] text-ink-3">{t.name === "propose_action" ? "Proposes only; needs your identity" : "Needs a document id"}</span>
                   )}
                 </li>
               ))}
@@ -167,6 +182,12 @@ export function Integrations() {
               <input value={fhirId} onChange={(e) => setFhirId(e.target.value)} placeholder="Sandbox patient id" className="field w-[130px]" />
               <button className="btn" disabled={!pid || !fhirId.trim() || !!busy} onClick={() => run("fhir", (a) => apiPost("/api/fhir/import", a, { patientId: pid, fhirPatientId: fhirId.trim(), max: 10 }), "Sandbox records sent to the intake inbox for confirmation")}>
                 Import
+              </button>
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5 border-t border-[var(--line)] px-3.5 py-2.5">
+              <span className="text-[12px] text-ink-2">Export follow-ups as FHIR R4 Tasks</span>
+              <button className="btn ml-auto" disabled={!pid} onClick={downloadFhir} title={pid ? "Download a Task Bundle" : "Select a patient above first"}>
+                Download Bundle
               </button>
             </div>
           </div>

@@ -2,11 +2,12 @@
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState, type CSSProperties } from "react";
-import { AlertTriangle, ArrowLeft, BookOpenText, Bot, CheckCheck, Eye, FileText, History, Pause, Play, Sparkles } from "lucide-react";
+import { AlertTriangle, ArrowLeft, BookOpenText, Bot, CheckCheck, Eye, FileText, History, Pause, Play, Sparkles, Target } from "lucide-react";
 import type { CaseState, Citation } from "@/shared/types";
 import { apiPost, useAction, useApi, useSession } from "@/ui/api";
 import { DOC_TYPE, PROVENANCE, TONE_VAR, UNCERTAINTY, fmtDate, relDays, type Tone } from "@/ui/labels";
 import { ageOf, isClosed } from "@/ui/data";
+import { alternativesIn, confidenceTally, rangeFlag } from "@/ui/clinical";
 import { Avatar, Chip, Segmented, Skeleton } from "../ui";
 import { AgentRuns } from "./AgentRuns";
 import { Changes } from "./Changes";
@@ -76,6 +77,7 @@ export function CaseWorkspace() {
             {ageOf(p.dob, state.asOf)} years · DOB {fmtDate(p.dob)} · {state.documents.length} records · Care team: {p.careTeam.map((m) => `${m.name} (${m.role})`).join(", ")}
           </div>
         </div>
+        <ConfidenceSummary />
         <div className="ml-auto">
           <Segmented
             value={mode}
@@ -117,6 +119,7 @@ export function CaseWorkspace() {
       ) : (
         <div className="grid items-start gap-3 lg:grid-cols-[minmax(0,1fr)_440px]">
           <div className="flex min-w-0 flex-col gap-3">
+            <ClinicalQuestion />
             <Understanding />
             <section>
               <div className="eyebrow mb-2">Follow-ups</div>
@@ -300,6 +303,27 @@ function OrdersTable() {
                       <span className="text-ink-3">{canceled ? "—" : "Not received"}</span>
                     )}
                     {r?.orderMatch && r.orderMatch.level !== "high" && <div className="text-[11px] text-amber">Match confidence {r.orderMatch.level}</div>}
+                    {r?.values?.length ? (
+                      <div className="mt-1 flex flex-wrap gap-1">
+                        {r.values.slice(0, 6).map((v, k) => {
+                          const f = rangeFlag(v.value, v.refRange);
+                          const critical = /critical/i.test(v.citation.quote);
+                          return (
+                            <button
+                              key={k}
+                              onClick={() => setActive(v.citation, f ? "rose" : "teal")}
+                              title={`Reference range in the report: ${v.refRange ?? "not stated"}`}
+                              className="rounded border px-1.5 py-0.5 text-[11px] tabular-nums hover:bg-[var(--surface-2)]"
+                              style={{ borderColor: f ? "#fecdd3" : "var(--line)", color: f ? "var(--rose)" : "var(--ink-2)" }}
+                            >
+                              {v.name} {v.value}
+                              {v.unit ? ` ${v.unit}` : ""} {f && <b>{f}</b>}
+                              {critical && <b> critical</b>}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    ) : null}
                   </td>
                   <td>
                     {r ? (
@@ -368,6 +392,73 @@ function ReviewFlags({ patientId }: { patientId: string }) {
         ))}
       </ul>
     </section>
+  );
+}
+
+/** Tracer-style "original hypothesis": the documented clinical question, the alternatives the note names, and what was ordered for it. */
+function ClinicalQuestion() {
+  const { state } = useCase();
+  if (!state.concerns.length) return null;
+  const STATUS: Record<string, string> = { suspected: "Suspected", investigating: "Being investigated", established: "Established", previously_considered: "Previously considered", not_pursued: "Not pursued", unclear: "Status unclear" };
+  return (
+    <section className="card">
+      <div className="card-head">
+        <Target size={13} className="text-ink-3" /> Clinical question
+        <span className="font-normal text-ink-3">what the ordering clinician was trying to find out, in their words</span>
+      </div>
+      {state.concerns.map((c) => {
+        const quote = c.citations[0]?.quote ?? "";
+        const doc = state.documents.find((d) => d.id === c.citations[0]?.documentId);
+        const sentence = doc && c.citations[0] ? doc.text.slice(Math.max(0, doc.text.lastIndexOf("\n", c.citations[0].start)), Math.max(doc.text.indexOf("\n", c.citations[0].end), c.citations[0].end)) : quote;
+        const lbl = c.label.toLowerCase();
+        const alts = alternativesIn(`${c.label} ${sentence}`).filter((a) => !lbl.includes(a.toLowerCase()) && !a.toLowerCase().includes(lbl.replace(/^(evaluate for|r\/o|rule out)\s+/, "")));
+        const tests = state.orders.filter((o) => o.concernIds.includes(c.id));
+        return (
+          <div key={c.id} className="grid gap-x-4 gap-y-2 border-b border-[var(--line)] px-3.5 py-3 last:border-0 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+            <div>
+              <div className="mb-1 flex flex-wrap items-center gap-1.5">
+                <span className="text-[14px] font-semibold">{c.label}</span>
+                <Chip tone="violet">{STATUS[c.status] ?? c.status}</Chip>
+                {c.confidence.level !== "high" && <Chip tone="amber">Extraction confidence {c.confidence.level}</Chip>}
+              </div>
+              {alts.length > 0 && (
+                <div className="mb-1 text-[12px] text-ink-2">
+                  <span className="text-ink-3">Alternatives the note names: </span>
+                  {alts.join(" · ")}
+                </div>
+              )}
+              {tests.length > 0 && (
+                <div className="text-[12px] text-ink-2">
+                  <span className="text-ink-3">Ordered to answer it: </span>
+                  {tests.map((t) => t.label).join(" · ")}
+                </div>
+              )}
+            </div>
+            <div className="flex flex-col gap-1">
+              {c.citations.slice(0, 1).map((x, j) => (
+                <Cite key={j} c={x} tone="violet" />
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </section>
+  );
+}
+
+/** How sure the engine was when reading and matching this case. About extraction, never a diagnosis probability. */
+function ConfidenceSummary() {
+  const { state } = useCase();
+  const t = confidenceTally(state);
+  if (!t.total) return null;
+  return (
+    <div className="hidden items-center gap-2 rounded-md border border-[var(--line)] px-2.5 py-1 text-[11.5px] lg:flex" title="Confidence of reading and matching the records. Not a diagnosis probability.">
+      <span className="text-ink-3">Extraction confidence</span>
+      <span className="font-semibold text-emerald tabular-nums">{t.high} high</span>
+      <span className="font-semibold text-amber tabular-nums">{t.medium} medium</span>
+      <span className="font-semibold text-rose tabular-nums">{t.low} low</span>
+      {t.flagged > 0 && <span className="text-ink-3">· {t.flagged} steps flagged for review</span>}
+    </div>
   );
 }
 
