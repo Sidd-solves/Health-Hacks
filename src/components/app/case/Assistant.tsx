@@ -68,6 +68,15 @@ export function Assistant() {
             </div>
           </div>
         ))}
+        {turns.length > 0 && (
+          <div className="flex flex-wrap gap-1.5">
+            {SUGGESTED.filter((s) => !turns.some((t) => t.q === s)).slice(0, 3).map((s) => (
+              <button key={s} onClick={() => ask(s)} className="rounded-full border border-[var(--line)] bg-white px-2.5 py-1 text-[11.5px] text-ink-2 transition hover:border-[var(--accent)] hover:text-ink">
+                {s}
+              </button>
+            ))}
+          </div>
+        )}
         <div ref={end} />
       </div>
       <form

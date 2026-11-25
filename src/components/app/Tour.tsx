@@ -1,6 +1,6 @@
 "use client";
 import { usePathname, useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play, X } from "lucide-react";
 
 interface Step {
@@ -36,6 +36,10 @@ export function Tour() {
   const [i, setI] = useState<number | null>(null);
   const [playing, setPlaying] = useState(true);
   const [rect, setRect] = useState<DOMRect | null>(null);
+  const card = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (i !== null) card.current?.focus({ preventScroll: true });
+  }, [i]);
 
   useEffect(() => {
     const read = () => {
@@ -134,7 +138,7 @@ export function Tour() {
           })()}
         />
       )}
-      <div role="dialog" aria-label={`Tour step ${i + 1} of ${STEPS.length}`} className="fade-up fixed right-3 bottom-3 left-3 z-[61] rounded-xl border border-[var(--line)] bg-white p-4 shadow-2xl sm:left-auto sm:w-[380px]" key={i}>
+      <div ref={card} tabIndex={-1} aria-live="polite" role="dialog" aria-label={`Tour step ${i + 1} of ${STEPS.length}`} className="fade-up fixed right-3 bottom-3 left-3 z-[61] rounded-xl border border-[var(--line)] bg-white p-4 shadow-2xl sm:left-auto sm:w-[380px] outline-none" key={i}>
         <div className="mb-2 flex items-center gap-2">
           <span className="text-[11px] font-semibold tracking-wide text-[var(--accent)] uppercase">
             Tour · {i + 1} of {STEPS.length}

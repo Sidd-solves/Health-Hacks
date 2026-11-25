@@ -159,7 +159,10 @@ export function CaseWorkspace() {
                 </button>
               ))}
             </div>
-            <div className="min-h-0 flex-1">{right === "source" ? <SourceViewer doc={doc} onClose={docId ? () => { setActive(null); setDocId(null); } : undefined} /> : right === "ask" ? <Assistant /> : right === "changes" ? <Changes /> : <AgentRuns />}</div>
+            <div className={`min-h-0 flex-1 ${right === "ask" ? "" : "hidden"}`}>
+              <Assistant key={patientId} />
+            </div>
+            {right !== "ask" && <div className="min-h-0 flex-1">{right === "source" ? <SourceViewer doc={doc} onClose={docId ? () => { setActive(null); setDocId(null); } : undefined} /> : right === "changes" ? <Changes /> : <AgentRuns />}</div>}
           </div>
         </div>
       )}

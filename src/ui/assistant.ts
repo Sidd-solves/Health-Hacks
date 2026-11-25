@@ -95,7 +95,7 @@ export function answer(s: CaseState, raw: string): Answer {
       const step = b ? (b.nextAction ?? `Remove the barrier first (${BARRIER[b.kind].toLowerCase()})`) : t.owner.state === "none" ? "Name an owner" : t.outcome === "evidence_found" || t.outcome === "awaiting_review" ? "Verify the evidence and close it" : t.due.state === "needs_clarification" ? "A clinician needs to set the timing" : "Schedule it with the patient";
       return { text: `${t.title} → ${step}.`, cite: b?.citations[0] ?? originCite(s, t), tone: b ? "amber" : "sky" };
     });
-    return { headline: lines.length ? "Suggested next steps, most urgent first:" : "Nothing needs a next step.", lines, basis: "Open follow-ups, owners and barriers (a suggestion, not a decision)", found: lines.length > 0 };
+    return { headline: lines.length ? "Suggested next steps, most urgent first:" : `Nothing is open for ${first}. Every follow-up is closed with evidence or a documented decision.`, lines, basis: "Open follow-ups, owners and barriers (a suggestion, not a decision)", found: true };
   }
   if (/who|owner|own|responsib|assigned/.test(q)) {
     const lines = tasks.map<AnswerLine>((t) => ({ text: `${t.title}: ${ownerText(t)}.`, cite: originCite(s, t), tone: t.owner.state === "none" ? "rose" : "slate" }));
