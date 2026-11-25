@@ -296,7 +296,7 @@ describe("missing-result rule", () => {
     }));
     const o = await ingestDocument({ text: `${HEADER}Ordered: Ultrasound thyroid`, patientId: ROSA, type: "order", title: ORD, occurredAt: "2026-09-16", author: "Amara Chen, MD", actor: chen });
     await confirmDocument(o.id, { patientId: ROSA }, chen);
-    await advanceClock(30, chen); // > 21 days -> missing_result task
+    await advanceClock(40, chen); // > imagingResultDays (35) -> missing_result task
     let s = await getCaseState(ROSA);
     const missing = s.tasks.find((t) => t.kind === "missing_result");
     expect(missing, "missing_result task created").toBeTruthy();

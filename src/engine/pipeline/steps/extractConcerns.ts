@@ -12,10 +12,10 @@ import { stableId } from "../../ids";
 import { examTraits } from "../../rules/matching";
 import { runStep, SHARED_RULES, wrapDocument } from "../llm";
 import { checkConcernStatus, isUpgrade } from "../wording";
-import { dateAppearsIn, groundLabel, negatedInContext, normalizeIsoDate, sentenceAround } from "../grounding";
+import { clipWords, dateAppearsIn, groundLabel, negatedInContext, normalizeIsoDate, sentenceAround } from "../grounding";
 import { EmbeddedInstructions, ModelConfidence, PostCheck, toConfidence, type StepInput, type StepOutcome } from "./common";
 
-export const PROMPT_VERSION = "extract_concerns@4";
+export const PROMPT_VERSION = "extract_concerns@5";
 
 const Output = z.object({
   concerns: z.array(
@@ -55,6 +55,16 @@ const Output = z.object({
   suggested_reasons: z
     .array(z.object({ order_label: z.string(), text: z.string() }))
     .describe("ONLY for orders with no documented reason: a plausible reason, clearly an interpretation"),
+  awaited_records: z
+    .array(
+      z.object({
+        description: z.string().describe("what record is awaited, in the document's words, e.g. 'outside brain MRI report (08/20/2026, Summit Ridge Imaging)'"),
+        quote: z.string().describe("verbatim sentence saying it will be obtained/reviewed"),
+        source: z.string().nullable().describe("the outside organization holding it, if written"),
+      }),
+    )
+    .optional()
+    .describe("ONLY records the author says they will obtain or request from elsewhere and review before deciding (outside reports, images); not new orders"),
   embedded_instructions: EmbeddedInstructions,
 });
 type Output = z.infer<typeof Output>;
@@ -65,6 +75,7 @@ Task: reconstruct the clinical question from notes, order records and appointmen
 - concerns: what the clinician is investigating or treating. Status must match the words: "will evaluate for X" / "r/o X" = investigating; "possible/likely/suspected X" = suspected; "diagnosed with/known X" = established; "previously considered" = previously_considered; "no longer pursuing" = not_pursued.
 - orders: every test, imaging study, referral or consult that is ordered/requested. If no reason is written, reason and reason_quote are null (do not infer). A reason may be suggested ONLY in suggested_reasons.
 - appointments: only for appointment/scheduling records or notes that document an appointment. Status words matter: scheduled is not attended; canceled never happened. Purpose must be what the text says the visit was for.
+- awaited_records: outside records the author says will be obtained/requested and reviewed (e.g. "will obtain outside MRI report"). Never invent results for them; hearsay about their content is not a finding.
 Return empty arrays when there is nothing of a kind.`;
 
 export async function runExtractConcerns(input: StepInput): Promise<StepOutcome> {
@@ -161,9 +172,11 @@ export function postCheck(out: Output, input: StepInput, runId: string, model: s
       citations: dedupeCites([cite, ...(reasonCite ? [reasonCite] : []), ...(state !== "requested" && statusCite ? [statusCite] : [])]),
     };
     // A reason is kept only if its quote was found and the reason uses its words (R4).
-    if (o.reason && reasonCite) {
-      const r = groundLabel(o.reason, sentenceAround(doc.text, reasonCite.start, reasonCite.end).text, "");
-      if (r.grounded) order.reason = r.text;
+    // If the model's short wording isn't fully grounded but the reason passage WAS found, show the
+    // documented words themselves: a documented reason must never be displayed as "not documented".
+    if (reasonCite) {
+      const r = o.reason ? groundLabel(o.reason, sentenceAround(doc.text, reasonCite.start, reasonCite.end).text, "") : { grounded: false, text: "" };
+      order.reason = r.grounded ? r.text : clipWords(reasonCite.quote, 140);
     }
     // An order date is kept only if it appears in the document; otherwise the document's own date.
     const od = normalizeIsoDate(o.ordered_date);
@@ -213,7 +226,7 @@ export function postCheck(out: Output, input: StepInput, runId: string, model: s
       confidence: toConfidence(undefined, status === "unknown" || status !== a.status ? ["ambiguous_language"] : []),
     };
     const ad = normalizeIsoDate(a.date);
-    if (ad && dateAppearsIn(ad, doc.text)) appt.scheduledFor = ad;
+    if (ad && dateAppearsIn(ad, doc.text, { impliedYear: (doc.occurredAt ?? doc.documentedAt ?? "").slice(0, 4) })) appt.scheduledFor = ad;
     if (a.purpose && purposeCite) appt.purpose = groundLabel(a.purpose, sentenceAround(doc.text, purposeCite.start, purposeCite.end).text, purposeCite.quote).text;
     if (a.department) {
       const dep = groundLabel(a.department, doc.text.slice(0, 3000), "");
@@ -233,8 +246,19 @@ export function postCheck(out: Output, input: StepInput, runId: string, model: s
       });
   }
 
+  // Records the clinician is waiting for (an outside report): a review task, created by the rules.
+  const awaitedRecords: { description: string; citation: NonNullable<ReturnType<typeof pc.cite>>; source: string | null }[] = [];
+  for (const a of out.awaited_records ?? []) {
+    const citation = pc.cite(a.quote, doc.id);
+    if (!citation) {
+      pc.reject("Awaited-record sentence not found verbatim", a);
+      continue;
+    }
+    awaitedRecords.push({ description: a.description.trim().slice(0, 160), citation, source: a.source });
+  }
+
   pc.embedded(doc.id, out.embedded_instructions);
-  return { runId, model, facts: pc.facts, rejected: pc.rejected, reviewQueue: pc.reviewQueue, issues: pc.issues };
+  return { runId, model, facts: pc.facts, rejected: pc.rejected, reviewQueue: pc.reviewQueue, issues: pc.issues, signals: { awaitedRecords } };
 }
 
 /** Appointment status from the record's own words. Anything unclear is "unknown" (never assumed attended). */

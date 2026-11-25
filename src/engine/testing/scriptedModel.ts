@@ -331,16 +331,95 @@ function scripted(call: StepCall<unknown>): Out | null {
   return null;
 }
 
+/* ---------------- per-case scripted answers (data, next to each case's labels) ----------------
+ * data/fictional/cases/<case>/scripted.json maps "step|document title" to the output a correct
+ * model would return for that document. They let every fictional case run end to end through the
+ * real post-checks, rules and projector, so rule bugs surface separately from model mistakes.
+ * Task ids are unknown until runtime, so outputs reference them as placeholders:
+ *   "$TASK"            the first open task listed in the prompt
+ *   "$TASK[words]"     the open task whose title contains `words` (case-insensitive)
+ * An assessment whose task placeholder cannot be resolved is dropped (never sent to the wrong task).
+ */
+type CaseScript = { outputs: Record<string, Out>; fingerprints: Record<string, string> };
+let caseScripts: CaseScript[] | null = null;
+
+function loadCaseScripts(): CaseScript[] {
+  if (caseScripts) return caseScripts;
+  caseScripts = [];
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const fs = require("node:fs") as typeof import("node:fs");
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const path = require("node:path") as typeof import("node:path");
+    const base = path.join(process.cwd(), "data", "fictional", "cases");
+    for (const dir of fs.readdirSync(base)) {
+      const f = path.join(base, dir, "scripted.json");
+      if (!fs.existsSync(f)) continue;
+      const { __fingerprints__: fingerprints = {}, ...outputs } = JSON.parse(fs.readFileSync(f, "utf8")) as Record<string, unknown>;
+      caseScripts.push({ outputs: outputs as Record<string, Out>, fingerprints: fingerprints as Record<string, string> });
+    }
+  } catch {
+    // no case scripts available (e.g. a bundled build without the data folder): fall back to the built-ins
+  }
+  return caseScripts;
+}
+
+function openTasks(prompt: string): { id: string; title: string }[] {
+  return [...prompt.matchAll(/task_id=(task_[0-9a-f]+)[^\n]*?title="([^"]*)"/g)].map((m) => ({ id: m[1], title: m[2] }));
+}
+
+function resolveTask(token: string, tasks: { id: string; title: string }[]): string | null {
+  if (token === "$TASK") return tasks[0]?.id ?? null;
+  const m = token.match(/^\$TASK\[(.+)\]$/);
+  if (!m) return token;
+  const words = m[1].toLowerCase();
+  return tasks.find((t) => t.title.toLowerCase().includes(words))?.id ?? null;
+}
+
+/** Deep-copy an output, resolving task placeholders and dropping items whose task can't be found. */
+function withTasks(out: Out, prompt: string): Out {
+  const tasks = openTasks(prompt);
+  const walk = (v: unknown): unknown => {
+    if (Array.isArray(v)) {
+      return v
+        .map(walk)
+        .filter((x) => !(x && typeof x === "object" && "task_id" in (x as Out) && (x as Out).task_id === "__DROP__"));
+    }
+    if (v && typeof v === "object") {
+      const o: Out = {};
+      for (const [k, val] of Object.entries(v as Out)) {
+        if (k === "task_id" && typeof val === "string" && val.startsWith("$TASK")) {
+          const id = resolveTask(val, tasks);
+          // barriers may legitimately be unattached (null); assessments must hit a real task
+          o[k] = id ?? (out.assessments ? "__DROP__" : null);
+        } else o[k] = walk(val);
+      }
+      return o;
+    }
+    return v;
+  };
+  return walk(out) as Out;
+}
+
+function fromCaseScript(call: StepCall<unknown>): Out | null {
+  const title = docTitle(call.prompt);
+  const key = `${call.step}|${title}`;
+  const text = docText(call.prompt).replace(/\s+/g, " ");
+  // Same title can exist in two cases: only the case whose document text is in the prompt answers.
+  const hit = loadCaseScripts().find((c) => c.outputs[key] && (!c.fingerprints[title] || text.includes(c.fingerprints[title])));
+  return hit ? withTasks(hit.outputs[key], call.prompt) : null;
+}
+
 /** Scripted invoker: known (step, document) pairs get hand-written outputs; everything else gets an empty, valid output. */
 export const scriptedInvoker: ModelInvoker = async (call) => {
-  if (call.step === "validate_input") return { output: validate(call.prompt) };
+  if (call.step === "validate_input") return { output: fromCaseScript(call) ?? validate(call.prompt) };
   if (call.step === "propose_owner") {
     const m = call.prompt.match(/userId=(usr_[a-z_]+) name="([^"]+)" role=clinician/);
     return { output: { user_id: m?.[1] ?? null, team: null, reason: "Ordering clinician for the original study", quote: null } };
   }
   if (call.step === "propose_escalation")
     return { output: { what: "Escalation proposal (scripted)", why: "Rules chose this option", draft: "Draft text for human review." } };
-  const out = scripted(call);
+  const out = scripted(call) ?? fromCaseScript(call);
   if (out) return { output: out };
   const empty = EMPTY[call.step];
   if (!empty) throw new Error(`No scripted output for ${call.step}`);

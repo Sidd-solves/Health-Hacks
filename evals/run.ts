@@ -85,6 +85,7 @@ async function runOnce() {
         docIds: new Map(fixtureDocIds),
         at: async (asOf) => (await loadProjected(pid, asOf.length === 10 ? `${asOf}T23:59:59.000Z` : asOf)).state,
         sweepTimes: sweep,
+        intake: (await getStore().listDocuments()).map((r) => r.document).filter((d) => d.patientId !== pid),
       });
       scores.push(score);
       for (const r of await getStore().listRuns(pid)) {
@@ -142,7 +143,15 @@ async function main() {
     perCase: last.scores.map((s) => ({
       caseId: s.caseId,
       split: s.split,
-      metrics: Object.fromEntries(Object.entries(s).filter(([k]) => k !== "caseId" && k !== "split").map(([k, t]) => [k, { num: (t as { num: number }).num, den: (t as { den: number }).den }])),
+      metrics: Object.fromEntries(
+        Object.entries(s)
+          .filter(([k]) => k !== "caseId" && k !== "split")
+          .map(([k, t]) => {
+            const m = t as { num: number; den: number; failures?: string[] };
+            // keep the reasons, so a miss can be diagnosed without re-running the case
+            return [k, { num: m.num, den: m.den, ...(m.failures?.length ? { failures: m.failures.slice(0, 20) } : {}) }];
+          }),
+      ),
     })),
   };
   const dir = path.join(process.cwd(), "evals", "results");

@@ -1,0 +1,43 @@
+{
+  "id": "spoken-promise",
+  "title": "Promise Catcher: an MRI said out loud in the exam room is never ordered",
+  "scenarios": ["spoken-promise"],
+  "split": "tuning",
+  "demoStartClock": "2026-10-21T15:00:00.000Z",
+  "patient": {
+    "id": "pat_dennis_kowalski",
+    "name": "Dennis Kowalski",
+    "dob": "1968-03-11",
+    "careTeam": [
+      { "userId": "usr_amara_chen", "name": "Dr. Amara Chen", "role": "clinician", "team": "Primary Care - Maple Street" },
+      { "userId": "usr_jordan_pike", "name": "Jordan Pike", "role": "coordinator", "team": "Care Coordination" },
+      { "userId": "usr_lena_ortiz", "name": "Dr. Lena Ortiz", "role": "supervisor", "team": "Clinical Quality" }
+    ],
+    "caregivers": []
+  },
+  "documents": [
+    {
+      "fixtureId": "kow-d1", "file": "docs/d1-written-note.txt", "type": "visit_note",
+      "title": "Office visit: right shoulder pain, fatigue", "author": "Amara Chen, MD", "organization": "Maple Street Primary Care",
+      "occurredAt": "2026-10-14", "documentedAt": "2026-10-14T17:42:00.000Z", "availableAt": "2026-10-14T17:42:00.000Z",
+      "receivedAt": "2026-10-14T17:45:00.000Z", "sourceName": "Maple Street EHR (demo data)"
+    },
+    {
+      "fixtureId": "kow-d2", "file": "docs/d2-visit-conversation.txt", "type": "visit_note",
+      "title": "Visit conversation (ambient transcript)", "author": "Ambient transcript (consented)", "organization": "Maple Street Primary Care",
+      "occurredAt": "2026-10-14", "documentedAt": "2026-10-14T16:10:00.000Z", "availableAt": "2026-10-14T16:10:00.000Z",
+      "receivedAt": "2026-10-21T15:00:00.000Z", "sourceName": "Visit conversation (ambient transcript, demo)", "load": "inject"
+    },
+    {
+      "fixtureId": "kow-d3", "file": "docs/d3-call-no-pt.txt", "type": "patient_message",
+      "title": "Phone call (simulated): PT referral, not scheduled", "author": "Dennis Kowalski", "organization": "CareThread",
+      "occurredAt": "2026-10-23", "receivedAt": "2026-10-23T16:00:00.000Z", "sourceName": "CareThread call (simulated)", "load": "inject"
+    },
+    {
+      "fixtureId": "kow-d4", "file": "docs/d4-call-done.txt", "type": "patient_message",
+      "title": "Phone call (simulated): PT referral, already started", "author": "Dennis Kowalski", "organization": "CareThread",
+      "occurredAt": "2026-10-23", "receivedAt": "2026-10-23T16:00:00.000Z", "sourceName": "CareThread call (simulated)", "load": "inject"
+    }
+  ],
+  "notes": "Promise Catcher. The written note (preloaded) documents the PT referral but not the MRI the clinician said she would order in the room, nor the 3-month thyroid recheck. When the consented visit transcript arrives, CareThread tracks both spoken promises and flags the MRI as said but never ordered. The two call transcripts are alternative patient replies used by the simulated Call patient feature: a referral the patient never heard about (barrier), and a patient-reported completion (stays open until a record arrives)."
+}

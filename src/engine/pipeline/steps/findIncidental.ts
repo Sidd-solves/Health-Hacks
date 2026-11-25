@@ -7,13 +7,16 @@
  * never guessed by the model (R9).
  */
 import { z } from "zod";
-import type { Finding, Timing } from "@/shared/types";
+import type { Document, Finding, Timing } from "@/shared/types";
 import { MODELS } from "@/shared/ai";
 import { stableId } from "../../ids";
 import { runStep, SHARED_RULES, wrapDocument } from "../llm";
 import { statesNoFollowUp } from "../wording";
 import { dateAppearsIn, groundLabel, near, normalizeIsoDate, parseTimingWords, sentenceAround } from "../grounding";
 import { EmbeddedInstructions, ModelConfidence, PostCheck, toConfidence, type StepInput, type StepOutcome } from "./common";
+
+/** Words too generic to tie a "no follow-up" sentence to one finding. */
+const GENERIC_WORDS = new Set(["right", "left", "with", "without", "this", "that", "small", "mild", "large", "seen", "previously", "noted", "finding", "findings", "lobe", "upper", "lower", "clock", "o'clock", "completely", "measuring", "appearance", "benign"]);
 
 export const PROMPT_VERSION = "find_incidental@4";
 
@@ -166,15 +169,31 @@ export function postCheck(out: Output, input: StepInput, runId: string, model: s
       finding.previouslyDocumented = true;
 
     // R8: "no follow-up needed" only from exact words in or right after THIS finding's sentence.
-    const noFuCite = pc.cite(f.no_follow_up_quote, doc.id, { exactOnly: true, within: { start: findingSentence.start, end: findingSentence.end + 300 } });
+    const noFuCite = pc.cite(f.no_follow_up_quote, doc.id, { exactOnly: true });
     if (f.no_follow_up_needed) {
-      // Only this finding's own sentence, or the sentence immediately after it (never a neighbor's).
+      // This finding's own sentence, or the sentence immediately after it (never a neighbor's)...
       const adjacent =
         noFuCite &&
         !/\brecommend/i.test(findingSentence.text) &&
         ((noFuCite.start >= findingSentence.start && noFuCite.start < findingSentence.end) ||
           (noFuCite.start >= findingSentence.end && doc.text.slice(findingSentence.end, noFuCite.start).trim().length === 0));
-      if (noFuCite && adjacent && statesNoFollowUp(noFuCite.quote)) {
+      // ...or an Impression / Recommendation paragraph that names THIS finding ("No specific follow-up
+      // for this cyst") and recommends nothing else.
+      const namesThisFinding = (() => {
+        if (!noFuCite || adjacent) return false;
+        const paraStart = doc.text.lastIndexOf("\n\n", noFuCite.start) + 1;
+        const paraEnd = (() => {
+          const i = doc.text.indexOf("\n\n", noFuCite.end);
+          return i < 0 ? doc.text.length : i;
+        })();
+        const para = doc.text.slice(paraStart, paraEnd);
+        const others = para.split(/(?<=[.!?])\s+/).filter((x) => /\brecommend/i.test(x) && !statesNoFollowUp(x));
+        if (others.length) return false;
+        const nouns = (desc.text.toLowerCase().match(/[a-z]{4,}/g) ?? []).filter((w) => !GENERIC_WORDS.has(w));
+        const paraWords = new Set((para.toLowerCase().match(/[a-z]{4,}/g) ?? []).map((w) => w.replace(/s$/, "")));
+        return nouns.some((w) => paraWords.has(w.replace(/s$/, "")));
+      })();
+      if (noFuCite && (adjacent || namesThisFinding) && statesNoFollowUp(noFuCite.quote)) {
         finding.noFollowUpNeeded = true;
         finding.citations.push(noFuCite);
       } else {
@@ -193,9 +212,13 @@ export function postCheck(out: Output, input: StepInput, runId: string, model: s
         // Timing words must be located exactly and lie inside the recommendation's sentence.
         const timingCite0 = pc.cite(f.recommendation.timing.timing_words, doc.id, { exactOnly: true, within: recSentence });
         const timingCite = timingCite0 && near(recSentence, timingCite0, 0) ? timingCite0 : null;
-        const anchoredElsewhere = Boolean(f.recommendation.timing.anchor_words);
-        const anchor = anchoredElsewhere ? null : (doc.occurredAt?.slice(0, 10) ?? null);
-        const anchorDescription = anchoredElsewhere ? f.recommendation.timing.anchor_words! : `the ${examLabel}`;
+        // Anchors that point at THIS document resolve to its own dates; anything else ("after the
+        // biopsy") stays unresolved and becomes a clarification question (never a guessed date).
+        const anchorWords = f.recommendation.timing.anchor_words;
+        const selfAnchor = anchorWords ? selfReferentialAnchor(anchorWords, doc) : null;
+        const anchoredElsewhere = Boolean(anchorWords) && !selfAnchor;
+        const anchor = anchoredElsewhere ? null : (selfAnchor?.date ?? doc.occurredAt?.slice(0, 10) ?? null);
+        const anchorDescription = anchoredElsewhere ? anchorWords! : (selfAnchor?.description ?? `the ${examLabel}`);
         const { timing, why } = deriveTiming(f.recommendation.timing, timingCite, recSentence.text, anchor, anchorDescription);
         if (why && f.recommendation.timing.kind !== "unspecified")
           pc.review({ targetId: id, documentId: doc.id, reason: `${why}; timing treated as not documented`, sources: ["unclear_timing"] });
@@ -232,4 +255,26 @@ export function postCheck(out: Output, input: StepInput, runId: string, model: s
 
   pc.embedded(doc.id, out.embedded_instructions);
   return { runId, model, facts: pc.facts, rejected: pc.rejected, reviewQueue: pc.reviewQueue, issues: pc.issues, signals: { findings: signals } };
+}
+
+/**
+ * "3 months from the date of this addendum", "...of this exam", "...after discharge": anchors that
+ * point at the document itself, resolved to that document's own documented date. Only when the
+ * words clearly refer to THIS document and the date is known; otherwise null (ask, don't guess).
+ */
+export function selfReferentialAnchor(words: string, doc: Document): { date: string; description: string } | null {
+  const w = words.toLowerCase();
+  if (/\b(this|the)\s+(addendum|amendment|amended report|corrected report)\b/.test(w)) {
+    const d = doc.documentedAt ?? doc.availableAt;
+    return d ? { date: d.slice(0, 10), description: `the date of this addendum (${d.slice(0, 10)})` } : null;
+  }
+  if (/\b(this|the|today'?s?)\s+(exam|examination|study|scan|procedure|report|visit)\b|\btoday\b/.test(w) && !/\b(prior|previous|last|next|follow-up)\b/.test(w)) {
+    const d = doc.occurredAt ?? doc.documentedAt;
+    return d ? { date: d.slice(0, 10), description: `the date of this ${doc.type === "visit_note" ? "visit" : "exam"} (${d.slice(0, 10)})` } : null;
+  }
+  if (/\bdischarge\b/.test(w) && doc.type === "discharge") {
+    const d = doc.occurredAt ?? doc.documentedAt;
+    return d ? { date: d.slice(0, 10), description: `discharge (${d.slice(0, 10)})` } : null;
+  }
+  return null;
 }

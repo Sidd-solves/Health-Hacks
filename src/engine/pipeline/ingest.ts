@@ -87,11 +87,24 @@ export function matchPatient(
   const parts = candidate.name.split(/\s+/).map(norm).filter(Boolean);
   const first = parts[0];
   const last = parts[parts.length - 1];
-  const plain = stripInvisible(text).toLowerCase();
+  // Accents folded ("José" = "Jose"); a compound surname may be written with a hyphen, a space or
+  // nothing between its parts ("Quintero-Vega" = "QUINTERO VEGA" = "Quinterovega").
+  const fold = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const plain = fold(stripInvisible(text));
   const esc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, (ch) => `\\${ch}`);
+  const rawParts = candidate.name.trim().split(/\s+/);
+  const namePattern = (raw: string) =>
+    fold(raw)
+      .split(/[-\s']+/)
+      .map((p) => p.replace(/[^a-z]/g, ""))
+      .filter(Boolean)
+      .map(esc)
+      .join("[\\s'-]?");
+  const firstPat = namePattern(rawParts[0] ?? "");
+  const lastPat = namePattern(rawParts[rawParts.length - 1] ?? "");
   const textHasName =
     parts.length >= 2 &&
-    (new RegExp(`\\b${esc(first)}\\b[\\s\\w.'-]{0,25}?\\b${esc(last)}\\b`).test(plain) || new RegExp(`\\b${esc(last)}\\s*,\\s*${esc(first)}\\b`).test(plain));
+    (new RegExp(`\\b${firstPat}\\b[\\s\\w.'-]{0,25}?\\b${lastPat}\\b`).test(plain) || new RegExp(`\\b${lastPat}\\s*,\\s*${firstPat}\\b`).test(plain));
   // Any DOB-looking date in the header that is not this patient's DOB is a mismatch signal.
   const otherDob = /\b(dob|d\.o\.b\.?|date of birth|born)\b[^\n]{0,15}?(\d{1,2}\/\d{1,2}\/\d{2,4}|\d{4}-\d{2}-\d{2})/i.exec(text);
   const dobConflict = otherDob ? !dobForms.includes(otherDob[2]) : false;

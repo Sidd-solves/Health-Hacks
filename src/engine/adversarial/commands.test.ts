@@ -180,6 +180,17 @@ describe("commands: cross-patient ids and actor scoping", () => {
     expect(await rejects(correctExtraction(ROSA, { targetId: t.id, field: "title", value: "x", note: "x" }, rosaPatient))).not.toBeNull();
   });
 
+  it("HOLDS: submitting the same barrier twice logs it once", async () => {
+    const t = noduleTask(await getCaseState(ROSA));
+    const { getStore } = await import("../db");
+    const before = (await getStore().listEvents(ROSA)).length;
+    const a = await recordBarrier(ROSA, { taskId: t.id, kind: "transportation", note: "No ride to the imaging center" }, jordan);
+    const b = await recordBarrier(ROSA, { taskId: t.id, kind: "transportation", note: "No ride to the imaging center" }, jordan);
+    expect(b.id).toBe(a.id);
+    expect((await getStore().listEvents(ROSA)).filter((e) => e.type === "barrier.recorded").length).toBeGreaterThan(0);
+    expect((await getStore().listEvents(ROSA)).length - before).toBe(1);
+  });
+
   it("REGRESSION (was a break): an UNLISTED caregiver (Rosa has no caregivers) can record barriers on Rosa's tasks", async () => {
     const t = noduleTask(await getCaseState(ROSA));
     expect(await rejects(getPatientView(ROSA, stranger))).not.toBeNull(); // read is checked...

@@ -1,0 +1,90 @@
+{
+ "extract_concerns|Return visit: outside imaging mentioned": {
+  "concerns": [
+   {
+    "label": "Possible incidental pancreatic finding on outside imaging (details unknown)",
+    "status": "unclear",
+    "status_words": "Possible incidental pancreatic finding on outside imaging (details unknown)",
+    "quote": "1. Possible incidental pancreatic finding on outside imaging (details unknown) - signed release today; records request faxed to Desert Vista Imaging for the March 2026 report and images.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [],
+  "appointments": [],
+  "suggested_reasons": [],
+  "embedded_instructions": [],
+  "awaited_records": [
+   {
+    "description": "Outside CT abdomen report and images (March 2026, Desert Vista Imaging)",
+    "quote": "records request faxed to Desert Vista Imaging for the March 2026 report and images.",
+    "source": "Desert Vista Imaging"
+   }
+  ]
+ },
+ "validate_input|Faxed outside record (OCR)": {
+  "detected_type": "outside_record",
+  "patient_name": "MERRIWEATHER, CONSTANCE",
+  "patient_name_quote": "RE: MERRIWEATHER, CONSTANCE",
+  "patient_dob": "1946-12-21",
+  "patient_dob_quote": "DOB 12/21/1946",
+  "occurred": {
+   "date": null,
+   "quote": null
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": null,
+  "author_quote": null,
+  "organization": null,
+  "organization_quote": null,
+  "readability": "unreadable",
+  "unreadable_reason": "OCR of a faxed report: lesion size, exam date, exam type and follow-up interval are illegible; page 3 has no recognizable text",
+  "incomplete": true,
+  "incomplete_reason": "Page 3 of 3: page image too dark - no text recognized",
+  "embedded_instructions": []
+ },
+ "contextualize_result|Faxed outside record (OCR)": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "abdomen / pelvis",
+   "laterality": "none",
+   "exam_date": null,
+   "exam_date_quote": null,
+   "order_reference": null,
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Mostly illegible faxed CT report; a pancreatic cystic lesion is mentioned but its size, characterization and the follow-up interval cannot be read.",
+  "summary_quotes": [
+   "P a n c r e a s :  ?????? 1.? cm  cyst1c les10n  ??? b0dy/ta1l ??? n0 ma1n duct d1lat??? ;;;;;'''',,,,"
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "low",
+   "uncertainty": [
+    "poor_readability",
+    "incomplete_extraction"
+   ],
+   "would_resolve": "A legible copy of the Desert Vista Imaging report"
+  },
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Return visit: outside imaging mentioned": "Hawthorne Senior Care Clinic Return Visit Constance Merriweather · DOB 12/21/1946 · MRN FIC-563390 07/08/2026 · Leopold ",
+  "Faxed outside record (OCR)": "[OCR TEXT - inbound fax 07/21/2026 16:52 - 3 pages - source fax header: \"DESERT V1STA IMAG1NG MED REC\"] ----- page 1 of "
+ }
+}

@@ -95,7 +95,8 @@ All under `src/app/api`. JSON in, JSON out, shapes from `src/shared/types.ts`.
 | `GET /api/coverage` | Feature coverage checklist (`evals/coverage.json`) |
 | `GET /api/fhir/status` | FHIR sandbox status (`sandbox` or `unavailable`; never a hospital connection) |
 | `POST /api/fhir/import` `{ patientId, fhirPatientId }` | Pulls sandbox resources into the intake inbox (awaiting confirmation) |
-| `POST /api/mcp` | MCP server (JSON-RPC): `get_case`, `get_worklist`, `get_evidence`, `propose_action` |
+| `POST /api/mcp` | MCP server (JSON-RPC): `get_case`, `get_worklist`, `get_evidence`, `list_patients`, `get_patient_summary`, `get_care_team`, `search_documents`, `get_document`, `get_open_loops`, `export_fhir_tasks`, `propose_action` (write tools need the actor header) |
+| `GET /api/fhir/tasks/:patientId` | The patient's follow-ups as a FHIR R4 Task Bundle (read-only export) |
 | `GET /api/a2a/agent-card` | A2A agent card |
 
 Add routes by updating this table in the same PR.

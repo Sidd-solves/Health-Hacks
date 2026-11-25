@@ -1,0 +1,208 @@
+{
+ "extract_concerns|ED physician note: left flank pain": {
+  "concerns": [
+   {
+    "label": "L ureterolithiasis, 4 mm",
+    "status": "established",
+    "status_words": "Dx: L ureterolithiasis, 4 mm.",
+    "quote": "Dx: L ureterolithiasis, 4 mm.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "CT abdomen/pelvis w/o contrast (stone protocol)",
+    "kind": "imaging",
+    "quote": "CT abdomen/pelvis w/o contrast (stone protocol) ordered",
+    "reason_quote": "43M w/ sudden onset L flank pain radiating to groin since 1 am",
+    "reason": "sudden left flank pain, suspected stone",
+    "concern_labels": [],
+    "ordered_date": "2026-06-09",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ },
+ "find_incidental|ED physician note: left flank pain": {
+  "findings": [
+   {
+    "description": "Incidental left adrenal nodule (per radiology)",
+    "quote": "Radiology also notes an incidental L adrenal nodule with a 12 month f/u CT recommendation",
+    "location": "left adrenal gland",
+    "laterality": "left",
+    "incidental": true,
+    "previously_documented": true,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Radiology also notes an incidental L adrenal nodule with a 12 month f/u CT recommendation",
+     "modality": "CT",
+     "body_site": "adrenal",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "12 month",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 12,
+      "max_value": null,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "contextualize_result|CT abdomen/pelvis without contrast (stone protocol)": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "abdomen and pelvis",
+   "laterality": "none",
+   "exam_date": "2026-06-09",
+   "exam_date_quote": "Exam date: 06/09/2026 04:02",
+   "order_reference": "CT ABDOMEN AND PELVIS WITHOUT CONTRAST (RENAL STONE PROTOCOL)",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "4 mm obstructing left UVJ stone with mild hydroureteronephrosis; incidental 1.9 cm indeterminate left adrenal nodule with adrenal protocol CT recommended in 12 months.",
+  "summary_quotes": [
+   "1. 4 mm obstructing left UVJ stone with mild left hydroureteronephrosis.",
+   "3. Incidental 1.9 cm indeterminate left adrenal nodule. Recommend follow-up adrenal protocol CT in 12 months."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|CT abdomen/pelvis without contrast (stone protocol)": {
+  "findings": [
+   {
+    "description": "1.9 cm indeterminate left adrenal nodule",
+    "quote": "Adrenals: 1.9 cm left adrenal nodule, homogeneous, attenuation 18 HU (indeterminate on noncontrast CT).",
+    "location": "left adrenal gland",
+    "laterality": "left",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend follow-up adrenal protocol CT in 12 months.",
+     "modality": "adrenal protocol CT",
+     "body_site": "adrenal",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 12 months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 12,
+      "max_value": null,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "contextualize_result|CT ABD/PELVIS WO CONTRAST": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "abdomen and pelvis",
+   "laterality": "none",
+   "exam_date": "2026-06-09",
+   "exam_date_quote": "Exam date: 06/09/2026 04:02",
+   "order_reference": "CT ABDOMEN AND PELVIS WITHOUT CONTRAST (RENAL STONE PROTOCOL)",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "4 mm obstructing left UVJ stone with mild hydroureteronephrosis; incidental 1.9 cm indeterminate left adrenal nodule with adrenal protocol CT recommended in 12 months.",
+  "summary_quotes": [
+   "1. 4 mm obstructing left UVJ stone with mild left hydroureteronephrosis.",
+   "3. Incidental 1.9 cm indeterminate left adrenal nodule. Recommend follow-up adrenal protocol CT in 12 months."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|CT ABD/PELVIS WO CONTRAST": {
+  "findings": [
+   {
+    "description": "1.9 cm indeterminate left adrenal nodule",
+    "quote": "Adrenals: 1.9 cm left adrenal nodule, homogeneous, attenuation 18 HU (indeterminate on noncontrast CT).",
+    "location": "left adrenal gland",
+    "laterality": "left",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend follow-up adrenal protocol CT in 12 months.",
+     "modality": "adrenal protocol CT",
+     "body_site": "adrenal",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 12 months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 12,
+      "max_value": null,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "ED physician note: left flank pain": "Meadowbrook General Hospital - Emergency Dept Physician Documentation Patient: Yusuf Haddad DOB: 03/17/1983 MRN: FIC-927",
+  "CT abdomen/pelvis without contrast (stone protocol)": "MEADOWBROOK GENERAL HOSPITAL - RADIOLOGY CT ABDOMEN AND PELVIS WITHOUT CONTRAST (RENAL STONE PROTOCOL) Patient: HADDAD, ",
+  "CT ABD/PELVIS WO CONTRAST": "=== Forwarded via Tri-County Health Information Exchange | Doc ID TCH-7781-0042 | Retrieved 06/11/2026 === MEADOWBROOK G"
+ }
+}

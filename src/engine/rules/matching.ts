@@ -15,7 +15,7 @@ export interface ExamTraits {
 }
 
 const MODALITIES: [string, RegExp][] = [
-  ["ct", /\b(ct|cat scan|computed tomograph\w*|ldct|low[- ]dose ct)\b/i],
+  ["ct", /\b(ct|hrct|cat scan|computed tomograph\w*|ldct|low[- ]dose ct)\b/i],
   ["pet", /\bPET(\/CT|-CT)?\b|\bpositron emission\b/i],
   // Case-sensitive "MRI"/"MR" (never "Mr. Okafor"), or spelled out.
   ["mri", /\bMRI\b|\bMRA\b|\bMRCP\b|\bMR\b(?!\.)/],
@@ -34,7 +34,7 @@ const MODALITIES: [string, RegExp][] = [
 ];
 
 const SITES: [string, RegExp][] = [
-  ["chest", /\b(chest|thorax|thoracic|lungs?|pulmonary|rul|rll|lul|lll|upper lobe|lower lobe)\b/i],
+  ["chest", /\b(chest|thorax|thoracic|lungs?|pulmonary|rul|rml|rll|lul|lll|lingula|upper lobe|middle lobe|lower lobe|cxr)\b/i],
   ["abdomen", /\b(abdomen|abdominal|abd|ruq|luq|rlq|llq|(right|left) (upper|lower) quadrant)\b/i],
   ["pelvis", /\bpelvi[sc]\b/i],
   ["liver", /\b(liver|hepatic)\b/i],
@@ -48,6 +48,36 @@ const SITES: [string, RegExp][] = [
   ["colon", /\b(colon|colonoscop\w*)\b/i],
   ["adrenal", /\badrenal\b/i],
 ];
+
+const TEST_ALIASES: [RegExp, RegExp][] = [
+  [/\bcmp\b|comprehensive metabolic/i, /\bcmp\b|comprehensive metabolic panel/i],
+  [/\bbmp\b|basic metabolic/i, /\bbmp\b|basic metabolic panel/i],
+  [/\bcbc\b|complete blood count/i, /\bcbc\b|complete blood count/i],
+  [/\btsh\b|thyroid stimulating/i, /\btsh\b|thyroid stimulating hormone/i],
+  [/\blipid|cholesterol/i, /\blipid|\bcholesterol|\bldl\b|\bhdl\b|triglyceride/i],
+  [/\ba1c\b|hemoglobin a1c|hba1c/i, /\ba1c\b|hemoglobin a1c|hba1c/i],
+  [/\bua\b|urinalysis/i, /\burinalysis\b|\bua\b/i],
+  [/\bferritin|iron stud/i, /\bferritin|\biron\b/i],
+];
+
+/**
+ * Does a result document actually contain the test this order asked for? Used to let one panel
+ * report answer several orders placed together, never to guess: the test must be named in the report.
+ */
+export function testNamedIn(orderLabel: string, reportText: string): boolean {
+  for (const [orderRe, reportRe] of TEST_ALIASES) if (orderRe.test(orderLabel)) return reportRe.test(reportText);
+  return false;
+}
+
+/** Every exam type named in a text (a recommendation can name several: "HRCT and PFTs"). */
+export function modalitiesIn(text: string): Set<string> {
+  return new Set(MODALITIES.filter(([, re]) => re.test(text)).map(([m]) => m));
+}
+
+/** Body sites named in a text. */
+export function sitesIn(text: string): string[] {
+  return SITES.filter(([, re]) => re.test(text)).map(([s]) => s);
+}
 
 /** Calendar dates written in text (MM/DD/YYYY, M/D/YY, YYYY-MM-DD) as epoch ms. */
 export function datesIn(text: string): number[] {
@@ -141,6 +171,11 @@ export function scoreResultToOrder(
       score -= 0.5;
       reasons.push(`Different test type (${rt.modality} vs ${ot.modality})`);
     }
+  }
+  // Labs have no body region; the strongest signal is the report naming the exact test that was ordered.
+  if (rt.modality === "lab" && ot.modality === "lab" && testNamedIn(order.label, `${result.text} ${result.orderReference ?? ""}`)) {
+    score += 0.35;
+    reasons.push(`Report names the ordered test (${order.label})`);
   }
   const overlap = sitesOverlap(rt.sites, ot.sites);
   if (overlap === true) {

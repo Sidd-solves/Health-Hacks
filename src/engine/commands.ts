@@ -278,6 +278,11 @@ export async function proposeAction(action: ProposedAction, actor: Actor, patien
   const { state } = await loadCase(patientId);
   if (parsed.data.taskId && !state.tasks.some((t) => t.id === parsed.data.taskId)) throw notFound("Task", parsed.data.taskId);
   if (state.actions.some((a) => a.id === parsed.data.id)) throw new EngineError("conflict", "An action with this id already exists; propose a new one instead of overwriting it.");
+  // The same proposal submitted twice (double click, retried request without a key) is one proposal.
+  const same = state.actions.find(
+    (a) => a.state === "proposed" && a.taskId === parsed.data.taskId && a.kind === parsed.data.kind && a.what.trim() === parsed.data.what.trim() && !action.id,
+  );
+  if (same) return same;
   // Every citation must point at real text (no citation drift from drafting).
   const docs = new Map(state.documents.map((d) => [d.id, d.text]));
   for (const c of parsed.data.citations)
@@ -359,6 +364,9 @@ export async function recordBarrier(patientId: string, body: { taskId: string; k
     if (docs.get(c.documentId)?.slice(c.start, c.end) !== c.quote) throw new EngineError("validation_error", "A citation does not match its document text.");
   const patientVoice = actor.kind === "patient" || actor.kind === "caregiver";
   const id = stableId("barrier", body.taskId, body.kind, body.note);
+  // A double submit of the same barrier changes nothing: return it instead of logging it twice.
+  const existing = state.barriers.find((b) => b.id === id && b.status !== "addressed");
+  if (existing) return existing;
   // A barrier without a cited source is recorded as a question to investigate (R14).
   const sourced = (body.citations?.length ?? 0) > 0 || patientVoice;
   await appendEvents([

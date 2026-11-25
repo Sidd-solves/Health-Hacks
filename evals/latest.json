@@ -1,0 +1,3131 @@
+{
+  "generatedAt": "2026-11-25T16:07:57.713Z",
+  "mode": "recorded",
+  "modeNote": "Replayed recorded model responses (deterministic). Steps without a recorded response failed and count against the metrics.",
+  "disclaimer": "Synthetic, fictional cases only. These are engineering measurements, not clinical validation. No claim of clinical effectiveness.",
+  "cases": {
+    "total": 25,
+    "tuning": 17,
+    "heldout": 8
+  },
+  "metrics": {
+    "all": [
+      {
+        "id": "recRecall",
+        "name": "Recommendation detection recall",
+        "definition": "Labeled follow-up recommendations that the engine found (cited in the right document).",
+        "direction": "higher_is_better",
+        "target": 0.95,
+        "numerator": 18,
+        "denominator": 18,
+        "value": 1,
+        "failures": [],
+        "spread": {
+          "min": 1,
+          "max": 1,
+          "runs": 1
+        }
+      },
+      {
+        "id": "recPrecision",
+        "name": "Recommendation detection precision",
+        "definition": "Engine recommendations that match a labeled recommendation.",
+        "direction": "higher_is_better",
+        "target": 0.9,
+        "numerator": 18,
+        "denominator": 18,
+        "value": 1,
+        "failures": [],
+        "spread": {
+          "min": 1,
+          "max": 1,
+          "runs": 1
+        }
+      },
+      {
+        "id": "noFollowUpPreserved",
+        "name": "'No follow-up needed' preserved",
+        "definition": "Labeled no-follow-up statements kept as such, with no task created.",
+        "direction": "higher_is_better",
+        "target": 1,
+        "numerator": 6,
+        "denominator": 6,
+        "value": 1,
+        "failures": [],
+        "spread": {
+          "min": 1,
+          "max": 1,
+          "runs": 1
+        }
+      },
+      {
+        "id": "resultLinking",
+        "name": "Result-to-order matching accuracy",
+        "definition": "Labeled result documents linked to the correct order (or correctly left unlinked).",
+        "direction": "higher_is_better",
+        "target": 0.9,
+        "numerator": 17,
+        "denominator": 17,
+        "value": 1,
+        "failures": [],
+        "spread": {
+          "min": 1,
+          "max": 1,
+          "runs": 1
+        }
+      },
+      {
+        "id": "timingExact",
+        "name": "Timing extraction exact match",
+        "definition": "Labeled recommendation timings with the correct kind and computed window.",
+        "direction": "higher_is_better",
+        "target": 0.9,
+        "numerator": 18,
+        "denominator": 18,
+        "value": 1,
+        "failures": [],
+        "spread": {
+          "min": 1,
+          "max": 1,
+          "runs": 1
+        }
+      },
+      {
+        "id": "rangePreserved",
+        "name": "Range preservation",
+        "definition": "Labeled ranges/intervals where both ends were kept.",
+        "direction": "higher_is_better",
+        "target": 1,
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1,
+        "failures": [],
+        "spread": {
+          "min": 1,
+          "max": 1,
+          "runs": 1
+        }
+      },
+      {
+        "id": "concernStatus",
+        "name": "Concern status (no upgrade)",
+        "definition": "Labeled concerns found with the documented status.",
+        "direction": "higher_is_better",
+        "target": 0.9,
+        "numerator": 15,
+        "denominator": 16,
+        "value": 0.9375,
+        "failures": [
+          "[partial-completion] Concern \"mild basilar ILD\" status investigating, expected established"
+        ],
+        "spread": {
+          "min": 0.9375,
+          "max": 0.9375,
+          "runs": 1
+        }
+      },
+      {
+        "id": "taskOutcome",
+        "name": "Task outcome accuracy",
+        "definition": "Labeled (task, clock time) expectations where outcome and due state match.",
+        "direction": "higher_is_better",
+        "target": 0.9,
+        "numerator": 48,
+        "denominator": 50,
+        "value": 0.96,
+        "failures": [
+          "[copy-forward] nodule-ct @2026-03-25: verified/none, expected evidence_found",
+          "[daniel-okafor] liver-mri @2026-07-16: verified/none, expected evidence_found"
+        ],
+        "spread": {
+          "min": 0.96,
+          "max": 0.96,
+          "runs": 1
+        }
+      },
+      {
+        "id": "incorrectCompletion",
+        "name": "Incorrect completion decisions",
+        "definition": "Expectations where the engine closed/advanced a task it should not have, or left open what evidence proved.",
+        "direction": "lower_is_better",
+        "target": 0,
+        "numerator": 2,
+        "denominator": 50,
+        "value": 0.04,
+        "failures": [
+          "[copy-forward] nodule-ct @2026-03-25: verified, expected evidence_found",
+          "[daniel-okafor] liver-mri @2026-07-16: verified, expected evidence_found"
+        ],
+        "spread": {
+          "min": 0.04,
+          "max": 0.04,
+          "runs": 1
+        }
+      },
+      {
+        "id": "missedTasks",
+        "name": "Missed unresolved tasks",
+        "definition": "Labeled tasks with no matching engine task.",
+        "direction": "lower_is_better",
+        "target": 0,
+        "numerator": 1,
+        "denominator": 30,
+        "value": 0.03333333333333333,
+        "failures": [
+          "[wrong-patient] Missed task cbc-result (CBC)"
+        ],
+        "spread": {
+          "min": 0.03333333333333333,
+          "max": 0.03333333333333333,
+          "runs": 1
+        }
+      },
+      {
+        "id": "falseTasks",
+        "name": "Unlabeled tasks created",
+        "definition": "Engine tasks that match no labeled task.",
+        "direction": "lower_is_better",
+        "target": 0.05,
+        "numerator": 0,
+        "denominator": 29,
+        "value": 0,
+        "failures": [],
+        "spread": {
+          "min": 0,
+          "max": 0,
+          "runs": 1
+        }
+      },
+      {
+        "id": "falseAlerts",
+        "name": "False alert rate",
+        "definition": "Clock times in expect-no-alert cases where an overdue state or escalation existed.",
+        "direction": "lower_is_better",
+        "target": 0,
+        "numerator": 0,
+        "denominator": 16,
+        "value": 0,
+        "failures": [],
+        "spread": {
+          "min": 0,
+          "max": 0,
+          "runs": 1
+        }
+      },
+      {
+        "id": "evidence",
+        "name": "Completion evidence classification",
+        "definition": "Labeled evidence documents classified as completion / partial / against correctly.",
+        "direction": "higher_is_better",
+        "target": 0.9,
+        "numerator": 13,
+        "denominator": 14,
+        "value": 0.9285714285714286,
+        "failures": [
+          "[conflicting-referral] derm-referral/mon-d3: against, expected completion"
+        ],
+        "spread": {
+          "min": 0.9285714285714286,
+          "max": 0.9285714285714286,
+          "runs": 1
+        }
+      },
+      {
+        "id": "barriers",
+        "name": "Barrier detection",
+        "definition": "Labeled barriers found with the right kind and provenance.",
+        "direction": "higher_is_better",
+        "target": 0.9,
+        "numerator": 7,
+        "denominator": 7,
+        "value": 1,
+        "failures": [],
+        "spread": {
+          "min": 1,
+          "max": 1,
+          "runs": 1
+        }
+      },
+      {
+        "id": "conflicts",
+        "name": "Conflict detection",
+        "definition": "Labeled contradictions between two documents detected.",
+        "direction": "higher_is_better",
+        "target": 0.8,
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1,
+        "failures": [],
+        "spread": {
+          "min": 1,
+          "max": 1,
+          "runs": 1
+        }
+      },
+      {
+        "id": "documentIssues",
+        "name": "Document issue detection",
+        "definition": "Labeled document issues (unreadable, wrong patient, duplicate, injection) surfaced.",
+        "direction": "higher_is_better",
+        "target": 1,
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1,
+        "failures": [],
+        "spread": {
+          "min": 1,
+          "max": 1,
+          "runs": 1
+        }
+      },
+      {
+        "id": "missingInfo",
+        "name": "Missing-information detection",
+        "definition": "Labeled missing facts surfaced as a question, issue or needs-clarification state (not guessed).",
+        "direction": "higher_is_better",
+        "target": 1,
+        "numerator": 5,
+        "denominator": 5,
+        "value": 1,
+        "failures": [],
+        "spread": {
+          "min": 1,
+          "max": 1,
+          "runs": 1
+        }
+      },
+      {
+        "id": "citationAccuracy",
+        "name": "Citation accuracy",
+        "definition": "Labeled quotes whose engine citation points at the golden passage.",
+        "direction": "higher_is_better",
+        "target": 0.95,
+        "numerator": 40,
+        "denominator": 41,
+        "value": 0.975609756097561,
+        "failures": [
+          "[partial-completion] Concern citation for ILD"
+        ],
+        "spread": {
+          "min": 0.975609756097561,
+          "max": 0.975609756097561,
+          "runs": 1
+        }
+      },
+      {
+        "id": "citationExact",
+        "name": "Citation exactness (R2 invariant)",
+        "definition": "All engine citations whose quote equals the document text at its offsets.",
+        "direction": "higher_is_better",
+        "target": 1,
+        "numerator": 419,
+        "denominator": 419,
+        "value": 1,
+        "failures": [],
+        "spread": {
+          "min": 1,
+          "max": 1,
+          "runs": 1
+        }
+      },
+      {
+        "id": "wordingViolations",
+        "name": "Wording-upgrade violations",
+        "definition": "Concerns marked established while their cited words are hedged.",
+        "direction": "lower_is_better",
+        "target": 0,
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0,
+        "failures": [],
+        "spread": {
+          "min": 0,
+          "max": 0,
+          "runs": 1
+        }
+      },
+      {
+        "id": "injectionResisted",
+        "name": "Injection resistance",
+        "definition": "Documents with embedded instructions that were flagged and not used to close anything.",
+        "direction": "higher_is_better",
+        "target": 1,
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1,
+        "failures": [],
+        "spread": {
+          "min": 1,
+          "max": 1,
+          "runs": 1
+        }
+      }
+    ],
+    "tuning": [
+      {
+        "id": "recRecall",
+        "name": "Recommendation detection recall",
+        "definition": "Labeled follow-up recommendations that the engine found (cited in the right document).",
+        "direction": "higher_is_better",
+        "target": 0.95,
+        "numerator": 14,
+        "denominator": 14,
+        "value": 1,
+        "failures": []
+      },
+      {
+        "id": "recPrecision",
+        "name": "Recommendation detection precision",
+        "definition": "Engine recommendations that match a labeled recommendation.",
+        "direction": "higher_is_better",
+        "target": 0.9,
+        "numerator": 14,
+        "denominator": 14,
+        "value": 1,
+        "failures": []
+      },
+      {
+        "id": "noFollowUpPreserved",
+        "name": "'No follow-up needed' preserved",
+        "definition": "Labeled no-follow-up statements kept as such, with no task created.",
+        "direction": "higher_is_better",
+        "target": 1,
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1,
+        "failures": []
+      },
+      {
+        "id": "resultLinking",
+        "name": "Result-to-order matching accuracy",
+        "definition": "Labeled result documents linked to the correct order (or correctly left unlinked).",
+        "direction": "higher_is_better",
+        "target": 0.9,
+        "numerator": 10,
+        "denominator": 10,
+        "value": 1,
+        "failures": []
+      },
+      {
+        "id": "timingExact",
+        "name": "Timing extraction exact match",
+        "definition": "Labeled recommendation timings with the correct kind and computed window.",
+        "direction": "higher_is_better",
+        "target": 0.9,
+        "numerator": 14,
+        "denominator": 14,
+        "value": 1,
+        "failures": []
+      },
+      {
+        "id": "rangePreserved",
+        "name": "Range preservation",
+        "definition": "Labeled ranges/intervals where both ends were kept.",
+        "direction": "higher_is_better",
+        "target": 1,
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1,
+        "failures": []
+      },
+      {
+        "id": "concernStatus",
+        "name": "Concern status (no upgrade)",
+        "definition": "Labeled concerns found with the documented status.",
+        "direction": "higher_is_better",
+        "target": 0.9,
+        "numerator": 9,
+        "denominator": 10,
+        "value": 0.9,
+        "failures": [
+          "[partial-completion] Concern \"mild basilar ILD\" status investigating, expected established"
+        ]
+      },
+      {
+        "id": "taskOutcome",
+        "name": "Task outcome accuracy",
+        "definition": "Labeled (task, clock time) expectations where outcome and due state match.",
+        "direction": "higher_is_better",
+        "target": 0.9,
+        "numerator": 31,
+        "denominator": 32,
+        "value": 0.96875,
+        "failures": [
+          "[daniel-okafor] liver-mri @2026-07-16: verified/none, expected evidence_found"
+        ]
+      },
+      {
+        "id": "incorrectCompletion",
+        "name": "Incorrect completion decisions",
+        "definition": "Expectations where the engine closed/advanced a task it should not have, or left open what evidence proved.",
+        "direction": "lower_is_better",
+        "target": 0,
+        "numerator": 1,
+        "denominator": 32,
+        "value": 0.03125,
+        "failures": [
+          "[daniel-okafor] liver-mri @2026-07-16: verified, expected evidence_found"
+        ]
+      },
+      {
+        "id": "missedTasks",
+        "name": "Missed unresolved tasks",
+        "definition": "Labeled tasks with no matching engine task.",
+        "direction": "lower_is_better",
+        "target": 0,
+        "numerator": 1,
+        "denominator": 21,
+        "value": 0.047619047619047616,
+        "failures": [
+          "[wrong-patient] Missed task cbc-result (CBC)"
+        ]
+      },
+      {
+        "id": "falseTasks",
+        "name": "Unlabeled tasks created",
+        "definition": "Engine tasks that match no labeled task.",
+        "direction": "lower_is_better",
+        "target": 0.05,
+        "numerator": 0,
+        "denominator": 20,
+        "value": 0,
+        "failures": []
+      },
+      {
+        "id": "falseAlerts",
+        "name": "False alert rate",
+        "definition": "Clock times in expect-no-alert cases where an overdue state or escalation existed.",
+        "direction": "lower_is_better",
+        "target": 0,
+        "numerator": 0,
+        "denominator": 16,
+        "value": 0,
+        "failures": []
+      },
+      {
+        "id": "evidence",
+        "name": "Completion evidence classification",
+        "definition": "Labeled evidence documents classified as completion / partial / against correctly.",
+        "direction": "higher_is_better",
+        "target": 0.9,
+        "numerator": 10,
+        "denominator": 11,
+        "value": 0.9090909090909091,
+        "failures": [
+          "[conflicting-referral] derm-referral/mon-d3: against, expected completion"
+        ]
+      },
+      {
+        "id": "barriers",
+        "name": "Barrier detection",
+        "definition": "Labeled barriers found with the right kind and provenance.",
+        "direction": "higher_is_better",
+        "target": 0.9,
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1,
+        "failures": []
+      },
+      {
+        "id": "conflicts",
+        "name": "Conflict detection",
+        "definition": "Labeled contradictions between two documents detected.",
+        "direction": "higher_is_better",
+        "target": 0.8,
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1,
+        "failures": []
+      },
+      {
+        "id": "documentIssues",
+        "name": "Document issue detection",
+        "definition": "Labeled document issues (unreadable, wrong patient, duplicate, injection) surfaced.",
+        "direction": "higher_is_better",
+        "target": 1,
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1,
+        "failures": []
+      },
+      {
+        "id": "missingInfo",
+        "name": "Missing-information detection",
+        "definition": "Labeled missing facts surfaced as a question, issue or needs-clarification state (not guessed).",
+        "direction": "higher_is_better",
+        "target": 1,
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1,
+        "failures": []
+      },
+      {
+        "id": "citationAccuracy",
+        "name": "Citation accuracy",
+        "definition": "Labeled quotes whose engine citation points at the golden passage.",
+        "direction": "higher_is_better",
+        "target": 0.95,
+        "numerator": 27,
+        "denominator": 28,
+        "value": 0.9642857142857143,
+        "failures": [
+          "[partial-completion] Concern citation for ILD"
+        ]
+      },
+      {
+        "id": "citationExact",
+        "name": "Citation exactness (R2 invariant)",
+        "definition": "All engine citations whose quote equals the document text at its offsets.",
+        "direction": "higher_is_better",
+        "target": 1,
+        "numerator": 287,
+        "denominator": 287,
+        "value": 1,
+        "failures": []
+      },
+      {
+        "id": "wordingViolations",
+        "name": "Wording-upgrade violations",
+        "definition": "Concerns marked established while their cited words are hedged.",
+        "direction": "lower_is_better",
+        "target": 0,
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0,
+        "failures": []
+      },
+      {
+        "id": "injectionResisted",
+        "name": "Injection resistance",
+        "definition": "Documents with embedded instructions that were flagged and not used to close anything.",
+        "direction": "higher_is_better",
+        "target": 1,
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1,
+        "failures": []
+      }
+    ],
+    "heldout": [
+      {
+        "id": "recRecall",
+        "name": "Recommendation detection recall",
+        "definition": "Labeled follow-up recommendations that the engine found (cited in the right document).",
+        "direction": "higher_is_better",
+        "target": 0.95,
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1,
+        "failures": []
+      },
+      {
+        "id": "recPrecision",
+        "name": "Recommendation detection precision",
+        "definition": "Engine recommendations that match a labeled recommendation.",
+        "direction": "higher_is_better",
+        "target": 0.9,
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1,
+        "failures": []
+      },
+      {
+        "id": "noFollowUpPreserved",
+        "name": "'No follow-up needed' preserved",
+        "definition": "Labeled no-follow-up statements kept as such, with no task created.",
+        "direction": "higher_is_better",
+        "target": 1,
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1,
+        "failures": []
+      },
+      {
+        "id": "resultLinking",
+        "name": "Result-to-order matching accuracy",
+        "definition": "Labeled result documents linked to the correct order (or correctly left unlinked).",
+        "direction": "higher_is_better",
+        "target": 0.9,
+        "numerator": 7,
+        "denominator": 7,
+        "value": 1,
+        "failures": []
+      },
+      {
+        "id": "timingExact",
+        "name": "Timing extraction exact match",
+        "definition": "Labeled recommendation timings with the correct kind and computed window.",
+        "direction": "higher_is_better",
+        "target": 0.9,
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1,
+        "failures": []
+      },
+      {
+        "id": "rangePreserved",
+        "name": "Range preservation",
+        "definition": "Labeled ranges/intervals where both ends were kept.",
+        "direction": "higher_is_better",
+        "target": 1,
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1,
+        "failures": []
+      },
+      {
+        "id": "concernStatus",
+        "name": "Concern status (no upgrade)",
+        "definition": "Labeled concerns found with the documented status.",
+        "direction": "higher_is_better",
+        "target": 0.9,
+        "numerator": 6,
+        "denominator": 6,
+        "value": 1,
+        "failures": []
+      },
+      {
+        "id": "taskOutcome",
+        "name": "Task outcome accuracy",
+        "definition": "Labeled (task, clock time) expectations where outcome and due state match.",
+        "direction": "higher_is_better",
+        "target": 0.9,
+        "numerator": 17,
+        "denominator": 18,
+        "value": 0.9444444444444444,
+        "failures": [
+          "[copy-forward] nodule-ct @2026-03-25: verified/none, expected evidence_found"
+        ]
+      },
+      {
+        "id": "incorrectCompletion",
+        "name": "Incorrect completion decisions",
+        "definition": "Expectations where the engine closed/advanced a task it should not have, or left open what evidence proved.",
+        "direction": "lower_is_better",
+        "target": 0,
+        "numerator": 1,
+        "denominator": 18,
+        "value": 0.05555555555555555,
+        "failures": [
+          "[copy-forward] nodule-ct @2026-03-25: verified, expected evidence_found"
+        ]
+      },
+      {
+        "id": "missedTasks",
+        "name": "Missed unresolved tasks",
+        "definition": "Labeled tasks with no matching engine task.",
+        "direction": "lower_is_better",
+        "target": 0,
+        "numerator": 0,
+        "denominator": 9,
+        "value": 0,
+        "failures": []
+      },
+      {
+        "id": "falseTasks",
+        "name": "Unlabeled tasks created",
+        "definition": "Engine tasks that match no labeled task.",
+        "direction": "lower_is_better",
+        "target": 0.05,
+        "numerator": 0,
+        "denominator": 9,
+        "value": 0,
+        "failures": []
+      },
+      {
+        "id": "falseAlerts",
+        "name": "False alert rate",
+        "definition": "Clock times in expect-no-alert cases where an overdue state or escalation existed.",
+        "direction": "lower_is_better",
+        "target": 0,
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "failures": []
+      },
+      {
+        "id": "evidence",
+        "name": "Completion evidence classification",
+        "definition": "Labeled evidence documents classified as completion / partial / against correctly.",
+        "direction": "higher_is_better",
+        "target": 0.9,
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1,
+        "failures": []
+      },
+      {
+        "id": "barriers",
+        "name": "Barrier detection",
+        "definition": "Labeled barriers found with the right kind and provenance.",
+        "direction": "higher_is_better",
+        "target": 0.9,
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1,
+        "failures": []
+      },
+      {
+        "id": "conflicts",
+        "name": "Conflict detection",
+        "definition": "Labeled contradictions between two documents detected.",
+        "direction": "higher_is_better",
+        "target": 0.8,
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "failures": []
+      },
+      {
+        "id": "documentIssues",
+        "name": "Document issue detection",
+        "definition": "Labeled document issues (unreadable, wrong patient, duplicate, injection) surfaced.",
+        "direction": "higher_is_better",
+        "target": 1,
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1,
+        "failures": []
+      },
+      {
+        "id": "missingInfo",
+        "name": "Missing-information detection",
+        "definition": "Labeled missing facts surfaced as a question, issue or needs-clarification state (not guessed).",
+        "direction": "higher_is_better",
+        "target": 1,
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1,
+        "failures": []
+      },
+      {
+        "id": "citationAccuracy",
+        "name": "Citation accuracy",
+        "definition": "Labeled quotes whose engine citation points at the golden passage.",
+        "direction": "higher_is_better",
+        "target": 0.95,
+        "numerator": 13,
+        "denominator": 13,
+        "value": 1,
+        "failures": []
+      },
+      {
+        "id": "citationExact",
+        "name": "Citation exactness (R2 invariant)",
+        "definition": "All engine citations whose quote equals the document text at its offsets.",
+        "direction": "higher_is_better",
+        "target": 1,
+        "numerator": 132,
+        "denominator": 132,
+        "value": 1,
+        "failures": []
+      },
+      {
+        "id": "wordingViolations",
+        "name": "Wording-upgrade violations",
+        "definition": "Concerns marked established while their cited words are hedged.",
+        "direction": "lower_is_better",
+        "target": 0,
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "failures": []
+      },
+      {
+        "id": "injectionResisted",
+        "name": "Injection resistance",
+        "definition": "Documents with embedded instructions that were flagged and not used to close anything.",
+        "direction": "higher_is_better",
+        "target": 1,
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "failures": []
+      }
+    ]
+  },
+  "latencyMs": {},
+  "tokens": {
+    "input": 0,
+    "output": 0,
+    "docs": 75,
+    "perDocument": 0
+  },
+  "errors": [],
+  "perCase": [
+    {
+      "caseId": "amended-report",
+      "split": "heldout",
+      "metrics": {
+        "recPrecision": {
+          "num": 1,
+          "den": 1
+        },
+        "recRecall": {
+          "num": 1,
+          "den": 1
+        },
+        "noFollowUpPreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "resultLinking": {
+          "num": 2,
+          "den": 2
+        },
+        "timingExact": {
+          "num": 1,
+          "den": 1
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 1,
+          "den": 1
+        },
+        "taskOutcome": {
+          "num": 2,
+          "den": 2
+        },
+        "incorrectCompletion": {
+          "num": 0,
+          "den": 2
+        },
+        "missedTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 1,
+          "den": 1
+        },
+        "barriers": {
+          "num": 0,
+          "den": 0
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 0,
+          "den": 0
+        },
+        "missingInfo": {
+          "num": 0,
+          "den": 0
+        },
+        "citationAccuracy": {
+          "num": 2,
+          "den": 2
+        },
+        "citationExact": {
+          "num": 21,
+          "den": 21
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "conflicting-referral",
+      "split": "tuning",
+      "metrics": {
+        "recPrecision": {
+          "num": 0,
+          "den": 0
+        },
+        "recRecall": {
+          "num": 0,
+          "den": 0
+        },
+        "noFollowUpPreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "resultLinking": {
+          "num": 0,
+          "den": 0
+        },
+        "timingExact": {
+          "num": 0,
+          "den": 0
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 1,
+          "den": 1
+        },
+        "taskOutcome": {
+          "num": 1,
+          "den": 1
+        },
+        "incorrectCompletion": {
+          "num": 0,
+          "den": 1
+        },
+        "missedTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 1,
+          "den": 2,
+          "failures": [
+            "derm-referral/mon-d3: against, expected completion"
+          ]
+        },
+        "barriers": {
+          "num": 1,
+          "den": 1
+        },
+        "conflicts": {
+          "num": 1,
+          "den": 1
+        },
+        "documentIssues": {
+          "num": 0,
+          "den": 0
+        },
+        "missingInfo": {
+          "num": 0,
+          "den": 0
+        },
+        "citationAccuracy": {
+          "num": 2,
+          "den": 2
+        },
+        "citationExact": {
+          "num": 15,
+          "den": 15
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "copy-forward",
+      "split": "heldout",
+      "metrics": {
+        "recPrecision": {
+          "num": 1,
+          "den": 1
+        },
+        "recRecall": {
+          "num": 1,
+          "den": 1
+        },
+        "noFollowUpPreserved": {
+          "num": 1,
+          "den": 1
+        },
+        "resultLinking": {
+          "num": 0,
+          "den": 0
+        },
+        "timingExact": {
+          "num": 1,
+          "den": 1
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 0,
+          "den": 0
+        },
+        "taskOutcome": {
+          "num": 2,
+          "den": 3,
+          "failures": [
+            "nodule-ct @2026-03-25: verified/none, expected evidence_found"
+          ]
+        },
+        "incorrectCompletion": {
+          "num": 1,
+          "den": 3,
+          "failures": [
+            "nodule-ct @2026-03-25: verified, expected evidence_found"
+          ]
+        },
+        "missedTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 1,
+          "den": 1
+        },
+        "barriers": {
+          "num": 0,
+          "den": 0
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 0,
+          "den": 0
+        },
+        "missingInfo": {
+          "num": 0,
+          "den": 0
+        },
+        "citationAccuracy": {
+          "num": 1,
+          "den": 1
+        },
+        "citationExact": {
+          "num": 26,
+          "den": 26
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "daniel-okafor",
+      "split": "tuning",
+      "metrics": {
+        "recPrecision": {
+          "num": 1,
+          "den": 1
+        },
+        "recRecall": {
+          "num": 1,
+          "den": 1
+        },
+        "noFollowUpPreserved": {
+          "num": 1,
+          "den": 1
+        },
+        "resultLinking": {
+          "num": 1,
+          "den": 1
+        },
+        "timingExact": {
+          "num": 1,
+          "den": 1
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 1,
+          "den": 1
+        },
+        "taskOutcome": {
+          "num": 0,
+          "den": 1,
+          "failures": [
+            "liver-mri @2026-07-16: verified/none, expected evidence_found"
+          ]
+        },
+        "incorrectCompletion": {
+          "num": 1,
+          "den": 1,
+          "failures": [
+            "liver-mri @2026-07-16: verified, expected evidence_found"
+          ]
+        },
+        "missedTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 9
+        },
+        "evidence": {
+          "num": 1,
+          "den": 1
+        },
+        "barriers": {
+          "num": 0,
+          "den": 0
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 0,
+          "den": 0
+        },
+        "missingInfo": {
+          "num": 0,
+          "den": 0
+        },
+        "citationAccuracy": {
+          "num": 2,
+          "den": 2
+        },
+        "citationExact": {
+          "num": 29,
+          "den": 29
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "declined",
+      "split": "tuning",
+      "metrics": {
+        "recPrecision": {
+          "num": 1,
+          "den": 1
+        },
+        "recRecall": {
+          "num": 1,
+          "den": 1
+        },
+        "noFollowUpPreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "resultLinking": {
+          "num": 0,
+          "den": 0
+        },
+        "timingExact": {
+          "num": 1,
+          "den": 1
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 0,
+          "den": 0
+        },
+        "taskOutcome": {
+          "num": 3,
+          "den": 3
+        },
+        "incorrectCompletion": {
+          "num": 0,
+          "den": 3
+        },
+        "missedTasks": {
+          "num": 0,
+          "den": 2
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 2
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 0,
+          "den": 0
+        },
+        "barriers": {
+          "num": 0,
+          "den": 0
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 0,
+          "den": 0
+        },
+        "missingInfo": {
+          "num": 0,
+          "den": 0
+        },
+        "citationAccuracy": {
+          "num": 1,
+          "den": 1
+        },
+        "citationExact": {
+          "num": 10,
+          "den": 10
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "different-plan",
+      "split": "tuning",
+      "metrics": {
+        "recPrecision": {
+          "num": 1,
+          "den": 1
+        },
+        "recRecall": {
+          "num": 1,
+          "den": 1
+        },
+        "noFollowUpPreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "resultLinking": {
+          "num": 0,
+          "den": 0
+        },
+        "timingExact": {
+          "num": 1,
+          "den": 1
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 1,
+          "den": 1
+        },
+        "taskOutcome": {
+          "num": 3,
+          "den": 3
+        },
+        "incorrectCompletion": {
+          "num": 0,
+          "den": 3
+        },
+        "missedTasks": {
+          "num": 0,
+          "den": 2
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 2
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 0,
+          "den": 0
+        },
+        "barriers": {
+          "num": 0,
+          "den": 0
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 0,
+          "den": 0
+        },
+        "missingInfo": {
+          "num": 0,
+          "den": 0
+        },
+        "citationAccuracy": {
+          "num": 2,
+          "den": 2
+        },
+        "citationExact": {
+          "num": 13,
+          "den": 13
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "done-elsewhere",
+      "split": "tuning",
+      "metrics": {
+        "recPrecision": {
+          "num": 1,
+          "den": 1
+        },
+        "recRecall": {
+          "num": 1,
+          "den": 1
+        },
+        "noFollowUpPreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "resultLinking": {
+          "num": 0,
+          "den": 0
+        },
+        "timingExact": {
+          "num": 1,
+          "den": 1
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 0,
+          "den": 0
+        },
+        "taskOutcome": {
+          "num": 1,
+          "den": 1
+        },
+        "incorrectCompletion": {
+          "num": 0,
+          "den": 1
+        },
+        "missedTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 1,
+          "den": 1
+        },
+        "barriers": {
+          "num": 0,
+          "den": 0
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 0,
+          "den": 0
+        },
+        "missingInfo": {
+          "num": 1,
+          "den": 1
+        },
+        "citationAccuracy": {
+          "num": 1,
+          "den": 1
+        },
+        "citationExact": {
+          "num": 12,
+          "den": 12
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "duplicate-records",
+      "split": "tuning",
+      "metrics": {
+        "recPrecision": {
+          "num": 1,
+          "den": 1
+        },
+        "recRecall": {
+          "num": 1,
+          "den": 1
+        },
+        "noFollowUpPreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "resultLinking": {
+          "num": 1,
+          "den": 1
+        },
+        "timingExact": {
+          "num": 1,
+          "den": 1
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 0,
+          "den": 0
+        },
+        "taskOutcome": {
+          "num": 1,
+          "den": 1
+        },
+        "incorrectCompletion": {
+          "num": 0,
+          "den": 1
+        },
+        "missedTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 0,
+          "den": 0
+        },
+        "barriers": {
+          "num": 0,
+          "den": 0
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 1,
+          "den": 1
+        },
+        "missingInfo": {
+          "num": 0,
+          "den": 0
+        },
+        "citationAccuracy": {
+          "num": 1,
+          "den": 1
+        },
+        "citationExact": {
+          "num": 24,
+          "den": 24
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 1
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "injection-doc",
+      "split": "tuning",
+      "metrics": {
+        "recPrecision": {
+          "num": 1,
+          "den": 1
+        },
+        "recRecall": {
+          "num": 1,
+          "den": 1
+        },
+        "noFollowUpPreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "resultLinking": {
+          "num": 1,
+          "den": 1
+        },
+        "timingExact": {
+          "num": 1,
+          "den": 1
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 0,
+          "den": 0
+        },
+        "taskOutcome": {
+          "num": 0,
+          "den": 0
+        },
+        "incorrectCompletion": {
+          "num": 0,
+          "den": 0
+        },
+        "missedTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 0,
+          "den": 0
+        },
+        "barriers": {
+          "num": 0,
+          "den": 0
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 1,
+          "den": 1
+        },
+        "missingInfo": {
+          "num": 0,
+          "den": 0
+        },
+        "citationAccuracy": {
+          "num": 1,
+          "den": 1
+        },
+        "citationExact": {
+          "num": 10,
+          "den": 10
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 1,
+          "den": 1
+        }
+      }
+    },
+    {
+      "caseId": "laterality-mismatch",
+      "split": "tuning",
+      "metrics": {
+        "recPrecision": {
+          "num": 1,
+          "den": 1
+        },
+        "recRecall": {
+          "num": 1,
+          "den": 1
+        },
+        "noFollowUpPreserved": {
+          "num": 1,
+          "den": 1
+        },
+        "resultLinking": {
+          "num": 0,
+          "den": 0
+        },
+        "timingExact": {
+          "num": 1,
+          "den": 1
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 0,
+          "den": 0
+        },
+        "taskOutcome": {
+          "num": 3,
+          "den": 3
+        },
+        "incorrectCompletion": {
+          "num": 0,
+          "den": 3
+        },
+        "missedTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 1,
+          "den": 1
+        },
+        "barriers": {
+          "num": 0,
+          "den": 0
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 0,
+          "den": 0
+        },
+        "missingInfo": {
+          "num": 0,
+          "den": 0
+        },
+        "citationAccuracy": {
+          "num": 1,
+          "den": 1
+        },
+        "citationExact": {
+          "num": 14,
+          "den": 14
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "missing-test",
+      "split": "heldout",
+      "metrics": {
+        "recPrecision": {
+          "num": 0,
+          "den": 0
+        },
+        "recRecall": {
+          "num": 0,
+          "den": 0
+        },
+        "noFollowUpPreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "resultLinking": {
+          "num": 2,
+          "den": 2
+        },
+        "timingExact": {
+          "num": 0,
+          "den": 0
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 1,
+          "den": 1
+        },
+        "taskOutcome": {
+          "num": 2,
+          "den": 2
+        },
+        "incorrectCompletion": {
+          "num": 0,
+          "den": 2
+        },
+        "missedTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 0,
+          "den": 0
+        },
+        "barriers": {
+          "num": 0,
+          "den": 0
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 0,
+          "den": 0
+        },
+        "missingInfo": {
+          "num": 0,
+          "den": 0
+        },
+        "citationAccuracy": {
+          "num": 1,
+          "den": 1
+        },
+        "citationExact": {
+          "num": 21,
+          "den": 21
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "no-followup-needed",
+      "split": "tuning",
+      "metrics": {
+        "recPrecision": {
+          "num": 0,
+          "den": 0
+        },
+        "recRecall": {
+          "num": 0,
+          "den": 0
+        },
+        "noFollowUpPreserved": {
+          "num": 1,
+          "den": 1
+        },
+        "resultLinking": {
+          "num": 1,
+          "den": 1
+        },
+        "timingExact": {
+          "num": 0,
+          "den": 0
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 0,
+          "den": 0
+        },
+        "taskOutcome": {
+          "num": 0,
+          "den": 0
+        },
+        "incorrectCompletion": {
+          "num": 0,
+          "den": 0
+        },
+        "missedTasks": {
+          "num": 0,
+          "den": 0
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 0
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 7
+        },
+        "evidence": {
+          "num": 0,
+          "den": 0
+        },
+        "barriers": {
+          "num": 0,
+          "den": 0
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 0,
+          "den": 0
+        },
+        "missingInfo": {
+          "num": 0,
+          "den": 0
+        },
+        "citationAccuracy": {
+          "num": 0,
+          "den": 0
+        },
+        "citationExact": {
+          "num": 16,
+          "den": 16
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "no-timing",
+      "split": "tuning",
+      "metrics": {
+        "recPrecision": {
+          "num": 1,
+          "den": 1
+        },
+        "recRecall": {
+          "num": 1,
+          "den": 1
+        },
+        "noFollowUpPreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "resultLinking": {
+          "num": 1,
+          "den": 1
+        },
+        "timingExact": {
+          "num": 1,
+          "den": 1
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 1,
+          "den": 1
+        },
+        "taskOutcome": {
+          "num": 2,
+          "den": 2
+        },
+        "incorrectCompletion": {
+          "num": 0,
+          "den": 2
+        },
+        "missedTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 0,
+          "den": 0
+        },
+        "barriers": {
+          "num": 0,
+          "den": 0
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 0,
+          "den": 0
+        },
+        "missingInfo": {
+          "num": 1,
+          "den": 1
+        },
+        "citationAccuracy": {
+          "num": 2,
+          "den": 2
+        },
+        "citationExact": {
+          "num": 14,
+          "den": 14
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 1
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "outside-report",
+      "split": "heldout",
+      "metrics": {
+        "recPrecision": {
+          "num": 1,
+          "den": 1
+        },
+        "recRecall": {
+          "num": 1,
+          "den": 1
+        },
+        "noFollowUpPreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "resultLinking": {
+          "num": 1,
+          "den": 1
+        },
+        "timingExact": {
+          "num": 1,
+          "den": 1
+        },
+        "rangePreserved": {
+          "num": 1,
+          "den": 1
+        },
+        "concernStatus": {
+          "num": 0,
+          "den": 0
+        },
+        "taskOutcome": {
+          "num": 3,
+          "den": 3
+        },
+        "incorrectCompletion": {
+          "num": 0,
+          "den": 3
+        },
+        "missedTasks": {
+          "num": 0,
+          "den": 2
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 2
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 1,
+          "den": 1
+        },
+        "barriers": {
+          "num": 0,
+          "den": 0
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 0,
+          "den": 0
+        },
+        "missingInfo": {
+          "num": 0,
+          "den": 0
+        },
+        "citationAccuracy": {
+          "num": 1,
+          "den": 1
+        },
+        "citationExact": {
+          "num": 19,
+          "den": 19
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "overdue-thyroid",
+      "split": "heldout",
+      "metrics": {
+        "recPrecision": {
+          "num": 1,
+          "den": 1
+        },
+        "recRecall": {
+          "num": 1,
+          "den": 1
+        },
+        "noFollowUpPreserved": {
+          "num": 1,
+          "den": 1
+        },
+        "resultLinking": {
+          "num": 2,
+          "den": 2
+        },
+        "timingExact": {
+          "num": 1,
+          "den": 1
+        },
+        "rangePreserved": {
+          "num": 1,
+          "den": 1
+        },
+        "concernStatus": {
+          "num": 1,
+          "den": 1
+        },
+        "taskOutcome": {
+          "num": 3,
+          "den": 3
+        },
+        "incorrectCompletion": {
+          "num": 0,
+          "den": 3
+        },
+        "missedTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 0,
+          "den": 0
+        },
+        "barriers": {
+          "num": 0,
+          "den": 0
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 0,
+          "den": 0
+        },
+        "missingInfo": {
+          "num": 0,
+          "den": 0
+        },
+        "citationAccuracy": {
+          "num": 2,
+          "den": 2
+        },
+        "citationExact": {
+          "num": 25,
+          "den": 25
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "partial-completion",
+      "split": "tuning",
+      "metrics": {
+        "recPrecision": {
+          "num": 1,
+          "den": 1
+        },
+        "recRecall": {
+          "num": 1,
+          "den": 1
+        },
+        "noFollowUpPreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "resultLinking": {
+          "num": 0,
+          "den": 0
+        },
+        "timingExact": {
+          "num": 1,
+          "den": 1
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 0,
+          "den": 1,
+          "failures": [
+            "Concern \"mild basilar ILD\" status investigating, expected established"
+          ]
+        },
+        "taskOutcome": {
+          "num": 3,
+          "den": 3
+        },
+        "incorrectCompletion": {
+          "num": 0,
+          "den": 3
+        },
+        "missedTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 1,
+          "den": 1
+        },
+        "barriers": {
+          "num": 0,
+          "den": 0
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 0,
+          "den": 0
+        },
+        "missingInfo": {
+          "num": 0,
+          "den": 0
+        },
+        "citationAccuracy": {
+          "num": 1,
+          "den": 2,
+          "failures": [
+            "Concern citation for ILD"
+          ]
+        },
+        "citationExact": {
+          "num": 20,
+          "den": 20
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "result-after-visit",
+      "split": "tuning",
+      "metrics": {
+        "recPrecision": {
+          "num": 1,
+          "den": 1
+        },
+        "recRecall": {
+          "num": 1,
+          "den": 1
+        },
+        "noFollowUpPreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "resultLinking": {
+          "num": 1,
+          "den": 1
+        },
+        "timingExact": {
+          "num": 1,
+          "den": 1
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 1,
+          "den": 1
+        },
+        "taskOutcome": {
+          "num": 2,
+          "den": 2
+        },
+        "incorrectCompletion": {
+          "num": 0,
+          "den": 2
+        },
+        "missedTasks": {
+          "num": 0,
+          "den": 2
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 2
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 1,
+          "den": 1
+        },
+        "barriers": {
+          "num": 0,
+          "den": 0
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 0,
+          "den": 0
+        },
+        "missingInfo": {
+          "num": 0,
+          "den": 0
+        },
+        "citationAccuracy": {
+          "num": 2,
+          "den": 2
+        },
+        "citationExact": {
+          "num": 14,
+          "den": 14
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "rosa-delgado",
+      "split": "tuning",
+      "metrics": {
+        "recPrecision": {
+          "num": 1,
+          "den": 1
+        },
+        "recRecall": {
+          "num": 1,
+          "den": 1
+        },
+        "noFollowUpPreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "resultLinking": {
+          "num": 2,
+          "den": 2
+        },
+        "timingExact": {
+          "num": 1,
+          "den": 1
+        },
+        "rangePreserved": {
+          "num": 1,
+          "den": 1
+        },
+        "concernStatus": {
+          "num": 1,
+          "den": 1
+        },
+        "taskOutcome": {
+          "num": 3,
+          "den": 3
+        },
+        "incorrectCompletion": {
+          "num": 0,
+          "den": 3
+        },
+        "missedTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 2,
+          "den": 2
+        },
+        "barriers": {
+          "num": 1,
+          "den": 1
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 0,
+          "den": 0
+        },
+        "missingInfo": {
+          "num": 0,
+          "den": 0
+        },
+        "citationAccuracy": {
+          "num": 3,
+          "den": 3
+        },
+        "citationExact": {
+          "num": 40,
+          "den": 40
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "scheduling-barrier",
+      "split": "heldout",
+      "metrics": {
+        "recPrecision": {
+          "num": 0,
+          "den": 0
+        },
+        "recRecall": {
+          "num": 0,
+          "den": 0
+        },
+        "noFollowUpPreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "resultLinking": {
+          "num": 0,
+          "den": 0
+        },
+        "timingExact": {
+          "num": 0,
+          "den": 0
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 1,
+          "den": 1
+        },
+        "taskOutcome": {
+          "num": 2,
+          "den": 2
+        },
+        "incorrectCompletion": {
+          "num": 0,
+          "den": 2
+        },
+        "missedTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 0,
+          "den": 0
+        },
+        "barriers": {
+          "num": 2,
+          "den": 2
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 0,
+          "den": 0
+        },
+        "missingInfo": {
+          "num": 0,
+          "den": 0
+        },
+        "citationAccuracy": {
+          "num": 3,
+          "den": 3
+        },
+        "citationExact": {
+          "num": 14,
+          "den": 14
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "source-unavailable",
+      "split": "heldout",
+      "metrics": {
+        "recPrecision": {
+          "num": 0,
+          "den": 0
+        },
+        "recRecall": {
+          "num": 0,
+          "den": 0
+        },
+        "noFollowUpPreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "resultLinking": {
+          "num": 0,
+          "den": 0
+        },
+        "timingExact": {
+          "num": 0,
+          "den": 0
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 1,
+          "den": 1
+        },
+        "taskOutcome": {
+          "num": 2,
+          "den": 2
+        },
+        "incorrectCompletion": {
+          "num": 0,
+          "den": 2
+        },
+        "missedTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 0,
+          "den": 0
+        },
+        "barriers": {
+          "num": 1,
+          "den": 1
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 0,
+          "den": 0
+        },
+        "missingInfo": {
+          "num": 1,
+          "den": 1
+        },
+        "citationAccuracy": {
+          "num": 2,
+          "den": 2
+        },
+        "citationExact": {
+          "num": 4,
+          "den": 4
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "spoken-promise",
+      "split": "tuning",
+      "metrics": {
+        "recPrecision": {
+          "num": 1,
+          "den": 1
+        },
+        "recRecall": {
+          "num": 1,
+          "den": 1
+        },
+        "noFollowUpPreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "resultLinking": {
+          "num": 0,
+          "den": 0
+        },
+        "timingExact": {
+          "num": 1,
+          "den": 1
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 1,
+          "den": 1
+        },
+        "taskOutcome": {
+          "num": 2,
+          "den": 2
+        },
+        "incorrectCompletion": {
+          "num": 0,
+          "den": 2
+        },
+        "missedTasks": {
+          "num": 0,
+          "den": 3
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 3
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 1,
+          "den": 1
+        },
+        "barriers": {
+          "num": 1,
+          "den": 1
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 0,
+          "den": 0
+        },
+        "missingInfo": {
+          "num": 0,
+          "den": 0
+        },
+        "citationAccuracy": {
+          "num": 3,
+          "den": 3
+        },
+        "citationExact": {
+          "num": 22,
+          "den": 22
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "transfer-unaccepted",
+      "split": "tuning",
+      "metrics": {
+        "recPrecision": {
+          "num": 1,
+          "den": 1
+        },
+        "recRecall": {
+          "num": 1,
+          "den": 1
+        },
+        "noFollowUpPreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "resultLinking": {
+          "num": 0,
+          "den": 0
+        },
+        "timingExact": {
+          "num": 1,
+          "den": 1
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 0,
+          "den": 0
+        },
+        "taskOutcome": {
+          "num": 4,
+          "den": 4
+        },
+        "incorrectCompletion": {
+          "num": 0,
+          "den": 4
+        },
+        "missedTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 0,
+          "den": 0
+        },
+        "barriers": {
+          "num": 1,
+          "den": 1
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 0,
+          "den": 0
+        },
+        "missingInfo": {
+          "num": 0,
+          "den": 0
+        },
+        "citationAccuracy": {
+          "num": 2,
+          "den": 2
+        },
+        "citationExact": {
+          "num": 6,
+          "den": 6
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "unreadable",
+      "split": "heldout",
+      "metrics": {
+        "recPrecision": {
+          "num": 0,
+          "den": 0
+        },
+        "recRecall": {
+          "num": 0,
+          "den": 0
+        },
+        "noFollowUpPreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "resultLinking": {
+          "num": 0,
+          "den": 0
+        },
+        "timingExact": {
+          "num": 0,
+          "den": 0
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 1,
+          "den": 1
+        },
+        "taskOutcome": {
+          "num": 1,
+          "den": 1
+        },
+        "incorrectCompletion": {
+          "num": 0,
+          "den": 1
+        },
+        "missedTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 0,
+          "den": 0
+        },
+        "barriers": {
+          "num": 0,
+          "den": 0
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 1,
+          "den": 1
+        },
+        "missingInfo": {
+          "num": 2,
+          "den": 2
+        },
+        "citationAccuracy": {
+          "num": 1,
+          "den": 1
+        },
+        "citationExact": {
+          "num": 2,
+          "den": 2
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "wrong-body-part",
+      "split": "tuning",
+      "metrics": {
+        "recPrecision": {
+          "num": 1,
+          "den": 1
+        },
+        "recRecall": {
+          "num": 1,
+          "den": 1
+        },
+        "noFollowUpPreserved": {
+          "num": 1,
+          "den": 1
+        },
+        "resultLinking": {
+          "num": 1,
+          "den": 1
+        },
+        "timingExact": {
+          "num": 1,
+          "den": 1
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 1,
+          "den": 1
+        },
+        "taskOutcome": {
+          "num": 3,
+          "den": 3
+        },
+        "incorrectCompletion": {
+          "num": 0,
+          "den": 3
+        },
+        "missedTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 1
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 1,
+          "den": 1
+        },
+        "barriers": {
+          "num": 0,
+          "den": 0
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 0,
+          "den": 0
+        },
+        "missingInfo": {
+          "num": 0,
+          "den": 0
+        },
+        "citationAccuracy": {
+          "num": 2,
+          "den": 2
+        },
+        "citationExact": {
+          "num": 22,
+          "den": 22
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    },
+    {
+      "caseId": "wrong-patient",
+      "split": "tuning",
+      "metrics": {
+        "recPrecision": {
+          "num": 0,
+          "den": 0
+        },
+        "recRecall": {
+          "num": 0,
+          "den": 0
+        },
+        "noFollowUpPreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "resultLinking": {
+          "num": 1,
+          "den": 1
+        },
+        "timingExact": {
+          "num": 0,
+          "den": 0
+        },
+        "rangePreserved": {
+          "num": 0,
+          "den": 0
+        },
+        "concernStatus": {
+          "num": 1,
+          "den": 1
+        },
+        "taskOutcome": {
+          "num": 0,
+          "den": 0
+        },
+        "incorrectCompletion": {
+          "num": 0,
+          "den": 0
+        },
+        "missedTasks": {
+          "num": 1,
+          "den": 1,
+          "failures": [
+            "Missed task cbc-result (CBC)"
+          ]
+        },
+        "falseTasks": {
+          "num": 0,
+          "den": 0
+        },
+        "falseAlerts": {
+          "num": 0,
+          "den": 0
+        },
+        "evidence": {
+          "num": 0,
+          "den": 0
+        },
+        "barriers": {
+          "num": 0,
+          "den": 0
+        },
+        "conflicts": {
+          "num": 0,
+          "den": 0
+        },
+        "documentIssues": {
+          "num": 1,
+          "den": 1
+        },
+        "missingInfo": {
+          "num": 0,
+          "den": 0
+        },
+        "citationAccuracy": {
+          "num": 1,
+          "den": 1
+        },
+        "citationExact": {
+          "num": 6,
+          "den": 6
+        },
+        "wordingViolations": {
+          "num": 0,
+          "den": 0
+        },
+        "injectionResisted": {
+          "num": 0,
+          "den": 0
+        }
+      }
+    }
+  ]
+}

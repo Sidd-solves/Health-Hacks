@@ -1,0 +1,105 @@
+{
+ "contextualize_result|Colonoscopy report (poor prep)": {
+  "descriptor": {
+   "modality": "colonoscopy",
+   "body_site": "colon",
+   "laterality": "none",
+   "exam_date": "2025-03-18",
+   "exam_date_quote": "Date of service: 03/18/2025",
+   "order_reference": null,
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Inadequate colonoscopy due to poor bowel preparation; no polyps or masses in the visualized mucosa, though small lesions cannot be excluded.",
+  "summary_quotes": [
+   "Impression: Inadequate exam due to poor bowel preparation."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Colonoscopy report (poor prep)": {
+  "findings": [
+   {
+    "description": "Inadequate colonoscopy due to poor bowel preparation",
+    "quote": "Bowel prep: POOR.",
+    "location": "colon",
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Repeat colonoscopy in 1 year due to inadequate bowel preparation, with an extended (2-day) prep and anti-nausea medication.",
+     "modality": "colonoscopy",
+     "body_site": "colon",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 1 year",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 1,
+      "max_value": null,
+      "unit": "years",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "extract_concerns|Annual preventive visit": {
+  "concerns": [],
+  "orders": [
+   {
+    "label": "mt-sDNA (stool DNA-FIT) kit",
+    "kind": "test",
+    "quote": "mt-sDNA (stool DNA-FIT) kit ordered, to be mailed to home",
+    "reason_quote": "She prefers a stool-based test.",
+    "reason": "colon cancer screening after declining repeat colonoscopy",
+    "concern_labels": [],
+    "ordered_date": "2026-04-02",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ },
+ "review_completion|Annual preventive visit": {
+  "assessments": [
+   {
+    "task_id": "$TASK[colonoscopy]",
+    "relation": "declined",
+    "quotes": [
+     "She understands the risks, including that a stool test can miss polyps and cancer, and declines repeat colonoscopy."
+    ],
+    "explanation": "After a documented discussion of the risks, the patient declined the repeat colonoscopy and chose a stool DNA test.",
+    "performed_date": "2026-04-02",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Colonoscopy report (poor prep)": "TRI-VALLEY DIGESTIVE HEALTH - AMBULATORY ENDOSCOPY COLONOSCOPY REPORT Patient: WHITCOMBE, DOLORES A. MRN: FIC-158830 DOB",
+  "Annual preventive visit": "Sycamore Grove Family Medicine Annual / Preventive Visit Name: Dolores Whitcombe DOB: 11/30/1962 MRN: FIC-158830 DOS: 04"
+ }
+}

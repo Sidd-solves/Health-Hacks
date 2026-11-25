@@ -1,0 +1,121 @@
+{
+ "extract_concerns|Primary care visit: changing mole": {
+  "concerns": [
+   {
+    "label": "Atypical pigmented lesion, L upper back",
+    "status": "investigating",
+    "status_words": "concerning, needs dermatology eval + biopsy",
+    "quote": "Atypical pigmented lesion, L upper back (asymmetry, border irregularity, color variation, evolving) - concerning, needs dermatology eval + biopsy.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "Referral to dermatology (Summit Dermatology Group) for evaluation and biopsy",
+    "kind": "referral",
+    "quote": "Referral to dermatology (Summit Dermatology Group) for evaluation and biopsy, urgent - seen within 2-4 wks",
+    "reason_quote": "Atypical pigmented lesion, L upper back (asymmetry, border irregularity, color variation, evolving) - concerning, needs dermatology eval + biopsy.",
+    "reason": "atypical pigmented lesion needing evaluation and biopsy",
+    "concern_labels": [
+     "Atypical pigmented lesion, L upper back"
+    ],
+    "ordered_date": "2026-05-11",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ },
+ "extract_concerns|Dermatology appointment 06/02 (status record)": {
+  "concerns": [],
+  "orders": [],
+  "appointments": [
+   {
+    "quote": "Appointment: 06/02/2026 09:30   Provider: Hollis Raines, MD   Type: New patient + possible biopsy",
+    "date": "2026-06-02T09:30",
+    "status": "canceled",
+    "status_quote": "Status: CANCELED",
+    "purpose": "Atypical pigmented lesion, upper back - evaluate/biopsy",
+    "purpose_quote": "Reason: Atypical pigmented lesion, upper back - evaluate/biopsy",
+    "department": "Dermatology",
+    "procedure_performed": null
+   }
+  ],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ },
+ "review_completion|Dermatology appointment 06/02 (status record)": {
+  "assessments": [
+   {
+    "task_id": "$TASK[dermatology]",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "Status: CANCELED",
+     "Canceled by: clinic (provider out sick)"
+    ],
+    "explanation": "The dermatology visit on 06/02 was canceled by the clinic and not rescheduled; the evaluation did not happen.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "find_barriers|Dermatology appointment 06/02 (status record)": {
+  "barriers": [
+   {
+    "kind": "no_appointment",
+    "quote": "Reschedule status: Not rescheduled - next new-patient opening with Dr. Raines not yet released.",
+    "speaker": "staff",
+    "task_id": "$TASK[dermatology]",
+    "next_action": "Ask Summit Dermatology for the next opening or another dermatologist so the urgent evaluation happens within 2-4 weeks"
+   }
+  ],
+  "patient_says_already_done": [],
+  "patient_questions": [],
+  "embedded_instructions": []
+ },
+ "extract_concerns|Referral tracking: dermatology referral closed": {
+  "concerns": [],
+  "orders": [],
+  "appointments": [
+   {
+    "quote": "Appt was scheduled for 6/2 per Summit portal at time of booking.",
+    "date": "2026-06-02",
+    "status": "unknown",
+    "status_quote": "Referral to dermatology completed 6/2.",
+    "purpose": null,
+    "purpose_quote": null,
+    "department": "Dermatology",
+    "procedure_performed": null
+   }
+  ],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ },
+ "review_completion|Referral tracking: dermatology referral closed": {
+  "assessments": [
+   {
+    "task_id": "$TASK[dermatology]",
+    "relation": "satisfies",
+    "quotes": [
+     "Referral to dermatology completed 6/2."
+    ],
+    "explanation": "The referral tracker marks the dermatology referral completed on 6/2 (based on the booked date); no consult note is available.",
+    "performed_date": "2026-06-02",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Primary care visit: changing mole": "Brightwater Community Clinic Primary Care Visit Patient: Rafael Montenegro DOB: 12/03/1990 MRN: FIC-266517 Date: 05/11/2",
+  "Dermatology appointment 06/02 (status record)": "SUMMIT DERMATOLOGY GROUP - Scheduling Record Patient: MONTENEGRO, RAFAEL DOB: 12/03/1990 Referral source: Brightwater Co",
+  "Referral tracking: dermatology referral closed": "Brightwater Community Clinic Referral Tracking - Staff Note Patient: Rafael Montenegro DOB 12/03/1990 MRN FIC-266517 Dat"
+ }
+}

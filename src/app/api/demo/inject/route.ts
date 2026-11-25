@@ -14,6 +14,6 @@ export const POST = handle(async (req) => {
 
 /** Lists fixtures that can be injected. */
 export const GET = handle(async (req) => {
-  assertAllowed(actorFromHeader(req), "demo_control");
+  assertAllowed((await actorFromHeader(req)), "demo_control");
   return ok(listInjectableFixtures());
 });

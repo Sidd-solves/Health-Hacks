@@ -1,0 +1,181 @@
+{
+ "extract_concerns|Progress note: neck lump": {
+  "concerns": [
+   {
+    "label": "Thyroid nodule, R lobe, palpable - new",
+    "status": "investigating",
+    "status_words": "# Thyroid nodule, R lobe, palpable - new",
+    "quote": "# Thyroid nodule, R lobe, palpable - new",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "US thyroid / soft tissue neck",
+    "kind": "imaging",
+    "quote": "US thyroid / soft tissue neck",
+    "reason_quote": "# Thyroid nodule, R lobe, palpable - new",
+    "reason": "thyroid nodule, R lobe",
+    "concern_labels": [
+     "Thyroid nodule, R lobe, palpable - new"
+    ],
+    "ordered_date": "2026-02-10",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   },
+   {
+    "label": "TSH w/ reflex FT4",
+    "kind": "test",
+    "quote": "TSH w/ reflex FT4",
+    "reason_quote": "# Thyroid nodule, R lobe, palpable - new",
+    "reason": "thyroid nodule, R lobe",
+    "concern_labels": [
+     "Thyroid nodule, R lobe, palpable - new"
+    ],
+    "ordered_date": "2026-02-10",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ },
+ "contextualize_result|TSH with reflex free T4": {
+  "descriptor": {
+   "modality": "TSH",
+   "body_site": "thyroid",
+   "laterality": "none",
+   "exam_date": "2026-02-11",
+   "exam_date_quote": "Collected: 02/11/2026 08:02",
+   "order_reference": "TSH, 3rd generation",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "TSH 1.42 uIU/mL, within the reference range; reflex free T4 was not performed.",
+  "summary_quotes": [
+   "TSH, 3rd generation           1.42              0.45 - 4.50      uIU/mL",
+   "Comment: Reflex criteria not met."
+  ],
+  "values": [
+   {
+    "name": "TSH, 3rd generation",
+    "value": "1.42",
+    "unit": "uIU/mL",
+    "ref_range": "0.45 - 4.50",
+    "collected_at": "2026-02-11",
+    "quote": "TSH, 3rd generation           1.42              0.45 - 4.50      uIU/mL"
+   }
+  ],
+  "clinician_interpretation": null,
+  "answers_concerns": [
+   {
+    "concern_label": "Thyroid nodule, R lobe, palpable - new",
+    "report_words": "TSH, 3rd generation           1.42              0.45 - 4.50      uIU/mL"
+   }
+  ],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "contextualize_result|Ultrasound thyroid": {
+  "descriptor": {
+   "modality": "ultrasound",
+   "body_site": "thyroid",
+   "laterality": "none",
+   "exam_date": "2026-02-18",
+   "exam_date_quote": "Exam date: 02/18/2026 10:05",
+   "order_reference": "ULTRASOUND THYROID",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "1.8 cm TR5 (highly suspicious) solid nodule in the right lower pole, with ultrasound-guided FNA biopsy recommended within 4-6 weeks; benign-appearing TR1 nodules in the left lobe.",
+  "summary_quotes": [
+   "1. 1.8 cm TR5 (highly suspicious) solid nodule, right lower pole. Recommend ultrasound-guided FNA biopsy within 4-6 weeks."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [
+   {
+    "concern_label": "Thyroid nodule, R lobe, palpable - new",
+    "report_words": "1. 1.8 cm TR5 (highly suspicious) solid nodule, right lower pole."
+   }
+  ],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Ultrasound thyroid": {
+  "findings": [
+   {
+    "description": "1.8 cm TR5 solid nodule, right lower pole",
+    "quote": "1. 1.8 cm TR5 (highly suspicious) solid nodule, right lower pole.",
+    "location": "right thyroid lobe, lower pole",
+    "laterality": "right",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend ultrasound-guided FNA biopsy within 4-6 weeks.",
+     "modality": "ultrasound-guided FNA biopsy",
+     "body_site": "thyroid",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "within 4-6 weeks",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 4,
+      "max_value": 6,
+      "unit": "weeks",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   },
+   {
+    "description": "Two subcentimeter spongiform nodules (TR1), left lobe",
+    "quote": "Two subcentimeter spongiform nodules (TR1).",
+    "location": "left thyroid lobe",
+    "laterality": "left",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "No follow-up needed for these.",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Progress note: neck lump": "CEDAR HOLLOW PRIMARY CARE Progress Note NATARAJAN, PRIYA MRN FIC-318842 DOB 08/22/1974 Visit date: 02/10/2026 Provider: ",
+  "TSH with reflex free T4": "QUANTIS REFERENCE LABORATORY Final Report Patient: NATARAJAN, PRIYA DOB: 08/22/1974 Sex: F MRN: FIC-318842 Accession: QX",
+  "Ultrasound thyroid": "BAYSIDE DIAGNOSTIC IMAGING ULTRASOUND THYROID Pt: Natarajan, Priya DOB: 08/22/1974 MRN: FIC-318842 Exam date: 02/18/2026"
+ }
+}

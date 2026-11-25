@@ -14,6 +14,9 @@ import { appendEvent } from "../events/append";
 import { ingestDocument } from "../pipeline/ingest";
 import { confirmDocument } from "../commands";
 import { rulesPass, rulesPassAll } from "../pipeline/orchestrator";
+import { loadCase as loadProjected } from "../service/caseStore";
+import { evaluateTiming } from "../rules/timing";
+import { CONFIG } from "../config";
 import { findFixtureDocument, loadAllCases, loadCase, type LoadedCase } from "./fixtures";
 import type { FixtureDocument } from "./fixtureSchema";
 
@@ -28,6 +31,39 @@ export async function setClock(iso: string | null, scenario?: string) {
   const store = getStore();
   const cur = await store.getDemoState();
   await store.setDemoState({ clock: iso, scenario: scenario ?? cur.scenario });
+}
+
+/**
+ * Simulated scheduler for replays. Between two moments, step the clock to every point where a
+ * time-driven rule can change something (a result becomes overdue, a follow-up window opens or
+ * closes, a deferred task comes back) and run the real rules there, so each event is recorded
+ * when CareThread would really have learned it, not at the end of the replay.
+ */
+export async function sweepTime(patientIds: string[], from: string, to: string) {
+  const dayMs = 86_400_000;
+  const noonAfter = (iso: string, days = 0) => new Date(Date.parse(iso.slice(0, 10) + "T12:00:00.000Z") + days * dayMs).toISOString();
+  let cursor = from;
+  for (let guard = 0; guard < 60; guard++) {
+    const candidates: string[] = [];
+    for (const pid of patientIds) {
+      const s = (await loadProjected(pid)).state;
+      for (const o of s.orders) {
+        if (!o.orderedAt || s.tasks.some((t) => t.orderId === o.id)) continue;
+        for (const d of [CONFIG.missingResultDays, CONFIG.imagingResultDays, CONFIG.referralResultDays]) candidates.push(noonAfter(o.orderedAt, d));
+      }
+      for (const t of s.tasks) {
+        if (["verified", "declined", "replaced"].includes(t.outcome)) continue;
+        const ev = evaluateTiming(t.due.timing, to);
+        for (const w of [ev.windowStart, ev.windowEnd]) if (w) candidates.push(noonAfter(w, 1));
+        if (t.reviewAt) candidates.push(noonAfter(t.reviewAt));
+      }
+    }
+    const next = candidates.filter((c) => c > cursor && c <= to).sort()[0];
+    if (!next) break;
+    await setClock(next);
+    for (const pid of patientIds) await rulesPass(pid, "scheduler: time-driven rules");
+    cursor = next;
+  }
 }
 
 /** fixtureId -> engine document id, for amendments and eval scoring. */
@@ -82,7 +118,11 @@ export async function resetDemo(
     .flatMap((k) => k.manifest.documents.filter((d) => opts.includeInject || d.load === "preload").map((d) => ({ k, d })))
     .sort((a, b) => a.d.receivedAt.localeCompare(b.d.receivedAt));
   const report: SeedReport = { cases: caseIds, documents: [], clock: "" };
+  const patientIds = cases.map((k) => k.manifest.patient.id);
+  let lastTime: string | null = null;
   for (const { k, d } of docs) {
+    if (lastTime) await sweepTime(patientIds, lastTime, d.receivedAt);
+    lastTime = d.receivedAt;
     try {
       const doc = await ingestFixture(k, d, { useFixtureReceivedAt: true });
       report.documents.push({ fixtureId: d.fixtureId, documentId: doc.id, status: doc.status, issues: doc.issues.map((i) => i.kind) });
@@ -100,6 +140,7 @@ export async function resetDemo(
     cases.find((k) => k.manifest.id === "rosa-delgado")?.manifest.demoStartClock ??
     cases[0]?.manifest.demoStartClock ??
     (await now());
+  if (lastTime && start > lastTime) await sweepTime(patientIds, lastTime, start);
   await setClock(start, scenario);
   for (const k of cases) await rulesPass(k.manifest.patient.id, "demo.reset rules pass");
   for (const k of cases)

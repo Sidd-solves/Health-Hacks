@@ -14,7 +14,7 @@
  * Only verified facts become events. Every rule decision is written as a
  * system event with { kind: "system", rule } so the audit trail explains itself.
  */
-import type { Actor, CaseState, Document, Task } from "@/shared/types";
+import type { Actor, CaseState, Citation, Document, Order, Task } from "@/shared/types";
 import { getStore } from "../db";
 import { now } from "../clock";
 import { stableId } from "../ids";
@@ -32,15 +32,41 @@ import { recordUncertaintyRun, runCheckCompleteness, runProposeEscalation, runPr
 import type { StepInput, StepOutcome } from "./steps/common";
 import { bestOrderMatch, gateEvidence } from "../rules/matching";
 import { decideOutcome } from "../rules/completion";
-import { classifyRecommendation } from "../rules/dedupe";
+import { classifyRecommendation, orderFulfilsRecommendation } from "../rules/dedupe";
 import { appointmentStatusConflicts, conflictFromInconsistency } from "../rules/conflicts";
-import { evaluateTiming } from "../rules/timing";
+import { addDuration, evaluateTiming } from "../rules/timing";
 import { decideEscalation } from "../rules/escalation";
 import { outputLooksSteered } from "./injection";
-import { dateAppearsIn, negatedMatch, normalizeIsoDate, sentenceAround } from "./grounding";
-import { examTraits, orderNumberNear } from "../rules/matching";
+import { clipWords, dateAppearsIn, negatedMatch, normalizeIsoDate, parseTimingWords, sentenceAround } from "./grounding";
+import { examTraits, modalitiesIn, orderNumberNear, testNamedIn } from "../rules/matching";
 import { withPatientLock } from "../service/locks";
 import type { ReviewQueueItem } from "../events/payloads";
+
+/** A consented visit conversation (ambient transcript): what was said, not what was ordered or signed. */
+export function isConversationDoc(d?: Pick<Document, "title" | "source">): boolean {
+  return !!d && /\b(conversation|transcript)\b/i.test(`${d.title} ${d.source.name}`) && !/\bcall\b/i.test(d.title);
+}
+
+/** A written record (order, referral, signed note) that names this order's test, or null. */
+export function writtenMention(o: Order, state: CaseState): { doc: Document; cite: Citation } | null {
+  const mods = modalitiesIn(o.label);
+  const sites = examTraits(o.label).sites;
+  // Body parts outside the site vocabulary ("shoulder", "knee") still have to match in words.
+  const STOP = new Set(["with", "without", "contrast", "right", "left", "bilateral", "study", "exam", "order", "referral", "scan", "imaging"]);
+  const partWords = (o.label.toLowerCase().match(/[a-z]{4,}/g) ?? []).filter((w) => !STOP.has(w) && !modalitiesIn(w).size);
+  for (const d of state.documents) {
+    if (isConversationDoc(d) || !["order", "referral", "visit_note", "consult_note", "correspondence", "imaging_report", "lab_report"].includes(d.type)) continue;
+    for (const sentence of d.text.split(/(?<=[.!?])\s+|\n+/)) {
+      const sm = modalitiesIn(sentence);
+      const sameSite = sites.length ? sites.some((x) => examTraits(sentence).sites.includes(x)) : !partWords.length || partWords.some((w) => sentence.toLowerCase().includes(w));
+      const hit = testNamedIn(o.label, sentence) || ([...mods].some((m) => sm.has(m)) && sameSite);
+      if (!hit) continue;
+      const start = d.text.indexOf(sentence);
+      if (start >= 0) return { doc: d, cite: { documentId: d.id, start, end: start + sentence.length, quote: sentence } };
+    }
+  }
+  return null;
+}
 
 /** A documented decision must be stated in the cited words, not just claimed by the model. */
 const DECISION_WORDS = {
@@ -57,7 +83,7 @@ const STEPS_BY_TYPE: Record<Document["type"], ("concerns" | "result" | "incident
   consult_note: ["concerns", "incidental", "barriers"],
   discharge: ["concerns", "incidental", "barriers"],
   order: ["concerns"],
-  appointment: ["concerns"],
+  appointment: ["concerns", "barriers"],
   referral: ["concerns", "barriers"],
   correspondence: ["concerns", "barriers"],
   patient_message: ["barriers"],
@@ -239,7 +265,8 @@ async function processDocumentInner(documentId: string, trigger: string): Promis
   const assessments = injected
     ? [] // decisions from a document carrying embedded instructions are never auto-applied (R12)
     : ((outcomes.find((x) => x.name === "review_completion")?.o.signals?.assessments as ReviewOutput["assessments"] | undefined) ?? []);
-  report.events += await rulesPass(patientId, trigger, { newDoc: doc, descriptor, inconsistencies, assessments });
+  const awaitedRecords = (outcomes.find((x) => x.name === "extract_concerns")?.o.signals?.awaitedRecords as RulesContext["awaitedRecords"]) ?? [];
+  report.events += await rulesPass(patientId, trigger, { newDoc: doc, descriptor, inconsistencies, assessments, awaitedRecords });
   return report;
 }
 
@@ -248,6 +275,8 @@ interface RulesContext {
   descriptor?: ResultDescriptor;
   inconsistencies?: { description: string; citations: { documentId: string; start: number; end: number; quote: string }[] }[];
   assessments?: ReviewOutput["assessments"];
+  /** Outside records the author is waiting to review (become result_review tasks). */
+  awaitedRecords?: { description: string; citation: { documentId: string; start: number; end: number; quote: string }; source: string | null }[];
   /** Run escalation decisions (clock advance). */
   escalate?: boolean;
 }
@@ -269,17 +298,50 @@ async function rulesPassInner(patientId: string, trigger: string, ctx: RulesCont
   const t = state.asOf;
   const doc = ctx.newDoc;
 
-  // 1. Result -> order linking (rules, not the model).
+  // 1. Result -> order linking (rules, not the model). The new result first; then any earlier result
+  //    that arrived before its order (an ED report filed before the ED note that ordered it).
+  const docText = new Map(state.documents.map((d) => [d.id, d.text]));
+  const orderNumbers = (o: (typeof state.orders)[number]) =>
+    o.citations.map((c) => orderNumberNear(docText.get(c.documentId) ?? "", c)).filter((x): x is string => Boolean(x));
+  const linkCandidates: { result: (typeof state.results)[number]; text: string; examDate?: string | null; orderReference?: string | null; retro: boolean }[] = [];
   if (doc && ctx.descriptor) {
     const result = state.results.find((r) => r.documentId === doc.id);
-    if (result && !result.orderId) {
-      const text = [ctx.descriptor.modality, ctx.descriptor.body_site, ctx.descriptor.laterality !== "none" && ctx.descriptor.laterality !== "unknown" ? ctx.descriptor.laterality : "", doc.title].filter(Boolean).join(" ");
-      const docText = new Map(state.documents.map((d) => [d.id, d.text]));
-      const best = bestOrderMatch({ text, examDate: ctx.descriptor.exam_date ?? doc.occurredAt, orderReference: ctx.descriptor.order_reference }, state.orders, {
-        orderNumbers: (o) => o.citations.map((c) => orderNumberNear(docText.get(c.documentId) ?? "", c)).filter((x): x is string => Boolean(x)),
-        isResulted: (o) => state.results.some((r) => r.orderId === o.id && r.id !== result.id),
+    if (result && !result.orderId)
+      linkCandidates.push({
+        result,
+        text: [ctx.descriptor.modality, ctx.descriptor.body_site, ctx.descriptor.laterality !== "none" && ctx.descriptor.laterality !== "unknown" ? ctx.descriptor.laterality : "", doc.title].filter(Boolean).join(" "),
+        examDate: ctx.descriptor.exam_date ?? doc.occurredAt,
+        orderReference: ctx.descriptor.order_reference,
+        retro: false,
       });
-      if (best) {
+  }
+  for (const r of state.results) {
+    if (r.orderId || linkCandidates.some((c) => c.result.id === r.id)) continue;
+    const rdoc = state.documents.find((d) => d.id === r.documentId);
+    if (!rdoc || rdoc.status !== "ready" || rdoc.issues.some((i) => i.kind === "duplicate_suspected" || i.kind === "patient_match_uncertain")) continue;
+    if (state.edges.some((e) => e.kind === "result_of" && e.from === r.id)) continue; // already decided (incl. rejected)
+    linkCandidates.push({ result: r, text: `${rdoc.title} ${r.summary}`, examDate: rdoc.occurredAt, orderReference: null, retro: true });
+  }
+  for (const cand of linkCandidates) {
+    const result = cand.result;
+    {
+      // An amended report answers the same order as the report it corrects.
+      const amendedDocId = state.documents.find((d) => d.id === result.documentId)?.amends;
+      const amendedResult = amendedDocId ? state.results.find((r) => r.documentId === amendedDocId && r.orderId) : undefined;
+      const amendedOrder = amendedResult ? state.orders.find((o) => o.id === amendedResult.orderId) : undefined;
+      const best = amendedOrder
+        ? {
+            order: amendedOrder,
+            score: 1,
+            reasons: ["Amends the report already linked to this order"],
+            confidence: { level: "high" as const, sources: [] },
+          }
+        : bestOrderMatch({ text: cand.text, examDate: cand.examDate, orderReference: cand.orderReference }, state.orders, {
+            orderNumbers,
+            isResulted: (o) => state.results.some((r) => r.orderId === o.id && r.id !== result.id),
+          });
+      // Retro links are only made automatically when the match is unambiguous.
+      if (best && (!cand.retro || best.confidence.level === "high")) {
         await write([
           {
             patientId,
@@ -304,6 +366,33 @@ async function rulesPassInner(patientId: string, trigger: string, ctx: RulesCont
             },
           },
         ]);
+        // One report can answer several orders placed together (a panel report with TSH and CMP).
+        const rtext = docText.get(result.documentId) ?? "";
+        const extra = state.orders.filter(
+          (o) =>
+            o.id !== best.order.id &&
+            o.citations[0]?.documentId === best.order.citations[0]?.documentId &&
+            !state.results.some((r) => r.orderId === o.id) &&
+            testNamedIn(o.label, rtext),
+        );
+        await write(
+          extra.map((o) => ({
+            patientId,
+            type: "edge.proposed" as const,
+            actor: sys("matching.resultToOrderSet"),
+            payload: {
+              edge: {
+                id: stableId("edge", result.id, o.id, "result_of"),
+                from: result.id,
+                to: o.id,
+                kind: "result_of" as const,
+                citations: result.summaryCitations.slice(0, 1).concat(o.citations.slice(0, 1)),
+                confidence: { level: "high" as const, sources: [] },
+                status: "accepted" as const,
+              },
+            },
+          })),
+        );
       }
     }
   }
@@ -381,25 +470,107 @@ async function rulesPassInner(patientId: string, trigger: string, ctx: RulesCont
       });
   }
 
-  // 3b. Missing results: requested tests with no result after the policy window.
+  // 3b. Missing results. An order is tracked as "waiting for a result" when:
+  //   - it is a referral/consult (the referral loop is the classic place follow-up is lost), or
+  //   - its own text documents a window ("within 2-4 weeks"), or
+  //   - tests ordered with it in the same document have resulted but it has not (one of an order set), or
+  //   - the administrative policy window has passed.
+  // Orders that schedule an existing recommendation are part of that task, not new work.
+  const docTextById = new Map(state.documents.map((d) => [d.id, d.text]));
+  const isResulted = (orderId: string) =>
+    state.results.some((r) => r.orderId === orderId) ||
+    state.edges.some((e) => e.kind === "result_of" && e.to === orderId && e.status !== "rejected");
   for (const o of state.orders) {
-    if (o.state !== "requested" || !o.orderedAt || o.kind === "referral" || o.kind === "consult") continue;
-    if (state.results.some((r) => r.orderId === o.id)) continue;
-    if (state.tasks.some((x) => x.orderId === o.id) || newTasks.some((x) => x.orderId === o.id)) continue;
+    if (!o.orderedAt || !["requested", "scheduled", "attended", "performed"].includes(o.state)) continue;
+    if (isResulted(o.id)) continue;
+    const spokenId = stableId("task", patientId, o.id, "spoken");
+    if (state.tasks.some((x) => x.orderId === o.id && x.id !== spokenId) || newTasks.some((x) => x.orderId === o.id && x.id !== spokenId)) continue;
+    // Promise Catcher: an order that exists only in what was SAID in the visit (a consented transcript),
+    // with no order record and no signed note naming it, is flagged before it can silently disappear.
+    const spokenOnly = o.citations.length > 0 && o.citations.every((c) => isConversationDoc(state.documents.find((d) => d.id === c.documentId)));
+    if (spokenOnly && !writtenMention(o, state)) {
+      const conv = state.documents.find((d) => d.id === o.citations[0].documentId)!;
+      const said = (conv.occurredAt ?? conv.documentedAt ?? o.orderedAt).slice(0, 10);
+      const spokenAge = (Date.parse(t) - Date.parse(said)) / 86_400_000;
+      if (spokenAge >= CONFIG.spokenOrderGraceDays && !state.tasks.some((x) => x.id === spokenId) && !newTasks.some((x) => x.id === spokenId)) {
+        const stamp = (docTextById.get(conv.id) ?? "").slice(0, o.citations[0].start).match(/\[(\d{1,2}:\d{2})\][^\[]*$/)?.[1];
+        const task: Task = {
+          id: spokenId,
+          patientId,
+          kind: "clarification",
+          title: `Said in the visit, never ordered: ${o.label}`,
+          orderId: o.id,
+          concernIds: o.concernIds,
+          outcome: "open",
+          due: {
+            state: "none",
+            timing: {
+              kind: "date",
+              date: addDuration(said, { value: CONFIG.spokenOrderGraceDays, unit: "days" }),
+              derivation: `Said out loud in the visit on ${said}${stamp ? ` (at ${stamp} in the transcript)` : ""}: "${o.citations[0].quote.slice(0, 140).replace(/[.]$/, "")}." No order record or signed note names it.`,
+            },
+            why: "",
+          },
+          owner: { state: "none" },
+          barrierIds: [],
+          evidence: [],
+          whyInList: "",
+        };
+        newTasks.push(task);
+        createEvents.push({ patientId, type: "task.created", actor: sys("tasks.spokenNotOrdered"), payload: { task } });
+      }
+      continue; // not "waiting for a result" until someone actually orders it
+    }
+    const isReferral = o.kind === "referral" || o.kind === "consult";
+    const orderDoc = o.citations[0]?.documentId;
+    const orderSentence = o.citations
+      .map((c) => {
+        const text = docTextById.get(c.documentId) ?? "";
+        return text ? sentenceAround(text, c.start, c.end).text : c.quote;
+      })
+      .join(" ");
+    // An order documented as a change of plan ("PET-CT instead of the interval CT") is new work that
+    // takes over from the replaced follow-up, so it is tracked right away and never folded into it.
+    const replacesPlan = DECISION_WORDS.replaced.test(`${o.reason ?? ""} ${orderSentence}`);
+    if (!replacesPlan && orderFulfilsRecommendation(o, state)) continue;
+    const documentedWindow = parseTimingWords(orderSentence.match(/\b(within|in the next|next|by|in)\b[^.;\n]{0,40}/i)?.[0] ?? "");
+    // Tests drawn together come back together; an imaging study is scheduled on its own, so a lab
+    // result arriving says nothing about when the scan will.
+    const sameKind = (x: Order) => (x.kind ?? "test") === (o.kind ?? "test") && (examTraits(x.label).modality === "lab") === (examTraits(o.label).modality === "lab");
+    const siblingResulted = state.orders.some((x) => x.id !== o.id && x.citations[0]?.documentId === orderDoc && sameKind(x) && isResulted(x.id));
+    const policyDays = isReferral ? CONFIG.referralResultDays : o.kind === "imaging" ? CONFIG.imagingResultDays : CONFIG.missingResultDays;
     const ageDays = (Date.parse(t) - Date.parse(o.orderedAt)) / 86_400_000;
-    if (ageDays < CONFIG.missingResultDays) continue;
-    const due = new Date(Date.parse(o.orderedAt.slice(0, 10)) + CONFIG.missingResultDays * 86_400_000).toISOString().slice(0, 10);
+    if (!isReferral && !replacesPlan && !documentedWindow && !siblingResulted && ageDays < policyDays) continue;
+    // Booked for a date that has not passed (plus the usual result turnaround): waiting, not missing.
+    const orderMods = modalitiesIn(o.label);
+    const booked = state.appointments.some(
+      (ap) =>
+        ap.status === "scheduled" &&
+        ap.scheduledFor &&
+        Date.parse(ap.scheduledFor.slice(0, 10)) + CONFIG.newResultDays * 86_400_000 >= Date.parse(t) &&
+        (ap.relatedOrderIds.includes(o.id) || [...modalitiesIn(`${ap.purpose ?? ""} ${ap.citations.map((c) => c.quote).join(" ")}`)].some((m) => orderMods.has(m))),
+    );
+    if (booked) continue;
+    const start = o.orderedAt.slice(0, 10);
+    const expected = documentedWindow ? addDuration(start, documentedWindow.max ?? documentedWindow.min) : addDuration(start, { value: policyDays, unit: "days" });
+    const derivation = documentedWindow
+      ? `Documented with the order: "${orderSentence.trim().slice(0, 140)}". Expected by ${expected} (ordered ${start}).`
+      : replacesPlan && ageDays < policyDays
+        ? `Ordered ${start} as a change of plan, so it is tracked from the start. Results expected within ${policyDays} days (CareThread policy, administrative).`
+        : siblingResulted && ageDays < policyDays
+        ? `Ordered ${start} with other tests whose results have arrived; this result is not among them.`
+        : `CareThread policy: ${isReferral ? "a consult note" : o.kind === "imaging" ? "imaging results" : "results"} expected within ${policyDays} days of the order (${start}). Administrative, not clinical urgency.`;
     const task: Task = {
       id: stableId("task", patientId, o.id, "missing"),
       patientId,
       kind: "missing_result",
-      title: `Result not received: ${o.label}`,
+      title: `${isReferral ? "Consult not received" : "Result not received"}: ${o.label}`,
       orderId: o.id,
       concernIds: o.concernIds,
       outcome: "open",
       due: {
         state: "none",
-        timing: { kind: "date", date: due, derivation: `CareThread policy: results are expected within ${CONFIG.missingResultDays} days of the order (${o.orderedAt.slice(0, 10)}). Administrative, not clinical urgency.` },
+        timing: { kind: "date", date: expected, derivation },
         why: "",
       },
       owner: { state: "none" },
@@ -409,6 +580,119 @@ async function rulesPassInner(patientId: string, trigger: string, ctx: RulesCont
     };
     newTasks.push(task);
     createEvents.push({ patientId, type: "task.created", actor: sys("tasks.missingResult"), payload: { task } });
+  }
+
+  // 3c. Records the clinician is waiting for (an outside report) -> a review task (spec \u00a714, \u00a722).
+  for (const a of ctx.awaitedRecords ?? []) {
+    const id = stableId("task", patientId, a.citation.documentId, "awaited", a.description.toLowerCase());
+    if (state.tasks.some((x) => x.id === id) || newTasks.some((x) => x.id === id)) continue;
+    const from = (dates.get(a.citation.documentId) ?? t).slice(0, 10);
+    const expected = addDuration(from, { value: CONFIG.newResultDays, unit: "days" });
+    const task: Task = {
+      id,
+      patientId,
+      kind: "result_review",
+      title: `Review outside record: ${clipWords(a.description, 110)}`,
+      concernIds: [],
+      outcome: "open",
+      due: {
+        state: "none",
+        timing: { kind: "date", date: expected, derivation: `Documented as awaited: "${clipWords(a.citation.quote, 140)}". CareThread checks back ${CONFIG.newResultDays} days later (administrative).` },
+        why: "",
+      },
+      owner: { state: "none" },
+      barrierIds: [],
+      evidence: [],
+      whyInList: "",
+    };
+    newTasks.push(task);
+    createEvents.push({ patientId, type: "task.created", actor: sys("tasks.awaitedRecord"), payload: { task } });
+  }
+
+  // 3d. A result that arrived AFTER the visit meant to review it, with no review documented since (spec \u00a79).
+  for (const r of state.results) {
+    const orderId = r.orderId ?? state.edges.find((e) => e.kind === "result_of" && e.from === r.id && e.status === "accepted")?.to;
+    const o = orderId ? state.orders.find((x) => x.id === orderId) : undefined;
+    const rdoc = state.documents.find((d) => d.id === r.documentId);
+    const examDate = rdoc?.occurredAt?.slice(0, 10);
+    if (!o?.orderedAt || !rdoc || !examDate || r.reviewedBy || r.clinicianInterpretation) continue;
+    const id = stableId("task", patientId, r.id, "review");
+    if (state.tasks.some((x) => x.id === id) || newTasks.some((x) => x.id === id)) continue;
+    const problemWords = new Set(
+      [o.label, o.reason ?? "", ...state.concerns.filter((c) => o.concernIds.includes(c.id)).map((c) => c.label)]
+        .join(" ")
+        .toLowerCase()
+        .match(/[a-z]{5,}/g) ?? [],
+    );
+    const earlierVisit = state.appointments.find(
+      (ap) =>
+        ap.status === "attended" &&
+        ap.scheduledFor &&
+        ap.scheduledFor.slice(0, 10) >= o.orderedAt!.slice(0, 10) &&
+        ap.scheduledFor.slice(0, 10) < examDate &&
+        (ap.purpose ?? "").toLowerCase().match(/[a-z]{5,}/g)?.some((w) => problemWords.has(w)),
+    );
+    // The visit may only exist as its own note (no appointment record): a visit note dated between the
+    // order and the exam that talks about this problem.
+    const earlierVisitNote = state.documents.find(
+      (d) =>
+        d.type === "visit_note" &&
+        d.id !== o.citations[0]?.documentId &&
+        (d.occurredAt ?? "").slice(0, 10) >= o.orderedAt!.slice(0, 10) &&
+        (d.occurredAt ?? "").slice(0, 10) < examDate &&
+        (d.text.toLowerCase().match(/[a-z]{5,}/g) ?? []).some((w) => problemWords.has(w)),
+    );
+    const visitDate = earlierVisit?.scheduledFor?.slice(0, 10) ?? earlierVisitNote?.occurredAt?.slice(0, 10);
+    if (!visitDate) continue;
+    const resultMods = modalitiesIn(`${rdoc.title} ${o.label}`);
+    const reviewedLater = state.documents.some(
+      (d) =>
+        d.id !== rdoc.id &&
+        ["visit_note", "consult_note", "correspondence"].includes(d.type) &&
+        (d.occurredAt ?? "").slice(0, 10) >= examDate &&
+        [...modalitiesIn(d.text)].some((m) => resultMods.has(m)),
+    );
+    if (reviewedLater) continue;
+    const task: Task = {
+      id,
+      patientId,
+      kind: "result_review",
+      title: `Review result: ${clipWords(rdoc.title, 100)}`,
+      orderId: o.id,
+      concernIds: o.concernIds,
+      outcome: "open",
+      due: {
+        state: "none",
+        timing: {
+          kind: "date",
+          date: addDuration(examDate, { value: CONFIG.newResultDays, unit: "days" }),
+          derivation: `The visit meant to review this result happened on ${visitDate}, before the result (${examDate}); no review is documented since.`,
+        },
+        why: "",
+      },
+      owner: { state: "none" },
+      barrierIds: [],
+      evidence: (() => {
+        const vdoc = earlierVisitNote ?? state.documents.find((d) => d.id === earlierVisit?.documentId);
+        if (!vdoc) return [];
+        const sentences = vdoc.text.split(/(?<=[.!?])\s+|\n+/);
+        const sent = sentences.find((x) => [...modalitiesIn(x)].some((m) => resultMods.has(m))) ?? earlierVisit?.citations[0]?.quote ?? sentences[0];
+        const start = vdoc.text.indexOf(sent);
+        if (start < 0) return [];
+        return [
+          {
+            documentId: vdoc.id,
+            citations: [{ documentId: vdoc.id, start, end: start + sent.length, quote: sent }],
+            provenance: "documented_fact" as const,
+            supports: "against" as const,
+            explanation: `This visit (${visitDate}) happened before the result existed, so it could not have reviewed it.`,
+          },
+        ];
+      })(),
+      whyInList: "",
+    };
+    newTasks.push(task);
+    createEvents.push({ patientId, type: "task.created", actor: sys("tasks.resultAfterVisit"), payload: { task } });
   }
   await write(createEvents);
 
@@ -450,9 +734,20 @@ async function rulesPassInner(patientId: string, trigger: string, ctx: RulesCont
       }
       return e;
     });
+    // "Said, never ordered" closes by RULE once an order record or signed note names it (or a result arrives).
+    if (task.kind === "clarification" && task.orderId && task.id === stableId("task", patientId, task.orderId, "spoken")) {
+      const o = state.orders.find((x) => x.id === task.orderId);
+      const w = o ? writtenMention(o, state) : null;
+      if (w && !gatedEvidence.some((x) => x.documentId === w.doc.id))
+        gatedEvidence = [
+          ...gatedEvidence,
+          { documentId: w.doc.id, citations: [w.cite], provenance: "documented_fact", supports: "completion", explanation: `The order is now written down in ${w.doc.title}.` },
+        ];
+    }
     // Missing-result tasks close by RULE once a result is linked to their order (no model needed).
     if (task.kind === "missing_result" && task.orderId) {
-      const r = state.results.find((x) => x.orderId === task.orderId);
+      const linkedEdge = state.edges.find((e) => e.kind === "result_of" && e.to === task.orderId && e.status === "accepted");
+      const r = state.results.find((x) => x.orderId === task.orderId) ?? (linkedEdge ? state.results.find((x) => x.id === linkedEdge.from) : undefined);
       const accepted = r && state.edges.some((e) => e.kind === "result_of" && e.from === r.id && e.to === task.orderId && e.status === "accepted");
       const rejected = r && pc.extras.excludedEvidence[task.id]?.includes(r.documentId);
       if (r && accepted && !rejected && r.summaryCitations.length && !gatedEvidence.some((x) => x.documentId === r.documentId && x.supports === "completion"))
@@ -460,6 +755,19 @@ async function rulesPassInner(patientId: string, trigger: string, ctx: RulesCont
           ...gatedEvidence.filter((x) => x.documentId !== r.documentId),
           { documentId: r.documentId, citations: r.summaryCitations.slice(0, 2), provenance: "documented_fact", supports: "completion", explanation: "The result for this order was received and linked by the matching rules." },
         ];
+    }
+    if (task.kind === "result_review" && task.orderId) {
+      const linked = state.edges.find((e) => e.kind === "result_of" && e.to === task.orderId && e.status === "accepted");
+      const r = state.results.find((x) => x.orderId === task.orderId) ?? (linked ? state.results.find((x) => x.id === linked.from) : undefined);
+      if (r?.reviewedBy) {
+        outcomeEvents.push({
+          patientId,
+          type: "task.outcome_changed",
+          actor: sys("completion.resultReviewed"),
+          payload: { taskId: task.id, outcome: "verified", from: task.outcome, explanation: "A clinician reviewed this result.", evidence: gatedEvidence },
+        });
+        continue;
+      }
     }
     const hasOutsideMissing = state.barriers.some((b) => b.taskId === task.id && b.kind === "outside_record_missing" && b.status !== "addressed");
     const decision = decideOutcome({ ...task, evidence: gatedEvidence }, { hasOutsideRecordMissing: hasOutsideMissing });
@@ -599,6 +907,47 @@ async function rulesPassInner(patientId: string, trigger: string, ctx: RulesCont
           payload: { taskId: task.id, reason: `Evidence document ${doc.amends} was amended by ${doc.id}; reassessing.`, causedBy: doc.id, excludeEvidenceFrom: [doc.amends!] },
         });
       }
+    // A clinician note that reviewed the ORIGINAL report (before this amendment) is not evidence for a
+    // follow-up the amendment adds: show it on the new task as "against", so nobody mistakes the old
+    // "no follow-up needed" review for a decision about the corrected report.
+    if (valid) {
+      const amendedMods = modalitiesIn(amendedDoc.title);
+      const from = (amendedDoc.availableAt ?? amendedDoc.occurredAt ?? "").slice(0, 10);
+      const to = (doc.availableAt ?? doc.documentedAt ?? t).slice(0, 10);
+      const staleReviews = state.documents.filter(
+        (d) =>
+          ["visit_note", "consult_note", "correspondence"].includes(d.type) &&
+          (d.occurredAt ?? "").slice(0, 10) >= from &&
+          (d.occurredAt ?? "").slice(0, 10) < to &&
+          [...modalitiesIn(d.text)].some((m) => amendedMods.has(m)),
+      );
+      for (const task of state.tasks) {
+        if (task.outcome !== "open" || !task.recommendationOf) continue;
+        const f = state.findings.find((x) => x.id === task.recommendationOf);
+        if (!f?.citations.some((c) => c.documentId === doc.id)) continue;
+        const added = staleReviews
+          .filter((d) => !task.evidence.some((e) => e.documentId === d.id))
+          .map((d) => {
+            const sentences = d.text.split(/(?<=[.!?])\s+|\n+/);
+            const s = sentences.find((x) => [...modalitiesIn(x)].some((m) => amendedMods.has(m))) ?? sentences[0];
+            const start = d.text.indexOf(s);
+            return {
+              documentId: d.id,
+              citations: [{ documentId: d.id, start, end: start + s.length, quote: s }],
+              provenance: "documented_fact" as const,
+              supports: "against" as const,
+              explanation: `Reviewed the original report, before the amendment (${doc.title}); it does not address the amended recommendation.`,
+            };
+          });
+        if (added.length)
+          reopen.push({
+            patientId,
+            type: "task.outcome_changed",
+            actor: sys("amendments.staleReview"),
+            payload: { taskId: task.id, outcome: task.outcome, from: task.outcome, explanation: "Earlier review predates the amendment.", evidence: [...task.evidence, ...added] },
+          });
+      }
+    }
     await write([{ patientId, type: "document.amended", actor: sys("amendments.reassess"), payload: { documentId: doc.id, amends: doc.amends } }, ...reopen]);
   }
 
@@ -702,11 +1051,15 @@ async function rulesPassInner(patientId: string, trigger: string, ctx: RulesCont
 
 function taskTitle(recText: string, description: string): string {
   const action = recText
+    // list markers and headings: "2.", "- ", "RECOMMENDATION:", "Liver lesion:"
+    .replace(/^\s*(?:[-*\u2022]\s*|\d+[.)]\s*)?(?:[A-Z][A-Za-z ]{2,30}:\s*)?/, "")
     .replace(/^\s*(we\s+)?(recommend(ed|s)?|suggest(ed|s)?|advise[ds]?)\s*:?\s*/i, "")
+    // spoken plans: "We'll recheck...", "I'll order...", "Let's get..."
+    .replace(/^\s*(we'?ll|we will|i'?ll|i will|let'?s|we'?re going to|i'?m going to)\s+/i, "")
     .replace(/\.\s*$/, "")
     .trim();
   const cap = action.charAt(0).toUpperCase() + action.slice(1);
-  return `${cap} (${description})`.slice(0, 160);
+  return `${clipWords(cap, 90)} (${clipWords(description, 60)})`;
 }
 
 function defaultBarrierAction(kind: string, title: string): string {

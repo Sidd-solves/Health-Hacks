@@ -6,6 +6,6 @@ import { Patient } from "@/engine/schemas/contract";
 
 
 export const GET = handle(async (req) => {
-  assertAllowed(actorFromHeader(req), "read_worklist");
+  assertAllowed((await actorFromHeader(req)), "read_worklist");
   return ok(await listPatients(), z.array(Patient));
 });
