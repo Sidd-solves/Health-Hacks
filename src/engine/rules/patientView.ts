@@ -28,7 +28,7 @@ export function buildPatientView(state: CaseState, opts: { caregiverScope?: stri
     );
     if (!approved) continue; // nothing reaches the patient without clinician-approved wording
     const ev = evaluateTiming(t.due.timing, state.asOf);
-    const step: PatientView["nextSteps"][number] = { title: approved.what, why: approved.draft! };
+    const step: PatientView["nextSteps"][number] = { taskId: t.id, title: approved.what, why: approved.draft! };
     if (ev.windowStart && ev.windowEnd)
       step.timing = ev.windowStart === ev.windowEnd ? `Around ${formatDate(ev.windowEnd)}` : `Between ${formatDate(ev.windowStart)} and ${formatDate(ev.windowEnd)}`;
     const appt = state.appointments.find((a) => a.status === "scheduled" && a.relatedOrderIds.length && a.scheduledFor && t.orderId && a.relatedOrderIds.includes(t.orderId));
