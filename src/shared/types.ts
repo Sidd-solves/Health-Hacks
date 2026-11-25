@@ -418,7 +418,7 @@ export interface WorklistRow {
 /** What the patient/caregiver view gets. Filtered on the server: approved content only. */
 export interface PatientView {
   patientId: ID;
-  nextSteps: { title: string; why: string; timing?: string; appointment?: { at: ISODate; where: string }; instructions?: string }[];
+  nextSteps: { taskId?: ID; title: string; why: string; timing?: string; appointment?: { at: ISODate; where: string }; instructions?: string }[];
   contact: { name: string; how: string };
   documentsNeeded: string[];
 }

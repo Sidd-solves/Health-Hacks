@@ -584,6 +584,7 @@ export const PatientView = z.object({
   patientId: ID,
   nextSteps: z.array(
     z.object({
+      taskId: ID.optional(),
       title: z.string(),
       why: z.string(),
       timing: z.string().optional(),
