@@ -5,6 +5,7 @@ import type { Document, DocumentType, Patient } from "@/shared/types";
 import { apiPost, useAction, useApi } from "@/ui/api";
 import { DOC_TYPE, fmtDate } from "@/ui/labels";
 import { Avatar, Chip, Dropdown, Skeleton } from "./ui";
+import { DemoModeBanner } from "./DemoModeBanner";
 
 const TYPES = Object.entries(DOC_TYPE).filter(([k]) => k !== "fhir_resource") as [DocumentType, (typeof DOC_TYPE)[DocumentType]][];
 
@@ -35,6 +36,7 @@ export function Intake() {
         <h1 className="text-[18px] font-semibold tracking-tight">Intake</h1>
         <p className="text-[12px] text-ink-3">New records wait here until a person confirms the patient, type and dates. Records that look wrong are held, not guessed.</p>
       </div>
+      <DemoModeBanner what="A new upload" />
     <div className="grid gap-4 lg:grid-cols-[420px_1fr]">
       <div className="card h-fit p-4">
         <div className="mb-3 flex items-center gap-2 text-[14px] font-semibold">
@@ -148,7 +150,7 @@ function InboxItem({ d, i, pOpts }: { d: Document; i: number; pOpts: { value: st
         <div className="flex flex-wrap items-center gap-2">
           <Dropdown value={pid} placeholder="Select patient..." width={200} options={pOpts} onChange={setPid} />
           <Dropdown value={type} placeholder="Select type..." width={170} options={TYPES.map(([k, v]) => ({ value: k, label: v.label, tone: v.tone }))} onChange={setType} />
-          <button className="btn btn-primary ml-auto" disabled={!pid || !!busy} onClick={() => run("c", (a) => apiPost(`/api/documents/${d.id}/confirm`, a, { patientId: pid, type: type ?? undefined }), "Confirmed. The pipeline is reading it now.")}>
+          <button className="btn btn-primary ml-auto" disabled={!pid || !!busy} onClick={() => run("c", (a) => apiPost(`/api/documents/${d.id}/confirm`, a, { patientId: pid, type: type ?? undefined }), "Confirmed into the case.")}>
             <CheckCircle2 size={13} /> Confirm into case
           </button>
         </div>

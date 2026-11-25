@@ -2,7 +2,8 @@
 import { useEffect, useState } from "react";
 import { CalendarDays, CheckCircle2, ClipboardList, Lock, MessageSquare, Phone, Volume2 } from "lucide-react";
 import { guessSpeech, say } from "./case/PatientComms";
-import type { Patient, PatientView } from "@/shared/types";
+import Link from "next/link";
+import type { CaseState, Patient, PatientView } from "@/shared/types";
 import { apiGet, useApi } from "@/ui/api";
 import { fmtDate } from "@/ui/labels";
 import { Avatar, Dropdown, Skeleton } from "./ui";
@@ -29,6 +30,9 @@ export function PatientViewScreen() {
     };
   }, [chosen]);
   const p = patients.data?.find((x) => x.id === chosen);
+  const cs = useApi<CaseState>(chosen ? `/api/cases/${chosen}` : null);
+  const openTasks = (cs.data?.tasks ?? []).filter((t) => !["verified", "declined", "replaced", "deferred"].includes(t.outcome));
+  const approvedCount = (cs.data?.actions ?? []).filter((a) => a.kind === "patient_explanation" && ["approved", "sent", "delivered", "acknowledged"].includes(a.state)).length;
   return (
     <div className="mx-auto max-w-[980px]">
       <div className="mb-3 flex flex-wrap items-center gap-2">
@@ -132,6 +136,21 @@ export function PatientViewScreen() {
             <li>Internal notes, owner assignments, escalations.</li>
           </ul>
           <div className="mt-3 border-t border-[var(--line)] pt-3 text-[12px] text-ink-3">The request is made as the patient, so the server filters it. The demo role switch cannot unlock more.</div>
+          {cs.data && (
+            <div className="mt-3 rounded-md border border-[var(--line)] bg-[var(--surface-2)] p-2.5 text-[12px]">
+              <div className="mb-1 font-semibold text-ink">Staff note</div>
+              {openTasks.length ? (
+                <>
+                  {p?.name.split(" ")[0]} has {openTasks.length} open follow-up{openTasks.length > 1 ? "s" : ""}; {approvedCount} explanation{approvedCount === 1 ? "" : "s"} approved so far. Nothing reaches the patient until a clinician approves the wording.
+                  <Link href={`/app/cases/${chosen}`} className="mt-1.5 block font-medium text-[var(--accent)] hover:underline">
+                    Write one: open the case → Explain to patient
+                  </Link>
+                </>
+              ) : (
+                "No open follow-ups for this patient."
+              )}
+            </div>
+          )}
         </div>
       </div>
     </div>

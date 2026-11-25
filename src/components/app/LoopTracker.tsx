@@ -27,7 +27,7 @@ export function LoopTracker() {
   const loops = useMemo(() => (cases ? orderLoops(cases, now) : []), [cases, now]);
   if (!cases) return <Skeleton className="h-[70vh]" />;
 
-  const isOpen = (l: OrderLoop) => l.status === "waiting";
+  const isOpen = (l: OrderLoop) => l.status === "waiting" || l.status === "not_ordered";
   const kindOf = (l: OrderLoop): Kind => (l.order.kind === "referral" || l.order.kind === "consult" ? "referral" : l.order.kind === "imaging" ? "imaging" : "test");
   const rows = loops
     .filter((l) => (status === "open" ? isOpen(l) : status === "closed" ? !isOpen(l) : true))
@@ -36,12 +36,14 @@ export function LoopTracker() {
       const v = sort.key === "days" ? (a.daysOpen ?? -1) - (b.daysOpen ?? -1) : sort.key === "ordered" ? (a.order.orderedAt ?? "").localeCompare(b.order.orderedAt ?? "") : a.patient.name.localeCompare(b.patient.name);
       return v * sort.dir;
     });
-  const openLoops = loops.filter(isOpen);
+  const openLoops = loops.filter((l) => l.status === "waiting");
+  const neverOrdered = loops.filter((l) => l.status === "not_ordered");
   const closedDays = loops.filter((l) => l.status === "resulted" || l.status === "reviewed").map((l) => l.daysOpen ?? 0);
   const kpis = [
-    { label: "Open loops", value: String(openLoops.length), hint: "ordered, no result yet", c: "var(--rose)" },
+    { label: "Waiting for a result", value: String(openLoops.length), hint: "ordered, nothing back yet", c: "var(--rose)" },
     { label: "Longest open", value: openLoops.length ? `${Math.max(...openLoops.map((l) => l.daysOpen ?? 0))} days` : "—", hint: openLoops.sort((a, b) => (b.daysOpen ?? 0) - (a.daysOpen ?? 0))[0]?.order.label ?? "", c: "var(--rose)" },
-    { label: "Closed loops", value: String(loops.length - openLoops.length), hint: "result received or order stopped", c: "var(--emerald)" },
+    { label: "Said, never ordered", value: String(neverOrdered.length), hint: "promised in a visit, no order exists", c: "var(--orange)" },
+    { label: "Closed loops", value: String(loops.length - openLoops.length - neverOrdered.length), hint: "result received or order stopped", c: "var(--emerald)" },
     { label: "Median days to result", value: median(closedDays) !== null ? `${median(closedDays)} days` : "—", hint: "for loops that closed", c: "var(--ink)" },
     { label: "Results not reviewed", value: String(loops.filter((l) => l.status === "resulted").length), hint: "a result came back, nobody signed it", c: "var(--amber)" },
   ];
@@ -75,14 +77,14 @@ export function LoopTracker() {
             value={status}
             onChange={setStatus}
             options={[
-              { value: "open", label: `Open ${openLoops.length}` },
+              { value: "open", label: `Open ${openLoops.length + neverOrdered.length}` },
               { value: "closed", label: "Closed" },
               { value: "all", label: "All" },
             ]}
           />
         </div>
       </div>
-      <div className="card mb-3 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 lg:divide-x lg:divide-[var(--line)]">
+      <div className="card mb-3 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 lg:divide-x lg:divide-[var(--line)]">
         {kpis.map((k) => (
           <div key={k.label} className="px-4 py-2.5">
             <div className="text-[11.5px] text-ink-3">{k.label}</div>
@@ -109,7 +111,7 @@ export function LoopTracker() {
             </thead>
             <tbody>
               {rows.map((l) => {
-                const late = isOpen(l) && (l.daysOpen ?? 0) > 21;
+                const late = l.status === "waiting" && (l.daysOpen ?? 0) > 21;
                 return (
                   <tr key={l.order.id} onClick={() => router.push(`/app/cases/${l.patient.id}${l.task ? `?task=${l.task.id}` : ""}`)}>
                     <td>
@@ -128,10 +130,10 @@ export function LoopTracker() {
                       {l.daysOpen !== null && <span className="font-normal text-ink-3"> d</span>}
                     </td>
                     <td>
-                      {l.status === "waiting" ? <Chip tone="rose">Open</Chip> : l.status === "resulted" ? <Chip tone="amber">Result, not reviewed</Chip> : l.status === "reviewed" ? <Chip tone="emerald">Closed</Chip> : <Chip tone="slate">{l.order.state === "replaced" ? "Replaced" : "Canceled"}</Chip>}
+                      {l.status === "not_ordered" ? <Chip tone="orange">Never ordered</Chip> : l.status === "waiting" ? <Chip tone="rose">Waiting</Chip> : l.status === "resulted" ? <Chip tone="amber">Result, not reviewed</Chip> : l.status === "reviewed" ? <Chip tone="emerald">Closed</Chip> : <Chip tone="slate">{l.order.state === "replaced" ? "Replaced" : "Canceled"}</Chip>}
                     </td>
                     <td className="max-w-0">
-                      {l.status === "waiting" ? (
+                      {l.status === "waiting" || l.status === "not_ordered" ? (
                         <span className="flex items-center gap-1.5 truncate text-[12px] text-ink-2">
                           {l.task && /barrier|ride|appointment|insurance|referral/i.test(l.reason ?? "") && <Ban size={11} className="shrink-0 text-orange" />}
                           <span className="truncate">{l.reason ?? "No result linked to this order yet"}</span>

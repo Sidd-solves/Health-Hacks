@@ -69,7 +69,7 @@ export function CaseWorkspace() {
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-[17px] font-semibold tracking-tight">{p.name}</h1>
-            {open.length ? <Chip tone="amber">{open.length} open loop{open.length > 1 ? "s" : ""}</Chip> : <Chip tone="emerald">Nothing unfinished</Chip>}
+            {open.length ? <Chip tone="amber">{open.length} open follow-up{open.length > 1 ? "s" : ""}</Chip> : <Chip tone="emerald">Nothing unfinished</Chip>}
             {overdue > 0 && <Chip tone="rose">{overdue} overdue</Chip>}
             <span className="text-[11px] text-ink-4">Fictional patient</span>
           </div>
@@ -119,12 +119,12 @@ export function CaseWorkspace() {
       ) : (
         <div className="grid items-start gap-3 lg:grid-cols-[minmax(0,1fr)_440px]">
           <div className="flex min-w-0 flex-col gap-3">
-            <ClinicalQuestion />
-            <Understanding />
             <section>
               <div className="eyebrow mb-2">Follow-ups</div>
               <TaskList selected={selected} onSelect={(id) => router.replace(`/app/cases/${patientId}?task=${id === selected ? "" : id}`, { scroll: false })} />
             </section>
+            <ClinicalQuestion />
+            <Understanding />
             <OrdersTable />
             <ReviewFlags patientId={patientId} />
             <section className="card">
@@ -184,7 +184,7 @@ function TimeTravel({ state, asOf, setAsOf }: { state: CaseState; asOf: string |
       >
         {playing ? <Pause size={12} /> : <Play size={12} />}
       </button>
-      <span className="hidden text-[12px] font-medium sm:inline">Replay</span>
+      <span className="text-[12px] font-medium">Replay</span>
       <div className="relative mx-2 flex h-5 flex-1 items-center">
         <div className="absolute right-0 left-0 h-[2px] rounded-full bg-[var(--surface-3)]" />
         <div className="absolute left-0 h-[2px] rounded-full bg-[var(--accent)] transition-all duration-500" style={{ width: `${(idx / Math.max(1, points.length)) * 100}%` }} />
@@ -201,7 +201,7 @@ function TimeTravel({ state, asOf, setAsOf }: { state: CaseState; asOf: string |
           />
         ))}
       </div>
-      <span className="w-[260px] truncate text-right text-[12px]">
+      <span className="hidden w-[260px] truncate text-right text-[12px] sm:block">
         {asOf ? (
           <>
             <b className="text-violet">As of {fmtDate(asOf)}</b> <span className="text-ink-3">· {doc?.title}</span>

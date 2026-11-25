@@ -48,7 +48,7 @@ export function lateness(t: Pick<Task, "due">, now: string): number | null {
 export interface OrderLoop {
   patient: Patient;
   order: Order;
-  status: "waiting" | "resulted" | "reviewed" | "canceled";
+  status: "waiting" | "not_ordered" | "resulted" | "reviewed" | "canceled";
   daysOpen: number | null;
   resultTitle?: string;
   task?: Task;
@@ -63,7 +63,8 @@ export function orderLoops(cases: Map<string, CaseState>, now: string): OrderLoo
       const linked = s.results.find((r) => r.orderId === o.id || s.edges.some((e) => e.kind === "result_of" && e.from === r.id && e.to === o.id && e.status === "accepted"));
       const task = s.tasks.find((t) => t.orderId === o.id);
       const barrier = task ? s.barriers.find((b) => b.taskId === task.id && b.status !== "addressed") : undefined;
-      const status: OrderLoop["status"] = o.state === "canceled" || o.state === "replaced" ? "canceled" : linked ? (linked.reviewedBy ? "reviewed" : "resulted") : "waiting";
+      const spoken = s.tasks.find((t) => t.orderId === o.id && t.kind === "clarification" && /^said in the visit/i.test(t.title) && !isClosed(t.outcome) && t.outcome !== "evidence_found");
+      const status: OrderLoop["status"] = o.state === "canceled" || o.state === "replaced" ? "canceled" : linked ? (linked.reviewedBy ? "reviewed" : "resulted") : spoken ? "not_ordered" : "waiting";
       const end = linked ? s.documents.find((d) => d.id === linked.documentId)?.occurredAt : undefined;
       out.push({
         patient: s.patient,
@@ -101,3 +102,28 @@ export const QUEUES: Record<RoleKey, { title: string; rule: string; match: (r: W
     match: (r, now) => !r.categories.includes("resolved") && ((lateness(r, now) ?? 0) > 90 || r.categories.includes("conflict") || r.categories.includes("transfer_pending")),
   },
 };
+
+/** "live" when AI runs record a real model; "demo" when they record the labeled test double. */
+export function useModelMode(): "live" | "demo" | null {
+  const { actor } = useSession();
+  const [mode, setMode] = useState<"live" | "demo" | null>(null);
+  const key = JSON.stringify(actor);
+  useEffect(() => {
+    let live = true;
+    (async () => {
+      try {
+        const a = JSON.parse(key) as Actor;
+        const patients = await apiGet<Patient[]>("/api/patients", a);
+        const s = patients[0] ? await apiGet<CaseState>(`/api/cases/${patients[0].id}`, a) : null;
+        const model = s?.aiRuns[0]?.model ?? "";
+        if (live) setMode(!model || /scripted|test double|not a model/i.test(model) ? "demo" : "live");
+      } catch {
+        if (live) setMode(null);
+      }
+    })();
+    return () => {
+      live = false;
+    };
+  }, [key]);
+  return mode;
+}

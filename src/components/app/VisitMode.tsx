@@ -6,6 +6,7 @@ import type { CaseState, Document, Patient } from "@/shared/types";
 import { apiGet, apiPost, useApi, useSession } from "@/ui/api";
 import { fmtDate } from "@/ui/labels";
 import { Avatar, Chip, Dropdown, Empty } from "./ui";
+import { DemoModeBanner } from "./DemoModeBanner";
 
 /** The sample visit (same words as the fictional fixture the pipeline reads). */
 const SAMPLE: { t: string; who: "doctor" | "patient"; text: string }[] = [
@@ -166,6 +167,7 @@ export function VisitMode() {
         </div>
       </div>
 
+      <DemoModeBanner what="A visit you record yourself" />
       <div className="grid items-start gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         {/* the exam room */}
         <div className="card flex flex-col overflow-hidden" style={{ height: "calc(100vh - 150px)" }}>

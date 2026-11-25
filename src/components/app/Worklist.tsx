@@ -75,7 +75,7 @@ export function Worklist() {
   if (!rows.length) return <EmptyDemo />;
 
   const kpis: { label: string; n: number; tone: Tone; hint: string }[] = [
-    { label: "Open loops", n: open.length, tone: "slate", hint: `${new Set(open.map((r) => r.patientId)).size} patients` },
+    { label: "Open follow-ups", n: open.length, tone: "slate", hint: `${new Set(open.map((r) => r.patientId)).size} patients` },
     { label: "Overdue", n: open.filter((r) => r.due.state === "overdue").length, tone: "rose", hint: "past the documented window" },
     { label: "Need a decision", n: open.filter((r) => r.categories.includes("evidence_to_verify") || r.categories.includes("needs_review")).length, tone: "teal", hint: "evidence or a result to review" },
     { label: "Blocked", n: open.filter((r) => r.categories.includes("blocked")).length, tone: "orange", hint: "a barrier is in the way" },
@@ -102,6 +102,7 @@ export function Worklist() {
         </div>
       </div>
 
+      <StartHere />
       {mode === "standard" ? (
         <StandardInbox cases={cases} />
       ) : (
@@ -147,7 +148,7 @@ export function Worklist() {
             </span>
           </div>
 
-          <div className="grid items-start gap-3 xl:grid-cols-[minmax(0,1fr)_480px]">
+          <div className="grid items-start gap-3 xl:grid-cols-[minmax(0,1fr)_400px] 2xl:grid-cols-[minmax(0,1fr)_480px]">
             <div className="card overflow-hidden">
               {!flat.length ? (
                 <Empty icon={<Sparkles size={22} />} title={view === "queue" ? "Your queue is clear" : "Nothing here"}>
@@ -158,11 +159,11 @@ export function Worklist() {
                   <table className="tbl min-w-[760px]">
                     <thead>
                       <tr>
-                        <th className="w-[200px]">Patient</th>
+                        <th className="w-[180px]">Patient</th>
                         <th>Follow-up</th>
-                        <th className="w-[160px]">Status</th>
+                        <th className="w-[150px]">Status</th>
                         <th className="w-[130px]">Due</th>
-                        <th className="hidden w-[150px] lg:table-cell">Owner</th>
+                        <th className="hidden w-[150px] 2xl:table-cell">Owner</th>
                       </tr>
                     </thead>
                     {grouped.map((g) => (
@@ -231,7 +232,7 @@ function Row({ r, now, selected, onSelect, state, router }: { router: ReturnType
           {task ? dueWords(task, now) : resolved ? "Closed" : due.label}
         </span>
       </td>
-      <td className="hidden lg:table-cell">
+      <td className="hidden 2xl:table-cell">
         {r.owner.name ? (
           <div className="min-w-0">
             <div className="truncate text-[12px]">{r.owner.name}</div>
@@ -347,6 +348,62 @@ function StandardInbox({ cases }: { cases: Map<string, CaseState> | null }) {
             ))}
           </tbody>
         </table>
+      </div>
+    </div>
+  );
+}
+
+/** First-run guide: three steps that show what CareThread does. Dismissal is a per-viewer convenience. */
+function StartHere() {
+  const [hidden, setHidden] = useState(true);
+  useEffect(() => {
+    const t = setTimeout(() => {
+      try {
+        setHidden(localStorage.getItem("carethread.startHere") === "hidden");
+      } catch {
+        setHidden(false);
+      }
+    }, 0);
+    return () => clearTimeout(t);
+  }, []);
+  if (hidden) return null;
+  const steps = [
+    { n: 1, title: "A missed follow-up, caught", body: "Rosa’s CT report buried a lung-nodule follow-up. A later visit was for her knee, not the scan.", href: "/app/cases/pat_rosa_delgado", cta: "Open Rosa’s case" },
+    { n: 2, title: "A promise said out loud", body: "Play a 1-minute visit. The MRI the doctor promised never got ordered.", href: "/app/visit", cta: "Open Visit mode" },
+    { n: 3, title: "Explain it, then call", body: "Draft a Spanish explanation for Dennis, approve it, then make the (simulated) call.", href: "/app/cases/pat_dennis_kowalski", cta: "Open Dennis’s case" },
+  ];
+  return (
+    <div className="card fade mb-3 overflow-hidden">
+      <div className="flex items-center gap-2 border-b border-[var(--line)] px-4 py-2">
+        <span className="text-[12.5px] font-semibold">Start here</span>
+        <span className="text-[12px] text-ink-3">three short steps show what CareThread does. All patients are fictional; Demo (top right) resets everything.</span>
+        <button
+          className="btn btn-ghost ml-auto h-6 text-[11.5px]"
+          onClick={() => {
+            setHidden(true);
+            try {
+              localStorage.setItem("carethread.startHere", "hidden");
+            } catch {
+              /* ignore */
+            }
+          }}
+        >
+          Hide
+        </button>
+      </div>
+      <div className="grid sm:grid-cols-3 sm:divide-x sm:divide-[var(--line)]">
+        {steps.map((s) => (
+          <Link key={s.n} href={s.href} className="group flex gap-3 px-4 py-3 hover:bg-[var(--surface-2)]">
+            <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[var(--accent)] text-[11px] font-semibold text-white">{s.n}</span>
+            <span className="min-w-0">
+              <span className="block text-[12.5px] font-semibold">{s.title}</span>
+              <span className="block text-[12px] leading-snug text-ink-2">{s.body}</span>
+              <span className="mt-1 inline-flex items-center gap-1 text-[12px] font-medium text-[var(--accent)] group-hover:underline">
+                {s.cta} <ArrowUpRight size={11} />
+              </span>
+            </span>
+          </Link>
+        ))}
       </div>
     </div>
   );

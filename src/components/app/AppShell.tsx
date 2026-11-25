@@ -92,7 +92,7 @@ function TopBar() {
         </Link>
         {wl.data && (
           <span className="badge hidden sm:inline-flex" style={{ "--c": "var(--rose)" } as CSSProperties}>
-            {open} open loops
+            {open} open follow-ups
           </span>
         )}
         <Suspense>
@@ -100,7 +100,7 @@ function TopBar() {
         </Suspense>
         <div className="ml-auto flex shrink-0 items-center gap-2">
           {clock && (
-            <span className="hidden items-center gap-1.5 text-[12px] text-ink-3 xl:flex" title="Simulated date for the demo">
+            <span className="hidden items-center gap-1.5 text-[12px] text-ink-3 2xl:flex" title="Simulated date for the demo">
               <CalendarClock size={13} /> {fmtDate(clock.now)}
               <span className="text-[10.5px]">(simulated)</span>
             </span>
@@ -120,7 +120,7 @@ function Nav() {
       {NAV.map((n) => {
         const active = n.href === "/app" ? path === "/app" : path.startsWith(n.href) || (n.href === "/app/patients" && path.startsWith("/app/cases"));
         return (
-          <Link key={n.href} href={n.href} className={`relative shrink-0 rounded-md px-2.5 py-1.5 text-[13px] transition-colors ${active ? "font-semibold text-ink" : "text-ink-3 hover:bg-[var(--surface-3)] hover:text-ink"}`}>
+          <Link key={n.href} href={n.href} className={`relative shrink-0 rounded-md px-2 py-1.5 text-[13px] transition-colors ${active ? "font-semibold text-ink" : "text-ink-3 hover:bg-[var(--surface-3)] hover:text-ink"}`}>
             {n.label}
             {active && <span className="absolute inset-x-2.5 -bottom-[9px] h-[2px] rounded-full bg-[var(--accent)]" />}
           </Link>

@@ -35,7 +35,7 @@ export function Patients() {
         <div>
           <h1 className="text-[18px] font-semibold tracking-tight">Patients</h1>
           <p className="text-[12px] text-ink-3">
-            {rows.length} fictional patients · {rows.filter((r) => r.open.length).length} with open loops · {rows.filter((r) => !r.open.length).length} with nothing unfinished (no alert raised)
+            {rows.length} fictional patients · {rows.filter((r) => r.open.length).length} with open follow-ups · {rows.filter((r) => !r.open.length).length} with nothing unfinished (no alert raised)
           </p>
         </div>
         <div className="ml-auto flex items-center gap-2">
@@ -44,7 +44,7 @@ export function Patients() {
             onChange={setFilter}
             options={[
               { value: "all", label: "All" },
-              { value: "open", label: "Open loops" },
+              { value: "open", label: "Open follow-ups" },
               { value: "clear", label: "Nothing open" },
             ]}
           />

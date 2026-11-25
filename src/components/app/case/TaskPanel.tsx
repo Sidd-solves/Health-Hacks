@@ -467,7 +467,7 @@ function Decisions({ task }: { task: Task }) {
   const [date, setDate] = useState("");
   const [to, setTo] = useState<string | null>(null);
   const [kind, setKind] = useState<keyof typeof BARRIER | null>(null);
-  const closed = isClosed(task.outcome) || task.outcome === "undeterminable";
+  const closed = isClosed(task.outcome);
   const review = (outcome: string, extra: Record<string, unknown>, ok: string) => run(outcome, (a) => apiPost(`/api/tasks/${task.id}/review`, a, { outcome, patientId, ...extra }), ok);
   const reset = () => {
     setMode(null);
