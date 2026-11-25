@@ -15,8 +15,8 @@
       "kind": "missing_result",
       "titleIncludes": "stress",
       "expectations": [
-        { "at": "2026-10-12", "afterDocuments": ["men-d1", "men-d2"], "outcome": "open" },
-        { "at": "2026-10-21", "afterDocuments": ["men-d3"], "outcome": "open" }
+        { "at": "2026-08-17", "afterDocuments": ["men-d1", "men-d2"], "outcome": "open" },
+        { "at": "2026-08-26", "afterDocuments": ["men-d3"], "outcome": "open" }
       ]
     }
   ],

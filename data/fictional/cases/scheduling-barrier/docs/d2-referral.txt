@@ -3,7 +3,7 @@ FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
 EASTGATE PRIMARY CARE - OUTGOING REFERRAL
 
 Referral #: EPC-R-2026-10417
-Date: 10/05/2026
+Date: 08/10/2026
 Patient: Aurelio Mendez    DOB: 05/08/1964    MRN: FIC-712039
 Insurance: Lakemont Health Plan (HMO)   Member ID: on file
 
@@ -14,4 +14,4 @@ Diagnosis: Chest pain on exertion; abnormal ECG (nonspecific ST-T changes)
 Referring provider: Fatima Rahimi, MD
 Notes: Office ECG attached. Please call pt directly to schedule, cell preferred.
 
-Prior authorization required by plan: YES - submitted 10/05/2026
+Prior authorization required by plan: YES - submitted 08/10/2026

@@ -4,7 +4,7 @@ EASTGATE PRIMARY CARE
 Office Visit
 
 Pt: MENDEZ, AURELIO   DOB 05/08/1964   MRN FIC-712039
-Date: 10/05/2026   Provider: Fatima Rahimi, MD
+Date: 08/10/2026   Provider: Fatima Rahimi, MD
 Interpreter: none needed (pt prefers English)
 
 CC: chest tightness w/ exertion
@@ -24,7 +24,7 @@ A/P:
    - Increase atorvastatin to 80 mg
    - ED/911 precautions reviewed in detail (rest pain, pain > 15 min, syncope)
 2. HTN - above goal, recheck at f/u.
-3. T2DM - A1c 7.4 in Aug, cont metformin.
+3. T2DM - A1c 7.4 in Jun, cont metformin.
 
 RTC 4 wks.
 F. Rahimi MD
