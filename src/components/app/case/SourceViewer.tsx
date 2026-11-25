@@ -59,20 +59,20 @@ export function SourceViewer({ doc, plain = false, onClose }: { doc: Document | 
     return (
       <div className="grid h-full place-items-center p-6 text-center text-[12px] text-ink-3">
         <div>
-          <FileText className="mx-auto mb-2 text-sky" size={22} />
-          Click any quote to see it in the original record.
+          <FileText className="mx-auto mb-2 text-ink-4" size={22} />
+          Click any quote to see it highlighted in the original record.
         </div>
       </div>
     );
   const t = DOC_TYPE[doc.type];
   return (
     <div key={doc.id} className="fade flex h-full min-h-0 flex-col">
-      <div className="flex items-start gap-2 border-b border-white/6 px-3.5 py-2.5">
+      <div className="flex items-start gap-2 border-b border-[var(--line)] px-3.5 py-2.5">
         <div className="min-w-0 flex-1">
           <div className="mb-1 flex flex-wrap items-center gap-1.5">
             <Chip tone={t.tone}>{t.label}</Chip>
             <span className="text-[11px] text-ink-3">{fmtDate(doc.occurredAt ?? doc.documentedAt)}</span>
-            {doc.fictional && <span className="text-[10px] text-amber/80">fictional</span>}
+            {doc.fictional && <span className="text-[10.5px] text-ink-4">fictional record</span>}
           </div>
           <div className="truncate text-[13px] font-semibold">{doc.title}</div>
           <div className="truncate text-[11px] text-ink-3">{[doc.author, doc.organization ?? doc.source.name].filter(Boolean).join(" · ")}</div>
@@ -84,7 +84,7 @@ export function SourceViewer({ doc, plain = false, onClose }: { doc: Document | 
         )}
       </div>
       {doc.issues.length > 0 && (
-        <div className="flex flex-wrap gap-1 border-b border-white/6 px-3.5 py-2">
+        <div className="flex flex-wrap gap-1 border-b border-[var(--line)] bg-orange-50/50 px-3.5 py-2">
           {doc.issues.map((x, i) => (
             <Chip key={i} tone={x.kind === "embedded_instructions_ignored" ? "violet" : "orange"} title={x.message}>
               {x.message.slice(0, 70)}
@@ -92,7 +92,7 @@ export function SourceViewer({ doc, plain = false, onClose }: { doc: Document | 
           ))}
         </div>
       )}
-      <div ref={scroller} className="scroll-thin relative min-h-0 flex-1 overflow-auto px-3.5 py-3 font-mono text-[11.5px] leading-[1.65] whitespace-pre-wrap text-ink-2">
+      <div ref={scroller} className="scroll-thin relative min-h-0 flex-1 overflow-auto bg-[var(--surface-2)] px-4 py-3 font-mono text-[11.5px] leading-[1.7] whitespace-pre-wrap text-ink-2">
         {pieces.map((p, i) =>
           p.mark ? (
             <mark key={i} className={`cite-mark ${p.mark.active ? "active" : ""}`} style={{ "--c": TONE_VAR[p.mark.tone] } as CSSProperties}>

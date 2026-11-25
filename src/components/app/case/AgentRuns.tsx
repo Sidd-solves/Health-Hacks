@@ -22,11 +22,11 @@ export function AgentRuns() {
   };
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <div className="flex items-center gap-2 border-b border-white/6 px-3.5 py-2.5">
+      <div className="flex items-center gap-2 border-b border-[var(--line)] px-3.5 py-2.5">
         <Bot size={14} className="text-teal" />
         <span className="text-[12.5px] font-semibold">AI runs</span>
         <span className="text-[11px] text-ink-3">{runs.length} recorded</span>
-        {running > 0 && <span className="pulse-dot ml-1" />}
+        {running > 0 && <span className="live-dot ml-1" />}
         <span className="ml-auto truncate text-[10px] text-ink-3" title="The exact model recorded on every run">
           {models.join(", ")}
         </span>
@@ -35,7 +35,7 @@ export function AgentRuns() {
         {groups.slice(0, 12).map((g, i) => (
           <div key={g.trigger} className="rise mb-2.5" style={{ "--i": i } as CSSProperties}>
             <div className="mb-1 flex items-center gap-1.5 text-[11px]">
-              <span className="truncate font-medium text-ink-2">{docTitle(g.trigger)}</span>
+              <span className="truncate font-medium text-ink">{docTitle(g.trigger)}</span>
               <span className="ml-auto shrink-0 text-ink-3">{fmtDate(g.at, false)}</span>
             </div>
             <div className="flex flex-wrap gap-1">
@@ -43,7 +43,7 @@ export function AgentRuns() {
                 <span
                   key={r.id}
                   title={r.error ?? `${r.step} · ${r.model}${r.needsHumanReview ? " · flagged for human review" : ""}`}
-                  className={`chip ${r.status === "running" ? "glow-pulse" : ""}`}
+                  className="badge"
                   style={{ "--c": r.status === "failed" ? "var(--rose)" : r.needsHumanReview ? "var(--amber)" : "var(--teal)" } as CSSProperties}
                 >
                   {r.status === "running" ? <Loader2 size={10} className="animate-spin" /> : r.status === "failed" ? <CircleAlert size={10} /> : <CircleCheck size={10} />}

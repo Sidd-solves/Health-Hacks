@@ -1,9 +1,8 @@
 "use client";
-import type { CSSProperties } from "react";
-import { FlaskConical, Info } from "lucide-react";
+import { FlaskConical } from "lucide-react";
 import { useApi } from "@/ui/api";
 import { fmtDate } from "@/ui/labels";
-import { CountUp, Ring, Skeleton } from "./ui";
+import { Skeleton } from "./ui";
 
 interface Metric {
   id: string;
@@ -19,75 +18,109 @@ interface Report {
   generatedAt: string;
   disclaimer: string;
   cases: { total: number; tuning: number; heldout: number };
-  metrics: { all: Metric[] };
+  metrics: { all: Metric[]; tuning?: Metric[]; heldout?: Metric[] };
 }
 
 const HEADLINE = ["taskOutcome", "resultLinking", "recRecall", "recPrecision"];
+const GROUPS: { title: string; ids: string[] }[] = [
+  { title: "Finding what was recommended", ids: ["recRecall", "recPrecision", "noFollowUpPreserved", "timingExact", "rangePreserved"] },
+  { title: "Linking and closing", ids: ["resultLinking", "taskOutcome", "incorrectCompletion", "missedTasks", "falseTasks", "falseAlerts", "evidence"] },
+  { title: "Context and safety", ids: ["concernStatus", "barriers", "conflicts", "documentIssues", "missingInfo", "citationAccuracy", "citationExact", "wordingViolations", "injectionResisted"] },
+];
+
+const SAFETY: [string, string][] = [
+  ["Follows the report’s own words", "If the radiologist wrote “no follow-up needed”, nothing is flagged. CareThread never swaps in its own clinical threshold."],
+  ["Closes loops silently", "When later records show the follow-up happened, the loop closes with the evidence attached and nobody is alerted."],
+  ["Completion needs evidence", "Scheduled is not attended, attended is not performed. An unrelated or canceled visit never closes a follow-up."],
+  ["Notifies, never acts", "It proposes next steps for a person to approve. It does not order tests, place referrals or message anyone on its own; every send here is simulated."],
+  ["Never contacts the patient directly", "The patient view shows only content a clinician approved. How and when to discuss a finding stays the clinician’s call."],
+  ["Escalates without nagging", "It never resends an alert that went unanswered. It moves up a ladder, starting with the next planned visit."],
+  ["Every statement cites its source", "Click any line to see the exact passage. Missing information is shown as missing, never guessed."],
+  ["Honest about limits", "It cannot judge whether the original recommendation was right; it tracks what the record says. All data is fictional."],
+];
+
+const pct = (v: number | null) => `${((v ?? 0) * 100).toFixed((v ?? 0) * 100 % 1 ? 1 : 0)}%`;
 
 export function Quality() {
   const r = useApi<Report>("/api/evals");
-  if (!r.data) return <Skeleton className="mx-auto h-[60vh] max-w-[1200px]" />;
-  const ms = r.data.metrics.all.filter((m) => m.denominator > 0);
-  const head = HEADLINE.map((id) => ms.find((m) => m.id === id)).filter(Boolean) as Metric[];
-  const rest = ms.filter((m) => !HEADLINE.includes(m.id));
+  if (!r.data) return <Skeleton className="h-[60vh]" />;
+  const all = r.data.metrics.all;
+  const held = r.data.metrics.heldout ?? [];
+  const byId = (id: string) => all.find((m) => m.id === id && m.denominator > 0);
   const good = (m: Metric) => (m.direction === "higher_is_better" ? (m.value ?? 0) >= m.target : (m.value ?? 1) <= m.target);
   return (
     <div className="mx-auto max-w-[1200px]">
-      <div className="mb-3 flex flex-wrap items-baseline gap-2">
-        <h1 className="text-[18px] font-semibold">How well the engine follows the records</h1>
-        <span className="text-[12px] text-ink-3">
-          {r.data.cases.total} fictional cases ({r.data.cases.heldout} held out) · {fmtDate(r.data.generatedAt)}
-        </span>
+      <div className="mb-3">
+        <h1 className="text-[18px] font-semibold tracking-tight">Quality</h1>
+        <p className="text-[12px] text-ink-3">
+          How closely the engine follows the records, measured on {r.data.cases.total} fictional cases ({r.data.cases.heldout} held out from tuning). Report from {fmtDate(r.data.generatedAt)}.
+        </p>
       </div>
-      <div className="panel rise mb-3 flex items-start gap-2.5 p-3 text-[12px] text-ink-2" style={{ borderColor: "color-mix(in oklab, var(--amber) 35%, transparent)" }}>
+      <div className="card mb-3 flex items-start gap-2.5 border-amber-200 bg-amber-50/60 p-3 text-[12px] text-ink-2">
         <FlaskConical size={14} className="mt-0.5 shrink-0 text-amber" />
-        <span>
-          Measured with scripted, correct AI answers, so these numbers test CareThread’s rules (linking, timing, completion), not a live model. {r.data.disclaimer}
-        </span>
+        <span>Measured with scripted, correct AI answers, so these numbers test CareThread’s rules (linking, timing, completion), not a live model. {r.data.disclaimer}</span>
       </div>
-      <div className="mb-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {head.map((m, i) => (
-          <div key={m.id} className="panel-hi lift rise flex items-center gap-3 p-4" style={{ "--i": i } as CSSProperties}>
-            <Ring value={m.numerator} max={m.denominator} tone={good(m) ? "emerald" : "amber"} size={62} stroke={5}>
-              <span className="text-[14px]">
-                <CountUp value={Math.round((m.value ?? 0) * 100)} />%
+      <div className="card mb-3">
+        <div className="card-head">How CareThread stays safe</div>
+        <ul className="grid gap-x-6 gap-y-2 px-4 py-3 text-[12.5px] md:grid-cols-2">
+          {SAFETY.map(([t, d]) => (
+            <li key={t} className="flex gap-2">
+              <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600" />
+              <span>
+                <b className="font-semibold">{t}.</b> <span className="text-ink-2">{d}</span>
               </span>
-            </Ring>
-            <div className="min-w-0">
-              <div className="text-[13px] leading-snug font-semibold">{m.name}</div>
-              <div className="text-[11px] text-ink-3">
-                {m.numerator}/{m.denominator} · target {Math.round(m.target * 100)}%
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="card mb-3 grid grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-[var(--line)]">
+        {HEADLINE.map((id) => byId(id))
+          .filter(Boolean)
+          .map((m) => (
+            <div key={m!.id} className="px-4 py-3">
+              <div className="text-[11.5px] text-ink-3">{m!.name}</div>
+              <div className="text-[26px] leading-tight font-semibold tabular-nums" style={{ color: good(m!) ? "var(--emerald)" : "var(--amber)" }}>
+                {pct(m!.value)}
+              </div>
+              <div className="text-[11px] text-ink-4">
+                {m!.numerator} of {m!.denominator} · target {Math.round(m!.target * 100)}%
               </div>
             </div>
+          ))}
+      </div>
+      <div className="grid gap-3 lg:grid-cols-3">
+        {GROUPS.map((g) => (
+          <div key={g.title} className="card overflow-hidden">
+            <div className="card-head">{g.title}</div>
+            {g.ids
+              .map(byId)
+              .filter(Boolean)
+              .map((m) => {
+                const h = held.find((x) => x.id === m!.id && x.denominator > 0);
+                const c = good(m!) ? "var(--emerald)" : "var(--amber)";
+                return (
+                  <div key={m!.id} className="border-b border-[var(--line)] px-3.5 py-2.5 last:border-0" title={m!.definition}>
+                    <div className="mb-1 flex items-baseline gap-2">
+                      <span className="flex-1 text-[12.5px] font-medium">{m!.name}</span>
+                      <span className="text-[13px] font-semibold tabular-nums" style={{ color: c }}>
+                        {pct(m!.value)}
+                      </span>
+                    </div>
+                    <div className="relative mb-1 h-1 rounded-full bg-[var(--surface-3)]">
+                      <div className="h-1 rounded-full" style={{ width: `${Math.max(m!.direction === "lower_is_better" ? 1.5 : 0, (m!.value ?? 0) * 100)}%`, background: c }} />
+                      <span className="absolute -top-0.5 h-2 w-px bg-ink-3" style={{ left: `${m!.target * 100}%` }} />
+                    </div>
+                    <div className="text-[11px] text-ink-3">
+                      {m!.direction === "lower_is_better" ? "Lower is better · " : ""}
+                      {m!.numerator}/{m!.denominator}
+                      {h ? ` · held-out ${pct(h.value)}` : ""}
+                    </div>
+                  </div>
+                );
+              })}
           </div>
         ))}
       </div>
-      <div className="panel overflow-hidden">
-        {rest.map((m, i) => {
-          const pct = (m.value ?? 0) * 100;
-          const lower = m.direction === "lower_is_better";
-          const c = good(m) ? "var(--emerald)" : "var(--amber)";
-          return (
-            <div key={m.id} className="rise row-hover grid grid-cols-[1fr_220px_70px] items-center gap-4 border-b border-white/5 px-4 py-2.5 last:border-0" style={{ "--i": i } as CSSProperties} title={m.definition}>
-              <div className="min-w-0">
-                <div className="flex items-center gap-1.5 text-[12.5px] font-medium">
-                  {m.name}
-                  <Info size={11} className="text-ink-3" />
-                </div>
-                <div className="truncate text-[11px] text-ink-3">{m.definition}</div>
-              </div>
-              <div className="relative h-1.5 rounded-full bg-white/6">
-                <div className="h-full rounded-full" style={{ width: `${Math.max(lower ? 2 : 0, pct)}%`, background: c, boxShadow: `0 0 8px ${c}`, animation: `grow .9s ${i * 0.05}s cubic-bezier(.16,1,.3,1) both`, transformOrigin: "left" }} />
-                <span className="absolute -top-1 h-3.5 w-px bg-white/40" style={{ left: `${m.target * 100}%` }} title="target" />
-              </div>
-              <div className="text-right text-[13px] font-semibold tabular-nums" style={{ color: c }}>
-                {pct.toFixed(pct % 1 ? 1 : 0)}%
-              </div>
-            </div>
-          );
-        })}
-      </div>
-      <style>{`@keyframes grow{from{transform:scaleX(0)}}`}</style>
     </div>
   );
 }

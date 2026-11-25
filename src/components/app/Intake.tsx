@@ -30,8 +30,13 @@ export function Intake() {
   const pOpts = (patients.data ?? []).map((p) => ({ value: p.id, label: p.name, icon: <Avatar id={p.id} name={p.name} size={18} /> }));
 
   return (
-    <div className="mx-auto grid max-w-[1300px] gap-4 lg:grid-cols-[420px_1fr]">
-      <div className="panel-hi rise h-fit p-4">
+    <div className="mx-auto max-w-[1300px]">
+      <div className="mb-3">
+        <h1 className="text-[18px] font-semibold tracking-tight">Intake</h1>
+        <p className="text-[12px] text-ink-3">New records wait here until a person confirms the patient, type and dates. Records that look wrong are held, not guessed.</p>
+      </div>
+    <div className="grid gap-4 lg:grid-cols-[420px_1fr]">
+      <div className="card h-fit p-4">
         <div className="mb-3 flex items-center gap-2 text-[14px] font-semibold">
           <FileUp size={16} className="text-sky" /> Add a record
         </div>
@@ -43,7 +48,7 @@ export function Intake() {
           onDragLeave={() => setDrag(false)}
           onDrop={onDrop}
           className="mb-3 block cursor-pointer rounded-xl border border-dashed p-3 transition-all"
-          style={{ borderColor: drag ? "var(--sky)" : "rgba(160,180,255,.25)", background: drag ? "color-mix(in oklab, var(--sky) 10%, transparent)" : "rgba(0,0,0,.2)", boxShadow: drag ? "0 0 24px -6px var(--sky)" : undefined }}
+          style={{ borderColor: drag ? "var(--accent)" : "var(--line-2)", background: drag ? "#eff6ff" : "var(--surface-2)" }}
         >
           <input
             type="file"
@@ -67,13 +72,13 @@ export function Intake() {
             className="w-full resize-none rounded-lg bg-transparent font-mono text-[11.5px] leading-relaxed text-ink-2 outline-none placeholder:text-ink-3"
           />
         </label>
-        <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Title" className="mb-2 h-8 w-full rounded-lg border border-white/10 bg-black/25 px-2.5 text-[12.5px] outline-none focus:border-sky/50" />
+        <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Title" className="field mb-2" />
         <div className="mb-3 grid grid-cols-2 gap-2">
           <Dropdown value={pid} placeholder="Select patient..." width={186} options={pOpts} onChange={setPid} />
           <Dropdown value={type} placeholder="Select type..." width={186} options={TYPES.map(([k, v]) => ({ value: k, label: v.label, tone: v.tone }))} onChange={setType} />
         </div>
         <button
-          className="btn btn-brand w-full justify-center"
+          className="btn btn-primary w-full justify-center"
           disabled={!text.trim() || !!busy}
           onClick={() =>
             run("up", (a) => apiPost("/api/documents", a, { text, title: title || undefined, patientId: pid ?? undefined, type: type ?? undefined, sourceName: "Uploaded in demo" }), "Received. Checking it before it can join a case.").then((r) => {
@@ -96,7 +101,7 @@ export function Intake() {
         </div>
         {!inbox.data && <Skeleton className="h-40" />}
         {inbox.data && pending.length === 0 && (
-          <div className="panel fade grid place-items-center gap-2 py-14 text-[12.5px] text-ink-3">
+          <div className="card fade grid place-items-center gap-2 py-14 text-[12.5px] text-ink-3">
             <CheckCircle2 className="text-emerald" size={22} /> Inbox is clear.
           </div>
         )}
@@ -107,6 +112,7 @@ export function Intake() {
         </div>
       </div>
     </div>
+    </div>
   );
 }
 
@@ -116,13 +122,13 @@ function InboxItem({ d, i, pOpts }: { d: Document; i: number; pOpts: { value: st
   const [type, setType] = useState<DocumentType | null>(d.type);
   const working = d.status === "received" || d.status === "validating" || d.status === "extracting";
   return (
-    <div className="panel rise p-3" style={{ "--i": i } as CSSProperties}>
+    <div className="card p-3" style={{ "--i": i } as CSSProperties}>
       <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
         <Chip tone={DOC_TYPE[d.type].tone}>{DOC_TYPE[d.type].label}</Chip>
         <span className="text-[13px] font-semibold">{d.title}</span>
         <span className="text-[11px] text-ink-3">received {fmtDate(d.receivedAt)}</span>
         {working && (
-          <Chip tone="sky" pulse>
+          <Chip tone="sky">
             <Loader2 size={10} className="animate-spin" /> {d.status === "extracting" ? "Reading" : "Checking"}
           </Chip>
         )}
@@ -137,12 +143,12 @@ function InboxItem({ d, i, pOpts }: { d: Document; i: number; pOpts: { value: st
           ))}
         </div>
       )}
-      <pre className="scroll-thin mb-2 max-h-24 overflow-auto rounded-lg bg-black/25 p-2 font-mono text-[11px] whitespace-pre-wrap text-ink-3">{d.text.slice(0, 600)}</pre>
+      <pre className="scroll-thin mb-2 max-h-24 overflow-auto rounded-md bg-[var(--surface-2)] p-2 font-mono text-[11px] whitespace-pre-wrap text-ink-3">{d.text.slice(0, 600)}</pre>
       {!working && (
         <div className="flex flex-wrap items-center gap-2">
           <Dropdown value={pid} placeholder="Select patient..." width={200} options={pOpts} onChange={setPid} />
           <Dropdown value={type} placeholder="Select type..." width={170} options={TYPES.map(([k, v]) => ({ value: k, label: v.label, tone: v.tone }))} onChange={setType} />
-          <button className="btn btn-brand ml-auto" disabled={!pid || !!busy} onClick={() => run("c", (a) => apiPost(`/api/documents/${d.id}/confirm`, a, { patientId: pid, type: type ?? undefined }), "Confirmed. The pipeline is reading it now.")}>
+          <button className="btn btn-primary ml-auto" disabled={!pid || !!busy} onClick={() => run("c", (a) => apiPost(`/api/documents/${d.id}/confirm`, a, { patientId: pid, type: type ?? undefined }), "Confirmed. The pipeline is reading it now.")}>
             <CheckCircle2 size={13} /> Confirm into case
           </button>
         </div>

@@ -1,72 +1,117 @@
 "use client";
-import Link from "next/link";
-import { useMemo, type CSSProperties } from "react";
-import { ArrowUpRight, BadgeCheck } from "lucide-react";
-import type { Patient, WorklistRow } from "@/shared/types";
-import { useApi } from "@/ui/api";
-import { DUE, TONE_VAR, fmtDate } from "@/ui/labels";
-import { Avatar, Chip, Ring, Skeleton } from "./ui";
+import { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import { Search } from "lucide-react";
+import type { CaseState } from "@/shared/types";
+import { DOC_TYPE, DUE, TONE_VAR, fmtDate } from "@/ui/labels";
+import { ageOf, isClosed, lateness, useAllCases } from "@/ui/data";
+import { Avatar, Chip, Segmented, Skeleton } from "./ui";
+import { dueWords } from "./case/TaskPanel";
+
+type Filter = "all" | "open" | "clear";
 
 export function Patients() {
-  const patients = useApi<Patient[]>("/api/patients");
-  const wl = useApi<WorklistRow[]>("/api/worklist");
-  const byPatient = useMemo(() => {
-    const m = new Map<string, WorklistRow[]>();
-    for (const r of wl.data ?? []) m.set(r.patientId, [...(m.get(r.patientId) ?? []), r]);
-    return m;
-  }, [wl.data]);
-  if (!patients.data) return <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{Array.from({ length: 8 }, (_, i) => <Skeleton key={i} className="h-[120px]" />)}</div>;
-  const list = [...patients.data].sort((a, b) => {
-    const score = (p: Patient) => (byPatient.get(p.id) ?? []).filter((r) => r.due.state === "overdue").length * 10 + (byPatient.get(p.id) ?? []).filter((r) => !r.categories.includes("resolved")).length;
-    return score(b) - score(a);
-  });
+  const router = useRouter();
+  const cases = useAllCases();
+  const [filter, setFilter] = useState<Filter>("all");
+  const [q, setQ] = useState("");
+  const rows = useMemo(() => {
+    if (!cases) return [];
+    return [...cases.values()]
+      .map((s) => {
+        const open = s.tasks.filter((t) => !isClosed(t.outcome));
+        const worst = [...open].sort((a, b) => (lateness(b, s.asOf) ?? -999) - (lateness(a, s.asOf) ?? -999))[0];
+        const last = [...s.documents].sort((a, b) => b.receivedAt.localeCompare(a.receivedAt))[0];
+        const pcp = s.patient.careTeam.find((m) => m.role === "clinician");
+        return { s, open, worst, last, pcp, overdue: open.filter((t) => t.due.state === "overdue").length, closed: s.tasks.length - open.length };
+      })
+      .sort((a, b) => b.overdue - a.overdue || b.open.length - a.open.length || a.s.patient.name.localeCompare(b.s.patient.name));
+  }, [cases]);
+  if (!cases) return <Skeleton className="h-[70vh]" />;
+  const shown = rows.filter((r) => (filter === "open" ? r.open.length : filter === "clear" ? !r.open.length : true)).filter((r) => !q || r.s.patient.name.toLowerCase().includes(q.toLowerCase()));
   return (
-    <div className="mx-auto max-w-[1400px]">
-      <div className="mb-3 flex items-baseline gap-2">
-        <h1 className="text-[18px] font-semibold">Patients</h1>
-        <span className="text-[12px] text-ink-3">{list.length} fictional patients</span>
+    <div>
+      <div className="mb-3 flex flex-wrap items-center gap-3">
+        <div>
+          <h1 className="text-[18px] font-semibold tracking-tight">Patients</h1>
+          <p className="text-[12px] text-ink-3">
+            {rows.length} fictional patients · {rows.filter((r) => r.open.length).length} with open loops · {rows.filter((r) => !r.open.length).length} with nothing unfinished (no alert raised)
+          </p>
+        </div>
+        <div className="ml-auto flex items-center gap-2">
+          <Segmented
+            value={filter}
+            onChange={setFilter}
+            options={[
+              { value: "all", label: "All" },
+              { value: "open", label: "Open loops" },
+              { value: "clear", label: "Nothing open" },
+            ]}
+          />
+          <span className="relative w-[220px]">
+            <Search size={13} className="absolute top-1/2 left-2.5 -translate-y-1/2 text-ink-4" />
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Find a patient" className="field pl-8" />
+          </span>
+        </div>
       </div>
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        {list.map((p, i) => {
-          const rows = byPatient.get(p.id) ?? [];
-          const open = rows.filter((r) => !r.categories.includes("resolved"));
-          const worst = open.find((r) => r.due.state === "overdue") ?? open[0];
-          const big = i < 2 && open.length > 0;
-          return (
-            <Link
-              key={p.id}
-              href={`/app/cases/${p.id}`}
-              className={`panel lift rise group relative overflow-hidden p-3 ${big ? "sm:col-span-2" : ""}`}
-              style={{ "--i": Math.min(i, 16) } as CSSProperties}
-            >
-              {worst && <span className="absolute -top-10 -right-10 h-28 w-28 rounded-full opacity-25 blur-2xl" style={{ background: TONE_VAR[DUE[worst.due.state].tone] }} />}
-              <div className="relative flex items-center gap-2.5">
-                <Avatar id={p.id} name={p.name} size={big ? 38 : 30} />
-                <div className="min-w-0 flex-1">
-                  <div className="truncate text-[13.5px] font-semibold">{p.name}</div>
-                  <div className="text-[11px] text-ink-3">DOB {fmtDate(p.dob)}</div>
-                </div>
-                <Ring value={rows.length - open.length} max={Math.max(1, rows.length)} tone={open.length ? "amber" : "emerald"} size={36}>
-                  {open.length ? <span className="text-amber">{open.length}</span> : <BadgeCheck size={14} className="text-emerald" />}
-                </Ring>
-              </div>
-              <div className="relative mt-2.5 min-h-[34px]">
-                {worst ? (
-                  <>
-                    <div className={`text-[12px] leading-snug text-ink-2 ${big ? "" : "line-clamp-2"}`}>{worst.title}</div>
-                    <div className="mt-1.5 flex flex-wrap gap-1">
-                      <Chip tone={DUE[worst.due.state].tone}>{DUE[worst.due.state].label}</Chip>
-                      {big && worst.whyInList && <span className="text-[11px] text-ink-3">{worst.whyInList.split(";")[0]}</span>}
+      <div className="card overflow-hidden">
+        <div className="scroll-thin max-h-[calc(100vh-170px)] overflow-auto">
+          <table className="tbl">
+            <thead>
+              <tr>
+                <th className="w-[230px]">Patient</th>
+                <th className="w-[90px]">Open</th>
+                <th>Most urgent follow-up</th>
+                <th className="w-[140px]">Due</th>
+                <th className="hidden w-[260px] lg:table-cell">Latest record</th>
+                <th className="hidden w-[170px] xl:table-cell">Clinician</th>
+              </tr>
+            </thead>
+            <tbody>
+              {shown.map(({ s, open, worst, last, pcp, overdue, closed }: { s: CaseState; open: CaseState["tasks"]; worst?: CaseState["tasks"][number]; last?: CaseState["documents"][number]; pcp?: CaseState["patient"]["careTeam"][number]; overdue: number; closed: number }) => (
+                <tr key={s.patient.id} onClick={() => router.push(`/app/cases/${s.patient.id}`)}>
+                  <td>
+                    <div className="flex items-center gap-2">
+                      <Avatar id={s.patient.id} name={s.patient.name} size={26} />
+                      <div className="min-w-0">
+                        <div className="truncate font-medium">{s.patient.name}</div>
+                        <div className="text-[11px] text-ink-3">
+                          {ageOf(s.patient.dob, s.asOf)} years · {s.documents.length} records
+                        </div>
+                      </div>
                     </div>
-                  </>
-                ) : (
-                  <div className="text-[12px] text-emerald">Nothing unfinished. No alert raised.</div>
-                )}
-              </div>
-              <ArrowUpRight size={14} className="absolute top-3 right-3 text-ink-3 opacity-0 transition-opacity group-hover:opacity-100" />
-            </Link>
-          );
-        })}
+                  </td>
+                  <td>
+                    {open.length ? (
+                      <span className="flex items-center gap-1.5">
+                        <b className="tabular-nums">{open.length}</b>
+                        {overdue > 0 && <Chip tone="rose">{overdue} late</Chip>}
+                      </span>
+                    ) : (
+                      <span className="text-emerald">None</span>
+                    )}
+                    {closed > 0 && <div className="text-[11px] text-ink-3">{closed} closed</div>}
+                  </td>
+                  <td className="max-w-0">
+                    {worst ? <div className="truncate font-medium">{worst.title}</div> : <div className="text-ink-3">Nothing unfinished. CareThread raised no alert.</div>}
+                  </td>
+                  <td>{worst ? <span style={{ color: TONE_VAR[DUE[worst.due.state].tone] }}>{dueWords(worst, s.asOf)}</span> : <span className="text-ink-4">—</span>}</td>
+                  <td className="hidden max-w-0 lg:table-cell">
+                    {last && (
+                      <>
+                        <div className="truncate">{last.title}</div>
+                        <div className="text-[11px] text-ink-3">
+                          {DOC_TYPE[last.type].label} · {fmtDate(last.receivedAt)}
+                        </div>
+                      </>
+                    )}
+                  </td>
+                  <td className="hidden truncate text-ink-2 xl:table-cell">{pcp?.name ?? "—"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   );

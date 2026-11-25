@@ -76,20 +76,20 @@ export function Changes() {
     .reverse();
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <div className="flex items-center gap-2 border-b border-white/6 px-3.5 py-2.5">
+      <div className="flex items-center gap-2 border-b border-[var(--line)] px-3.5 py-2.5">
         <History size={14} className="text-violet" />
         <span className="text-[12.5px] font-semibold">What changed</span>
         <label className="ml-auto flex cursor-pointer items-center gap-1.5 text-[11px] text-ink-3">
-          <input type="checkbox" checked={ai} onChange={(e) => setAi(e.target.checked)} className="accent-teal" /> AI steps
+          <input type="checkbox" checked={ai} onChange={(e) => setAi(e.target.checked)} className="accent-blue-700" /> AI steps
         </label>
       </div>
       <div className="scroll-thin relative min-h-0 flex-1 overflow-auto px-3.5 py-2.5">
-        <div className="absolute top-3 bottom-3 left-[23px] w-px bg-white/8" />
+        <div className="absolute top-3 bottom-3 left-[23px] w-px bg-[var(--line)]" />
         {items.map(({ e, d }, i) => {
           const w = who(e);
           return (
             <div key={e.id} className="rise relative mb-2.5 flex gap-2.5" style={{ "--i": Math.min(i, 16) } as CSSProperties}>
-              <span className="relative z-10 mt-0.5 grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full" style={{ color: TONE_VAR[d!.tone], background: "var(--night-2)", boxShadow: `0 0 0 1.5px ${TONE_VAR[d!.tone]}` }}>
+              <span className="relative z-10 mt-0.5 grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full" style={{ color: TONE_VAR[d!.tone], background: "white", boxShadow: `0 0 0 1px color-mix(in oklab, ${TONE_VAR[d!.tone]} 45%, white)` }}>
                 {d!.icon}
               </span>
               <div className="min-w-0">

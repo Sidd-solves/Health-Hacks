@@ -2,17 +2,23 @@
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState, type CSSProperties } from "react";
-import { ArrowLeft, Bot, Eye, FileStack, History, Pause, Play, Sparkles, BookOpenText } from "lucide-react";
+import { AlertTriangle, ArrowLeft, BookOpenText, Bot, CheckCheck, Eye, FileText, History, Pause, Play, Sparkles } from "lucide-react";
 import type { CaseState, Citation } from "@/shared/types";
-import { useApi } from "@/ui/api";
-import { DOC_TYPE, PROVENANCE, TONE_VAR, fmtDate, type Tone } from "@/ui/labels";
-import { Avatar, Chip, Skeleton } from "../ui";
+import { apiPost, useAction, useApi, useSession } from "@/ui/api";
+import { DOC_TYPE, PROVENANCE, TONE_VAR, UNCERTAINTY, fmtDate, relDays, type Tone } from "@/ui/labels";
+import { ageOf, isClosed } from "@/ui/data";
+import { Avatar, Chip, Segmented, Skeleton } from "../ui";
 import { AgentRuns } from "./AgentRuns";
 import { Changes } from "./Changes";
 import { CaseContext, Cite, useCase, type CaseCtx } from "./context";
 import { SourceViewer } from "./SourceViewer";
 import { TaskList } from "./TaskPanel";
 import { Thread } from "./Thread";
+
+interface ReviewQueue {
+  items: { documentId?: string; targetId?: string; reason: string; sources: string[]; at: string; documentTitle?: string }[];
+  failedRuns?: { step: string; error?: string }[];
+}
 
 export function CaseWorkspace() {
   const { patientId } = useParams<{ patientId: string }>();
@@ -26,7 +32,7 @@ export function CaseWorkspace() {
   const [right, setRight] = useState<"source" | "changes" | "agents">("source");
   const selected = search.get("task");
 
-  const live = useApi<CaseState>(`/api/cases/${patientId}`, { poll: 6000 });
+  const live = useApi<CaseState>(`/api/cases/${patientId}`, { poll: 8000 });
   const past = useApi<CaseState>(asOf ? `/api/cases/${patientId}?asOf=${encodeURIComponent(asOf)}` : null);
   const state = asOf ? (past.data ?? live.data) : live.data;
 
@@ -38,117 +44,115 @@ export function CaseWorkspace() {
       setRight("source");
     }
   }, []);
-
   const ctx: CaseCtx | null = useMemo(() => (state ? { state, patientId, active, setActive, activeTone, readOnly: !!asOf } : null), [state, patientId, active, setActive, activeTone, asOf]);
 
-  if (live.error) return <div className="panel p-6 text-[13px]">{live.error.message}</div>;
+  if (live.error) return <div className="card p-6 text-[13px]">{live.error.message}</div>;
   if (!ctx || !state) return <CaseSkeleton />;
 
-  const doc = state.documents.find((d) => d.id === docId) ?? null;
+  // Never an empty panel: until a quote is clicked, show where the first open follow-up came from.
+  const firstOpen = state.tasks.find((t) => !isClosed(t.outcome));
+  const origin = firstOpen?.recommendationOf ? state.findings.find((f) => f.id === firstOpen.recommendationOf)?.citations[0]?.documentId : firstOpen?.orderId ? state.orders.find((o) => o.id === firstOpen.orderId)?.citations[0]?.documentId : undefined;
+  const fallback = state.documents.find((d) => d.id === origin) ?? [...state.documents].sort((a, b) => b.receivedAt.localeCompare(a.receivedAt))[0] ?? null;
+  const doc = state.documents.find((d) => d.id === docId) ?? fallback;
   const p = state.patient;
-  const open = state.tasks.filter((t) => !["verified", "declined", "replaced", "deferred"].includes(t.outcome)).length;
+  const open = state.tasks.filter((t) => !isClosed(t.outcome));
+  const overdue = open.filter((t) => t.due.state === "overdue").length;
 
   return (
     <CaseContext.Provider value={ctx}>
-      <div className="mx-auto max-w-[1600px]">
-        {/* header */}
-        <div className="rise mb-3 flex flex-wrap items-center gap-3">
-          <Link href="/app" className="btn h-8 w-8 justify-center p-0" title="Back to worklist">
-            <ArrowLeft size={14} />
-          </Link>
-          <Avatar id={p.id} name={p.name} size={36} />
-          <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-[18px] font-semibold tracking-tight">{p.name}</h1>
-              <Chip tone={open ? "amber" : "emerald"}>{open ? `${open} unfinished` : "Nothing unfinished"}</Chip>
-            </div>
-            <div className="text-[11.5px] text-ink-3">
-              DOB {fmtDate(p.dob)} · {state.documents.length} records · care team {p.careTeam.map((m) => m.name).join(", ")}
-            </div>
+      <div className="card mb-3 flex flex-wrap items-center gap-3 px-4 py-3">
+        <Link href="/app" className="btn h-8 w-8 justify-center p-0" title="Back to the worklist">
+          <ArrowLeft size={14} />
+        </Link>
+        <Avatar id={p.id} name={p.name} size={38} />
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2">
+            <h1 className="text-[17px] font-semibold tracking-tight">{p.name}</h1>
+            {open.length ? <Chip tone="amber">{open.length} open loop{open.length > 1 ? "s" : ""}</Chip> : <Chip tone="emerald">Nothing unfinished</Chip>}
+            {overdue > 0 && <Chip tone="rose">{overdue} overdue</Chip>}
+            <span className="text-[11px] text-ink-4">Fictional patient</span>
           </div>
-          <div className="ml-auto flex items-center gap-2">
-            <ModeToggle mode={mode} setMode={setMode} />
+          <div className="text-[12px] text-ink-3">
+            {ageOf(p.dob, state.asOf)} years · DOB {fmtDate(p.dob)} · {state.documents.length} records · Care team: {p.careTeam.map((m) => `${m.name} (${m.role})`).join(", ")}
           </div>
         </div>
-
-        <TimeTravel state={live.data!} asOf={asOf} setAsOf={setAsOf} />
-
-        {mode === "records" ? (
-          <div key="records" className="fade grid gap-3 lg:grid-cols-[320px_1fr]" style={{ height: "calc(100vh - 210px)" }}>
-            <div className="panel scroll-thin overflow-auto p-1.5">
-              {[...state.documents]
-                .sort((a, b) => (a.occurredAt ?? a.receivedAt).localeCompare(b.occurredAt ?? b.receivedAt))
-                .map((d, i) => (
-                  <button
-                    key={d.id}
-                    onClick={() => setDocId(d.id)}
-                    className={`rise row-hover flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left ${docId === d.id ? "bg-white/6" : ""}`}
-                    style={{ "--i": i } as CSSProperties}
-                  >
-                    <span className="h-7 w-1 rounded-full" style={{ background: TONE_VAR[DOC_TYPE[d.type].tone] }} />
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[12.5px] font-medium">{d.title}</span>
-                      <span className="block text-[10.5px] text-ink-3">
-                        {DOC_TYPE[d.type].label} · {fmtDate(d.occurredAt ?? d.documentedAt)}
-                      </span>
-                    </span>
-                  </button>
-                ))}
-            </div>
-            <div className="panel min-h-0 overflow-hidden">
-              <SourceViewer doc={doc ?? state.documents[0] ?? null} plain />
-            </div>
-          </div>
-        ) : (
-          <div key="ai" className="fade grid gap-3 xl:grid-cols-[300px_minmax(0,1fr)_380px] lg:grid-cols-[280px_minmax(0,1fr)]">
-            <div className="min-w-0">
-              <div className="mb-2 flex items-center gap-2 text-[11px] font-semibold tracking-wide text-ink-3 uppercase">
-                <FileStack size={12} className="text-violet" /> The thread
-              </div>
-              <Thread />
-            </div>
-            <div className="min-w-0">
-              <Understanding />
-              <TaskList selected={selected} onSelect={(id) => router.replace(`/app/cases/${patientId}?task=${id === selected ? "" : id}`, { scroll: false })} />
-            </div>
-            <div className="lg:col-span-2 xl:col-span-1">
-              <div className="panel sticky top-16 flex flex-col overflow-hidden" style={{ height: "calc(100vh - 140px)" }}>
-                <div className="flex border-b border-white/6 p-1">
-                  {(["source", "changes", "agents"] as const).map((k) => (
-                    <button key={k} onClick={() => setRight(k)} className={`flex h-7 flex-1 items-center justify-center gap-1.5 rounded-lg text-[12px] transition-colors ${right === k ? "bg-white/8 font-semibold" : "text-ink-3 hover:text-ink-2"}`}>
-                      {k === "source" ? <BookOpenText size={12} className="text-sky" /> : k === "changes" ? <History size={12} className="text-violet" /> : <Bot size={12} className="text-teal" />}
-                      {k === "source" ? "Source" : k === "changes" ? "What changed" : "AI runs"}
-                    </button>
-                  ))}
-                </div>
-                <div className="min-h-0 flex-1">{right === "source" ? <SourceViewer doc={doc} onClose={doc ? () => setActive(null) : undefined} /> : right === "changes" ? <Changes /> : <AgentRuns />}</div>
-              </div>
-            </div>
-          </div>
-        )}
+        <div className="ml-auto">
+          <Segmented
+            value={mode}
+            onChange={setMode}
+            options={[
+              { value: "records", label: "Raw records", icon: <Eye size={12} /> },
+              { value: "ai", label: "CareThread view", icon: <Sparkles size={12} /> },
+            ]}
+          />
+        </div>
       </div>
+
+      <TimeTravel state={live.data!} asOf={asOf} setAsOf={setAsOf} />
+
+      {mode === "records" ? (
+        <div className="grid gap-3 lg:grid-cols-[320px_minmax(0,1fr)]" style={{ height: "calc(100vh - 220px)" }}>
+          <div className="card scroll-thin overflow-auto">
+            <div className="card-head">
+              <FileText size={13} className="text-ink-3" /> Records as received <span className="font-normal text-ink-3">{state.documents.length}</span>
+            </div>
+            {[...state.documents]
+              .sort((a, b) => (a.occurredAt ?? a.receivedAt).localeCompare(b.occurredAt ?? b.receivedAt))
+              .map((d) => (
+                <button key={d.id} onClick={() => setDocId(d.id)} className={`flex w-full items-start gap-2.5 border-b border-[var(--line)] px-3.5 py-2.5 text-left hover:bg-[var(--surface-2)] ${(docId ?? state.documents[0]?.id) === d.id ? "bg-blue-50" : ""}`}>
+                  <span className="mt-1 h-2 w-2 shrink-0 rounded-full" style={{ background: TONE_VAR[DOC_TYPE[d.type].tone] }} />
+                  <span className="min-w-0">
+                    <span className="block truncate text-[12.5px] font-medium">{d.title}</span>
+                    <span className="block text-[11px] text-ink-3">
+                      {DOC_TYPE[d.type].label} · {fmtDate(d.occurredAt ?? d.documentedAt)}
+                    </span>
+                  </span>
+                </button>
+              ))}
+          </div>
+          <div className="card min-h-0 overflow-hidden">
+            <SourceViewer doc={doc ?? state.documents[0] ?? null} plain />
+          </div>
+        </div>
+      ) : (
+        <div className="grid items-start gap-3 lg:grid-cols-[minmax(0,1fr)_440px]">
+          <div className="flex min-w-0 flex-col gap-3">
+            <Understanding />
+            <section>
+              <div className="eyebrow mb-2">Follow-ups</div>
+              <TaskList selected={selected} onSelect={(id) => router.replace(`/app/cases/${patientId}?task=${id === selected ? "" : id}`, { scroll: false })} />
+            </section>
+            <OrdersTable />
+            <ReviewFlags patientId={patientId} />
+            <section className="card">
+              <div className="card-head">
+                <History size={13} className="text-ink-3" /> Case timeline
+                <span className="font-normal text-ink-3">concern, orders, results and findings in the order they happened</span>
+              </div>
+              <div className="p-3">
+                <Thread />
+              </div>
+            </section>
+          </div>
+          <div className="card sticky top-[60px] flex flex-col overflow-hidden" style={{ height: "calc(100vh - 76px)" }}>
+            <div className="flex border-b border-[var(--line)]">
+              {(["source", "changes", "agents"] as const).map((k) => (
+                <button key={k} onClick={() => setRight(k)} className={`relative flex h-9 flex-1 items-center justify-center gap-1.5 text-[12.5px] ${right === k ? "font-semibold text-ink" : "text-ink-3 hover:text-ink-2"}`}>
+                  {k === "source" ? <BookOpenText size={13} /> : k === "changes" ? <History size={13} /> : <Bot size={13} />}
+                  {k === "source" ? "Source" : k === "changes" ? "What changed" : "AI runs"}
+                  {right === k && <span className="absolute inset-x-3 bottom-0 h-[2px] rounded-full bg-[var(--accent)]" />}
+                </button>
+              ))}
+            </div>
+            <div className="min-h-0 flex-1">{right === "source" ? <SourceViewer doc={doc} onClose={docId ? () => { setActive(null); setDocId(null); } : undefined} /> : right === "changes" ? <Changes /> : <AgentRuns />}</div>
+          </div>
+        </div>
+      )}
     </CaseContext.Provider>
   );
 }
 
-function ModeToggle({ mode, setMode }: { mode: "ai" | "records"; setMode: (m: "ai" | "records") => void }) {
-  return (
-    <div className="relative flex rounded-xl border border-white/8 bg-white/[.03] p-0.5">
-      <span
-        className="absolute top-0.5 bottom-0.5 w-[calc(50%-2px)] rounded-[10px] transition-all duration-500"
-        style={{ left: mode === "records" ? 2 : "50%", transitionTimingFunction: "cubic-bezier(.16,1,.3,1)", background: mode === "ai" ? "var(--brand)" : "rgba(160,180,255,.14)", boxShadow: mode === "ai" ? "0 6px 20px -6px rgba(76,201,255,.8)" : undefined }}
-      />
-      <button onClick={() => setMode("records")} className={`relative flex h-7 w-[124px] items-center justify-center gap-1.5 text-[12px] font-semibold ${mode === "records" ? "text-ink" : "text-ink-3"}`}>
-        <Eye size={13} /> Raw records
-      </button>
-      <button onClick={() => setMode("ai")} className={`relative flex h-7 w-[124px] items-center justify-center gap-1.5 text-[12px] font-semibold ${mode === "ai" ? "text-[#04121a]" : "text-ink-3"}`}>
-        <Sparkles size={13} /> CareThread view
-      </button>
-    </div>
-  );
-}
-
-/** Replay the case: step through the moments each record arrived; the engine answers "as of" each one. */
+/** Replay: the case as CareThread knew it when each record arrived (the engine answers "as of"). */
 function TimeTravel({ state, asOf, setAsOf }: { state: CaseState; asOf: string | null; setAsOf: (v: string | null) => void }) {
   const points = useMemo(() => [...new Set(state.documents.map((d) => d.receivedAt))].sort(), [state.documents]);
   const [playing, setPlaying] = useState(false);
@@ -161,13 +165,12 @@ function TimeTravel({ state, asOf, setAsOf }: { state: CaseState; asOf: string |
         setAsOf(null);
         setPlaying(false);
       } else setAsOf(points[next]);
-    }, 1700);
+    }, 1600);
     return () => clearTimeout(t);
   }, [playing, idx, points, setAsOf]);
-  const at = (i: number) => (i >= points.length ? null : points[i]);
   const doc = asOf ? state.documents.find((d) => d.receivedAt === asOf) : null;
   return (
-    <div className="panel rise mb-3 flex items-center gap-3 px-3 py-2" style={{ "--i": 1 } as CSSProperties}>
+    <div className={`card mb-3 flex items-center gap-3 px-3 py-2 ${asOf ? "border-violet-300 bg-violet-50/40" : ""}`}>
       <button
         className="btn h-7 w-7 justify-center p-0"
         title={playing ? "Pause" : "Replay how the case was built"}
@@ -178,31 +181,30 @@ function TimeTravel({ state, asOf, setAsOf }: { state: CaseState; asOf: string |
       >
         {playing ? <Pause size={12} /> : <Play size={12} />}
       </button>
-      <History size={13} className="text-violet" />
-      <div className="relative flex h-6 flex-1 items-center">
-        <div className="absolute right-0 left-0 h-[3px] rounded-full bg-white/6" />
-        <div className="absolute left-0 h-[3px] rounded-full transition-all duration-700" style={{ width: `${(idx / Math.max(1, points.length)) * 100}%`, background: "linear-gradient(90deg,var(--violet),var(--sky),var(--teal))", boxShadow: "0 0 10px var(--sky)" }} />
+      <span className="hidden text-[12px] font-medium sm:inline">Replay</span>
+      <div className="relative mx-2 flex h-5 flex-1 items-center">
+        <div className="absolute right-0 left-0 h-[2px] rounded-full bg-[var(--surface-3)]" />
+        <div className="absolute left-0 h-[2px] rounded-full bg-[var(--accent)] transition-all duration-500" style={{ width: `${(idx / Math.max(1, points.length)) * 100}%` }} />
         {[...points, "now"].map((pt, i) => (
           <button
             key={pt}
             onClick={() => {
               setPlaying(false);
-              setAsOf(at(i));
+              setAsOf(i >= points.length ? null : points[i]);
             }}
             title={pt === "now" ? "Now" : `${state.documents.find((d) => d.receivedAt === pt)?.title} · ${fmtDate(pt)}`}
-            className="absolute h-3 w-3 -translate-x-1/2 rounded-full transition-transform hover:scale-150"
-            style={{ left: `${(i / Math.max(1, points.length)) * 100}%`, background: i <= idx ? "var(--sky)" : "var(--night-3)", boxShadow: i === idx ? "0 0 0 3px rgba(76,201,255,.3), 0 0 12px var(--sky)" : "0 0 0 1.5px rgba(160,180,255,.3)" }}
+            className="absolute h-2.5 w-2.5 -translate-x-1/2 rounded-full border-2 transition-transform hover:scale-125"
+            style={{ left: `${(i / Math.max(1, points.length)) * 100}%`, background: i <= idx ? "var(--accent)" : "white", borderColor: i <= idx ? "var(--accent)" : "var(--line-2)" }}
           />
         ))}
       </div>
-      <span className="w-[230px] truncate text-right text-[11.5px]">
+      <span className="w-[260px] truncate text-right text-[12px]">
         {asOf ? (
           <>
-            <span className="text-violet">As of {fmtDate(asOf)}</span>
-            <span className="text-ink-3"> · {doc?.title}</span>
+            <b className="text-violet">As of {fmtDate(asOf)}</b> <span className="text-ink-3">· {doc?.title}</span>
           </>
         ) : (
-          <span className="text-ink-3">Live · {fmtDate(state.asOf)}</span>
+          <span className="text-ink-3">Now · {fmtDate(state.asOf)}</span>
         )}
       </span>
     </div>
@@ -212,51 +214,170 @@ function TimeTravel({ state, asOf, setAsOf }: { state: CaseState; asOf: string |
 function Understanding() {
   const { state } = useCase();
   const [all, setAll] = useState(false);
-  const items = all ? state.summary : state.summary.slice(0, 4);
   if (!state.summary.length) return null;
+  const items = all ? state.summary : state.summary.slice(0, 4);
   return (
-    <div className="panel rise mb-3 p-3">
-      <div className="mb-2 flex items-center gap-2 text-[11px] font-semibold tracking-wide text-ink-3 uppercase">
-        <Sparkles size={12} className="text-teal" /> What CareThread understands
+    <section className="card">
+      <div className="card-head">
+        <Sparkles size={13} className="text-ink-3" /> What CareThread understands
+        <span className="font-normal text-ink-3">every line cites the record</span>
         {state.summary.length > 4 && (
-          <button onClick={() => setAll(!all)} className="ml-auto text-[11px] font-normal tracking-normal text-sky normal-case hover:underline">
+          <button onClick={() => setAll(!all)} className="ml-auto text-[12px] font-medium text-[var(--accent)] hover:underline">
             {all ? "Show less" : `Show all ${state.summary.length}`}
           </button>
         )}
       </div>
-      <div className="flex flex-col gap-2">
+      <ul>
         {items.map((s, i) => (
-          <div key={i} className="rise grid grid-cols-[auto_1fr] gap-x-2.5 gap-y-1" style={{ "--i": i } as CSSProperties}>
-            <span className="mt-1.5 h-1.5 w-1.5 rounded-full" style={{ background: TONE_VAR[PROVENANCE[s.provenance].tone], boxShadow: `0 0 8px ${TONE_VAR[PROVENANCE[s.provenance].tone]}` }} />
-            <div>
-              <span className="text-[12.5px] leading-snug">{s.text}</span>{" "}
-              <span className="text-[10.5px]" style={{ color: TONE_VAR[PROVENANCE[s.provenance].tone] }}>
-                {PROVENANCE[s.provenance].label}
-              </span>
-              <div className="mt-1 flex flex-wrap gap-1">
-                {s.citations.slice(0, 2).map((c, j) => (
-                  <Cite key={j} c={c} tone={PROVENANCE[s.provenance].tone} />
-                ))}
+          <li key={i} className="grid gap-x-3 gap-y-1 border-b border-[var(--line)] px-3.5 py-2.5 last:border-0 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+            <div className="text-[12.5px] leading-snug">
+              {s.text} <Chip tone={PROVENANCE[s.provenance].tone}>{PROVENANCE[s.provenance].label}</Chip>
+            </div>
+            <div className="flex min-w-0 flex-col gap-1">
+              {s.citations.slice(0, 1).map((c, j) => (
+                <Cite key={j} c={c} tone={PROVENANCE[s.provenance].tone} />
+              ))}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** Tracer-style loop table for this patient: every order, whether its result came back, how long it has been open. */
+function OrdersTable() {
+  const { state, patientId, readOnly, setActive } = useCase();
+  const { actor } = useSession();
+  const { run, busy } = useAction();
+  if (!state.orders.length && !state.results.length) return null;
+  const clinician = actor.kind === "user" && actor.role === "clinician";
+  const rows = state.orders.map((o) => {
+    const r = state.results.find((x) => x.orderId === o.id || state.edges.some((e) => e.kind === "result_of" && e.from === x.id && e.to === o.id && e.status === "accepted"));
+    const rdoc = r ? state.documents.find((d) => d.id === r.documentId) : undefined;
+    const end = rdoc?.occurredAt ?? state.asOf;
+    return { o, r, rdoc, days: o.orderedAt ? relDays(o.orderedAt, end) : null };
+  });
+  const unlinked = state.results.filter((r) => !rows.some((x) => x.r?.id === r.id));
+  return (
+    <section className="card overflow-hidden">
+      <div className="card-head">
+        <CheckCheck size={13} className="text-ink-3" /> Orders and results
+        <span className="font-normal text-ink-3">did each test come back, and has anyone reviewed it</span>
+      </div>
+      <div className="overflow-x-auto">
+        <table className="tbl">
+          <thead>
+            <tr>
+              <th>Order</th>
+              <th className="w-[100px]">Ordered</th>
+              <th className="w-[120px]">Loop</th>
+              <th className="w-[90px]">Days</th>
+              <th>Result</th>
+              <th className="w-[130px]">Reviewed</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(({ o, r, rdoc, days }) => {
+              const canceled = o.state === "canceled" || o.state === "replaced";
+              return (
+                <tr key={o.id} className="!cursor-default">
+                  <td>
+                    <div className="font-medium">{o.label}</div>
+                    <div className="text-[11px] text-ink-3">{o.reason ? `Reason: ${o.reason}` : "Reason not documented"}</div>
+                  </td>
+                  <td className="text-ink-2 tabular-nums">{fmtDate(o.orderedAt)}</td>
+                  <td>{canceled ? <Chip tone="slate">{o.state === "replaced" ? "Replaced" : "Canceled"}</Chip> : r ? <Chip tone="emerald">Closed</Chip> : <Chip tone="rose">Open</Chip>}</td>
+                  <td className="tabular-nums" style={{ color: !r && !canceled && (days ?? 0) > 21 ? "var(--rose)" : undefined }}>
+                    {days !== null ? `${days} d` : "—"}
+                  </td>
+                  <td className="max-w-0">
+                    {rdoc ? (
+                      <button className="block w-full truncate text-left text-[12.5px] text-[var(--accent)] hover:underline" onClick={() => r?.summaryCitations[0] && setActive(r.summaryCitations[0], "teal")}>
+                        {rdoc.title}
+                      </button>
+                    ) : (
+                      <span className="text-ink-3">{canceled ? "—" : "Not received"}</span>
+                    )}
+                    {r?.orderMatch && r.orderMatch.level !== "high" && <div className="text-[11px] text-amber">Match confidence {r.orderMatch.level}</div>}
+                  </td>
+                  <td>
+                    {r ? (
+                      r.reviewedBy ? (
+                        <span className="text-[12px] text-emerald">Reviewed</span>
+                      ) : readOnly ? (
+                        <span className="text-ink-3">Not yet</span>
+                      ) : clinician ? (
+                        <button className="btn h-6 text-[11.5px]" disabled={!!busy} onClick={() => run(r.id, (a) => apiPost(`/api/results/${r.id}/review`, a, { patientId }), "Result marked reviewed. Reviewing never closes a follow-up by itself.")}>
+                          Mark reviewed
+                        </button>
+                      ) : (
+                        <span className="text-[11.5px] text-ink-3">Clinician only</span>
+                      )
+                    ) : (
+                      <span className="text-ink-4">—</span>
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
+            {unlinked.map((r) => (
+              <tr key={r.id} className="!cursor-default">
+                <td>
+                  <div className="font-medium">{state.documents.find((d) => d.id === r.documentId)?.title}</div>
+                  <div className="text-[11px] text-ink-3">Result with no matching order</div>
+                </td>
+                <td className="text-ink-4">—</td>
+                <td>
+                  <Chip tone="slate">No order</Chip>
+                </td>
+                <td className="text-ink-4">—</td>
+                <td className="max-w-0 truncate text-ink-2">{r.summary}</td>
+                <td>{r.reviewedBy ? <span className="text-[12px] text-emerald">Reviewed</span> : <span className="text-ink-3">Not yet</span>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+function ReviewFlags({ patientId }: { patientId: string }) {
+  const q = useApi<ReviewQueue>(`/api/cases/${patientId}/review-queue`);
+  const items = q.data?.items ?? [];
+  if (!items.length) return null;
+  return (
+    <section className="card overflow-hidden">
+      <div className="card-head">
+        <AlertTriangle size={13} className="text-amber" /> Flagged for human review
+        <span className="font-normal text-ink-3">where the AI was unsure, the engine kept the record’s own words and asks a person</span>
+        <Chip tone="amber">{items.length}</Chip>
+      </div>
+      <ul>
+        {items.slice(0, 8).map((x, i) => (
+          <li key={i} className="flex items-start gap-3 border-b border-[var(--line)] px-3.5 py-2 last:border-0" style={{ "--i": i } as CSSProperties}>
+            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" />
+            <div className="min-w-0 flex-1">
+              <div className="text-[12.5px]">{x.reason}</div>
+              <div className="text-[11px] text-ink-3">
+                {x.documentTitle ?? "Case"} · {fmtDate(x.at)} · {x.sources.map((s) => UNCERTAINTY[s as keyof typeof UNCERTAINTY] ?? s).join(", ")}
               </div>
             </div>
-          </div>
+          </li>
         ))}
-      </div>
-    </div>
+      </ul>
+    </section>
   );
 }
 
 function CaseSkeleton() {
   return (
-    <div className="mx-auto max-w-[1600px]">
-      <div className="mb-3 flex items-center gap-3">
-        <Skeleton className="h-9 w-9 rounded-full" />
-        <Skeleton className="h-6 w-60" />
-      </div>
+    <div>
+      <Skeleton className="mb-3 h-[64px]" />
       <Skeleton className="mb-3 h-10" />
       <div className="mb-2 text-[12px] text-ink-3">Rebuilding the case from its event log…</div>
-      <div className="grid gap-3 xl:grid-cols-[300px_1fr_380px]">
-        <Skeleton className="h-[60vh]" />
+      <div className="grid gap-3 lg:grid-cols-[1fr_440px]">
         <Skeleton className="h-[60vh]" />
         <Skeleton className="h-[60vh]" />
       </div>

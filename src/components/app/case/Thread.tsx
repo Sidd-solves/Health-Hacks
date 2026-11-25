@@ -1,5 +1,5 @@
 "use client";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { CalendarCheck2, CalendarX2, ClipboardList, FlaskConical, Lightbulb, MessageCircleHeart, ScanSearch, Target } from "lucide-react";
 import type { CaseState, Citation } from "@/shared/types";
 import { TONE_VAR, fmtDate, type Tone } from "@/ui/labels";
@@ -77,11 +77,11 @@ export function buildThread(s: CaseState): Node[] {
         <span className="text-[11px] text-ink-3">
           {completes ? (
             <>
-              Shows completion of <b className="text-emerald">{completes.title.split(" (")[0]}</b>
+              Shows completion of <b className="font-semibold text-emerald">{completes.title.split(" (")[0]}</b>
             </>
           ) : order ? (
             <>
-              Answers <b className="text-sky">{order.label}</b>
+              Answers <b className="font-semibold text-sky">{order.label}</b>
               {r.orderMatch && r.orderMatch.level !== "high" ? ` (match: ${r.orderMatch.level})` : ""}
             </>
           ) : (
@@ -117,41 +117,33 @@ export function Thread() {
   const { state } = useCase();
   const nodes = buildThread(state);
   return (
-    <div className="relative pl-5">
-      <div className="absolute top-2 bottom-2 left-[9px] w-[2px] overflow-hidden rounded-full bg-white/6">
-        <div className="h-full w-full origin-top" style={{ background: "linear-gradient(180deg, var(--violet), var(--sky), var(--teal), var(--amber))", animation: "grow-y 1.4s cubic-bezier(.16,1,.3,1) both" }} />
-      </div>
-      <style>{`@keyframes grow-y{from{transform:scaleY(0)}}`}</style>
-      {nodes.map((n, i) => (
-        <div key={n.key} className="rise relative mb-2.5" style={{ "--i": i } as CSSProperties}>
-          <span
-            className="absolute top-2.5 -left-[19px] grid h-[18px] w-[18px] place-items-center rounded-full"
-            style={{ color: TONE_VAR[n.tone], background: "var(--night)", boxShadow: `0 0 0 1.5px ${TONE_VAR[n.tone]}, 0 0 12px -2px ${TONE_VAR[n.tone]}` }}
-          >
-            <span className="scale-[.8]">{n.icon}</span>
+    <ol className="relative">
+      <span className="absolute top-2 bottom-2 left-[9px] w-px bg-[var(--line-2)]" />
+      {nodes.map((n) => (
+        <li key={n.key} className="relative grid grid-cols-[20px_96px_minmax(0,1fr)] gap-x-3 py-1.5">
+          <span className="relative z-10 mt-0.5 grid h-[19px] w-[19px] place-items-center rounded-full border bg-white" style={{ color: TONE_VAR[n.tone], borderColor: `color-mix(in oklab, ${TONE_VAR[n.tone]} 45%, white)` }}>
+            <span className="scale-[.78]">{n.icon}</span>
           </span>
-          <div className="panel lift p-2.5" style={{ borderColor: `color-mix(in oklab, ${TONE_VAR[n.tone]} 18%, transparent)` }}>
-            <div className="mb-0.5 flex items-center gap-2 text-[10.5px] font-semibold tracking-wide uppercase" style={{ color: TONE_VAR[n.tone] }}>
-              {n.kind}
-              <span className="ml-auto font-normal tracking-normal text-ink-3 normal-case">{n.date ? fmtDate(n.date) : "Date not documented"}</span>
+          <span className="pt-0.5 text-[11.5px] text-ink-3 tabular-nums">{n.date ? fmtDate(n.date) : "No date"}</span>
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-[10.5px] font-semibold tracking-wide uppercase" style={{ color: TONE_VAR[n.tone] }}>
+                {n.kind}
+              </span>
+              {n.flag}
             </div>
             <div className="text-[12.5px] leading-snug font-medium">{n.title}</div>
-            {(n.sub || n.flag) && (
-              <div className="mt-1 flex flex-wrap items-center gap-1.5">
-                {n.sub}
-                {n.flag}
-              </div>
-            )}
+            {n.sub && <div className="mt-0.5 flex flex-wrap items-center gap-1.5">{n.sub}</div>}
             {n.cites.length > 0 && (
-              <div className="mt-1.5 flex flex-col gap-1">
+              <div className="mt-1 flex flex-col gap-1">
                 {n.cites.map((c, j) => (
                   <Cite key={j} c={c} tone={n.tone} />
                 ))}
               </div>
             )}
           </div>
-        </div>
+        </li>
       ))}
-    </div>
+    </ol>
   );
 }

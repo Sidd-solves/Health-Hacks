@@ -1,0 +1,103 @@
+"use client";
+/**
+ * Cross-patient reads for the workspace (worklist detail, loop tracker, standard inbox).
+ * Everything is computed from the engine's CaseState; nothing here decides clinical outcomes.
+ */
+import { useEffect, useState } from "react";
+import type { Actor, CaseState, Order, Patient, Task, WorklistRow } from "@/shared/types";
+import { apiGet, useSession } from "./api";
+import { relDays } from "./labels";
+import { dueWindow } from "./timing";
+
+export function useAllCases() {
+  const { actor, version } = useSession();
+  const [cases, setCases] = useState<Map<string, CaseState> | null>(null);
+  const key = JSON.stringify(actor);
+  useEffect(() => {
+    let live = true;
+    const a = JSON.parse(key) as Actor;
+    (async () => {
+      try {
+        const patients = await apiGet<Patient[]>("/api/patients", a);
+        const states = await Promise.all(patients.map((p) => apiGet<CaseState>(`/api/cases/${p.id}`, a).catch(() => null)));
+        if (live) setCases(new Map(states.filter(Boolean).map((s) => [s!.patient.id, s!])));
+      } catch {
+        if (live) setCases(new Map());
+      }
+    })();
+    return () => {
+      live = false;
+    };
+  }, [key, version]);
+  return cases;
+}
+
+export function ageOf(dob: string, now: string): number {
+  return Math.floor(relDays(dob, now) / 365.25);
+}
+
+export const CLOSED: Task["outcome"][] = ["verified", "declined", "replaced", "deferred"];
+export const isClosed = (o: Task["outcome"]) => CLOSED.includes(o);
+
+/** Days late (positive) or days left (negative) against the documented window. */
+export function lateness(t: Pick<Task, "due">, now: string): number | null {
+  const w = dueWindow(t.due.timing);
+  return w ? relDays(w.end, now) : null;
+}
+
+export interface OrderLoop {
+  patient: Patient;
+  order: Order;
+  status: "waiting" | "resulted" | "reviewed" | "canceled";
+  daysOpen: number | null;
+  resultTitle?: string;
+  task?: Task;
+  reason?: string;
+}
+
+/** Every order across patients with whether its loop closed (Loop Tracker). */
+export function orderLoops(cases: Map<string, CaseState>, now: string): OrderLoop[] {
+  const out: OrderLoop[] = [];
+  for (const s of cases.values()) {
+    for (const o of s.orders) {
+      const linked = s.results.find((r) => r.orderId === o.id || s.edges.some((e) => e.kind === "result_of" && e.from === r.id && e.to === o.id && e.status === "accepted"));
+      const task = s.tasks.find((t) => t.orderId === o.id);
+      const barrier = task ? s.barriers.find((b) => b.taskId === task.id && b.status !== "addressed") : undefined;
+      const status: OrderLoop["status"] = o.state === "canceled" || o.state === "replaced" ? "canceled" : linked ? (linked.reviewedBy ? "reviewed" : "resulted") : "waiting";
+      const end = linked ? s.documents.find((d) => d.id === linked.documentId)?.occurredAt : undefined;
+      out.push({
+        patient: s.patient,
+        order: o,
+        status,
+        daysOpen: o.orderedAt ? relDays(o.orderedAt, end ?? now) : null,
+        resultTitle: linked ? s.documents.find((d) => d.id === linked.documentId)?.title : undefined,
+        task,
+        reason: barrier ? (barrier.nextAction ?? barrier.kind.replace(/_/g, " ")) : task && !isClosed(task.outcome) ? task.due.why.split(".")[0] : undefined,
+      });
+    }
+  }
+  return out;
+}
+
+export type RoleKey = "clinician" | "coordinator" | "supervisor";
+
+/** What each role's queue contains: a role switch changes the work, not just the name. */
+export const QUEUES: Record<RoleKey, { title: string; rule: string; match: (r: WorklistRow, now: string) => boolean }> = {
+  clinician: {
+    title: "Needs a clinical decision",
+    rule: "Evidence to verify, results to review, timing only a clinician can set, records that disagree.",
+    match: (r) =>
+      !r.categories.includes("resolved") &&
+      (r.categories.includes("evidence_to_verify") || r.categories.includes("needs_review") || r.categories.includes("conflict") || r.due.state === "needs_clarification" || r.title.startsWith("Review result")),
+  },
+  coordinator: {
+    title: "Scheduling and follow-through",
+    rule: "Barriers to remove, results, consults and outside records to chase, follow-ups with nobody named.",
+    match: (r) => !r.categories.includes("resolved") && (r.categories.includes("blocked") || /not received|outside record/i.test(r.title) || r.owner.state === "none" || r.categories.includes("transfer_pending")),
+  },
+  supervisor: {
+    title: "At risk across the team",
+    rule: "More than 90 days past the window, conflicts between records, and transfers nobody accepted.",
+    match: (r, now) => !r.categories.includes("resolved") && ((lateness(r, now) ?? 0) > 90 || r.categories.includes("conflict") || r.categories.includes("transfer_pending")),
+  },
+};
