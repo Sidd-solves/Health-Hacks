@@ -8,7 +8,7 @@
  */
 import { z } from "zod";
 import type { Actor } from "@/shared/types";
-import { getCaseState, getWorklist, proposeAction } from "../index";
+import { getCaseState, getWorklist, notFuture, proposeAction } from "../index";
 import { assertAllowed } from "../permissions";
 import { EngineError } from "../errors";
 import * as S from "../schemas/contract";
@@ -33,6 +33,7 @@ const TOOLS: Tool[] = [
     async run(args, actor) {
       const a = z.object({ patientId: z.string(), asOf: S.ISODate.optional() }).parse(args);
       assertAllowed(actor, "read_case", { patientId: a.patientId });
+      if (a.asOf) await notFuture(a.asOf, "asOf");
       const s = await getCaseState(a.patientId, a.asOf);
       // Compact, citation-preserving view for agents (documents' full text omitted).
       return {
@@ -136,7 +137,7 @@ export async function handleRpc(msg: unknown, actor: Actor): Promise<unknown | n
           return rpc(m.id ?? null, { content: [{ type: "text", text: JSON.stringify(out) }], structuredContent: Array.isArray(out) ? { items: out } : out, isError: false });
         } catch (e) {
           // Tool errors are returned as results so the calling model can see and handle them.
-          const message = e instanceof Error ? e.message : String(e);
+          const message = toolErrorMessage(e);
           return rpc(m.id ?? null, { content: [{ type: "text", text: `Error: ${message}` }], isError: true });
         }
       }
@@ -163,4 +164,15 @@ export function agentCard(baseUrl: string) {
     skills: TOOLS.map((t) => ({ id: t.name, name: t.name.replace(/_/g, " "), description: t.description, tags: ["healthcare", "follow-up", "fictional-data"] })),
     disclaimers: ["All data is fictional.", "Not clinically validated or approved.", "Outbound actions are proposals only; delivery is simulated."],
   };
+}
+
+/** One readable line per tool error (validation issues flattened, no raw JSON dumps). */
+function toolErrorMessage(e: unknown): string {
+  const issues = (e as { issues?: { path?: (string | number)[]; message: string }[] })?.issues;
+  if (Array.isArray(issues) && issues.length)
+    return `Invalid arguments: ${issues.map((i) => (i.path?.length ? `${i.path.join(".")}: ${i.message}` : i.message)).join("; ")}`;
+  const details = (e as { details?: unknown })?.details;
+  if (Array.isArray(details) && details.every((d) => d && typeof d === "object" && "message" in d))
+    return `${(e as Error).message}: ${(details as { path?: string; message: string }[]).map((d) => (d.path ? `${d.path}: ${d.message}` : d.message)).join("; ")}`;
+  return e instanceof Error ? e.message : String(e);
 }

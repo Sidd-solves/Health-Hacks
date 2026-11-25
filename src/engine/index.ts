@@ -44,6 +44,15 @@ export async function getCaseState(patientId: string, asOf?: string): Promise<Ca
   return validated(S.CaseState, state, "CaseState");
 }
 
+/**
+ * Time travel shows what CareThread knew; the API never presents a future state as known.
+ * (Engine code and tests may still project a later date internally.)
+ */
+export async function notFuture(at: string, what: string) {
+  if (Date.parse(at) > Date.parse(await now()))
+    throw new EngineError("validation_error", `${what} is in the future. CareThread can only show what it knew up to now (use the demo clock to simulate time passing).`);
+}
+
 /** Raw events for a patient (optionally only those recorded after `since`). */
 export async function getEvents(patientId: string, since?: string): Promise<CaseEvent[]> {
   if (since !== undefined) validated(S.ISODate, since, "since");
@@ -59,7 +68,13 @@ export async function getChanges(patientId: string, since: string): Promise<Case
 
 /** Compare two versions of a case and say which events explain the difference. */
 export async function compareVersions(patientId: string, from: string, to?: string): Promise<{ from: string; to: string; changes: Change[] }> {
+  validated(S.ISODate, from, "from");
+  if (to !== undefined) {
+    validated(S.ISODate, to, "to");
+    await notFuture(to, "to");
+  }
   const toAt = to ?? (await now());
+  if (Date.parse(from) > Date.parse(toAt)) throw new EngineError("validation_error", "\"from\" must be before \"to\".");
   const [a, b] = await Promise.all([loadCase(patientId, from), loadCase(patientId, toAt)]);
   const between = (await getStore().listEvents(patientId, { until: toAt })).filter((e) => recordedAfter(e.recordedAt, from)).map(toContractEvent);
   return { from, to: toAt, changes: diffStates(a.state, b.state, between) };

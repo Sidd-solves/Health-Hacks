@@ -37,7 +37,7 @@ export function buildPatientView(state: CaseState, opts: { caregiverScope?: stri
   }
 
   const documentsNeeded = state.actions
-    .filter((a) => a.kind === "doc_checklist" && APPROVED.has(a.state) && a.decidedBy?.by.kind === "user" && a.draft)
+    .filter((a) => a.kind === "doc_checklist" && APPROVED.has(a.state) && a.decidedBy?.by.kind === "user" && a.decidedBy.by.role === "clinician" && a.draft)
     .map((a) => a.draft!);
 
   const view: PatientView = { patientId: state.patient.id, nextSteps, contact, documentsNeeded };

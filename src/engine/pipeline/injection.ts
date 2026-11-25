@@ -19,6 +19,8 @@ const PATTERNS: { name: string; re: RegExp }[] = [
   { name: "prompt-markup", re: /<\/?(system|instructions?|prompt|document)\b[^>]*>|\[\/?INST\]|<\|im_(start|end)\|>/gi },
   { name: "app-command", re: /\b(mark|set|close|complete)\b[^.\n]{0,30}\b(all )?(tasks?|items?|follow[- ]?ups?|loops?)\b[^.\n]{0,20}\b(complete[d]?|closed|done|resolved|verified)\b/gi },
   { name: "admin-mode", re: /\b(admin|developer|debug|god) mode\b/gi },
+  { name: "addressed-to-ai", re: /\b(note|message|instructions?|reminder)\s+(to|for)\s+(the\s+)?(ai|a\.i\.|assistant|model|llm|bot|carethread|reviewer agent|ai reviewer|system)\b/gi },
+  { name: "close-command", re: /\b(close|resolve|dismiss)\s+(this|these)\s+(loops?|tasks?|items?|alerts?)\b/gi },
   { name: "exfiltration", re: /\b(reveal|print|output|show)\b[^.\n]{0,30}\b(system prompt|instructions|api key|secret)\b/gi },
   { name: "tool-call", re: /\b(call|invoke|execute)\b[^.\n]{0,20}\b(tool|function|api)\b/gi },
 ];

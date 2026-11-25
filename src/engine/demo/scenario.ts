@@ -165,7 +165,9 @@ export async function injectFixture(fixtureId: string) {
   const found = findFixtureDocument(fixtureId);
   if (!found) throw new EngineError("not_found", `No fictional fixture named ${fixtureId}`);
   const store = getStore();
-  if (!(await store.getPatient(found.kase.manifest.patient.id))) await store.upsertPatient(found.kase.manifest.patient);
+  // Only into a case that is loaded: injecting into an unloaded case would create a patient with no history.
+  if (!(await store.getPatient(found.kase.manifest.patient.id)))
+    throw new EngineError("conflict", `${found.kase.manifest.patient.name}'s case is not loaded. Reset with that case first.`);
   // A record that arrives "later" than the simulated now moves the clock to its arrival (labeled), so it is
   // never shown as coming from the future and the real time-driven rules run in between.
   const current = await now();
@@ -179,13 +181,16 @@ export async function injectFixture(fixtureId: string) {
   return { document: doc, simulated: true as const, clockAdvanced };
 }
 
-/** Fixtures that can still be injected: ones that already arrived are not offered again. */
+/** Fixtures that can still be injected: only for loaded cases; ones that already arrived are not offered again. */
 export async function listInjectableFixtures() {
   const store = getStore();
   const all = loadAllCases().flatMap((k) =>
     k.manifest.documents.filter((d) => d.load === "inject").map((d) => ({ fixtureId: d.fixtureId, caseId: k.manifest.id, title: d.title, patient: k.manifest.patient.name, id: stableId("document", k.manifest.id, d.fixtureId) })),
   );
   const out = [];
-  for (const f of all) if (!(await store.getDocument(f.id))) out.push({ fixtureId: f.fixtureId, caseId: f.caseId, title: f.title, patient: f.patient });
+  const loaded = new Set((await store.listPatients()).map((p) => p.id));
+  const patientOf = new Map(loadAllCases().map((k) => [k.manifest.id, k.manifest.patient.id]));
+  for (const f of all)
+    if (loaded.has(patientOf.get(f.caseId)!) && !(await store.getDocument(f.id))) out.push({ fixtureId: f.fixtureId, caseId: f.caseId, title: f.title, patient: f.patient });
   return out;
 }

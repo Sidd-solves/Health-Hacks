@@ -25,7 +25,6 @@ import { appendEvent, appendEvents } from "./events/append";
 import { assertAllowed, permissionForDecision } from "./permissions";
 import { loadCase } from "./service/caseStore";
 import { canVerify } from "./rules/completion";
-import { isClosed } from "./projector/project";
 import { processDocument, rulesPass } from "./pipeline/orchestrator";
 import * as S from "./schemas/contract";
 import { withPatientLock } from "./service/locks";
@@ -270,6 +269,9 @@ export async function changeOwner(
 
 // ---------------- actions ----------------
 
+/** Finished for good (a deferral comes back at its review date, so its proposals stay usable). */
+const isFinished = (t: Task) => t.outcome === "verified" || t.outcome === "declined" || t.outcome === "replaced";
+
 /** Kinds that still make sense on a closed task (explaining a finished item; noting it for a visit). */
 const CLOSED_TASK_OK = new Set<ProposedAction["kind"]>(["patient_explanation", "agenda_item"]);
 
@@ -284,7 +286,7 @@ export async function proposeAction(action: ProposedAction, actor: Actor, patien
   const { state } = await loadCase(patientId);
   const forTask = parsed.data.taskId ? state.tasks.find((t) => t.id === parsed.data.taskId) : undefined;
   if (parsed.data.taskId && !forTask) throw notFound("Task", parsed.data.taskId);
-  if (forTask && isClosed(forTask, state.asOf) && !CLOSED_TASK_OK.has(parsed.data.kind))
+  if (forTask && isFinished(forTask) && !CLOSED_TASK_OK.has(parsed.data.kind))
     throw new EngineError("conflict", `This follow-up is already ${forTask.outcome}; reopen it before proposing new work on it.`);
   if (state.actions.some((a) => a.id === parsed.data.id)) throw new EngineError("conflict", "An action with this id already exists; propose a new one instead of overwriting it.");
   // Every citation must point at real text (no citation drift from drafting).
@@ -314,7 +316,7 @@ export async function decideAction(actionId: string, patientId: string, decision
   if (terminal) throw new EngineError("conflict", `This action is already ${action.state}; propose a new action instead.`);
   if (decision.decision === "approve" && action.taskId && !CLOSED_TASK_OK.has(action.kind)) {
     const task = state.tasks.find((t) => t.id === action.taskId);
-    if (task && isClosed(task, state.asOf))
+    if (task && isFinished(task))
       throw new EngineError("conflict", `This follow-up is already ${task.outcome}; nothing will be sent for it. Reopen it first if it is still needed.`);
   }
   const at = await now();
@@ -412,12 +414,12 @@ export async function recordBarrier(patientId: string, body: { taskId: string; k
   });
 }
 
-export async function updateBarrier(patientId: string, barrierId: string, patch: { status?: "open" | "investigating" | "addressed"; ownerName?: string; nextAction?: string }, actor: Actor, note?: string) {
+export async function updateBarrier(patientId: string, barrierId: string, patch: { status?: "open" | "investigating" | "addressed"; ownerName?: string; nextAction?: string }, actor: Actor, note?: string, idempotencyKey?: string) {
   return withPatientLock(patientId, async () => {
   assertAllowed(actor, "update_barrier", { patientId });
   const { state } = await loadCase(patientId);
   if (!state.barriers.some((b) => b.id === barrierId)) throw notFound("Barrier", barrierId);
-  await appendEvent({ patientId, type: "barrier.updated", actor, payload: { barrierId, patch, ...(note ? { note } : {}) } });
+  await appendEvent({ patientId, type: "barrier.updated", actor, payload: { barrierId, patch, ...(note ? { note } : {}) }, idempotencyKey });
   // Addressing a barrier never completes the medical follow-up (spec §15).
   return (await loadCase(patientId)).state.barriers.find((b) => b.id === barrierId)!;
   });

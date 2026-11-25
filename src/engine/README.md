@@ -50,6 +50,7 @@ upload / paste / FHIR sandbox
 | FHIR | **Sandbox** (public synthetic test data), read-only |
 | Demo clock / inject | **Simulation** controls that run the real pipeline and rules |
 | Patients and records | **Fictional**, hand-written |
+| Identity | **Demo only.** There is no login: the caller states who they are (`actor` in POST bodies, `x-carethread-actor` on GETs, a demo clinician for MCP). The engine enforces every permission for that stated role on the server, but it does not prove the caller is that person. A real deployment would take the actor from an authenticated session instead. |
 
 ## Safety properties (each has tests)
 

@@ -5,6 +5,7 @@
  */
 import "server-only";
 import { z } from "zod";
+import { createHash } from "node:crypto";
 import { unstable_rethrow } from "next/navigation";
 import type { Actor } from "@/shared/types";
 import { EngineError, STATUS_FOR_CODE } from "./errors";
@@ -32,8 +33,11 @@ export function actorFromHeader(req: Request): Actor {
   }
 }
 
+const bodyText = new WeakMap<Request, string>();
+
 export async function readJson(req: Request): Promise<unknown> {
   const text = await req.text();
+  bodyText.set(req, text);
   if (text.length > 2_000_000) throw new EngineError("validation_error", "Request body too large");
   if (!text.trim()) return {};
   try {
@@ -53,7 +57,10 @@ export function idempotencyKey(req: Request): string | undefined {
   const k = req.headers.get("idempotency-key");
   if (!k) return undefined;
   if (k.length > 200) throw new EngineError("validation_error", "Idempotency-Key too long");
-  return k;
+  // Bind the key to this exact request: the same key with another route, entity, patient or body
+  // is a different request (it applies normally instead of returning someone else's result).
+  const fp = createHash("sha256").update(`${req.method} ${new URL(req.url).pathname}\n${bodyText.get(req) ?? ""}`).digest("hex").slice(0, 16);
+  return `${k}#${fp}`;
 }
 
 export function ok<T>(data: T, schema?: z.ZodType<T>, status = 200): Response {

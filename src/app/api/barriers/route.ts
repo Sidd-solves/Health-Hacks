@@ -34,5 +34,5 @@ export const PATCH = handle(async (req) => {
   if (b.status) patch.status = b.status;
   if (b.ownerName) patch.ownerName = b.ownerName;
   if (b.nextAction) patch.nextAction = b.nextAction;
-  return ok(await updateBarrier(patientId, b.barrierId, patch, b.actor, b.note), Barrier);
+  return ok(await updateBarrier(patientId, b.barrierId, patch, b.actor, b.note, idempotencyKey(req)), Barrier);
 });

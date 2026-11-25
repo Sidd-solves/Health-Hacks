@@ -1,8 +1,8 @@
 import { after } from "next/server";
 import { z } from "zod";
-import { actorFromHeader, handle, ok, parse } from "@/engine/http";
+import { actorFromHeader, handle, idempotencyKey, ok, parse } from "@/engine/http";
 import { assertAllowed } from "@/engine/permissions";
-import { receiveDocument, validateDocument } from "@/engine/pipeline/ingest";
+import { patientUploadSource, receiveDocument, validateDocument } from "@/engine/pipeline/ingest";
 import { extractText } from "@/engine/pipeline/extractText";
 import { getStore } from "@/engine/db";
 import * as S from "@/engine/schemas/contract";
@@ -46,8 +46,26 @@ export const POST = handle(async (req) => {
     const body = parse(PasteBody, await req.json().catch(() => ({})), "body");
     input = { ...body, mimeType: "text/plain" };
   }
+  const a = input.actor;
+  if (a.kind === "patient" || a.kind === "caregiver") {
+    // Patient-side uploads always land in the sender's own record, labeled as such, so they stay
+    // patient-reported (never clinician-authored evidence) and the sender can follow them.
+    if (input.patientId && input.patientId !== a.patientId) throw new EngineError("forbidden", "You can only add records to your own case.");
+    input = { ...input, patientId: a.patientId, type: "patient_message", sourceName: patientUploadSource(a.kind === "caregiver" ? `caregiver: ${a.name}` : "patient"), amends: undefined };
+  }
   assertAllowed(input.actor, "upload_document", { patientId: input.patientId });
-  const doc = await receiveDocument(input);
+  let doc;
+  try {
+    doc = await receiveDocument(input);
+  } catch (e) {
+    // A retried upload (same Idempotency-Key, same content, same patient) returns the original document.
+    const existingId = e instanceof EngineError && e.code === "conflict" ? (e.details as { existingDocumentId?: string } | undefined)?.existingDocumentId : undefined;
+    if (existingId && idempotencyKey(req)) {
+      const row = await getStore().getDocument(existingId);
+      if (row) return ok(row.document, S.Document, 202);
+    }
+    throw e;
+  }
   after(async () => {
     try {
       await validateDocument(doc.id, input.actor);

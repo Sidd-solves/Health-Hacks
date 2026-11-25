@@ -108,6 +108,14 @@ export function matchPatient(
   return { match: "mismatch", detail: "Only partial identifiers match (name or DOB missing/different)" };
 }
 
+/** Source label the server sets on anything a patient or caregiver sends (never set by the client). */
+export const PATIENT_PORTAL = "Patient portal";
+export const patientUploadSource = (name: string) => `${PATIENT_PORTAL} upload (${name.slice(0, 120)})`;
+/** Came from the patient side (portal upload or message), so the patient may see it. */
+export function isPatientSideUpload(doc: Document): boolean {
+  return doc.type === "patient_message" && doc.source.name.startsWith(PATIENT_PORTAL);
+}
+
 /** Receive + validate in one call (seed, tests, inject). */
 export async function ingestDocument(input: IngestInput): Promise<Document> {
   const doc = await receiveDocument(input);

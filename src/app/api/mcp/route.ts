@@ -7,7 +7,15 @@ import { handleRpc } from "@/engine/mcp/server";
  */
 export const POST = handle(async (req) => {
   const actor = actorFromHeader(req);
-  const body = await readJson(req);
+  let body: unknown;
+  try {
+    body = await readJson(req);
+  } catch {
+    // JSON-RPC: a parse error is a normal response with code -32700.
+    return Response.json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }, { headers: { "cache-control": "no-store" } });
+  }
+  if (Array.isArray(body) && body.length === 0)
+    return Response.json({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Invalid Request: empty batch" } }, { headers: { "cache-control": "no-store" } });
   const msgs = Array.isArray(body) ? body : [body];
   const out = (await Promise.all(msgs.map((m) => handleRpc(m, actor)))).filter((x) => x !== null);
   if (!out.length) return new Response(null, { status: 202 });
