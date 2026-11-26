@@ -1,0 +1,27 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+[OCR TEXT - inbound fax 07/21/2026 16:52 - 3 pages - source fax header: "DESERT V1STA IMAG1NG MED REC"]
+
+----- page 1 of 3 -----
+D E S E R T   V I S T A   I M A G | N G
+~~~ .,. ;;;; ##  RE: MERRIWEATHER, CONSTANCE   DOB 12/21/1946  ~~~ ..
+Acct: DV?-0?14a2   Exam: CT AB?OMEN / PELV?S W? CONTR?ST
+Date of exam: 03/??/2026     Reading MD: ?? Halvors?n
+
+|||| ,,;;  ''':: Ind1cat10n: abd pa1n ......l l l  ;;;;;
+
+F1ND1NGS:  ##.;'  Liv3r: ... ... n0rmal s1ze  ////// \\\\ ...
+P a n c r e a s :  ?????? 1.? cm  cyst1c les10n  ??? b0dy/ta1l ??? n0 ma1n duct d1lat??? ;;;;;'''',,,,
+@@@@ ### ###### ;;;;;  ...  .... ~~~~~ ===== ....  ''''  :::::::
+Kidn3ys: ##### ##### simple c?st  ... ....,,,, ;;;;
+Bowel: ????????????????????? ::::  ,,,,,  ////
+
+----- page 2 of 3 -----
+I M P R E S S | O N :
+1. ;;;;  ?? cm cyst1c pancr3at1c les1on, ??? IPMN vs ???? ;;;;
+   recommend follow up in ? months with MR?/MRCP   ,,,,  ''''
+2. ####### ######## ;;; ....  ~~~~~~~~
+#### ### ##### ######## ##########  ;;;;;;;;; ........ ,,,,,,,,,
+
+----- page 3 of 3 -----
+[page image too dark - no text recognized]

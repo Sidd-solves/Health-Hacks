@@ -1,0 +1,26 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+QuickCare Urgent Care - Fulton Ave
+Encounter Note
+
+Patient: BOATENG, KWAME A.  |  DOB 12/14/1955  |  MRN FIC-190377
+Date: 04/07/2026  |  Provider: Alicia Romero, PA-C  |  Supervising: R. Haddad, MD
+
+Chief complaint: cough/fever 5 days
+
+HPI: 70 y.o. male w/ hx HTN, T2DM (A1c 7.2 in Jan) c/o productive cough x5d, fevers to 101.8, chills, R sided pleuritic CP. Former smoker, quit 2009 (~25 pk-yr). No recent hospitalization or abx.
+
+Exam: T 101.2 HR 104 RR 22 BP 138/80 SpO2 93% RA
+Ill appearing but non-toxic. Decreased BS + crackles R base. No accessory muscle use.
+
+Orders: CXR 2 view (PA/lat) - done in clinic, read by NorthStar Teleradiology
+
+Assessment: Community-acquired pneumonia, RLL (clinical + CXR). CURB-65 = 1 (age). Safe for outpatient tx.
+
+Plan:
+- Amoxicillin-clavulanate 875 mg BID x 7d + doxycycline 100 mg BID x 7d
+- Tylenol prn fever, fluids
+- ED precautions reviewed (SOB, confusion, SpO2 < 90 on home pulse ox)
+- PCP Dr. Goldfarb notified via fax
+
+A. Romero PA-C

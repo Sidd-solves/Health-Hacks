@@ -1,0 +1,30 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+PINECREST REGIONAL MEDICAL CENTER - DEPARTMENT OF RADIOLOGY
+CT ABDOMEN AND PELVIS WITH IV CONTRAST
+
+Patient: ASHWORTH, GERALD R     MRN: FIC-550913     DOB: 01/30/1959
+Location: Emergency Department
+Exam date/time: 01/14/2026 22:48
+Ordering: Kendra Mills, MD (Emergency Medicine)
+Interpreting: Naveen Rao, MD
+
+CLINICAL INDICATION: LLQ pain x2 days, low grade fever, leukocytosis. Eval diverticulitis vs abscess.
+
+TECHNIQUE: Axial CT abdomen/pelvis following 100 mL IV Omnipaque 350. Coronal/sagittal reformats.
+COMPARISON: None.
+
+FINDINGS:
+Bowel: Sigmoid diverticulosis with segmental wall thickening and pericolic fat stranding in the mid sigmoid. No extraluminal gas. No drainable fluid collection. Appendix normal.
+Liver, gallbladder, spleen, pancreas: Unremarkable.
+Adrenals: Normal.
+Kidneys: Right kidney normal. Left kidney interpolar region: 2.4 cm minimally complex cystic lesion with two thin septations and a tiny focus of mural calcification. No measurable enhancement. No hydronephrosis.
+Bladder/prostate: Unremarkable. Mild prostatomegaly.
+Vessels: Mild aortoiliac atherosclerosis. No aneurysm.
+Bones: Degenerative change lumbar spine. No aggressive osseous lesion.
+
+IMPRESSION:
+1. Acute uncomplicated sigmoid diverticulitis. No abscess or perforation.
+2. 2.4 cm minimally complex left renal cyst (Bosniak IIF). Recommend follow-up renal ultrasound in 6 months to document stability.
+
+Dictated/signed: Naveen Rao, MD   01/14/2026 23:31

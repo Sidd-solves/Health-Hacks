@@ -1,0 +1,29 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+NORTHFIELD HOSPITAL LABORATORY
+CUMULATIVE RESULTS REPORT
+
+LINDQVIST, REBECCA          F   DOB 09/27/1988   MRN FIC-845521
+Ordering: CHAUDHRY, SAMIR MD
+Collected 06/05/2026 07:12     Final 06/05/2026 13:48
+
+THYROID
+  TSH ............................ 2.08  uIU/mL     (0.40-4.20)
+
+COMPREHENSIVE METABOLIC PANEL
+  Sodium ......................... 139   mmol/L     (135-145)
+  Potassium ...................... 4.1   mmol/L     (3.5-5.1)
+  Chloride ....................... 103   mmol/L     (98-107)
+  CO2 ............................ 25    mmol/L     (22-29)
+  BUN ............................ 12    mg/dL      (7-20)
+  Creatinine ..................... 0.78  mg/dL      (0.50-1.10)
+  Glucose (fasting) .............. 96    mg/dL      (70-99)
+  Calcium ........................ 9.4   mg/dL      (8.6-10.3)
+  Total protein .................. 7.1   g/dL       (6.0-8.3)
+  Albumin ........................ 4.4   g/dL       (3.5-5.2)
+  Bilirubin, total ............... 0.6   mg/dL      (0.2-1.2)
+  Alk phos ....................... 64    U/L        (40-129)
+  AST ............................ 19    U/L        (10-35)
+  ALT ............................ 22    U/L        (7-45)
+
+*** END OF REPORT ***

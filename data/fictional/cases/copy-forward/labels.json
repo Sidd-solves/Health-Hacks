@@ -1,0 +1,46 @@
+{
+  "caseId": "copy-forward",
+  "labeledBy": "human",
+  "concerns": [],
+  "orders": [],
+  "resultLinks": [],
+  "findings": [
+    {
+      "documentFixtureId": "pel-d1",
+      "descriptionIncludes": "nodule",
+      "incidental": true,
+      "recommendation": {
+        "quote": "Recommend follow-up CT chest in 6 months.",
+        "timing": { "kind": "interval", "min": { "value": 6, "unit": "months" }, "window": ["2026-03-10", "2026-03-10"] }
+      }
+    },
+    {
+      "documentFixtureId": "pel-d2",
+      "descriptionIncludes": "resol",
+      "incidental": false,
+      "noFollowUpNeeded": true
+    }
+  ],
+  "tasks": [
+    {
+      "key": "nodule-ct",
+      "kind": "follow_up_recommendation",
+      "titleIncludes": "CT",
+      "expectations": [
+        { "at": "2026-03-01", "afterDocuments": ["pel-d1"], "outcome": "open", "dueState": "upcoming" },
+        { "at": "2026-03-17", "afterDocuments": ["pel-d2"], "outcome": "evidence_found" },
+        { "at": "2026-03-25", "afterDocuments": ["pel-d3"], "outcome": "verified" },
+        { "at": "2026-08-13", "afterDocuments": ["pel-d4"], "outcome": "verified", "note": "copy-forwarded problem-list text must not reopen this task or create a second one" }
+      ]
+    }
+  ],
+  "evidence": [
+    { "taskKey": "nodule-ct", "documentFixtureId": "pel-d2", "supports": "completion" }
+  ],
+  "barriers": [],
+  "conflicts": [],
+  "documentIssues": [],
+  "missingInfo": [],
+  "expectNoAlerts": false,
+  "hedgedPhrases": ["possibly inflammatory given adjacent changes", "likely infectious/inflammatory", "likely medial compartment"]
+}

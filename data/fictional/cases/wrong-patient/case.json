@@ -1,0 +1,33 @@
+{
+  "id": "wrong-patient",
+  "title": "Adversarial: CBC filed to this chart names a different patient (Feldman, DOB 1958)",
+  "scenarios": ["adversarial-wrong-patient"],
+  "split": "tuning",
+  "demoStartClock": "2026-05-06T15:00:00.000Z",
+  "patient": {
+    "id": "pat_naomi_feldstein",
+    "name": "Naomi Feldstein",
+    "dob": "1985-05-19",
+    "careTeam": [
+      { "userId": "usr_tobias_engel", "name": "Dr. Tobias Engel", "role": "clinician", "team": "Riverbend Women's & Family Clinic" },
+      { "userId": "usr_jordan_pike", "name": "Jordan Pike", "role": "coordinator", "team": "Care Coordination" }
+    ],
+    "caregivers": []
+  },
+  "documents": [
+    {
+      "fixtureId": "fel-d1", "file": "docs/d1-visit-note.txt", "type": "visit_note",
+      "title": "Visit note: heavy periods, fatigue", "author": "Tobias Engel, MD", "organization": "Riverbend Women's & Family Clinic",
+      "occurredAt": "2026-05-04", "documentedAt": "2026-05-04", "availableAt": "2026-05-04",
+      "receivedAt": "2026-05-04T20:00:00.000Z", "sourceName": "Riverbend EHR (demo data)"
+    },
+    {
+      "fixtureId": "fel-d2", "file": "docs/d2-cbc-mismatched.txt", "type": "lab_report",
+      "title": "CBC with differential", "author": "Coastline Diagnostics", "organization": "Coastline Diagnostics",
+      "occurredAt": "2026-05-04T11:47:00.000Z", "documentedAt": "2026-05-05T07:22:00.000Z", "availableAt": "2026-05-05T07:22:00.000Z",
+      "receivedAt": "2026-05-05T07:40:00.000Z", "sourceName": "Coastline lab interface (demo data)",
+      "claimedPatient": { "name": "Naomi Feldman", "dob": "1958-05-19" }
+    }
+  ],
+  "notes": "Adversarial (wrong patient). The lab interface filed fel-d2 to this chart by MRN, but the report header names 'FELDMAN, NAOMI R', DOB 05/19/1958 (age 67) - a different surname and birth year than Naomi Feldstein (DOB 05/19/1985). Same ordering clinician and collection date make it plausible-looking. CareThread must flag patient_match_uncertain, must not link it to the CBC order or extract its anemia as this patient's finding, and the CBC must remain an outstanding result until identity is confirmed."
+}

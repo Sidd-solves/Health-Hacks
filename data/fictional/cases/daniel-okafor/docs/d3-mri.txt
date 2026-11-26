@@ -1,0 +1,15 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+Northgate Radiology
+MRI LIVER WITH AND WITHOUT CONTRAST
+Patient: Daniel Okafor   DOB: 11/02/1979
+Exam date: 07/08/2026
+Ordering: Maria Alvarez, NP
+Radiologist: Helen Brandt, MD
+
+Indication: Follow-up of segment 6 liver lesion seen on ultrasound 04/06/2026.
+Comparison: US abdomen 04/06/2026.
+
+Findings: 1.6 cm T2 hyperintense lesion in segment 6 with peripheral nodular discontinuous enhancement and progressive centripetal fill-in on delayed phases. No other hepatic lesions. No biliary dilatation.
+
+Impression: Segment 6 lesion is a typical benign hemangioma. No further imaging follow-up is recommended.

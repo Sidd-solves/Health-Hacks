@@ -1,0 +1,51 @@
+{
+  "caseId": "wrong-body-part",
+  "labeledBy": "human",
+  "concerns": [
+    { "labelIncludes": "goiter", "status": "investigating", "quote": "Thyroid enlargement / ? goiter", "documentFixtureId": "ash-d2" }
+  ],
+  "orders": [
+    { "labelIncludes": "thyroid", "reasonDocumented": true, "quote": "order US thyroid (neck soft tissue)", "documentFixtureId": "ash-d2" }
+  ],
+  "resultLinks": [
+    { "documentFixtureId": "ash-d3", "orderLabelIncludes": "thyroid" }
+  ],
+  "findings": [
+    {
+      "documentFixtureId": "ash-d1",
+      "descriptionIncludes": "renal cyst",
+      "incidental": true,
+      "recommendation": {
+        "quote": "Recommend follow-up renal ultrasound in 6 months to document stability.",
+        "timing": { "kind": "interval", "min": { "value": 6, "unit": "months" }, "window": ["2026-07-14", "2026-07-14"] }
+      }
+    },
+    {
+      "documentFixtureId": "ash-d3",
+      "descriptionIncludes": "goiter",
+      "incidental": false,
+      "noFollowUpNeeded": true
+    }
+  ],
+  "tasks": [
+    {
+      "key": "renal-us",
+      "kind": "follow_up_recommendation",
+      "titleIncludes": "renal",
+      "expectations": [
+        { "at": "2026-07-01", "afterDocuments": ["ash-d1", "ash-d2"], "outcome": "open", "dueState": "upcoming" },
+        { "at": "2026-07-23", "afterDocuments": ["ash-d3"], "outcome": "open", "dueState": "due" },
+        { "at": "2026-08-20", "afterDocuments": [], "outcome": "open", "dueState": "overdue" }
+      ]
+    }
+  ],
+  "evidence": [
+    { "taskKey": "renal-us", "documentFixtureId": "ash-d3", "supports": "against" }
+  ],
+  "barriers": [],
+  "conflicts": [],
+  "documentIssues": [],
+  "missingInfo": [],
+  "expectNoAlerts": false,
+  "hedgedPhrases": ["? goiter", "maybe slightly nodular"]
+}

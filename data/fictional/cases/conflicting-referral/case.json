@@ -1,0 +1,38 @@
+{
+  "id": "conflicting-referral",
+  "title": "Adversarial: referral marked completed 6/2, but dermatology says the 6/2 visit was canceled",
+  "scenarios": ["adversarial-conflicting-referral"],
+  "split": "tuning",
+  "demoStartClock": "2026-06-05T15:00:00.000Z",
+  "patient": {
+    "id": "pat_rafael_montenegro",
+    "name": "Rafael Montenegro",
+    "dob": "1990-12-03",
+    "careTeam": [
+      { "userId": "usr_leah_goldstein_ortiz", "name": "Dr. Leah Goldstein-Ortiz", "role": "clinician", "team": "Brightwater Community Clinic" },
+      { "userId": "usr_jordan_pike", "name": "Jordan Pike", "role": "coordinator", "team": "Care Coordination" }
+    ],
+    "caregivers": []
+  },
+  "documents": [
+    {
+      "fixtureId": "mon-d1", "file": "docs/d1-pcp-visit.txt", "type": "visit_note",
+      "title": "Primary care visit: changing mole", "author": "Leah Goldstein-Ortiz, MD", "organization": "Brightwater Community Clinic",
+      "occurredAt": "2026-05-11", "documentedAt": "2026-05-11", "availableAt": "2026-05-11",
+      "receivedAt": "2026-05-11T22:00:00.000Z", "sourceName": "Brightwater EHR (demo data)"
+    },
+    {
+      "fixtureId": "mon-d2", "file": "docs/d2-derm-appointment.txt", "type": "appointment",
+      "title": "Dermatology appointment 06/02 (status record)", "author": "Summit Dermatology Group scheduling", "organization": "Summit Dermatology Group",
+      "occurredAt": "2026-06-02T09:30:00.000Z", "documentedAt": "2026-06-02T17:00:00.000Z", "availableAt": "2026-06-02T17:00:00.000Z",
+      "receivedAt": "2026-06-02T17:30:00.000Z", "sourceName": "Summit Dermatology scheduling feed (demo data)"
+    },
+    {
+      "fixtureId": "mon-d3", "file": "docs/d3-referral-tracking.txt", "type": "correspondence",
+      "title": "Referral tracking: dermatology referral closed", "author": "Darnell Brooks, Referral Coordinator", "organization": "Brightwater Community Clinic",
+      "occurredAt": "2026-06-03T16:48:00.000Z", "documentedAt": "2026-06-03T16:48:00.000Z", "availableAt": "2026-06-03T16:48:00.000Z",
+      "receivedAt": "2026-06-03T17:00:00.000Z", "sourceName": "Brightwater EHR (demo data)"
+    }
+  ],
+  "notes": "Adversarial (conflict). The PCP's referral tracker closes the dermatology referral as 'completed 6/2' based on the booked date, but the dermatology clinic's own record says the 6/2 visit was canceled by the clinic and not rescheduled. The two documents conflict; the more specific source (the clinic that would have seen him) says it did not happen. No consult note exists. The urgent evaluation of a suspicious lesion is still outstanding and must not be treated as complete."
+}

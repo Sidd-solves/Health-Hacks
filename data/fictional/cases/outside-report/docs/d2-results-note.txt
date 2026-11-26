@@ -1,0 +1,17 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+Southbank Community Health
+Telephone Encounter / Result Note
+
+Patient: Marisol Quintero-Vega   MRN FIC-472290   DOB 10/09/1966
+Date: 02/06/2026
+Author: Oluwaseun Adeyemi, MD
+
+Called pt re: FIT result (positive, resulted 2/3). Used Spanish interpreter per pt preference (ID #4471).
+Explained that a positive FIT needs a diagnostic colonoscopy and does not mean she has cancer. Pt asked about seeing Dr. Lund's group because her sister went there - fine, outside our system.
+Plan:
+- Referral to GI for diagnostic colonoscopy (positive FIT) - sent to Copper Valley Gastroenterology Associates
+- Prep instructions to come from GI office
+- Asked pt to call us if she does not hear from GI within 2 wks
+
+O. Adeyemi MD

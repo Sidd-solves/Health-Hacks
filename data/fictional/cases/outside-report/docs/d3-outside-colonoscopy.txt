@@ -1,0 +1,35 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+*** FAX *** COPPER VALLEY GASTRO  04/01/2026 09:12  PG 1/2
+
+COPPER VALLEY GASTROENTEROLOGY ASSOCIATES, P.C.
+Endoscopy Center - Procedure Report
+
+PATIENT: QUINTERO VEGA, MARISOL          ACCT#: CVGA-0088213
+D.O.B.: 10/09/1966   AGE: 59   SEX: F
+DATE OF PROCEDURE: 03/27/2026
+ENDOSCOPIST: Henrik Lund, MD
+REFERRING: Dr. O. Adeyemi, Southbank Community Health
+PROCEDURE: Colonoscopy with cold snare polypectomy
+INDICATION: Positive fecal immunochemical test.
+SEDATION: MAC per anesthesia.
+
+PREP: Good (BBPS 3-3-2, total 8). Cecum reached, identified by appendiceal orifice and ileocecal valve. Withdrawal time 11 min.
+
+FINDINGS:
+1. 6 mm sessile polyp, ascending colon - removed with cold snare, retrieved.
+2. 4 mm sessile polyp, sigmoid colon - removed with cold snare, retrieved.
+3. Small internal hemorrhoids. Otherwise normal colon to the cecum.
+
+PATHOLOGY (Valley Pathology Group, finalized 03/31/2026):
+A. Ascending colon polyp: tubular adenoma. No high-grade dysplasia.
+B. Sigmoid polyp: tubular adenoma. No high-grade dysplasia.
+
+IMPRESSION: Two small (<10 mm) tubular adenomas, completely removed. Likely source of positive FIT; no mass or cancer seen.
+
+RECOMMENDATIONS:
+- Repeat colonoscopy for surveillance in 7-10 years.
+- Resume normal diet. No restrictions.
+- Copy to referring physician.
+
+Henrik Lund, MD    e-signed 04/01/2026 08:55

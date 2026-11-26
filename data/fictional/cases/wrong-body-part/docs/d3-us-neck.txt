@@ -1,0 +1,23 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+PINECREST OUTPATIENT IMAGING
+ULTRASOUND REPORT
+
+Name: ASHWORTH, GERALD R      MRN: FIC-550913      DOB: 01/30/1959
+Exam: US THYROID / SOFT TISSUE NECK
+Date of service: 07/22/2026 09:40
+Referring: Colleen Beaumont, DO
+Radiologist: Joanne Kessler, MD
+
+History: Fullness at base of neck, palpable thyroid enlargement.
+
+Findings:
+Right lobe 6.2 x 2.4 x 2.3 cm. Left lobe 6.5 x 2.6 x 2.4 cm. Isthmus 6 mm.
+The gland is mildly and diffusely enlarged with mildly heterogeneous echotexture.
+Several subcentimeter cystic nodules with comet-tail artifact bilaterally, the largest 7 mm in the left mid lobe, consistent with colloid cysts.
+No solid nodule. No abnormal cervical lymph nodes.
+
+Impression:
+Mild multinodular goiter with small colloid cysts. Benign appearance. No FNA or follow-up imaging is recommended.
+
+Signed: Joanne Kessler, MD   07/22/2026 11:15

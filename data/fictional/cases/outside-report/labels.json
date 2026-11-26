@@ -1,0 +1,61 @@
+{
+  "caseId": "outside-report",
+  "labeledBy": "human",
+  "concerns": [],
+  "orders": [
+    { "labelIncludes": "colonoscopy", "reasonDocumented": true, "quote": "Referral to GI for diagnostic colonoscopy (positive FIT)", "documentFixtureId": "qv-d2" }
+  ],
+  "resultLinks": [
+    { "documentFixtureId": "qv-d3", "orderLabelIncludes": "colonoscopy" }
+  ],
+  "findings": [
+    {
+      "documentFixtureId": "qv-d1",
+      "descriptionIncludes": "FIT",
+      "incidental": false
+    },
+    {
+      "documentFixtureId": "qv-d3",
+      "descriptionIncludes": "adenoma",
+      "incidental": false,
+      "recommendation": {
+        "quote": "Repeat colonoscopy for surveillance in 7-10 years.",
+        "timing": {
+          "kind": "interval",
+          "min": { "value": 7, "unit": "years" },
+          "max": { "value": 10, "unit": "years" },
+          "window": ["2033-03-27", "2036-03-27"]
+        }
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "key": "diagnostic-colonoscopy",
+      "kind": "missing_result",
+      "titleIncludes": "colonoscopy",
+      "expectations": [
+        { "at": "2026-03-15", "afterDocuments": ["qv-d1", "qv-d2"], "outcome": "open" },
+        { "at": "2026-04-02", "afterDocuments": ["qv-d3"], "outcome": "evidence_found" },
+        { "at": "2026-04-02", "afterDocuments": [], "outcome": "verified", "note": "after Dr. Adeyemi reviews and verifies the outside report" }
+      ]
+    },
+    {
+      "key": "surveillance-colonoscopy",
+      "kind": "follow_up_recommendation",
+      "titleIncludes": "colonoscopy",
+      "expectations": [
+        { "at": "2026-04-02", "afterDocuments": ["qv-d3"], "outcome": "open", "dueState": "upcoming" }
+      ]
+    }
+  ],
+  "evidence": [
+    { "taskKey": "diagnostic-colonoscopy", "documentFixtureId": "qv-d3", "supports": "completion" }
+  ],
+  "barriers": [],
+  "conflicts": [],
+  "documentIssues": [],
+  "missingInfo": [],
+  "expectNoAlerts": false,
+  "hedgedPhrases": ["Likely source of positive FIT", "does not mean she has cancer"]
+}

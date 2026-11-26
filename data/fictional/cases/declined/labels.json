@@ -1,0 +1,46 @@
+{
+  "caseId": "declined",
+  "labeledBy": "human",
+  "concerns": [],
+  "orders": [
+    { "labelIncludes": "stool", "reasonDocumented": true, "quote": "mt-sDNA (stool DNA-FIT) kit ordered, to be mailed to home", "documentFixtureId": "whi-d2" }
+  ],
+  "resultLinks": [],
+  "findings": [
+    {
+      "documentFixtureId": "whi-d1",
+      "descriptionIncludes": "prep",
+      "incidental": false,
+      "recommendation": {
+        "quote": "Repeat colonoscopy in 1 year due to inadequate bowel preparation",
+        "timing": { "kind": "interval", "min": { "value": 1, "unit": "years" }, "window": ["2026-03-18", "2026-03-18"] }
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "key": "repeat-colonoscopy",
+      "kind": "follow_up_recommendation",
+      "titleIncludes": "colonoscopy",
+      "expectations": [
+        { "at": "2026-03-01", "afterDocuments": ["whi-d1"], "outcome": "open", "dueState": "upcoming" },
+        { "at": "2026-04-03", "afterDocuments": ["whi-d2"], "outcome": "declined" }
+      ]
+    },
+    {
+      "key": "stool-test",
+      "kind": "missing_result",
+      "titleIncludes": "stool",
+      "expectations": [
+        { "at": "2026-04-30", "afterDocuments": ["whi-d1", "whi-d2"], "outcome": "open" }
+      ]
+    }
+  ],
+  "evidence": [],
+  "barriers": [],
+  "conflicts": [],
+  "documentIssues": [],
+  "missingInfo": [],
+  "expectNoAlerts": false,
+  "hedgedPhrases": ["small lesions cannot be excluded given prep quality", "could have missed polyps or cancer"]
+}

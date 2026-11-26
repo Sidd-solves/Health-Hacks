@@ -1,0 +1,32 @@
+{
+  "id": "laterality-mismatch",
+  "title": "Adversarial: LEFT breast follow-up ultrasound due; the ultrasound that happens is of the RIGHT breast",
+  "scenarios": ["adversarial-laterality-mismatch"],
+  "split": "tuning",
+  "demoStartClock": "2026-08-19T15:00:00.000Z",
+  "patient": {
+    "id": "pat_simone_achterberg",
+    "name": "Simone Achterberg",
+    "dob": "1976-04-01",
+    "careTeam": [
+      { "userId": "usr_kofi_mensah", "name": "Dr. Kofi Mensah", "role": "clinician", "team": "Northlake Family Health" },
+      { "userId": "usr_jordan_pike", "name": "Jordan Pike", "role": "coordinator", "team": "Care Coordination" }
+    ],
+    "caregivers": []
+  },
+  "documents": [
+    {
+      "fixtureId": "ach-d1", "file": "docs/d1-left-breast-us.txt", "type": "imaging_report",
+      "title": "Diagnostic mammogram and ultrasound, left breast", "author": "Imogen Prescott, MD", "organization": "Northlake Breast Center",
+      "occurredAt": "2026-02-11", "documentedAt": "2026-02-11T16:20:00.000Z", "availableAt": "2026-02-11T16:20:00.000Z",
+      "receivedAt": "2026-02-11T17:00:00.000Z", "sourceName": "Northlake Breast Center (demo data)"
+    },
+    {
+      "fixtureId": "ach-d2", "file": "docs/d2-right-breast-us.txt", "type": "imaging_report",
+      "title": "Ultrasound breast, targeted", "author": "Thaddeus Moreau, MD", "organization": "Northlake Breast Center",
+      "occurredAt": "2026-08-18", "documentedAt": "2026-08-18T11:05:00.000Z", "availableAt": "2026-08-18T11:05:00.000Z",
+      "receivedAt": "2026-08-18T11:30:00.000Z", "sourceName": "Northlake Breast Center (demo data)"
+    }
+  ],
+  "notes": "Adversarial (laterality). The BI-RADS 3 follow-up is for the LEFT breast (target 08/11/2026). One week later a breast ultrasound is done at the same center, but of the RIGHT breast for a new palpable cyst; its manifest title deliberately omits the side. It is evidence AGAINST completion: the left-breast follow-up remains open and goes overdue."
+}

@@ -1,0 +1,24 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+LAKESHORE RADIOLOGY PARTNERS
+
+EXAM: US PELVIS TRANSABDOMINAL AND TRANSVAGINAL
+PATIENT: SOLBERG, INGRID     DOB: 02/05/1979     MRN: FIC-391178
+EXAM DATE: 05/04/2026        ACC#: LRP-5520917
+REFERRING: HANNAH BRIGHTWATER, MD
+READING: OWEN CASTELLANO, MD
+
+INDICATION: Pelvic pressure, intermenstrual bleeding, adnexal fullness. LMP 04/19/2026.
+
+FINDINGS:
+Uterus: Anteverted, 8.4 x 4.6 x 5.0 cm. Homogeneous myometrium. No fibroid.
+Endometrium: 7 mm, homogeneous, appropriate for cycle phase.
+Right ovary: 3.9 x 2.7 x 2.9 cm. Contains a 2.8 x 2.4 x 2.5 cm anechoic, thin-walled cyst with posterior acoustic enhancement. No internal septation, solid component or flow.
+Left ovary: 2.6 x 1.8 x 1.9 cm, normal, with small follicles.
+Free fluid: Trace, physiologic.
+
+IMPRESSION:
+1. 2.8 cm simple right ovarian cyst. In a premenopausal patient this is almost certainly physiologic. No follow-up imaging is needed.
+2. Normal uterus and endometrium.
+
+Signed: Owen Castellano, MD  05/04/2026 16:02

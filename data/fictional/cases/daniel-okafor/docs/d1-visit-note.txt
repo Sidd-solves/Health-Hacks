@@ -1,0 +1,14 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+Northgate Internal Medicine
+PROGRESS NOTE
+Pt: Okafor, Daniel   DOB 11/02/1979
+DOS: 03/30/2026   Clinician: M. Alvarez, NP
+
+Reason for visit: intermittent RUQ discomfort ~6 wks, worse after fatty meals.
+
+46M, otherwise healthy. Discomfort dull, non-radiating, 20-30 min after large meals. No fever, jaundice, weight loss. Alcohol 2-3 drinks/wk.
+Exam: abd soft, mild RUQ tenderness, Murphy neg. No hepatomegaly.
+
+Impression: RUQ pain - r/o cholelithiasis.
+Plan: RUQ ultrasound. Low-fat diet trial. RTC after imaging.

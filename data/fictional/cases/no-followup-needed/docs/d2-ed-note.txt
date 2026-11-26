@@ -1,0 +1,20 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+Saint Kilian Hospital - Emergency Department
+ED Provider Note
+
+Pt: Agnes Thornbury   DOB 3/11/1941   MRN FIC-733016
+Arrival 05/02/2026 18:52   Provider: Marcus Feld, MD
+
+HPI: 85 yo F brought in by daughter after a fall at home approx 5:30 pm. Pt was reaching for a pot, lost balance, fell backward and hit occiput on cabinet. Denies LOC, HA mild, no vomiting, no vision change. Takes ASA 81 daily. No anticoag. Ambulates w/ cane at baseline.
+
+Exam: GCS 15. Alert, oriented x3. Tender 3 cm boggy hematoma R occiput, no laceration. PERRL, EOMI, no focal deficits, gait steady w/ cane. C-spine nontender, full ROM (NEXUS neg). Hips/wrists atraumatic.
+
+MDM: Elderly on ASA w/ head strike -> CT head w/o contrast ordered.
+CT head reviewed (Dr. Tanabe read): no bleed, no fx. Small arachnoid cyst noted, incidental and benign per radiology, no follow-up imaging needed - discussed w/ pt and daughter.
+Orthostatics negative. UA neg.
+
+Dx: Fall from standing; scalp hematoma; closed head injury, minor.
+Dispo: home with daughter. Ice, tylenol prn (avoid NSAIDs). Head injury precautions given in writing. Home safety reviewed (rug in kitchen, nightlights).
+
+M. Feld MD  05/02/2026 22:30

@@ -1,0 +1,22 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+NORTHLAKE BREAST CENTER
+
+PATIENT: ACHTERBERG, SIMONE        DOB: 04/01/1976        MRN: FIC-358821
+DATE OF EXAM: 08/18/2026
+EXAM: ULTRASOUND RIGHT BREAST, TARGETED
+REFERRING: Kofi Mensah, MD
+RADIOLOGIST: Thaddeus Moreau, MD
+
+CLINICAL HISTORY: Patient-palpated tender lump, right breast 7 o'clock, x 2 weeks.
+
+COMPARISON: None for the right breast.
+
+FINDINGS:
+Targeted ultrasound of the right breast at the site of palpable concern, 7 o'clock, 3 cm from the nipple: 11 x 8 x 9 mm anechoic, circumscribed oval structure with posterior acoustic enhancement and imperceptible wall, consistent with a simple cyst. It corresponds to the palpable finding. No solid mass. No suspicious right axillary lymph nodes.
+
+ASSESSMENT: BI-RADS 2 - Benign. Simple cyst, right breast 7 o'clock, corresponding to the palpable lump.
+
+RECOMMENDATION: No specific follow-up for this cyst. Aspiration can be performed if it remains symptomatic.
+
+Electronically signed: Thaddeus Moreau, MD 08/18/2026 11:05

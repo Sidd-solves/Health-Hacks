@@ -1,0 +1,18 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+Brookside Heart & Vascular
+Follow-up Visit
+
+Nakamura, Harold | DOB 07/19/1950 | MRN FIC-266094
+Visit 04/10/2026 | E. Osei, MD
+
+Here for f/u of murmur + BP. TTE not yet done - echo lab had no slot until 4/14 (first available). Pt brought BP log: avg 136/76, a few 150s in AM.
+
+Feels well, no new sx. Exam unchanged, II/VI SEM RUSB.
+
+A/P:
+1. Murmur - awaiting TTE 4/14. Will contact pt with echo results; no need to return in person unless abnormal.
+2. HTN - home avg near goal. Add low-dose chlorthalidone 12.5 mg daily. BMP in 2 wks (ordered).
+3. HLD - continue atorva 40.
+
+E. Osei MD

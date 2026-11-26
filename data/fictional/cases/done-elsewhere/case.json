@@ -1,0 +1,32 @@
+{
+  "id": "done-elsewhere",
+  "title": "BI-RADS 3 short-interval mammogram reportedly done out of state; only the patient's word so far",
+  "scenarios": [4],
+  "split": "tuning",
+  "demoStartClock": "2026-08-05T15:00:00.000Z",
+  "patient": {
+    "id": "pat_lucia_ferreira",
+    "name": "Lucia Ferreira",
+    "dob": "1971-06-03",
+    "careTeam": [
+      { "userId": "usr_nadia_kowalczyk", "name": "Dr. Nadia Kowalczyk", "role": "clinician", "team": "Elm Park Women's Health" },
+      { "userId": "usr_jordan_pike", "name": "Jordan Pike", "role": "coordinator", "team": "Care Coordination" }
+    ],
+    "caregivers": []
+  },
+  "documents": [
+    {
+      "fixtureId": "fer-d1", "file": "docs/d1-diagnostic-mammogram.txt", "type": "imaging_report",
+      "title": "Diagnostic mammogram and ultrasound, left breast", "author": "Beatriz Solano, MD", "organization": "Harmon Women's Imaging",
+      "occurredAt": "2026-01-20", "documentedAt": "2026-01-20T15:12:00.000Z", "availableAt": "2026-01-20T15:12:00.000Z",
+      "receivedAt": "2026-01-20T16:00:00.000Z", "sourceName": "Harmon Imaging (demo data)"
+    },
+    {
+      "fixtureId": "fer-d2", "file": "docs/d2-portal-message.txt", "type": "patient_message",
+      "title": "Portal message: follow-up mammogram done in Tucson", "author": "Lucia Ferreira (patient)", "organization": "Patient portal",
+      "occurredAt": "2026-08-04T19:18:00.000Z", "documentedAt": "2026-08-04T19:18:00.000Z", "availableAt": "2026-08-04T19:18:00.000Z",
+      "receivedAt": "2026-08-04T19:20:00.000Z", "sourceName": "Patient portal (demo data)"
+    }
+  ],
+  "notes": "Scenario 4. The patient reports the 6-month follow-up was done at another hospital (St. Brigid's, Tucson). No outside report has arrived. The evidence must stay patient_reported: the task may reach evidence_found but must NOT be verified on the message alone. Expected next step is to request the outside report."
+}

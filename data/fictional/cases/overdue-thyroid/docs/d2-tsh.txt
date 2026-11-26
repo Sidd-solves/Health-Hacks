@@ -1,0 +1,16 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+QUANTIS REFERENCE LABORATORY
+Final Report
+
+Patient: NATARAJAN, PRIYA        DOB: 08/22/1974     Sex: F
+MRN: FIC-318842                  Accession: QX-26-0441187
+Ordering provider: WHITFIELD, THOMAS MD (Cedar Hollow Primary Care)
+Collected: 02/11/2026 08:02      Reported: 02/12/2026 06:40
+
+TEST                          RESULT     FLAG   REF RANGE        UNITS
+TSH, 3rd generation           1.42              0.45 - 4.50      uIU/mL
+Free T4 (reflex)              not performed - TSH within reference range
+
+Comment: Reflex criteria not met.
+-- END OF REPORT --

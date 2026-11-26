@@ -1,0 +1,30 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+SAINT KILIAN HOSPITAL - IMAGING SERVICES
+
+EXAMINATION: CT HEAD WITHOUT CONTRAST
+PATIENT: Thornbury, Agnes          MR#: FIC-733016          DOB: 03/11/1941
+DATE: 05/02/2026  19:40            ORDERED BY: Marcus Feld, MD (ED)
+RADIOLOGIST: Yuki Tanabe, MD
+
+CLINICAL HISTORY: 85F, mechanical fall at home, struck back of head on kitchen cabinet. On aspirin 81. No LOC per daughter.
+
+TECHNIQUE: Non-contrast axial images of the head, with bone and soft tissue algorithms. Coronal and sagittal reformations.
+
+COMPARISON: None.
+
+FINDINGS:
+No acute intracranial hemorrhage, mass effect, or midline shift. No acute territorial infarct.
+Moderate periventricular and subcortical white matter hypoattenuation, nonspecific, most often related to chronic small vessel ischemic change.
+Age-appropriate generalized volume loss.
+A 1.4 cm CSF-density extra-axial collection at the anterior left middle cranial fossa, without mass effect, consistent with a small arachnoid cyst.
+Small right parieto-occipital scalp hematoma. No calvarial fracture.
+Paranasal sinuses and mastoids clear.
+
+IMPRESSION:
+1. No acute intracranial abnormality. No fracture.
+2. Right parieto-occipital scalp hematoma.
+3. Incidental small arachnoid cyst, left middle cranial fossa. This is a benign finding; no follow-up imaging is needed.
+4. Chronic small vessel ischemic change.
+
+Final report e-signed by Yuki Tanabe, MD on 05/02/2026 at 20:05.

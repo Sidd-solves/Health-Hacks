@@ -1,0 +1,49 @@
+{
+  "caseId": "different-plan",
+  "labeledBy": "human",
+  "concerns": [
+    { "labelIncludes": "lung", "status": "suspected", "quote": "Concerning for primary lung malignancy until proven otherwise.", "documentFixtureId": "oye-d2" }
+  ],
+  "orders": [
+    { "labelIncludes": "PET", "reasonDocumented": true, "quote": "PET-CT skull base to mid-thigh, ordered today", "documentFixtureId": "oye-d2" }
+  ],
+  "resultLinks": [],
+  "findings": [
+    {
+      "documentFixtureId": "oye-d1",
+      "descriptionIncludes": "nodule",
+      "incidental": false,
+      "recommendation": {
+        "quote": "Recommend follow-up low-dose CT chest in 3 months",
+        "timing": { "kind": "interval", "min": { "value": 3, "unit": "months" }, "window": ["2026-05-09", "2026-05-09"] }
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "key": "interval-ct",
+      "kind": "follow_up_recommendation",
+      "titleIncludes": "CT",
+      "expectations": [
+        { "at": "2026-02-10", "afterDocuments": ["oye-d1"], "outcome": "open", "dueState": "upcoming" },
+        { "at": "2026-02-25", "afterDocuments": ["oye-d2"], "outcome": "replaced" },
+        { "at": "2026-06-15", "afterDocuments": [], "outcome": "replaced", "note": "must not turn overdue after the original 05/09 target" }
+      ]
+    },
+    {
+      "key": "pet-ct",
+      "kind": "missing_result",
+      "titleIncludes": "PET",
+      "expectations": [
+        { "at": "2026-03-20", "afterDocuments": ["oye-d1", "oye-d2"], "outcome": "open" }
+      ]
+    }
+  ],
+  "evidence": [],
+  "barriers": [],
+  "conflicts": [],
+  "documentIssues": [],
+  "missingInfo": [],
+  "expectNoAlerts": false,
+  "hedgedPhrases": ["Concerning for primary lung malignancy until proven otherwise", "Lung-RADS 4A (suspicious)", "Brock model malignancy risk approx 25%"]
+}

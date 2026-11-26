@@ -1,0 +1,19 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+FULTON INTERNAL MEDICINE
+Follow-up Visit
+
+Kwame Boateng   DOB 12/14/1955   MRN FIC-190377
+04/21/2026   Miriam Goldfarb, MD
+
+Seen at urgent care 4/7 for RLL pneumonia, treated w/ augmentin + doxy. Completed both courses. Cough much improved, occasional dry cough in AM. No fever since day 3. Energy coming back. Checked sugars at home, running 140s-160s while sick, back to 110s now.
+
+Exam: afebrile, SpO2 97% RA. Lungs: few faint crackles R base, otherwise clear. RRR.
+
+A/P:
+1. CAP, RLL - clinically resolving. Return precautions.
+2. T2DM - recheck A1c at next visit in July. cont metformin 1000 BID.
+3. HTN - 128/78 today, cont amlodipine 5.
+4. Health maintenance - due for pneumococcal vaccine, will give at next visit once fully recovered.
+
+M. Goldfarb MD

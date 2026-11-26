@@ -1,0 +1,25 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+FERNWOOD REGIONAL IMAGING
+
+CT CHEST WITH CONTRAST
+Patient: Pellerin, Graham     DOB: 06/06/1958     MRN: FIC-114703
+Exam date: 09/10/2025 11:15
+Referring: Rosalind Achebe, MD
+Radiologist: Lars Pettersen, MD
+
+Clinical information: Persistent cough after viral illness, 6 weeks. Never smoker. Abnormal CXR (?RML opacity).
+
+Comparison: CXR 08/28/2025.
+
+Findings:
+Lungs: Patchy peribronchial ground-glass and tree-in-bud opacities in the right middle lobe, compatible with infectious/inflammatory bronchiolitis. Separate 6 mm solid nodule in the lateral segment of the RML (series 5, image 88). No consolidation. No effusion.
+Mediastinum/hila: Few small reactive-appearing right hilar nodes, largest 9 mm short axis.
+Upper abdomen: Small hiatal hernia.
+Bones: No suspicious lesion.
+
+Impression:
+1. RML bronchiolitis, likely infectious/inflammatory.
+2. 6 mm solid RML nodule, possibly inflammatory given adjacent changes. Recommend follow-up CT chest in 6 months.
+
+Electronically signed by Lars Pettersen, MD on 09/10/2025 14:02

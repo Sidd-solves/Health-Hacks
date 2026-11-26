@@ -1,0 +1,23 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+CLEARWATER IMAGING ASSOCIATES
+
+HIGH-RESOLUTION CT CHEST WITHOUT CONTRAST (with prone and expiratory images)
+
+Pt name: VALDIVIA, ERNESTO        DOB: 01/12/1960        MRN: FIC-338107
+Date of exam: 01/20/2026
+Referring: Nkechi Obi, MD (Rheumatology)
+Radiologist: Hiroshi Bellamy, MD
+
+Clinical: Rheumatoid arthritis on methotrexate x 6 yrs. New dry cough and mild exertional dyspnea. Assess for ILD.
+
+Comparison: CXR 11/2025 (no acute process).
+
+Findings:
+Mild subpleural reticulation and ground-glass opacity at both lung bases, posterior predominant, persisting on prone images. Minimal traction bronchiolectasis in the right lower lobe. No honeycombing. Expiratory images show no significant air trapping. No consolidation, effusion or nodule. Mediastinal nodes upper limits of normal (10 mm subcarinal), likely reactive. Heart normal size.
+
+Impression:
+1. Mild basilar-predominant fibrotic interstitial lung abnormality, pattern most suggestive of early NSIP; RA-associated ILD favored over drug toxicity, though methotrexate effect cannot be excluded.
+2. Recommend follow-up high-resolution CT chest and pulmonary function tests (PFTs) in 3 months to assess for progression.
+
+Signed: H. Bellamy MD  01/20/2026 15:30

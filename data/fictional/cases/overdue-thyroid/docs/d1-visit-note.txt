@@ -1,0 +1,24 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+CEDAR HOLLOW PRIMARY CARE
+Progress Note
+
+NATARAJAN, PRIYA    MRN FIC-318842    DOB 08/22/1974
+Visit date: 02/10/2026    Provider: T. Whitfield, MD
+
+S: 51F here for "lump in my neck" she noticed ~1 month ago while putting on a necklace. Painless. No dysphagia, no voice change, no SOB. Occ palpitations but drinks 3-4 coffees/day. No wt change. No hx of head/neck radiation. Mother w/ "goiter", no known thyroid ca in family.
+
+O: BP 122/76  HR 84  afebrile
+Neck: ~2 cm firm nodule R thyroid lobe, moves w/ swallowing, nontender. No cervical LAD.
+CV: RRR. No tremor. Skin warm/dry.
+
+A/P:
+# Thyroid nodule, R lobe, palpable - new
+  - US thyroid / soft tissue neck
+  - TSH w/ reflex FT4
+  - if TSH suppressed will add uptake scan, otherwise next steps per US
+# Palpitations - likely caffeine. Advised cutting back. Recheck prn.
+
+Will call pt w/ results.
+
+T. Whitfield, MD  02/10/2026 17:22

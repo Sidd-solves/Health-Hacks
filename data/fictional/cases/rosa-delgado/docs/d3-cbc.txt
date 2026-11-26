@@ -1,0 +1,20 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+Riverside Clinical Laboratory
+LABORATORY REPORT
+Patient: DELGADO, ROSA    DOB: 1968-04-17    MRN: FIC-204417
+Order: ORD-88214  CBC WITH DIFFERENTIAL
+Ordering: CHEN, AMARA MD
+Collected: 2026-03-03 08:14    Reported: 2026-03-04 11:02
+
+TEST                 RESULT    FLAG   UNITS        REFERENCE
+WBC                  11.8      H      10^3/uL      4.0-11.0
+RBC                  4.31             10^6/uL      3.90-5.20
+Hemoglobin           12.9             g/dL         12.0-15.5
+Hematocrit           38.7             %            35.0-46.0
+Platelets            312              10^3/uL      150-400
+Neutrophils          78       H       %            40-74
+Lymphocytes          15       L       %            19-48
+
+Comment: Mild leukocytosis with neutrophil predominance.
+Verified by: T. Nguyen, MLS(ASCP)

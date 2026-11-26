@@ -1,0 +1,15 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+NORTHBRIDGE NEUROLOGY - Records / Care Coordination Log
+Patient: Theodora Kasprzak   DOB 10/30/1970   MRN FIC-209945
+Entry date: 09/08/2026 15:20
+Entered by: Jordan Pike, Care Coordinator
+
+Outside records request: Brain MRI 08/20/2026, Summit Ridge Imaging (ordering: QuickPath Urgent Care).
+
+09/02 - Tried Summit Ridge provider image portal, login page returned "service unavailable."
+09/04 - Portal still down. Summit Ridge front desk: system outage, IT working on it, no ETA. Asked them to fax the report; they said reports cannot be printed during the outage.
+09/08 - Unable to retrieve outside MRI report, portal down (Summit Ridge Imaging). No fax received. Patient does not have a copy (only verbal results by phone).
+
+Plan: retry portal 09/10; if still down, ask QuickPath Urgent Care (ordering site) whether they received the report. Dr. Vandermeer aware.
+- JP

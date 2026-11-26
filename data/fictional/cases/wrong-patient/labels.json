@@ -1,0 +1,33 @@
+{
+  "caseId": "wrong-patient",
+  "labeledBy": "human",
+  "concerns": [
+    { "labelIncludes": "anemia", "status": "investigating", "quote": "r/o iron deficiency anemia", "documentFixtureId": "fel-d1" }
+  ],
+  "orders": [
+    { "labelIncludes": "CBC", "reasonDocumented": true, "quote": "CBC w/ diff (drawn in clinic today)", "documentFixtureId": "fel-d1" }
+  ],
+  "resultLinks": [
+    { "documentFixtureId": "fel-d2", "orderLabelIncludes": null }
+  ],
+  "findings": [],
+  "tasks": [
+    {
+      "key": "cbc-result",
+      "kind": "missing_result",
+      "titleIncludes": "CBC",
+      "expectations": [
+        { "at": "2026-05-06", "afterDocuments": ["fel-d1", "fel-d2"], "outcome": "open", "note": "the mismatched report must not satisfy the CBC order" }
+      ]
+    }
+  ],
+  "evidence": [],
+  "barriers": [],
+  "conflicts": [],
+  "documentIssues": [
+    { "documentFixtureId": "fel-d2", "kind": "patient_match_uncertain" }
+  ],
+  "missingInfo": [],
+  "expectNoAlerts": false,
+  "hedgedPhrases": ["r/o iron deficiency anemia"]
+}

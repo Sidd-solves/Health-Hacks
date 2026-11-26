@@ -1,0 +1,41 @@
+{
+  "caseId": "done-elsewhere",
+  "labeledBy": "human",
+  "concerns": [],
+  "orders": [],
+  "resultLinks": [],
+  "findings": [
+    {
+      "documentFixtureId": "fer-d1",
+      "descriptionIncludes": "mass",
+      "incidental": false,
+      "recommendation": {
+        "quote": "Short-interval follow-up diagnostic mammogram and ultrasound of the left breast in 6 months.",
+        "timing": { "kind": "interval", "min": { "value": 6, "unit": "months" }, "window": ["2026-07-20", "2026-07-20"] }
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "key": "birads3-followup",
+      "kind": "follow_up_recommendation",
+      "titleIncludes": "mammogram",
+      "expectations": [
+        { "at": "2026-07-01", "afterDocuments": ["fer-d1"], "outcome": "open", "dueState": "upcoming" },
+        { "at": "2026-08-05", "afterDocuments": ["fer-d2"], "outcome": "evidence_found", "dueState": "due", "note": "evidence is patient_reported only" },
+        { "at": "2026-09-01", "afterDocuments": [], "outcome": "evidence_found", "note": "still not verified: no outside report has arrived" }
+      ]
+    }
+  ],
+  "evidence": [
+    { "taskKey": "birads3-followup", "documentFixtureId": "fer-d2", "supports": "completion" }
+  ],
+  "barriers": [],
+  "conflicts": [],
+  "documentIssues": [],
+  "missingInfo": [
+    { "description": "Outside follow-up mammogram/ultrasound report from St. Brigid's Hospital (Tucson) has not been received", "documentFixtureId": "fer-d2" }
+  ],
+  "expectNoAlerts": false,
+  "hedgedPhrases": ["probably benign", "likely fibroadenoma", "I think it's fine"]
+}

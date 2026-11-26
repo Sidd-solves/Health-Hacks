@@ -1,0 +1,51 @@
+{
+  "caseId": "result-after-visit",
+  "labeledBy": "human",
+  "concerns": [
+    { "labelIncludes": "aortic", "status": "suspected", "quote": "suspect aortic sclerosis vs mild AS", "documentFixtureId": "nak-d1" }
+  ],
+  "orders": [
+    { "labelIncludes": "echo", "reasonDocumented": true, "quote": "Transthoracic echocardiogram (TTE) to evaluate murmur / aortic valve", "documentFixtureId": "nak-d1" }
+  ],
+  "resultLinks": [
+    { "documentFixtureId": "nak-d3", "orderLabelIncludes": "echo" }
+  ],
+  "findings": [
+    {
+      "documentFixtureId": "nak-d3",
+      "descriptionIncludes": "aortic stenosis",
+      "incidental": false,
+      "recommendation": {
+        "quote": "Recommend repeat echocardiogram in 12 months to reassess aortic stenosis.",
+        "timing": { "kind": "interval", "min": { "value": 12, "unit": "months" }, "window": ["2027-04-14", "2027-04-14"] }
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "key": "echo-review",
+      "kind": "result_review",
+      "titleIncludes": "echo",
+      "expectations": [
+        { "at": "2026-04-20", "afterDocuments": ["nak-d1", "nak-d2", "nak-d3"], "outcome": "open" }
+      ]
+    },
+    {
+      "key": "repeat-echo",
+      "kind": "follow_up_recommendation",
+      "titleIncludes": "echo",
+      "expectations": [
+        { "at": "2026-04-20", "afterDocuments": ["nak-d1", "nak-d2", "nak-d3"], "outcome": "open", "dueState": "upcoming" }
+      ]
+    }
+  ],
+  "evidence": [
+    { "taskKey": "echo-review", "documentFixtureId": "nak-d2", "supports": "against" }
+  ],
+  "barriers": [],
+  "conflicts": [],
+  "documentIssues": [],
+  "missingInfo": [],
+  "expectNoAlerts": false,
+  "hedgedPhrases": ["suspect aortic sclerosis vs mild AS"]
+}

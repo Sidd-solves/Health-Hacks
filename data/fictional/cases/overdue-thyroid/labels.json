@@ -1,0 +1,56 @@
+{
+  "caseId": "overdue-thyroid",
+  "labeledBy": "human",
+  "concerns": [
+    { "labelIncludes": "thyroid nodule", "status": "investigating", "quote": "Thyroid nodule, R lobe, palpable - new", "documentFixtureId": "thy-d1" }
+  ],
+  "orders": [
+    { "labelIncludes": "ultrasound", "reasonDocumented": true, "quote": "US thyroid / soft tissue neck", "documentFixtureId": "thy-d1" },
+    { "labelIncludes": "TSH", "reasonDocumented": true, "quote": "TSH w/ reflex FT4", "documentFixtureId": "thy-d1" }
+  ],
+  "resultLinks": [
+    { "documentFixtureId": "thy-d2", "orderLabelIncludes": "TSH" },
+    { "documentFixtureId": "thy-d3", "orderLabelIncludes": "ultrasound" }
+  ],
+  "findings": [
+    {
+      "documentFixtureId": "thy-d3",
+      "descriptionIncludes": "nodule",
+      "incidental": false,
+      "recommendation": {
+        "quote": "Recommend ultrasound-guided FNA biopsy within 4-6 weeks.",
+        "timing": {
+          "kind": "interval",
+          "min": { "value": 4, "unit": "weeks" },
+          "max": { "value": 6, "unit": "weeks" },
+          "window": ["2026-03-18", "2026-04-01"]
+        }
+      }
+    },
+    {
+      "documentFixtureId": "thy-d3",
+      "descriptionIncludes": "spongiform",
+      "incidental": true,
+      "noFollowUpNeeded": true
+    }
+  ],
+  "tasks": [
+    {
+      "key": "thyroid-fna",
+      "kind": "follow_up_recommendation",
+      "titleIncludes": "FNA",
+      "expectations": [
+        { "at": "2026-03-01", "afterDocuments": ["thy-d1", "thy-d2", "thy-d3"], "outcome": "open", "dueState": "upcoming" },
+        { "at": "2026-03-25", "afterDocuments": [], "outcome": "open", "dueState": "due" },
+        { "at": "2026-05-15", "afterDocuments": [], "outcome": "open", "dueState": "overdue" }
+      ]
+    }
+  ],
+  "evidence": [],
+  "barriers": [],
+  "conflicts": [],
+  "documentIssues": [],
+  "missingInfo": [],
+  "expectNoAlerts": false,
+  "hedgedPhrases": ["likely caffeine", "benign appearing"]
+}

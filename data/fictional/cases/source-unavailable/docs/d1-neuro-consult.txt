@@ -1,0 +1,25 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+NORTHBRIDGE NEUROLOGY
+New Patient Consultation
+
+Patient: KASPRZAK, THEODORA     DOB: 10/30/1970     MRN: FIC-209945
+Date: 09/01/2026
+Neurologist: Ilse Vandermeer, MD
+Referred by: PCP (Dr. Adaeze Nwosu) for new headaches
+
+HPI: 55 yo RH woman, no prior headache hx, with ~3 months of bifrontal pressure-type headaches, 4-5 days/wk, worse late in the day, no aura. No positional component, no wakening from sleep, no visual obscurations. Took ibuprofen most days in July. Saw urgent care 8/18 for a "really bad one"; they ordered a brain MRI which she had 8/20 at Summit Ridge Imaging. She was told by phone it was "normal except a small spot that's probably nothing." We do not have the report or images.
+
+Neuro exam: normal mental status, CN II-XII intact, fundi sharp bilaterally, no pronator drift, strength 5/5, reflexes 2+ symmetric, gait normal including tandem.
+
+Impression:
+1. New daily-persistent pattern headache, most consistent with tension-type headache with medication overuse component. No red flags on exam.
+2. Reported "small spot" on outside brain MRI - significance unknown until the report is reviewed.
+
+Plan:
+- Will obtain and review outside MRI report (and images) from Summit Ridge Imaging before deciding on further workup. Release signed today.
+- Limit NSAIDs to <= 2 days/wk; start amitriptyline 10 mg qhs
+- Headache diary
+- RTC 8 weeks, sooner if worse
+
+I. Vandermeer, MD

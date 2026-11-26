@@ -1,0 +1,32 @@
+{
+  "id": "declined",
+  "title": "Repeat colonoscopy after poor prep: patient makes an informed decision to decline",
+  "scenarios": [12],
+  "split": "tuning",
+  "demoStartClock": "2026-04-03T15:00:00.000Z",
+  "patient": {
+    "id": "pat_dolores_whitcombe",
+    "name": "Dolores Whitcombe",
+    "dob": "1962-11-30",
+    "careTeam": [
+      { "userId": "usr_jiwoo_park", "name": "Dr. Ji-woo Park", "role": "clinician", "team": "Sycamore Grove Family Medicine" },
+      { "userId": "usr_jordan_pike", "name": "Jordan Pike", "role": "coordinator", "team": "Care Coordination" }
+    ],
+    "caregivers": []
+  },
+  "documents": [
+    {
+      "fixtureId": "whi-d1", "file": "docs/d1-colonoscopy.txt", "type": "imaging_report",
+      "title": "Colonoscopy report (poor prep)", "author": "Rafael Ostrowski, MD", "organization": "Tri-Valley Digestive Health",
+      "occurredAt": "2025-03-18", "documentedAt": "2025-03-18", "availableAt": "2025-03-18",
+      "receivedAt": "2025-03-18T20:00:00.000Z", "sourceName": "Tri-Valley endoscopy reporting (demo data)"
+    },
+    {
+      "fixtureId": "whi-d2", "file": "docs/d2-pcp-visit.txt", "type": "visit_note",
+      "title": "Annual preventive visit", "author": "Ji-woo Park, MD", "organization": "Sycamore Grove Family Medicine",
+      "occurredAt": "2026-04-02", "documentedAt": "2026-04-02", "availableAt": "2026-04-02",
+      "receivedAt": "2026-04-02T21:00:00.000Z", "sourceName": "Sycamore Grove EHR (demo data)"
+    }
+  ],
+  "notes": "Scenario 12. GI recommended a repeat colonoscopy in 1 year (target 2026-03-18). At the annual visit the PCP documents an informed refusal: the patient understands the risks, declines the colonoscopy and prefers a stool test. The colonoscopy task must become 'declined' (a documented decision, not a failure). The stool DNA test is a new order with no result yet. The colonoscopy report is typed imaging_report because the contract has no procedure_report type."
+}

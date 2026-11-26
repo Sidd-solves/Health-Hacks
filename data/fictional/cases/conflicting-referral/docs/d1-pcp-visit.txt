@@ -1,0 +1,22 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+Brightwater Community Clinic
+Primary Care Visit
+
+Patient: Rafael Montenegro     DOB: 12/03/1990     MRN: FIC-266517
+Date: 05/11/2026               Provider: Leah Goldstein-Ortiz, MD
+
+CC: mole on back changing
+
+S: 35M, girlfriend noticed a mole on his upper back "got bigger and darker" over the last few months; occasionally itches. No bleeding. Fair skin, lots of sunburns as a kid (lifeguard summers). No personal hx skin ca; father had "something cut off his nose."
+
+O: Upper L back: 8 x 6 mm macule, irregular border, two shades of brown with a darker eccentric area. Several other small uniform nevi. No palpable axillary nodes.
+Photo taken and uploaded to chart.
+
+A/P:
+Atypical pigmented lesion, L upper back (asymmetry, border irregularity, color variation, evolving) - concerning, needs dermatology eval + biopsy.
+  - Referral to dermatology (Summit Dermatology Group) for evaluation and biopsy, urgent - seen within 2-4 wks
+  - Sun protection counseling
+  - Pt to call if not contacted by derm within 1 wk
+
+L. Goldstein-Ortiz MD

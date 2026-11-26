@@ -1,0 +1,38 @@
+{
+  "id": "scheduling-barrier",
+  "title": "Stress echo referral stuck: prior authorization pending and no slots until March",
+  "scenarios": [13],
+  "split": "heldout",
+  "demoStartClock": "2026-08-26T15:00:00.000Z",
+  "patient": {
+    "id": "pat_aurelio_mendez",
+    "name": "Aurelio Mendez",
+    "dob": "1964-05-08",
+    "careTeam": [
+      { "userId": "usr_fatima_rahimi", "name": "Dr. Fatima Rahimi", "role": "clinician", "team": "Eastgate Primary Care" },
+      { "userId": "usr_jordan_pike", "name": "Jordan Pike", "role": "coordinator", "team": "Care Coordination" }
+    ],
+    "caregivers": []
+  },
+  "documents": [
+    {
+      "fixtureId": "men-d1", "file": "docs/d1-visit-note.txt", "type": "visit_note",
+      "title": "Office visit: exertional chest tightness", "author": "Fatima Rahimi, MD", "organization": "Eastgate Primary Care",
+      "occurredAt": "2026-08-10", "documentedAt": "2026-08-10", "availableAt": "2026-08-10",
+      "receivedAt": "2026-08-10T22:00:00.000Z", "sourceName": "Eastgate EHR (demo data)"
+    },
+    {
+      "fixtureId": "men-d2", "file": "docs/d2-referral.txt", "type": "referral",
+      "title": "Referral: stress echocardiogram, Westside Cardiology", "author": "Fatima Rahimi, MD", "organization": "Eastgate Primary Care",
+      "occurredAt": "2026-08-10", "documentedAt": "2026-08-10", "availableAt": "2026-08-10",
+      "receivedAt": "2026-08-10T22:00:00.000Z", "sourceName": "Eastgate EHR (demo data)"
+    },
+    {
+      "fixtureId": "men-d3", "file": "docs/d3-coordinator-note.txt", "type": "correspondence",
+      "title": "Care coordination note: referral status", "author": "Jordan Pike", "organization": "Eastgate Primary Care",
+      "occurredAt": "2026-08-25T14:05:00.000Z", "documentedAt": "2026-08-25T14:05:00.000Z", "availableAt": "2026-08-25T14:05:00.000Z",
+      "receivedAt": "2026-08-25T14:10:00.000Z", "sourceName": "Eastgate EHR (demo data)"
+    }
+  ],
+  "notes": "Scenario 13. A stress echo requested within 2-4 weeks of 08/10/2026 is blocked by two documented barriers in the coordinator's note: insurance prior authorization pending and no appointments until March. Both are documented_fact (the coordinator verified them by phone). The task stays open; nothing is completed."
+}

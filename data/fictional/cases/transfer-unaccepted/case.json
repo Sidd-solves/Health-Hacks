@@ -1,0 +1,80 @@
+{
+  "id": "transfer-unaccepted",
+  "title": "Liver lesion GI follow-up after discharge: hospital says PCP, PCP says hospitalists",
+  "scenarios": [
+    14
+  ],
+  "split": "tuning",
+  "demoStartClock": "2026-09-02T15:00:00.000Z",
+  "patient": {
+    "id": "pat_lionel_fairbanks",
+    "name": "Lionel Fairbanks",
+    "dob": "1953-09-02",
+    "careTeam": [
+      {
+        "userId": "usr_warren_holloway",
+        "name": "Dr. Warren Holloway",
+        "role": "clinician",
+        "team": "Kingsbridge Internal Medicine"
+      },
+      {
+        "userId": "usr_priyanka_sethi",
+        "name": "Dr. Priyanka Sethi",
+        "role": "clinician",
+        "team": "St. Aurelia Hospital Medicine"
+      },
+      {
+        "userId": "usr_jordan_pike",
+        "name": "Jordan Pike",
+        "role": "coordinator",
+        "team": "Care Coordination"
+      }
+    ],
+    "caregivers": []
+  },
+  "documents": [
+    {
+      "fixtureId": "fai-d1",
+      "file": "docs/d1-discharge-summary.txt",
+      "type": "discharge",
+      "title": "Discharge summary: gallstone pancreatitis",
+      "author": "Priyanka Sethi, MD",
+      "organization": "St. Aurelia Medical Center",
+      "occurredAt": "2026-08-14",
+      "documentedAt": "2026-08-14T15:40:00.000Z",
+      "availableAt": "2026-08-14T15:40:00.000Z",
+      "receivedAt": "2026-08-14T18:00:00.000Z",
+      "sourceName": "St. Aurelia HIE feed (demo data)"
+    },
+    {
+      "fixtureId": "fai-d2",
+      "file": "docs/d2-pcp-office-message.txt",
+      "type": "correspondence",
+      "title": "PCP office message: who owns the liver lesion follow-up",
+      "author": "Tamsin Reyes, RN",
+      "organization": "Kingsbridge Internal Medicine",
+      "occurredAt": "2026-08-20T11:32:00.000Z",
+      "documentedAt": "2026-08-20T11:32:00.000Z",
+      "availableAt": "2026-08-20T11:32:00.000Z",
+      "receivedAt": "2026-08-20T11:40:00.000Z",
+      "sourceName": "Kingsbridge EHR (demo data)"
+    }
+  ],
+  "notes": "Scenario 14. The discharge summary hands the GI follow-up (2 weeks after the 08/14 discharge) to the PCP; the PCP office explicitly does not accept it and pushes it back to the hospitalists, with no reply. Ownership is unclear (a transfer that was never accepted). The scheduled surgery post-op check and the routine 10/06 PCP visit are not follow-up for the liver lesion.",
+  "seedActions": [
+    {
+      "at": "2026-08-21T15:00:00.000Z",
+      "op": "assign",
+      "taskTitleIncludes": "GI",
+      "by": "usr_jordan_pike",
+      "to": "usr_warren_holloway"
+    },
+    {
+      "at": "2026-08-21T16:00:00.000Z",
+      "op": "transfer",
+      "taskTitleIncludes": "GI",
+      "by": "usr_warren_holloway",
+      "to": "St. Aurelia Hospital Medicine"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+KINGSBRIDGE INTERNAL MEDICINE
+Staff Message / Telephone Encounter
+
+Patient: Lionel Fairbanks   DOB 09/02/1953   MRN FIC-480516
+Date: 08/20/2026 11:32
+From: Tamsin Reyes, RN (for Dr. W. Holloway)
+To: St. Aurelia Hospital Medicine - discharge line (fax 555-0147)
+
+Received d/c summary from St. Aurelia 8/14 re: pancreatitis/chole admission. Dr. Holloway reviewed. Regarding the liver lesion follow-up - this should be handled by the hospitalist team, since the lesion was found and worked up during the admission and the inpatient team has the imaging and discussed it with radiology. We have not placed a GI referral or ordered an MRI from our office. Please have the discharging physician place the GI referral.
+
+Pt has PCP visit on the books for 10/06 (routine HTN f/u).
+
+Faxed to St. Aurelia hospitalist office. No reply as of this note.
+T. Reyes RN

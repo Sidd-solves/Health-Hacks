@@ -1,0 +1,32 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+BROOKSIDE ECHOCARDIOGRAPHY LABORATORY
+TRANSTHORACIC ECHOCARDIOGRAM REPORT
+
+Patient: NAKAMURA, HAROLD     MRN: FIC-266094     DOB: 07/19/1950
+Study date: 04/14/2026        Sonographer: K. Dube, RDCS
+Ordering: Evelyn Osei, MD     Interpreting: Martin Kowal, MD
+Indication: Systolic murmur.
+Height 170 cm  Weight 78 kg  BSA 1.90 m2  BP 138/74  Rhythm: sinus
+
+MEASUREMENTS
+LVEF (biplane) 62 %
+IVSd 1.2 cm   LVPWd 1.1 cm   LVIDd 4.6 cm
+Aortic valve: peak velocity 2.8 m/s, mean gradient 18 mmHg, AVA (VTI) 1.6 cm2, DVI 0.36
+LA volume index 31 mL/m2
+RVSP 28 mmHg
+
+FINDINGS
+Left ventricle: Normal size. Mild concentric LVH. Normal systolic function, no regional wall motion abnormality. Grade I diastolic dysfunction.
+Aortic valve: Trileaflet, moderately thickened and calcified with mildly reduced excursion. Mild aortic stenosis. Trace aortic regurgitation.
+Mitral valve: Mild annular calcification. Trace MR.
+Right heart: Normal RV size/function.
+Aorta: Aortic root 3.4 cm, ascending aorta 3.5 cm.
+Pericardium: No effusion.
+
+CONCLUSIONS
+1. Mild aortic stenosis (peak velocity 2.8 m/s, mean gradient 18 mmHg).
+2. Normal LV systolic function, EF 62%. Mild concentric LVH. Grade I diastolic dysfunction.
+3. Recommend repeat echocardiogram in 12 months to reassess aortic stenosis.
+
+Electronically signed: Martin Kowal, MD  04/14/2026 17:20

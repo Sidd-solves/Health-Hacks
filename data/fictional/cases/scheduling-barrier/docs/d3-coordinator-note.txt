@@ -1,0 +1,17 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+Eastgate Primary Care - Care Coordination Note
+Patient: Aurelio Mendez  (MRN FIC-712039, DOB 05/08/1964)
+Date/time: 08/25/2026 14:05
+Author: Jordan Pike, Care Coordinator
+
+Re: Referral EPC-R-2026-10417 (stress echo, Westside Cardiology)
+
+Called Westside Cardiology scheduling (spoke w/ Denise). They have the referral. Status: referral pending insurance prior authorization - Lakemont has not responded yet, Westside says they cannot book the stress echo until the auth number is on file. Also, even once approved, no appointments available at Westside Cardiology until March for new stress echo patients; they offered to put him on the cancellation list.
+
+Called Lakemont provider line: PA request received 08/12, "in clinical review," turnaround up to 15 business days. Reference # LHP-PA-883120.
+
+Called pt and let him know. He reports sx unchanged, using nitro about once a week. Reminded him of 911 precautions. He asked if he could go somewhere sooner.
+
+Next steps: will flag to Dr. Rahimi re: whether another in-network cardiology group is acceptable / whether timing is clinically ok. Will call Lakemont again 09/01.
+- J. Pike

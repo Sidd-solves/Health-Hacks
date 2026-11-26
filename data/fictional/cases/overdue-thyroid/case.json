@@ -1,0 +1,86 @@
+{
+  "id": "overdue-thyroid",
+  "title": "Thyroid nodule: FNA biopsy recommended within 4-6 weeks, never arranged; now overdue",
+  "scenarios": [
+    1
+  ],
+  "split": "heldout",
+  "demoStartClock": "2026-05-15T15:00:00.000Z",
+  "patient": {
+    "id": "pat_priya_natarajan",
+    "name": "Priya Natarajan",
+    "dob": "1974-08-22",
+    "careTeam": [
+      {
+        "userId": "usr_thomas_whitfield",
+        "name": "Dr. Thomas Whitfield",
+        "role": "clinician",
+        "team": "Primary Care - Cedar Hollow"
+      },
+      {
+        "userId": "usr_jordan_pike",
+        "name": "Jordan Pike",
+        "role": "coordinator",
+        "team": "Care Coordination"
+      }
+    ],
+    "caregivers": []
+  },
+  "documents": [
+    {
+      "fixtureId": "thy-d1",
+      "file": "docs/d1-visit-note.txt",
+      "type": "visit_note",
+      "title": "Progress note: neck lump",
+      "author": "Thomas Whitfield, MD",
+      "organization": "Cedar Hollow Primary Care",
+      "occurredAt": "2026-02-10",
+      "documentedAt": "2026-02-10T17:22:00.000Z",
+      "availableAt": "2026-02-10T17:22:00.000Z",
+      "receivedAt": "2026-02-10T17:30:00.000Z",
+      "sourceName": "Cedar Hollow EHR (demo data)"
+    },
+    {
+      "fixtureId": "thy-d2",
+      "file": "docs/d2-tsh.txt",
+      "type": "lab_report",
+      "title": "TSH with reflex free T4",
+      "author": "Quantis Reference Laboratory",
+      "organization": "Quantis Reference Laboratory",
+      "occurredAt": "2026-02-11T08:02:00.000Z",
+      "documentedAt": "2026-02-12T06:40:00.000Z",
+      "availableAt": "2026-02-12T06:40:00.000Z",
+      "receivedAt": "2026-02-12T07:00:00.000Z",
+      "sourceName": "Quantis lab interface (demo data)"
+    },
+    {
+      "fixtureId": "thy-d3",
+      "file": "docs/d3-thyroid-us.txt",
+      "type": "imaging_report",
+      "title": "Ultrasound thyroid",
+      "author": "Ellen Marchetti, MD",
+      "organization": "Bayside Diagnostic Imaging",
+      "occurredAt": "2026-02-18T10:05:00.000Z",
+      "documentedAt": "2026-02-18T13:51:00.000Z",
+      "availableAt": "2026-02-18T13:51:00.000Z",
+      "receivedAt": "2026-02-18T14:10:00.000Z",
+      "sourceName": "Bayside Imaging (demo data)"
+    }
+  ],
+  "notes": "Scenario 1. The ultrasound impression recommends FNA within 4-6 weeks of the 02/18/2026 exam. Nothing follows: no biopsy order, referral or report. By the demo clock (05/15/2026) the window (03/18-04/01/2026) has closed. The TR1 left-lobe nodules explicitly need no follow-up.",
+  "seedActions": [
+    {
+      "at": "2026-02-19T15:00:00.000Z",
+      "op": "assign",
+      "taskTitleIncludes": "FNA",
+      "by": "usr_jordan_pike",
+      "to": "usr_thomas_whitfield"
+    },
+    {
+      "at": "2026-02-20T15:00:00.000Z",
+      "op": "acknowledge",
+      "taskTitleIncludes": "FNA",
+      "by": "usr_thomas_whitfield"
+    }
+  ]
+}

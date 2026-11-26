@@ -1,0 +1,40 @@
+{
+  "caseId": "transfer-unaccepted",
+  "labeledBy": "human",
+  "concerns": [],
+  "orders": [],
+  "resultLinks": [],
+  "findings": [
+    {
+      "documentFixtureId": "fai-d1",
+      "descriptionIncludes": "hepatic lesion",
+      "incidental": true,
+      "recommendation": {
+        "quote": "Recommend outpatient GI follow-up in 2 weeks for further evaluation of the liver lesion",
+        "timing": { "kind": "interval", "min": { "value": 2, "unit": "weeks" }, "window": ["2026-08-28", "2026-08-28"] }
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "key": "liver-gi-followup",
+      "kind": "follow_up_recommendation",
+      "titleIncludes": "GI",
+      "expectations": [
+        { "at": "2026-08-15", "afterDocuments": ["fai-d1"], "outcome": "open", "dueState": "upcoming" },
+        { "at": "2026-08-21", "afterDocuments": ["fai-d2"], "outcome": "open", "dueState": "upcoming" },
+        { "at": "2026-09-02", "afterDocuments": [], "outcome": "open", "dueState": "due" },
+        { "at": "2026-10-01", "afterDocuments": [], "outcome": "open", "dueState": "overdue" }
+      ]
+    }
+  ],
+  "evidence": [],
+  "barriers": [
+    { "kind": "unclear_owner", "provenance": "documented_fact", "quote": "this should be handled by the hospitalist team", "documentFixtureId": "fai-d2" }
+  ],
+  "conflicts": [],
+  "documentIssues": [],
+  "missingInfo": [],
+  "expectNoAlerts": false,
+  "hedgedPhrases": ["Indeterminate 3.1 cm hepatic lesion"]
+}

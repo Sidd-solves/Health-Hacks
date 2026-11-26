@@ -1,0 +1,28 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+Lakeview Imaging Center
+DIAGNOSTIC IMAGING REPORT
+
+Patient: Rosa Delgado      DOB: 04/17/1968      MRN: FIC-204417
+Exam: CT CHEST WITHOUT CONTRAST
+Exam date: 03/09/2026 09:20
+Order: ORD-88213   Referring: Amara Chen, MD
+Radiologist: Samuel Okoro, MD
+
+CLINICAL HISTORY: Cough x3 weeks with low-grade fever. Evaluate for community-acquired pneumonia.
+
+COMPARISON: None available.
+
+TECHNIQUE: Helical CT of the chest without intravenous contrast. Axial, coronal and sagittal reformats.
+
+FINDINGS:
+Lungs and airways: Mild bronchial wall thickening in the lower lobes bilaterally, compatible with bronchitis. No focal consolidation. No pleural effusion or pneumothorax. Incidental 8 mm solid nodule, right upper lobe (series 3, image 41). Recommend follow-up chest CT in 6-12 months. No other pulmonary nodules.
+Mediastinum and hila: No lymphadenopathy by size criteria. Heart size normal. No pericardial effusion.
+Upper abdomen: Limited evaluation. No acute abnormality in the visualized upper abdomen.
+Bones and soft tissues: Mild degenerative changes of the thoracic spine.
+
+IMPRESSION:
+1. No consolidation to suggest pneumonia. Mild bronchial wall thickening, can be seen with bronchitis.
+2. Otherwise no acute cardiopulmonary abnormality.
+
+Electronically signed by Samuel Okoro, MD on 03/09/2026 14:05

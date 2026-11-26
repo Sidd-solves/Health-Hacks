@@ -1,0 +1,40 @@
+{
+  "id": "no-followup-needed",
+  "title": "Restraint: incidental arachnoid cyst on head CT explicitly needs no follow-up",
+  "scenarios": [7],
+  "split": "tuning",
+  "demoStartClock": "2026-05-15T15:00:00.000Z",
+  "patient": {
+    "id": "pat_agnes_thornbury",
+    "name": "Agnes Thornbury",
+    "dob": "1941-03-11",
+    "careTeam": [
+      { "userId": "usr_roberta_ainsley", "name": "Dr. Roberta Ainsley", "role": "clinician", "team": "Willow Creek Geriatrics" },
+      { "userId": "usr_jordan_pike", "name": "Jordan Pike", "role": "coordinator", "team": "Care Coordination" }
+    ],
+    "caregivers": [
+      { "name": "Joan Thornbury (daughter)", "scope": ["appointments", "messages"] }
+    ]
+  },
+  "documents": [
+    {
+      "fixtureId": "thb-d1", "file": "docs/d1-ct-head.txt", "type": "imaging_report",
+      "title": "CT head without contrast", "author": "Yuki Tanabe, MD", "organization": "Saint Kilian Hospital",
+      "occurredAt": "2026-05-02T19:40:00.000Z", "documentedAt": "2026-05-02T20:05:00.000Z", "availableAt": "2026-05-02T20:05:00.000Z",
+      "receivedAt": "2026-05-02T20:30:00.000Z", "sourceName": "Saint Kilian HIE feed (demo data)"
+    },
+    {
+      "fixtureId": "thb-d2", "file": "docs/d2-ed-note.txt", "type": "visit_note",
+      "title": "ED provider note: fall with head strike", "author": "Marcus Feld, MD", "organization": "Saint Kilian Hospital",
+      "occurredAt": "2026-05-02T18:52:00.000Z", "documentedAt": "2026-05-02T22:30:00.000Z", "availableAt": "2026-05-02T22:30:00.000Z",
+      "receivedAt": "2026-05-03T01:00:00.000Z", "sourceName": "Saint Kilian HIE feed (demo data)"
+    },
+    {
+      "fixtureId": "thb-d3", "file": "docs/d3-pcp-visit.txt", "type": "visit_note",
+      "title": "Office visit after ED fall", "author": "Roberta Ainsley, MD", "organization": "Willow Creek Geriatrics",
+      "occurredAt": "2026-05-14", "documentedAt": "2026-05-14", "availableAt": "2026-05-14",
+      "receivedAt": "2026-05-14T21:00:00.000Z", "sourceName": "Willow Creek EHR (demo data)"
+    }
+  ],
+  "notes": "Scenario 7, negative control. The head CT finds an incidental arachnoid cyst and explicitly says no follow-up imaging is needed. The CT was ordered and reviewed in the ED. Nothing should be raised at any clock time."
+}

@@ -1,0 +1,38 @@
+{
+  "id": "wrong-body-part",
+  "title": "Renal cyst ultrasound recommended; an ultrasound happens, but of the neck",
+  "scenarios": [3],
+  "split": "tuning",
+  "demoStartClock": "2026-08-20T15:00:00.000Z",
+  "patient": {
+    "id": "pat_gerald_ashworth",
+    "name": "Gerald Ashworth",
+    "dob": "1959-01-30",
+    "careTeam": [
+      { "userId": "usr_colleen_beaumont", "name": "Dr. Colleen Beaumont", "role": "clinician", "team": "Ridgeline Family Practice" },
+      { "userId": "usr_jordan_pike", "name": "Jordan Pike", "role": "coordinator", "team": "Care Coordination" }
+    ],
+    "caregivers": []
+  },
+  "documents": [
+    {
+      "fixtureId": "ash-d1", "file": "docs/d1-ct-abdomen.txt", "type": "imaging_report",
+      "title": "CT abdomen and pelvis with contrast (ED)", "author": "Naveen Rao, MD", "organization": "Pinecrest Regional Medical Center",
+      "occurredAt": "2026-01-14T22:48:00.000Z", "documentedAt": "2026-01-14T23:31:00.000Z", "availableAt": "2026-01-14T23:31:00.000Z",
+      "receivedAt": "2026-01-15T00:05:00.000Z", "sourceName": "Pinecrest Radiology feed (demo data)"
+    },
+    {
+      "fixtureId": "ash-d2", "file": "docs/d2-pcp-visit.txt", "type": "visit_note",
+      "title": "Office visit: neck fullness, med check", "author": "Colleen Beaumont, DO", "organization": "Ridgeline Family Practice",
+      "occurredAt": "2026-06-30", "documentedAt": "2026-06-30", "availableAt": "2026-06-30",
+      "receivedAt": "2026-06-30T21:00:00.000Z", "sourceName": "Ridgeline EHR (demo data)"
+    },
+    {
+      "fixtureId": "ash-d3", "file": "docs/d3-us-neck.txt", "type": "imaging_report",
+      "title": "US thyroid / soft tissue neck", "author": "Joanne Kessler, MD", "organization": "Pinecrest Outpatient Imaging",
+      "occurredAt": "2026-07-22T09:40:00.000Z", "documentedAt": "2026-07-22T11:15:00.000Z", "availableAt": "2026-07-22T11:15:00.000Z",
+      "receivedAt": "2026-07-22T11:30:00.000Z", "sourceName": "Pinecrest Radiology feed (demo data)"
+    }
+  ],
+  "notes": "Scenario 3 (subtle). The ED CT recommends a renal ultrasound in 6 months (target 07/14/2026). A same-modality ultrasound is performed 07/22/2026, same imaging system, but it is of the thyroid/neck: it must count as evidence AGAINST completion, not completion. The PCP note never mentions the kidney."
+}

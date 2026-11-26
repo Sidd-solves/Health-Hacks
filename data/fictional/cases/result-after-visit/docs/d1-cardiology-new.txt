@@ -1,0 +1,29 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+Brookside Heart & Vascular
+NEW PATIENT CONSULTATION
+
+Patient: Harold Nakamura          DOB: 07/19/1950          MRN: FIC-266094
+Date: 03/12/2026
+Cardiologist: Evelyn Osei, MD, FACC
+Referred by: Dr. Paul Lindgren (PCP) for murmur
+
+HPI: Mr. Nakamura is a 75 y/o retired machinist with HTN and hyperlipidemia, referred for a systolic murmur first noted at his Medicare wellness visit. He walks 2 miles most mornings without chest pain, syncope or presyncope. Mild DOE on steep hills only, unchanged for years. No orthopnea/PND/edema.
+
+Meds: amlodipine 10 mg, atorvastatin 40 mg, ASA 81 mg.
+
+Exam: BP 142/78, HR 66 reg. JVP not elevated. II/VI early-peaking crescendo-decrescendo systolic murmur RUSB, radiates faintly to carotids. S2 preserved. Lungs clear. No edema.
+
+ECG today: NSR 64, LVH by voltage, no ischemic changes.
+
+Impression:
+1. Systolic murmur - suspect aortic sclerosis vs mild AS. Asymptomatic.
+2. HTN - slightly above goal.
+3. HLD on statin.
+
+Plan:
+- Transthoracic echocardiogram (TTE) to evaluate murmur / aortic valve
+- Increase nothing today; home BP log x2 wks
+- Return visit 4 weeks to review echo
+
+Evelyn Osei, MD

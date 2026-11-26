@@ -1,0 +1,20 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+Northgate Radiology
+ULTRASOUND ABDOMEN, RIGHT UPPER QUADRANT
+Patient: Daniel Okafor   DOB: 11/02/1979
+Exam date: 04/06/2026
+Ordering: Maria Alvarez, NP
+Reading radiologist: Helen Brandt, MD
+
+Indication: RUQ pain, evaluate for cholelithiasis.
+
+Findings:
+Gallbladder: Normal wall thickness. No gallstones or sludge. Sonographic Murphy sign negative.
+Common bile duct: 4 mm, normal.
+Liver: Normal size and echotexture. There is a 1.6 cm well-circumscribed hyperechoic lesion in hepatic segment 6, most likely a hemangioma. Recommend MRI liver with contrast in 3 months for confirmation.
+Pancreas/kidneys: Visualized portions unremarkable.
+
+Impression:
+1. No cholelithiasis or cholecystitis.
+2. 1.6 cm hyperechoic segment 6 liver lesion, likely hemangioma. MRI liver in 3 months recommended for confirmation.
