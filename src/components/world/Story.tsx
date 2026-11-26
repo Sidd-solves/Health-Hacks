@@ -42,12 +42,12 @@ function Hook() {
       <Beat ch="hook" at={[-1, -0.9, 0.14, 0.24]} className="absolute inset-x-0 bottom-[14%] px-5 sm:bottom-[13%] sm:px-12">
         <Kicker color={COLOR.followup}>THE PROBLEM · ONE FICTIONAL CASE</Kicker>
         <h1 className={`${H1} mt-4 text-[clamp(40px,8.4vw,112px)]`}>
-          The scan said <span className="font-serif italic font-normal text-[#ffb547]">follow&nbsp;up.</span>
+          Her scan found <span className="font-serif italic font-normal text-[#ffb547]">something.</span>
           <br />
-          <span className="text-[#ff5c7a]">Nobody did.</span>
+          <span className="text-[#ff5c7a]">Nobody told her.</span>
         </h1>
         <p className="mt-5 max-w-[520px] text-[15px] leading-relaxed text-[#9aa6c8]">
-          Scans and tests often find something that needs a second look. Too often, nobody books it. CareThread reads the records, finds those patients, and works with the care team until the follow-up is done.
+          Rosa went home relieved. The one sentence asking for a second scan sat in her chart for seven months. CareThread reads every record, catches what was missed, and works with her care team until she gets the care she was promised.
         </p>
       </Beat>
 
