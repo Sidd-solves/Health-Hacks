@@ -28,7 +28,7 @@ function rank(row: WorklistRow, s: CaseState | undefined, role: RoleKey, now: st
     next = barrier.nextAction ?? "Remove the barrier";
   }
   if (row.categories.includes("evidence_to_verify")) {
-    score += role === "clinician" ? 350 : 120;
+    score += role === "clinician" ? 350 : role === "coordinator" ? 120 : 30;
     why.push("Proof it was done has arrived");
     next = "Check the proof and close it";
   }

@@ -4,6 +4,7 @@ import { BadgeCheck, Ban, Bot, CalendarClock, Check, ChevronDown, CircleDashed, 
 import type { ProposedAction, Task } from "@/shared/types";
 import { apiGet, apiPost, mcpCall, useAction, useSession, STAFF } from "@/ui/api";
 import { BARRIER, DUE, EVIDENCE, OUTCOME, PROVENANCE, STEP_LABEL, TASK_KIND, TONE_VAR, fmtDate, relDays, plainWhy } from "@/ui/labels";
+import { spokenOnly } from "@/ui/clinical";
 import { dueWindow, timingWords } from "@/ui/timing";
 import { isClosed } from "@/ui/data";
 import { Avatar, Chip, Dropdown, Empty } from "../ui";
@@ -110,7 +111,7 @@ export function dueWords(task: Pick<Task, "due" | "outcome">, now: string): stri
   const late = relDays(w.end, now);
   if (task.due.state === "overdue") return `${late} days overdue`;
   if (task.due.state === "upcoming") return `Opens in ${relDays(now, w.start)} days`;
-  if (task.due.state === "due") return `${-late} days left`;
+  if (task.due.state === "due") return late > 0 ? `${late} days past target` : `${-late} days left`;
   return DUE[task.due.state].label;
 }
 
@@ -279,7 +280,15 @@ function AgentTrail({ task }: { task: Task }) {
         </>
       ) : order ? (
         <>
-          Tracking <b>{order.label}</b>, ordered {fmtDate(order.orderedAt)}. No result has closed it.
+          {spokenOnly(state, order.id) ? (
+            <>
+              <b>{order.label}</b> was said in the visit on {fmtDate(order.orderedAt)}. No written order or signed note names it yet.
+            </>
+          ) : (
+            <>
+              Tracking <b>{order.label}</b>, ordered {fmtDate(order.orderedAt)}. No result has closed it.
+            </>
+          )}
         </>
       ) : (
         "Created by the rules from the record."
@@ -316,10 +325,12 @@ function AgentTrail({ task }: { task: Task }) {
     {
       name: "Escalation",
       who: <Who />,
-      text: closed ? "Not needed: closed." : last ? <>Proposed: {LADDER.find((l) => l.key === escKey)?.label ?? last.what}. It never resends an alert that went unanswered.</> : radiologist ? <>Proposed: tell the reporting radiologist the recommendation is still open ({radiologist.state}).</> : task.due.state === "overdue" ? "Overdue. The next step on the ladder is proposed when the clock advances." : "Not yet: still inside the documented window.",
+      text: closed ? "Not needed: closed." : last ? <>Proposed: {LADDER.find((l) => l.key === escKey)?.label ?? last.what}. It never resends an alert that went unanswered.</> : radiologist ? <>Proposed: tell the reporting radiologist the recommendation is still open ({radiologist.state}).</> : task.due.state === "overdue" ? "Overdue. The next step on the ladder is proposed when the clock advances." : task.due.state === "due" ? "Due now. If nothing happens by the end of the window, the first step on the ladder is proposed." : "Not yet: still inside the documented window.",
       done: closed,
     },
   ];
+  const srcDoc = state.documents.find((d) => d.id === (finding?.citations[0]?.documentId ?? order?.citations[0]?.documentId));
+  const ladder = LADDER.filter((l) => l.key !== "radiologist" || srcDoc?.type === "imaging_report");
   return (
     <div className="rounded-md border border-[var(--line)]">
       <div className="flex items-center gap-1.5 border-b border-[var(--line)] bg-[var(--surface-2)] px-2.5 py-1.5">
@@ -341,10 +352,10 @@ function AgentTrail({ task }: { task: Task }) {
       {!closed && (
         <div className="flex flex-wrap items-center gap-1 border-t border-[var(--line)] px-2.5 py-2">
           <span className="mr-1 text-[10.5px] font-semibold tracking-wide text-ink-3 uppercase">Escalation ladder</span>
-          {LADDER.map((l, i) => (
+          {ladder.map((l, i) => (
             <span key={l.key} className="flex items-center gap-1">
               <span className={`rounded px-1.5 py-0.5 text-[10.5px] ${escKey === l.key ? "bg-[var(--accent)] font-semibold text-white" : "bg-[var(--surface-3)] text-ink-3"}`}>{l.label}</span>
-              {i < LADDER.length - 1 && <span className="text-[10px] text-ink-4">›</span>}
+              {i < ladder.length - 1 && <span className="text-[10px] text-ink-4">›</span>}
             </span>
           ))}
         </div>

@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { Inbox, Rewind, Sparkles } from "lucide-react";
 import type { CaseState, Task } from "@/shared/types";
 import { fmtDate, relDays } from "@/ui/labels";
@@ -20,7 +21,8 @@ function marksFor(s: CaseState, t: Task) {
   const reportAt = (doc?.occurredAt ?? doc?.receivedAt)?.slice(0, 10);
   const w = dueWindow(t.due.timing);
   const marks: Mark[] = [];
-  if (reportAt) marks.push({ at: reportAt, label: "Report recommends it. CareThread flags it the same day.", tone: "#2563eb" });
+  const spoken = doc?.type === "visit_note" || doc?.type === "consult_note";
+  if (reportAt) marks.push({ at: reportAt, label: spoken ? "The visit note plans it. CareThread flags it the same day." : "The report recommends it. CareThread flags it the same day.", tone: "#2563eb" });
   if (w) {
     marks.push({ at: w.start, label: "Window opens. The follow-up is due.", tone: "#d97706" });
     marks.push({ at: w.end, label: "Window closes.", tone: "#ea580c" });
@@ -35,7 +37,7 @@ function marksFor(s: CaseState, t: Task) {
     const at = (d?.occurredAt ?? d?.receivedAt)?.slice(0, 10);
     if (at) marks.push({ at, label: `Barrier reported: ${b.kind.replace(/_/g, " ")}. CareThread routes it to the coordinator.`, tone: "#7c3aed" });
   }
-  return { reportAt, window: w, marks: marks.sort((a, b) => a.at.localeCompare(b.at)) };
+  return { reportAt, spoken, window: w, marks: marks.sort((a, b) => a.at.localeCompare(b.at)) };
 }
 
 /**
@@ -46,14 +48,18 @@ export function TimeMachine() {
   const { state } = useCase();
   const today = state.asOf.slice(0, 10);
   const tasks = state.tasks.filter((t) => t.kind === "follow_up_recommendation" && dueWindow(t.due.timing));
-  const [tid, setTid] = useState(tasks.find((t) => !isClosed(t.outcome))?.id ?? tasks[0]?.id);
-  const task = tasks.find((t) => t.id === tid);
+  const [tid, setTid] = useState(tasks.find((t) => !isClosed(t.outcome) && t.due.state === "overdue")?.id ?? tasks.find((t) => !isClosed(t.outcome))?.id ?? tasks[0]?.id);
+  const selected = useSearchParams().get("task");
+  const task = tasks.find((t) => t.id === selected) ?? tasks.find((t) => t.id === tid);
   const info = task ? marksFor(state, task) : null;
   const start = info?.reportAt ? addDays(info.reportAt, -14) : today;
-  const span = Math.max(1, relDays(start, today));
-  const [k, setK] = useState(1);
+  // run to today, or to the end of the window if that is still ahead
+  const end = info?.window && info.window.end > today ? addDays(info.window.end, 14) : today;
+  const span = Math.max(1, relDays(start, end));
+  const [k, setK] = useState<number | null>(null);
   if (!task || !info?.reportAt || !info.window) return null;
-  const at = addDays(start, Math.round(span * k));
+  const kk = k ?? relDays(start, today) / span;
+  const at = addDays(start, Math.round(span * kk));
   const known = at >= info.reportAt;
   const closedAt = info.marks.find((m) => m.tone === "#059669")?.at;
   const done = closedAt && at >= closedAt;
@@ -79,22 +85,23 @@ export function TimeMachine() {
         )}
       </div>
       <div className="p-4">
-        <div className="relative mb-2 h-10">
+        <div className="relative mb-2 h-10 overflow-x-clip">
           <div className="absolute top-4 right-0 left-0 h-1.5 rounded-full bg-[var(--surface-3)]" />
           {(() => {
             const l = (relDays(start, info.window.start) / span) * 100;
             const r = (relDays(start, info.window.end) / span) * 100;
             return <div className="absolute top-4 h-1.5 rounded-full bg-amber-200" style={{ left: `${Math.max(0, l)}%`, width: `${Math.max(0, Math.min(100, r) - Math.max(0, l))}%` }} title="Follow-up window" />;
           })()}
+          {end !== today && <span title={`Today · ${fmtDate(today)}`} className="absolute top-1 h-6 w-px bg-ink-3" style={{ left: `${(relDays(start, today) / span) * 100}%` }} />}
           {info.marks.map((m) => (
             <span key={m.at + m.label} title={`${fmtDate(m.at)} · ${m.label}`} className="absolute top-2.5 h-4 w-1.5 -translate-x-1/2 rounded-full" style={{ left: `${Math.min(100, (relDays(start, m.at) / span) * 100)}%`, background: m.tone }} />
           ))}
-          <input type="range" min={0} max={1000} value={Math.round(k * 1000)} onChange={(e) => setK(Number(e.target.value) / 1000)} aria-label="Date to view" className="tm-range absolute inset-x-0 top-1.5 w-full" />
+          <input type="range" min={0} max={1000} value={Math.round(kk * 1000)} onChange={(e) => setK(Number(e.target.value) / 1000)} aria-label="Date to view" className="tm-range absolute inset-x-0 top-1.5 w-full" />
         </div>
         <div className="mb-3 flex justify-between text-[11px] text-ink-4">
           <span>{fmtDate(start)}</span>
           <span className="font-semibold text-ink">{fmtDate(at)}</span>
-          <span>Today · {fmtDate(today)}</span>
+          <span>{end === today ? `Today · ${fmtDate(today)}` : fmtDate(end)}</span>
         </div>
         <div className="grid gap-3 md:grid-cols-2">
           <div className="rounded-lg border border-blue-200 bg-blue-50/50 p-3">
@@ -109,8 +116,8 @@ export function TimeMachine() {
             <div className="mb-1 flex items-center gap-1.5 text-[12px] font-semibold text-ink-3">
               <Inbox size={13} /> Standard inbox
             </div>
-            <div className="text-[17px] font-semibold text-ink-2">{known ? "Report filed" : "Nothing yet"}</div>
-            <div className="mt-1 text-[12.5px] text-ink-3">{known ? "No reminder. No owner. The recommendation is one sentence in paragraph three." : "—"}</div>
+            <div className="text-[17px] font-semibold text-ink-2">{!known ? "Nothing yet" : at > today ? "Still filed, still nobody" : info.spoken ? "Note filed" : "Report filed"}</div>
+            <div className="mt-1 text-[12.5px] text-ink-3">{known ? (info.spoken ? "No reminder. No owner. The plan is one line in a visit note." : "No reminder. No owner. The recommendation is one sentence in paragraph three.") : "—"}</div>
           </div>
         </div>
         {!closedAt && missedDays > 0 && (

@@ -237,7 +237,7 @@ function Grid({ result, shown, running }: { result: Result; shown: number; runni
   return (
     <section className="card overflow-hidden">
       <div className="card-head">
-        <Gauge size={13} className="text-ink-3" /> {running ? "Reading records" : "Every patient, one square each"}
+        <Gauge size={13} className="text-ink-3" /> {running ? "Reading records" : "Every patient, one square each (counted per patient)"}
         <span className="ml-auto font-normal text-ink-3 tabular-nums">
           {shown.toLocaleString()} / {n.toLocaleString()}
         </span>
@@ -280,10 +280,10 @@ function Counters({ s, total, shown, running }: { s: ScanSummary; total: number;
   const tiles: { n: number; label: string; c: string }[] = [
     { n: s.records, label: "records read", c: "var(--ink-3)" },
     { n: s.recommendations, label: "follow-ups recommended", c: "var(--accent)" },
-    { n: s.closed, label: "closed with proof", c: "#059669" },
+    { n: s.closed, label: "follow-ups closed with proof", c: "#059669" },
     { n: s.lostPatients, label: "patients with one unfinished", c: "#d97706" },
-    { n: s.overdue, label: "overdue", c: "#ea580c" },
-    { n: s.overYear, label: "over a year late", c: "#e11d48" },
+    { n: s.overdue, label: "follow-ups overdue", c: "#ea580c" },
+    { n: s.overYear, label: "follow-ups over a year late", c: "#e11d48" },
   ];
   return (
     <section className="card overflow-hidden">
@@ -409,7 +409,7 @@ function Results({ result }: { result: Result }) {
                 setLimit(40);
               }}
               options={[
-                { value: "open", label: `Unfinished ${s.open}` },
+                { value: "open", label: `Unfinished follow-ups ${s.open}` },
                 { value: "lost", label: `Over a year ${s.overYear}` },
                 { value: "fake", label: `Looks done ${s.falseCompletions}` },
                 { value: "barrier", label: `Barrier ${s.barriers}` },
@@ -481,6 +481,7 @@ function Funnel({ s }: { s: ScanSummary }) {
   const steps = [
     { label: "Follow-ups recommended", n: s.recommendations, c: "var(--accent)" },
     { label: "Closed with proof or a decision", n: s.closed, c: "#10b981" },
+    { label: "Not due yet", n: s.notDue, c: "#60a5fa" },
     { label: "Still unfinished", n: s.open, c: "#f59e0b" },
     { label: "Past their window", n: s.overdue, c: "#f97316" },
     { label: "Over a year late", n: s.overYear, c: "#e11d48" },
@@ -488,7 +489,7 @@ function Funnel({ s }: { s: ScanSummary }) {
   const max = Math.max(1, s.recommendations);
   return (
     <section className="card p-3">
-      <div className="mb-2 text-[13px] font-semibold">Where follow-ups go</div>
+      <div className="mb-2 text-[13px] font-semibold">Where follow-ups go <span className="font-normal text-ink-3">(counted per follow-up)</span></div>
       <div className="flex flex-col gap-1.5">
         {steps.map((st, i) => (
           <div key={st.label}>

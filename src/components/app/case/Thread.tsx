@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { CalendarCheck2, CalendarX2, ClipboardList, FlaskConical, Lightbulb, MessageCircleHeart, ScanSearch, Target } from "lucide-react";
 import type { CaseState, Citation } from "@/shared/types";
 import { TONE_VAR, fmtDate, type Tone } from "@/ui/labels";
+import { spokenOnly } from "@/ui/clinical";
 import { Chip } from "../ui";
 import { Cite, useCase } from "./context";
 
@@ -42,7 +43,7 @@ export function buildThread(s: CaseState): Node[] {
       date: o.orderedAt ?? docDate(o.citations[0]?.documentId),
       tone: "sky",
       icon: <ClipboardList size={13} />,
-      kind: o.kind === "referral" || o.kind === "consult" ? "Referral" : "Ordered",
+      kind: spokenOnly(s, o.id) ? "Said, not ordered" : o.kind === "referral" || o.kind === "consult" ? "Referral" : "Ordered",
       title: o.label,
       sub: <span className="text-[11px] text-ink-3">{o.reason ? `Reason: ${o.reason}` : "Reason not documented"}</span>,
       cites: o.citations.slice(0, 1),

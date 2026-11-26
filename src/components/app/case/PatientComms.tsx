@@ -63,7 +63,7 @@ export function ExplainPanel({ task, onDone }: { task: Task; onDone: () => void 
   const { state, patientId } = useCase();
   const { actor } = useSession();
   const { run, busy } = useAction();
-  const [lang, setLang] = useState<string | null>("es");
+  const [lang, setLang] = useState<string | null>(null);
   const [draft, setDraft] = useState<Draft | null>(null);
   const finding = task.recommendationOf ? state.findings.find((f) => f.id === task.recommendationOf) : undefined;
   const order = task.orderId ? state.orders.find((o) => o.id === task.orderId) : undefined;

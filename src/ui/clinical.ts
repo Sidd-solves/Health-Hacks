@@ -49,3 +49,8 @@ export function confidenceTally(s: CaseState) {
   for (const c of all) t[c.level]++;
   return { ...t, total: all.length, flagged: s.aiRuns.filter((r) => r.needsHumanReview).length };
 }
+
+/** An "order" that exists only because it was said in a visit; no written order or note names it yet. */
+export function spokenOnly(s: CaseState, orderId: string): boolean {
+  return s.tasks.some((t) => t.orderId === orderId && /^said in the visit/i.test(t.title) && !["verified", "declined", "replaced", "deferred", "evidence_found"].includes(t.outcome));
+}

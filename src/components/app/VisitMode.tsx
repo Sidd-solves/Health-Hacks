@@ -236,7 +236,7 @@ export function VisitMode() {
               )}
             </div>
             {!caught || !caught.hasConversation ? (
-              <Empty icon={<Check size={22} />} title="Waiting for a conversation">
+              <Empty icon={<Check size={22} />} title={playing || recording ? "Listening…" : "Waiting for a conversation"}>
                 After the visit, every test or plan that was said out loud shows up here, next to what was actually ordered and written in the note.
               </Empty>
             ) : (
@@ -292,7 +292,7 @@ export function VisitMode() {
               <div className="mb-1 font-semibold text-orange">
                 {caught.missing} thing{caught.missing > 1 ? "s" : ""} said in the visit never made it into an order
               </div>
-              <div className="text-ink-2">CareThread opened a follow-up for each, in the clinician’s queue, quoting the exact words and the time they were said. It closes as soon as an order or the signed note names it.</div>
+              <div className="text-ink-2">CareThread opened {caught.missing > 1 ? "a follow-up for each" : "a follow-up for it"}, in the clinician’s queue, quoting the exact words and the time they were said. It closes as soon as an order or the signed note names it.</div>
             </div>
           )}
           <div className="card p-3.5 text-[12px] text-ink-2">
