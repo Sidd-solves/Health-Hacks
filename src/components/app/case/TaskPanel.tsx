@@ -558,7 +558,7 @@ function Decisions({ task }: { task: Task }) {
                   Patient declined
                 </button>
                 <button className="btn btn-ghost" onClick={() => setMode(mode === "undeterminable" ? null : "undeterminable")}>
-                  Can’t tell
+                  Records unclear
                 </button>
               </>
             ) : (

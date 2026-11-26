@@ -15,7 +15,7 @@ const STORY = [
   { when: "May", what: "Rosa sees a specialist about her knee. The chart now shows a recent visit, so to anyone glancing at it, she is “being seen.”" },
   { when: "August", what: "Her daughter, who drove her to every appointment, moves to another state." },
   { when: "September", what: "Rosa writes to the clinic: she got a letter about another scan, but she has no way to get across town. The message sits in a shared inbox." },
-  { when: "Today", what: "The window for that scan is closing. Nobody has looked at the spot since March. Nobody can tell her if it has grown." },
+  { when: "October", what: "Seven months have passed. Half her window is gone. Nobody has booked the scan, and nobody has asked why she hasn't come in." },
 ];
 
 const CRACKS = [

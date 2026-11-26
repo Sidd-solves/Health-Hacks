@@ -73,9 +73,16 @@ export function Count({ to, decimals = 0, suffix = "", prefix = "" }: { to: numb
   }, [to]);
   return (
     <span ref={ref} className="tabular-nums">
-      {prefix}
-      {v.toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}
-      {suffix}
+      <span aria-hidden>
+        {prefix}
+        {v.toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}
+        {suffix}
+      </span>
+      <span className="sr-only">
+        {prefix}
+        {to.toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}
+        {suffix}
+      </span>
     </span>
   );
 }

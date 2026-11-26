@@ -470,7 +470,7 @@ function ConfidenceSummary() {
   if (!t.total) return null;
   return (
     <div className="hidden items-center gap-2 rounded-md border border-[var(--line)] px-2.5 py-1 text-[11.5px] lg:flex" title="Confidence of reading and matching the records. Not a diagnosis probability.">
-      <span className="text-ink-3">Extraction confidence</span>
+      <span className="text-ink-3">{t.total} facts read:</span>
       <span className="font-semibold text-emerald tabular-nums">{t.high} high</span>
       <span className="font-semibold text-amber tabular-nums">{t.medium} medium</span>
       <span className="font-semibold text-rose tabular-nums">{t.low} low</span>

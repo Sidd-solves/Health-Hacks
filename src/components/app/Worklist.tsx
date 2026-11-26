@@ -81,7 +81,7 @@ export function Worklist() {
     { label: "Need a decision", n: open.filter((r) => r.categories.includes("evidence_to_verify") || r.categories.includes("needs_review")).length, tone: "teal", hint: "evidence or a result to review" },
     { label: "Blocked", n: open.filter((r) => r.categories.includes("blocked")).length, tone: "orange", hint: "a barrier is in the way" },
     { label: "Nobody named", n: open.filter((r) => r.owner.state === "none").length, tone: "violet", hint: "no owner at all, not even suggested" },
-    { label: "Closed, no alert needed", n: silent ?? -1, tone: "emerald", hint: "proof arrived, nobody was bothered" },
+    { label: "Closed, no alert needed", n: silent ?? -1, tone: "emerald", hint: `of ${closed.length} closed, nobody had to be alerted` },
   ];
 
   return (
@@ -370,7 +370,7 @@ function StartHere() {
   }, []);
   if (hidden) return null;
   const steps = [
-    { n: 1, title: "A missed follow-up, caught", body: "Rosa’s CT report buried a lung-nodule follow-up. A later visit was for her knee, not the scan.", href: "/app/cases/pat_rosa_delgado", cta: "Open Rosa’s case" },
+    { n: 1, title: "A buried follow-up, caught in time", body: "Rosa’s CT report buried a lung-nodule follow-up. A later visit was for her knee, not the scan.", href: "/app/cases/pat_rosa_delgado", cta: "Open Rosa’s case" },
     { n: 2, title: "A promise said out loud", body: "Play a 1-minute visit. The MRI the doctor promised never got ordered.", href: "/app/visit", cta: "Open Visit mode" },
     { n: 3, title: "Explain it, then call", body: "Draft a Spanish explanation for Dennis, approve it, then make the (simulated) call.", href: "/app/cases/pat_dennis_kowalski", cta: "Open Dennis’s case" },
   ];

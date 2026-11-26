@@ -10,10 +10,12 @@ interface Step {
   body: string;
 }
 
-/** Eight stops, about 8 seconds each: the whole product in about a minute. */
+/** Ten stops, about 7 seconds each: the whole product in a little over a minute. */
 const STEPS: Step[] = [
+  { href: "/app/today", target: "today", title: "Start the day with five things", body: "Each person gets their own top five: what to do first, why it's first, and the next step. Switch role (top right) and the five change." },
   { href: "/app", target: "kpis", title: "Every unfinished follow-up, in one place", body: "CareThread reads each patient's records and lists what is still open across everyone: overdue, blocked, or waiting on a decision." },
   { href: "/app/cases/pat_rosa_delgado", target: "followups", title: "A recommendation buried in a report", body: "Rosa's CT report recommended a follow-up scan. Nobody ordered it. A later visit was for her knee, and CareThread says so instead of closing it." },
+  { href: "/app/cases/pat_rosa_delgado", target: "timemachine", title: "The time machine", body: "Drag through Rosa's case. CareThread flagged the follow-up the day the report arrived; a normal inbox just filed it." },
   { href: "/app/cases/pat_rosa_delgado", target: "rightpane", title: "Every line points to its source", body: "Click any quote and the exact passage opens here. Use Ask to question the case; answers come only from the record." },
   { href: "/app/scan", target: "scan", title: "Find everyone who slipped through", body: "Run a scan across hundreds of fictional patients. In seconds it lists every follow-up nobody finished, ranked, each with the sentence that proves it." },
   { href: "/app/visit", target: "visit", title: "Promises said out loud", body: "Play a short visit. The doctor promised an MRI, the written note never ordered it, and CareThread flags the gap." },
@@ -21,7 +23,7 @@ const STEPS: Step[] = [
   { href: "/app/loops", target: "loops", title: "Did the loop close?", body: "Every order, and whether its result came back and was reviewed. A spoken promise shows as Never ordered." },
   { href: "/app/quality", target: "impact", title: "Measured, not claimed", body: "Counted live across 25 fictional patients, with accuracy scored against hand-labeled answers." },
 ];
-const SECONDS = 8;
+const SECONDS = 7;
 const KEY = "ct-tour";
 
 export function startTour() {

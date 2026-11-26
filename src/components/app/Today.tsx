@@ -32,7 +32,7 @@ function rank(row: WorklistRow, s: CaseState | undefined, role: RoleKey, now: st
     why.push("Proof it was done has arrived");
     next = "Check the proof and close it";
   }
-  if (late > 0 && row.due.state === "overdue") {
+  if (late > 0 && (row.due.state === "overdue" || row.categories.includes("overdue"))) {
     score += Math.min(late, 365);
     why.push(`${late} days past its window`);
   } else if (row.due.state === "due") {
@@ -103,7 +103,7 @@ export function Today() {
   const pct = items.length ? count / items.length : 0;
 
   return (
-    <div className="mx-auto max-w-[900px]">
+    <div className="mx-auto max-w-[900px]" data-tour="today">
       <div className="mb-4 flex flex-wrap items-center gap-4">
         <div className="relative h-16 w-16 shrink-0">
           <svg viewBox="0 0 36 36" className="h-16 w-16 -rotate-90" aria-hidden>
@@ -117,7 +117,7 @@ export function Today() {
         <div>
           <h1 className="text-[20px] font-semibold tracking-tight">Good morning, {name}.</h1>
           <p className="text-[13px] text-ink-3">
-            {items.length ? `Your ${items.length} most important follow-ups for ${fmtDate(day)}, out of ${open.length} open. Do these first.` : "Nothing needs you today."}
+            {items.length ? `Your ${items.length} most important follow-ups for ${fmtDate(day)}: from ${mine.length} in your queue (${open.length} across the team).${role === "clinician" ? " Proof to check comes first: it takes a minute and closes the loop." : role === "coordinator" ? " Things patients told us come first: they are why follow-ups fail." : " Biggest risks first."}` : "Nothing needs you today."}
           </p>
         </div>
       </div>

@@ -22,7 +22,7 @@ const GROUPS: { title: string; lead: string; c: string; items: F[] }[] = [
     items: [
       { icon: FileSearch, name: "Case page with sources", what: "Why each test was ordered, what came back, and what is still open. Click any line to see the exact passage.", why: "No guessing. Missing information is shown as missing.", href: "/app/cases/pat_rosa_delgado", c: "#4cc9ff" },
       { icon: MessageCircleQuestion, name: "Ask the case", what: "Ask a plain question and get an answer that quotes the record. If the record doesn't say, it says so.", why: "Faster than reading six documents, and it never makes things up.", href: "/app/cases/pat_rosa_delgado", c: "#4cc9ff" },
-      { icon: History, name: "Time machine", what: "Replay a case day by day and see the day CareThread would have flagged the miss, next to the day it was actually caught.", why: "Turns “it was missed” into “it was missed for 9 months.”", href: "/app/cases/pat_rosa_delgado?timemachine=1", c: "#4cc9ff" },
+      { icon: History, name: "Time machine", what: "Replay a case day by day and see the day CareThread would have flagged the miss, next to the day it was actually caught.", why: "Turns “it was missed” into “it sat unbooked for 7 months, and here is the day we would have flagged it.”", href: "/app/cases/pat_rosa_delgado?timemachine=1", c: "#4cc9ff" },
     ],
   },
   {
@@ -43,7 +43,7 @@ const GROUPS: { title: string; lead: string; c: string; items: F[] }[] = [
     items: [
       { icon: BadgeCheck, name: "Closed with evidence", what: "When the new report arrives, CareThread matches it to the original request and a clinician signs off.", why: "Scheduled is not attended. Attended is not done.", href: "/app/cases/pat_rosa_delgado", c: "#3be48b" },
       { icon: Route, name: "Open loops", what: "Every test ordered, and whether its result came back and was reviewed.", why: "See every loop that is still open at a glance.", href: "/app/loops", c: "#3be48b" },
-      { icon: ShieldCheck, name: "Measured quality", what: "Accuracy scored against hand-labeled answers on 25 fictional cases, each with its sample size.", why: "Measured, not claimed.", href: "/app/quality", c: "#3be48b" },
+      { icon: ShieldCheck, name: "Measured quality", what: "Accuracy scored against hand-labeled answers on 25 fictional cases. Every score shows its sample size.", why: "Measured, not claimed.", href: "/app/quality", c: "#3be48b" },
       { icon: Cable, name: "Connects to other tools", what: "MCP tools for AI agents, FHIR task export, and an A2A agent card.", why: "Fits into the systems a hospital already runs.", href: "/app/integrations", c: "#3be48b" },
     ],
   },
