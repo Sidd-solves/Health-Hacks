@@ -80,7 +80,7 @@ export function Integrations() {
 
   return (
     <div className="mx-auto max-w-[1300px]">
-      <div className="mb-3">
+      <div className="page-head mb-3">
         <h1 className="text-[18px] font-semibold tracking-tight">Integrations</h1>
         <p className="text-[12px] text-ink-3">How other systems and AI agents use CareThread: an MCP server, an A2A agent card, and a read-only FHIR sandbox. All live in this demo.</p>
       </div>

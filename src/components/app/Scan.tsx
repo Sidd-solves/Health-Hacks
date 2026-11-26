@@ -136,7 +136,7 @@ export function Scan() {
   return (
     <div className="mx-auto max-w-[1400px]">
       <div className="mb-3 flex flex-wrap items-end gap-3">
-        <div>
+        <div className="page-head">
           <h1 className="flex items-center gap-2 text-[18px] font-semibold tracking-tight">
             <Radar size={18} className="text-[var(--accent)]" /> Lost Patients scan
           </h1>

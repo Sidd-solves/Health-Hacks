@@ -3,25 +3,37 @@ import { Notifications } from "./Notifications";
 import { Tour, startTour } from "./Tour";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { AlertTriangle, CalendarClock, CheckCircle2, ChevronDown, FastForward, FlaskConical, Info, Play, RotateCcw, X } from "lucide-react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { AlertTriangle, Cable, CalendarClock, CheckCircle2, ChevronDown, FastForward, FlaskConical, Inbox, Info, ListChecks, Mic, Play, Radar, RefreshCcw, RotateCcw, ShieldCheck, Smartphone, Sun, Users, X } from "lucide-react";
 import type { Actor, WorklistRow } from "@/shared/types";
 import { STAFF, SessionContext, apiGet, apiPost, useApi, useSession, type Session } from "@/ui/api";
 import { fmtDate } from "@/ui/labels";
 import { Avatar } from "./ui";
 
 const NAV = [
-  { href: "/app/today", label: "Today" },
-  { href: "/app", label: "Worklist" },
-  { href: "/app/scan", label: "Scan" },
-  { href: "/app/visit", label: "Visit mode" },
-  { href: "/app/loops", label: "Open loops" },
-  { href: "/app/patients", label: "Patients" },
-  { href: "/app/intake", label: "Intake" },
-  { href: "/app/patient-view", label: "Patient view" },
-  { href: "/app/quality", label: "Quality" },
-  { href: "/app/integrations", label: "Integrations" },
+  { href: "/app/today", label: "Today", icon: Sun, group: "Work" },
+  { href: "/app", label: "Worklist", icon: ListChecks, group: "Work" },
+  { href: "/app/scan", label: "Lost Patients scan", icon: Radar, group: "Work" },
+  { href: "/app/visit", label: "Visit mode", icon: Mic, group: "Work" },
+  { href: "/app/patients", label: "Patients", icon: Users, group: "Patients" },
+  { href: "/app/patient-view", label: "Patient view", icon: Smartphone, group: "Patients" },
+  { href: "/app/loops", label: "Open loops", icon: RefreshCcw, group: "Patients" },
+  { href: "/app/intake", label: "Intake", icon: Inbox, group: "System" },
+  { href: "/app/quality", label: "Quality", icon: ShieldCheck, group: "System" },
+  { href: "/app/integrations", label: "Integrations", icon: Cable, group: "System" },
 ];
+const SUBTITLE: Record<string, string> = {
+  "/app/today": "Your five most important follow-ups for today",
+  "/app": "Every unfinished follow-up, across every patient",
+  "/app/scan": "Find everyone whose follow-up nobody finished",
+  "/app/visit": "What was said in the visit vs. what was ordered",
+  "/app/patients": "Everyone CareThread is watching",
+  "/app/patient-view": "Exactly what the patient sees",
+  "/app/loops": "Every order, and whether its result came back",
+  "/app/intake": "New records waiting for a person to confirm",
+  "/app/quality": "How accurate CareThread is, measured",
+  "/app/integrations": "MCP, FHIR and agent connections",
+};
 
 const ACTOR_KEY = "carethread.actor";
 
@@ -61,8 +73,15 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <SessionContext.Provider value={session}>
       <div className="app-body min-h-screen text-[13px]">
-        <TopBar />
-        <main id="main" className="mx-auto w-full max-w-[1680px] px-4 pt-3 pb-16 sm:px-5">{children}</main>
+        <Suspense>
+          <Sidebar />
+        </Suspense>
+        <div className="lg:pl-[232px]">
+          <TopBar />
+          <main id="main" className="mx-auto w-full max-w-[1600px] px-4 pt-4 pb-16 sm:px-6">
+            {children}
+          </main>
+        </div>
         <Suspense>
           <Tour />
         </Suspense>
@@ -85,34 +104,28 @@ function TopBar() {
       live = false;
     };
   }, [actor, version]);
-  const open = (wl.data ?? []).filter((r) => !r.categories.includes("resolved")).length;
   const current = STAFF.find((s) => actor.kind === "user" && s.actor.userId === actor.userId) ?? STAFF[0];
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-white/90 backdrop-blur-md">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[70] focus:rounded-md focus:bg-white focus:px-3 focus:py-2 focus:shadow-lg">
         Skip to content
       </a>
-      <div className="mx-auto flex min-h-12 max-w-[1680px] flex-wrap items-center gap-x-4 px-4 sm:px-5 xl:h-12 xl:flex-nowrap">
-        <Link href="/" className="flex shrink-0 items-center gap-2">
-          <svg width="20" height="20" viewBox="0 0 32 32" fill="none" aria-hidden>
-            <rect width="32" height="32" rx="7" fill="#0f172a" />
-            <path d="M7 19c3.5-8 7-8 9.5-3.2S23 21 25.5 13" stroke="#60a5fa" strokeWidth="2.4" strokeLinecap="round" />
-          </svg>
+      <div className="mx-auto flex min-h-14 max-w-[1600px] flex-wrap items-center gap-x-4 px-4 sm:px-6 lg:h-14 lg:flex-nowrap">
+        <Link href="/" className="flex shrink-0 items-center gap-2 lg:hidden">
+          <Logo />
           <span className="text-[14px] font-semibold tracking-tight">CareThread</span>
         </Link>
-        {wl.data && (
-          <span className="badge hidden sm:inline-flex" style={{ "--c": "var(--rose)" } as CSSProperties}>
-            {open} open follow-ups
-          </span>
-        )}
-        <div className="order-last -mx-4 w-[calc(100%+2rem)] border-t border-[var(--line)] px-3 py-1 [mask-image:linear-gradient(to_right,black_82%,transparent)] xl:[mask-image:none] xl:order-none xl:mx-0 xl:w-auto xl:min-w-0 xl:border-0 xl:p-0">
+        <Suspense>
+          <PageTitle />
+        </Suspense>
+        <div className="order-last -mx-4 w-[calc(100%+2rem)] border-t border-[var(--line)] px-3 py-1 [mask-image:linear-gradient(to_right,black_82%,transparent)] lg:hidden">
           <Suspense>
             <Nav />
           </Suspense>
         </div>
-        <div className="ml-auto flex h-12 shrink-0 items-center gap-2">
+        <div className="ml-auto flex h-14 shrink-0 items-center gap-2">
           {clock && (
-            <span className="hidden items-center gap-1.5 text-[12px] text-ink-3 2xl:flex" title="Every patient date in the demo is measured from this simulated day">
+            <span className="hidden items-center gap-1.5 rounded-full bg-[var(--surface-3)] px-2.5 py-1 text-[11.5px] text-ink-2 xl:flex" title="Every patient date in the demo is measured from this simulated day">
               <CalendarClock size={13} /> Demo date {fmtDate(clock.now)}
             </span>
           )}
@@ -128,46 +141,104 @@ function TopBar() {
   );
 }
 
-const MORE = new Set(["/app/loops", "/app/intake", "/app/quality", "/app/integrations"]);
 const isActive = (href: string, path: string) => (href === "/app" ? path === "/app" : path.startsWith(href) || (href === "/app/patients" && path.startsWith("/app/cases")));
 
 function Nav() {
   const path = usePathname();
-  const { open, setOpen, ref } = usePopover();
-  const link = (n: (typeof NAV)[number], extra = "") => {
-    const active = isActive(n.href, path);
-    return (
-      <Link key={n.href} href={n.href} aria-current={active ? "page" : undefined} className={`relative shrink-0 rounded-md px-2 py-1.5 text-[13px] transition-colors ${active ? "font-semibold text-ink" : "text-ink-3 hover:bg-[var(--surface-3)] hover:text-ink"} ${extra}`}>
-        {n.label}
-        {active && <span className="absolute inset-x-2.5 -bottom-[5px] h-[2px] rounded-full bg-[var(--accent)] xl:-bottom-[9px]" />}
-      </Link>
-    );
-  };
-  const moreActive = NAV.some((n) => MORE.has(n.href) && isActive(n.href, path));
   return (
-    <nav className="scroll-thin flex min-w-0 items-center gap-0.5 overflow-x-auto xl:overflow-visible">
-      {NAV.map((n) => link(n, MORE.has(n.href) ? "xl:hidden" : ""))}
-      <div ref={ref} className="relative hidden xl:block">
-        <button
-          className={`relative flex items-center gap-1 rounded-md px-2 py-1.5 text-[13px] transition-colors ${moreActive ? "font-semibold text-ink" : "text-ink-3 hover:bg-[var(--surface-3)] hover:text-ink"}`}
-          aria-expanded={open}
-          aria-haspopup="menu"
-          onClick={() => setOpen(!open)}
-        >
-          More <ChevronDown size={12} className={`transition-transform ${open ? "rotate-180" : ""}`} />
-          {moreActive && <span className="absolute inset-x-2.5 -bottom-[9px] h-[2px] rounded-full bg-[var(--accent)]" />}
-        </button>
-        {open && (
-          <div role="menu" className="fade-up absolute left-0 z-50 mt-2 w-[190px] rounded-lg border border-[var(--line)] bg-white p-1 shadow-lg" onClick={() => setOpen(false)}>
-            {NAV.filter((n) => MORE.has(n.href)).map((n) => (
-              <Link key={n.href} role="menuitem" href={n.href} className={`block rounded-md px-2.5 py-1.5 text-[13px] hover:bg-[var(--surface-2)] ${isActive(n.href, path) ? "font-semibold text-ink" : "text-ink-2"}`}>
-                {n.label}
-              </Link>
-            ))}
-          </div>
-        )}
-      </div>
+    <nav className="scroll-thin flex min-w-0 items-center gap-0.5 overflow-x-auto">
+      {NAV.map((n) => {
+        const active = isActive(n.href, path);
+        return (
+          <Link key={n.href} href={n.href} aria-current={active ? "page" : undefined} className={`relative flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1.5 text-[13px] transition-colors ${active ? "bg-[var(--surface-3)] font-semibold text-ink" : "text-ink-3 hover:text-ink"}`}>
+            <n.icon size={13} /> {n.label}
+          </Link>
+        );
+      })}
     </nav>
+  );
+}
+
+function Logo() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden>
+      <rect width="32" height="32" rx="8" fill="#0f172a" />
+      <path d="M7 19c3.5-8 7-8 9.5-3.2S23 21 25.5 13" stroke="#60a5fa" strokeWidth="2.4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function PageTitle() {
+  const path = usePathname();
+  const n = NAV.find((x) => (x.href === "/app" ? path === "/app" : path.startsWith(x.href))) ?? (path.startsWith("/app/cases") ? { label: "Patient case", href: "/app/cases", icon: Users } : null);
+  if (!n) return null;
+  return (
+    <div className="hidden min-w-0 items-center gap-2.5 lg:flex">
+      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[var(--surface-3)] text-ink-2">
+        <n.icon size={16} />
+      </span>
+      <div className="min-w-0 leading-tight">
+        <div className="truncate text-[15px] font-semibold tracking-tight">{n.label}</div>
+        <div className="truncate text-[11.5px] text-ink-3">{SUBTITLE[n.href] ?? "One patient's whole story, with sources"}</div>
+      </div>
+    </div>
+  );
+}
+
+/** The workspace's left rail: grouped, iconed, with live counts. Desktop only; phones get the scrolling row. */
+function Sidebar() {
+  const path = usePathname();
+  const wl = useApi<WorklistRow[]>("/api/worklist");
+  const open = (wl.data ?? []).filter((r) => !r.categories.includes("resolved"));
+  const counts: Record<string, number | undefined> = {
+    "/app": wl.data ? open.length : undefined,
+    "/app/today": wl.data ? Math.min(5, open.length) : undefined,
+  };
+  const overdue = open.filter((r) => r.due.state === "overdue").length;
+  const groups = [...new Set(NAV.map((n) => n.group))];
+  return (
+    <aside className="fixed inset-y-0 left-0 z-50 hidden w-[232px] flex-col bg-[#0b1220] text-[#c7cfe0] lg:flex">
+      <Link href="/" className="flex h-14 items-center gap-2.5 border-b border-white/[0.06] px-4">
+        <Logo />
+        <span className="text-[15px] font-semibold tracking-tight text-white">CareThread</span>
+        <span className="ml-auto rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-[9.5px] tracking-wider text-[#8b96b3]">DEMO</span>
+      </Link>
+      <div className="mx-3 mt-3 rounded-lg border border-white/[0.06] bg-[#121a2e] p-3">
+        <div className="text-[10.5px] font-semibold tracking-wider text-[#8b96b3] uppercase">Unfinished follow-ups</div>
+        <div className="mt-1 flex items-baseline gap-2">
+          <span className="text-[26px] leading-none font-semibold text-white tabular-nums">{wl.data ? open.length : "—"}</span>
+          {wl.data && overdue > 0 && <span className="text-[12px] font-medium text-[#ff8fa3]">{overdue} overdue</span>}
+        </div>
+        <div className="mt-2 flex h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
+          <span className="bg-[#ff5c7a]" style={{ width: `${open.length ? (overdue / open.length) * 100 : 0}%` }} />
+          <span className="bg-[#ffb547]" style={{ width: `${open.length ? (open.filter((r) => r.due.state === "due").length / open.length) * 100 : 0}%` }} />
+        </div>
+      </div>
+      <nav className="scroll-thin mt-2 flex-1 overflow-y-auto px-2 pb-3" aria-label="Workspace">
+        {groups.map((g) => (
+          <div key={g} className="mt-3">
+            <div className="px-2.5 pb-1 text-[10.5px] font-semibold tracking-wider text-[#7c88a6] uppercase">{g}</div>
+            {NAV.filter((n) => n.group === g).map((n) => {
+              const active = isActive(n.href, path);
+              return (
+                <Link
+                  key={n.href}
+                  href={n.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`group relative flex h-8 items-center gap-2.5 rounded-md px-2.5 text-[13px] transition-colors ${active ? "bg-white/[0.08] font-medium text-white" : "hover:bg-white/[0.04] hover:text-white"}`}
+                >
+                  {active && <span className="absolute top-1.5 bottom-1.5 left-0 w-[3px] rounded-full bg-[#60a5fa]" />}
+                  <n.icon size={15} className={active ? "text-[#60a5fa]" : "text-[#7b87a6] group-hover:text-[#c7cfe0]"} />
+                  {n.label}
+                  {counts[n.href] !== undefined && <span className={`ml-auto rounded px-1.5 text-[11px] tabular-nums ${active ? "bg-[#60a5fa]/20 text-[#bcd7ff]" : "bg-white/[0.06] text-[#8b96b3]"}`}>{counts[n.href]}</span>}
+                </Link>
+              );
+            })}
+          </div>
+        ))}
+      </nav>
+      <div className="border-t border-white/[0.06] px-4 py-3 text-[11px] leading-snug text-[#7c88a6]">Fictional patients only. Every message is simulated.</div>
+    </aside>
   );
 }
 

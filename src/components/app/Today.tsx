@@ -103,7 +103,8 @@ export function Today() {
   const pct = items.length ? count / items.length : 0;
 
   return (
-    <div className="mx-auto max-w-[900px]" data-tour="today">
+    <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_340px]" data-tour="today">
+      <div className="min-w-0">
       <div className="mb-4 flex flex-wrap items-center gap-4">
         <div className="relative h-16 w-16 shrink-0">
           <svg viewBox="0 0 36 36" className="h-16 w-16 -rotate-90" aria-hidden>
@@ -161,6 +162,88 @@ export function Today() {
           See the full worklist
         </Link>
       </p>
+      </div>
+      <DayPanel open={open} cases={cases} now={now} />
     </div>
+  );
+}
+
+/** Right rail: the shape of the day, what patients said, and what is about to go overdue. */
+function DayPanel({ open, cases, now }: { open: WorklistRow[]; cases: Map<string, CaseState>; now: string }) {
+  const overdue = open.filter((r) => r.due.state === "overdue").length;
+  const due = open.filter((r) => r.due.state === "due").length;
+  const proof = open.filter((r) => r.categories.includes("evidence_to_verify")).length;
+  const blocked = open.filter((r) => r.categories.includes("blocked")).length;
+  const reported = [...cases.values()].flatMap((s) => s.barriers.filter((b) => b.provenance === "patient_reported" && b.status !== "addressed").map((b) => ({ s, b, t: s.tasks.find((t) => t.id === b.taskId) })));
+  const soon = open
+    .map((r) => ({ r, l: lateness(r, now) }))
+    .filter((x) => x.l !== null && x.l > -14 && x.l <= 0)
+    .sort((a, b) => (b.l ?? 0) - (a.l ?? 0))
+    .slice(0, 4);
+  const bars: [string, number, string][] = [
+    ["Overdue", overdue, "var(--rose)"],
+    ["Due now", due, "var(--amber)"],
+    ["Proof to check", proof, "var(--accent)"],
+    ["Blocked", blocked, "var(--violet)"],
+  ];
+  const max = Math.max(1, ...bars.map((b) => b[1]));
+  return (
+    <aside className="flex flex-col gap-3">
+      <section className="card p-4">
+        <div className="mb-3 text-[13px] font-semibold">The team&apos;s day at a glance</div>
+        <div className="flex flex-col gap-2.5">
+          {bars.map(([k, n, c]) => (
+            <div key={k} className="grid grid-cols-[100px_minmax(0,1fr)_28px] items-center gap-2 text-[12.5px]">
+              <span className="text-ink-2">{k}</span>
+              <span className="h-2 overflow-hidden rounded-full bg-[var(--surface-3)]">
+                <span className="bar-grow block h-full rounded-full" style={{ width: `${(n / max) * 100}%`, background: c }} />
+              </span>
+              <span className="text-right font-semibold tabular-nums">{n}</span>
+            </div>
+          ))}
+        </div>
+        <div className="mt-3 border-t border-[var(--line)] pt-2 text-[11.5px] text-ink-3">{open.length} unfinished follow-ups across the team.</div>
+      </section>
+      <section className="card">
+        <div className="card-head">Patients told us</div>
+        {reported.length === 0 ? (
+          <div className="px-4 py-4 text-[12.5px] text-ink-3">No barriers reported by patients right now.</div>
+        ) : (
+          <ul>
+            {reported.slice(0, 4).map(({ s, b, t }) => (
+              <li key={b.id} className="border-b border-[var(--line)] last:border-0">
+                <Link href={`/app/cases/${s.patient.id}${t ? `?task=${t.id}` : ""}`} className="flex items-start gap-2.5 px-4 py-2.5 hover:bg-[var(--surface-2)]">
+                  <Avatar id={s.patient.id} name={s.patient.name} size={24} />
+                  <span className="min-w-0">
+                    <span className="block text-[12.5px] font-medium">{s.patient.name}</span>
+                    <span className="block text-[12px] text-violet">{BARRIER[b.kind]}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+      <section className="card">
+        <div className="card-head">Goes overdue in the next two weeks</div>
+        {soon.length === 0 ? (
+          <div className="px-4 py-4 text-[12.5px] text-ink-3">Nothing is about to go overdue.</div>
+        ) : (
+          <ul>
+            {soon.map(({ r, l }) => (
+              <li key={r.taskId} className="border-b border-[var(--line)] last:border-0">
+                <Link href={`/app/cases/${r.patientId}?task=${r.taskId}`} className="flex items-center gap-2.5 px-4 py-2.5 hover:bg-[var(--surface-2)]">
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-[12.5px] font-medium">{r.patientName}</span>
+                    <span className="block truncate text-[12px] text-ink-3">{r.title}</span>
+                  </span>
+                  <span className="shrink-0 text-[12px] font-semibold text-amber tabular-nums">{-(l ?? 0)} d</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    </aside>
   );
 }

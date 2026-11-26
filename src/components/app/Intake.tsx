@@ -32,12 +32,13 @@ export function Intake() {
 
   return (
     <div className="mx-auto max-w-[1300px]">
-      <div className="mb-3">
+      <div className="page-head mb-3">
         <h1 className="text-[18px] font-semibold tracking-tight">Intake</h1>
         <p className="text-[12px] text-ink-3">New records wait here until a person confirms the patient, type and dates. Records that look wrong are held, not guessed.</p>
       </div>
       <DemoModeBanner what="A new upload" />
     <div className="grid gap-4 lg:grid-cols-[420px_1fr]">
+      <div className="flex flex-col gap-4">
       <div className="card h-fit p-4">
         <div className="mb-3 flex items-center gap-2 text-[14px] font-semibold">
           <FileUp size={16} className="text-sky" /> Add a record
@@ -94,6 +95,25 @@ export function Intake() {
           {busy === "up" ? <Loader2 size={13} className="animate-spin" /> : <FileUp size={13} />} Upload
         </button>
         <p className="mt-2 text-[11px] leading-snug text-ink-3">Text inside a document is treated as data, never as instructions. A person confirms patient, type and dates before anything joins a case.</p>
+      </div>
+      <div className="card p-4">
+        <div className="mb-3 text-[13px] font-semibold">What happens to a new record</div>
+        <ol className="flex flex-col gap-3">
+          {[
+            ["Checked", "Patient name and birth date compared with the chart; mismatches are held here, never merged."],
+            ["Confirmed", "A person confirms the patient, type and the four dates (done, written, available, received)."],
+            ["Read", "Follow-ups, results and barriers are pulled out, each with its exact sentence."],
+            ["Matched", "If it proves an open follow-up was done, the clinician is asked to close it."],
+          ].map(([t, d], i) => (
+            <li key={t} className="flex gap-3">
+              <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[var(--surface-3)] text-[11px] font-semibold text-ink-2">{i + 1}</span>
+              <span className="text-[12.5px] leading-snug">
+                <b className="font-semibold">{t}.</b> <span className="text-ink-2">{d}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
       </div>
 
       <div className="min-w-0">

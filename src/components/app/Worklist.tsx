@@ -87,7 +87,7 @@ export function Worklist() {
   return (
     <div>
       <div className="mb-3 flex flex-wrap items-center gap-3">
-        <div>
+        <div className="page-head">
           <h1 className="text-[18px] font-semibold tracking-tight">Worklist</h1>
           <p className="text-[12px] text-ink-3">Follow-ups that are not finished yet, across every patient.</p>
         </div>

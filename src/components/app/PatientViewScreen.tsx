@@ -35,9 +35,9 @@ export function PatientViewScreen() {
   const approvedCount = (cs.data?.actions ?? []).filter((a) => a.kind === "patient_explanation" && ["approved", "sent", "delivered", "acknowledged"].includes(a.state)).length;
   const patientSaid = (cs.data?.barriers ?? []).filter((b) => b.provenance === "patient_reported" && b.status !== "addressed").length;
   return (
-    <div className="mx-auto max-w-[980px]">
+    <div className="mx-auto max-w-[1280px]">
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        <div>
+        <div className="page-head">
           <h1 className="text-[18px] font-semibold tracking-tight">Patient view</h1>
           <p className="text-[12px] text-ink-3">Exactly what the patient sees in their portal. The server only sends what a clinician approved.</p>
         </div>
@@ -47,7 +47,7 @@ export function PatientViewScreen() {
         </div>
       </div>
 
-      <div className="grid items-start gap-3 md:grid-cols-[minmax(0,1fr)_280px]">
+      <div className="grid items-start gap-4 md:grid-cols-[minmax(0,1fr)_320px]">
         {/* the portal itself */}
         <div data-tour="portal" className="card overflow-hidden">
           <div className="flex items-center gap-3 border-b border-[var(--line)] px-5 py-4">

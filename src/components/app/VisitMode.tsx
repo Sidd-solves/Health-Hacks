@@ -157,7 +157,7 @@ export function VisitMode() {
   return (
     <div data-tour="visit" className="mx-auto max-w-[1400px]">
       <div className="mb-3 flex flex-wrap items-center gap-3">
-        <div>
+        <div className="page-head">
           <h1 className="text-[18px] font-semibold tracking-tight">Visit mode</h1>
           <p className="text-[12px] text-ink-3">Promises made out loud in the exam room become tracked follow-ups, and anything said but never ordered is flagged.</p>
         </div>
@@ -186,9 +186,35 @@ export function VisitMode() {
           </div>
           <div ref={box} className="scroll-thin min-h-0 flex-1 overflow-auto px-4 py-3">
             {!lines.length && phase === "idle" && (
-              <Empty icon={<Mic size={22} />} title="Nothing recorded yet">
-                {sampleAvailable ? "Play the sample visit, or record your own (with the patient’s consent)." : chosen === SAMPLE_PATIENT ? "The sample visit has already been read. Reset the demo to play it again, or record your own." : "Record a visit, or pick Dennis Kowalski to play the sample visit."}
-              </Empty>
+              <div className="flex h-full flex-col items-center justify-center gap-5 py-6 text-center">
+                <span className="grid h-16 w-16 place-items-center rounded-full bg-blue-50 text-[var(--accent)] ring-8 ring-blue-50/50">
+                  <Mic size={26} />
+                </span>
+                <div>
+                  <div className="text-[16px] font-semibold">A one-minute visit with Dennis Kowalski</div>
+                  <p className="mx-auto mt-1 max-w-[380px] text-[13px] text-ink-2">
+                    {sampleAvailable ? "Press play. While they talk, CareThread listens for every test or plan the doctor promises, then checks it against what was actually ordered." : chosen === SAMPLE_PATIENT ? "The sample visit has already been read. Reset the demo (Demo menu) to play it again, or record your own." : "Pick Dennis Kowalski to play the sample visit, or record your own."}
+                  </p>
+                </div>
+                {sampleAvailable && (
+                  <button className="btn btn-primary h-10 px-5 text-[14px]" onClick={playSample}>
+                    <Play size={14} /> Play the sample visit
+                  </button>
+                )}
+                <ol className="mt-2 grid w-full max-w-[460px] grid-cols-3 gap-2 text-left text-[12px]">
+                  {[
+                    ["Listens", "Every line, with a timestamp"],
+                    ["Compares", "Said vs. ordered vs. written"],
+                    ["Flags", "Promises that never became orders"],
+                  ].map(([t, d], i) => (
+                    <li key={t} className="rounded-lg border border-[var(--line)] bg-[var(--surface-2)] p-2.5">
+                      <span className="font-mono text-[10.5px] text-ink-3">0{i + 1}</span>
+                      <div className="font-semibold">{t}</div>
+                      <div className="text-ink-3">{d}</div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
             )}
             {lines.map((l, i) => (
               <div key={i} className="fade mb-2.5 grid grid-cols-[44px_1fr] gap-2">

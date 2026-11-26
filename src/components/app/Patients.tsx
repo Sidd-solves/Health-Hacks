@@ -32,7 +32,7 @@ export function Patients() {
   return (
     <div>
       <div className="mb-3 flex flex-wrap items-center gap-3">
-        <div>
+        <div className="page-head">
           <h1 className="text-[18px] font-semibold tracking-tight">Patients</h1>
           <p className="text-[12px] text-ink-3">
             {rows.length} fictional patients · {rows.filter((r) => r.open.length).length} with open follow-ups · {rows.filter((r) => !r.open.length).length} with nothing unfinished (no alert raised)

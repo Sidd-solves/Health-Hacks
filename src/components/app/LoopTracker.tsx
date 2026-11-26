@@ -58,7 +58,7 @@ export function LoopTracker() {
   return (
     <div data-tour="loops">
       <div className="mb-3 flex flex-wrap items-end gap-3">
-        <div>
+        <div className="page-head">
           <h1 className="text-[18px] font-semibold tracking-tight">Open loops</h1>
           <p className="text-[12px] text-ink-3">Every test and referral across all patients: did it come back, and how long has it been open. A standard EHR has no cross-patient view like this.</p>
         </div>
