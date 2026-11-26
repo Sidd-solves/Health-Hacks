@@ -707,7 +707,7 @@ function Drawer({ f, result, onClose }: { f: ScanFind; result: Result; onClose: 
 /** Proof check: the request next to the later record, compared on test, body site and side. */
 function ProofCheck({ f }: { f: ScanFind }) {
   const other = f.falseCompletion ?? f.evidence!;
-  const want = describe(f.quote.text);
+  const want = describe(`${f.reportTitle} ${f.quote.text}`);
   const got = describe(`${other.title} ${other.quote.text}`);
   const rows: [string, string | undefined, string | undefined][] = [
     ["Test", want.test, got.test],

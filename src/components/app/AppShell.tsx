@@ -92,7 +92,7 @@ function TopBar() {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[70] focus:rounded-md focus:bg-white focus:px-3 focus:py-2 focus:shadow-lg">
         Skip to content
       </a>
-      <div className="mx-auto flex min-h-12 max-w-[1680px] flex-wrap items-center gap-x-4 px-4 sm:px-5 md:h-12 md:flex-nowrap">
+      <div className="mx-auto flex min-h-12 max-w-[1680px] flex-wrap items-center gap-x-4 px-4 sm:px-5 xl:h-12 xl:flex-nowrap">
         <Link href="/" className="flex shrink-0 items-center gap-2">
           <svg width="20" height="20" viewBox="0 0 32 32" fill="none" aria-hidden>
             <rect width="32" height="32" rx="7" fill="#0f172a" />
@@ -105,14 +105,14 @@ function TopBar() {
             {open} open follow-ups
           </span>
         )}
-        <div className="order-last -mx-4 w-[calc(100%+2rem)] border-t border-[var(--line)] px-3 py-1 [mask-image:linear-gradient(to_right,black_82%,transparent)] md:[mask-image:none] md:order-none md:mx-0 md:w-auto md:min-w-0 md:border-0 md:p-0">
+        <div className="order-last -mx-4 w-[calc(100%+2rem)] border-t border-[var(--line)] px-3 py-1 [mask-image:linear-gradient(to_right,black_82%,transparent)] xl:[mask-image:none] xl:order-none xl:mx-0 xl:w-auto xl:min-w-0 xl:border-0 xl:p-0">
           <Suspense>
             <Nav />
           </Suspense>
         </div>
         <div className="ml-auto flex h-12 shrink-0 items-center gap-2">
           {clock && (
-            <span className="hidden items-center gap-1.5 text-[12px] text-ink-3 xl:flex" title="Every patient date in the demo is measured from this simulated day">
+            <span className="hidden items-center gap-1.5 text-[12px] text-ink-3 2xl:flex" title="Every patient date in the demo is measured from this simulated day">
               <CalendarClock size={13} /> Demo date {fmtDate(clock.now)}
             </span>
           )}
@@ -139,15 +139,15 @@ function Nav() {
     return (
       <Link key={n.href} href={n.href} aria-current={active ? "page" : undefined} className={`relative shrink-0 rounded-md px-2 py-1.5 text-[13px] transition-colors ${active ? "font-semibold text-ink" : "text-ink-3 hover:bg-[var(--surface-3)] hover:text-ink"} ${extra}`}>
         {n.label}
-        {active && <span className="absolute inset-x-2.5 -bottom-[5px] h-[2px] rounded-full bg-[var(--accent)] md:-bottom-[9px]" />}
+        {active && <span className="absolute inset-x-2.5 -bottom-[5px] h-[2px] rounded-full bg-[var(--accent)] xl:-bottom-[9px]" />}
       </Link>
     );
   };
   const moreActive = NAV.some((n) => MORE.has(n.href) && isActive(n.href, path));
   return (
-    <nav className="scroll-thin flex min-w-0 items-center gap-0.5 overflow-x-auto md:overflow-visible">
-      {NAV.map((n) => link(n, MORE.has(n.href) ? "md:hidden" : ""))}
-      <div ref={ref} className="relative hidden md:block">
+    <nav className="scroll-thin flex min-w-0 items-center gap-0.5 overflow-x-auto xl:overflow-visible">
+      {NAV.map((n) => link(n, MORE.has(n.href) ? "xl:hidden" : ""))}
+      <div ref={ref} className="relative hidden xl:block">
         <button
           className={`relative flex items-center gap-1 rounded-md px-2 py-1.5 text-[13px] transition-colors ${moreActive ? "font-semibold text-ink" : "text-ink-3 hover:bg-[var(--surface-3)] hover:text-ink"}`}
           aria-expanded={open}

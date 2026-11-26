@@ -42,9 +42,8 @@ export function Loader() {
       // never hold people on the loader: after 2.2 s the page opens even if the 3D world is still warming up
       const ready = (W.ready && document.fonts.status === "loaded") || el > 2.2;
       const target = ready ? 100 : Math.min(88, el * 70);
-      const cur = Number(num.current?.dataset.v || 0);
-      const next = cur + (target - cur) * 0.14 + (ready ? 1.2 : 0);
-      const v = Math.min(100, next);
+      // time-based (not frame-based), so slow or throttled screens finish just as fast
+      const v = Math.min(target, (el / 1.8) * 100, 100);
       if (num.current) {
         num.current.dataset.v = String(v);
         num.current.textContent = String(Math.floor(v)).padStart(3, "0");
