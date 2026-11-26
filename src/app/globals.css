@@ -248,15 +248,19 @@ body {
   --surface: #ffffff;
   --surface-2: #f8fafc;
   --surface-3: #f1f5f9;
-  --violet: #6d28d9;
-  --sky: #0369a1;
-  --teal: #0f766e;
-  --amber: #9a4a05;
-  --orange: #c2410c;
-  --emerald: #047857;
-  --rose: #be123c;
-  --pink: #be185d;
+  /* Five status meanings, used the same way everywhere (research: about 4–5 colors, never more than 7):
+     problem = rose · needs attention = amber · needs a person = accent blue · done = emerald · info = slate.
+     The older tone names are kept as aliases so every component inherits the same five. */
   --accent: #1d4ed8;
+  --rose: #be123c;
+  --amber: #9a4a05;
+  --emerald: #047857;
+  --slate-info: #475569;
+  --pink: var(--rose);
+  --orange: var(--amber);
+  --violet: var(--accent);
+  --teal: var(--accent);
+  --sky: var(--slate-info);
   background: #f6f7f9;
   color: var(--ink);
   font-feature-settings: "cv11", "ss01";

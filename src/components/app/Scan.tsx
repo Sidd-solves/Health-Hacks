@@ -14,11 +14,11 @@ type Size = "100" | "250" | "500" | "1000";
 type CellState = "idle" | "clear" | "closed" | "waiting" | "open" | "late" | "lost";
 const CELL: Record<CellState, { color: string; label: string }> = {
   idle: { color: "#e2e8f0", label: "Not read yet" },
-  clear: { color: "#cbd5e1", label: "No follow-up needed" },
+  clear: { color: "#e2e8f0", label: "No follow-up needed" },
   closed: { color: "#34d399", label: "Closed with proof" },
-  waiting: { color: "#93c5fd", label: "Not due yet" },
+  waiting: { color: "#cbd5e1", label: "Not due yet" },
   open: { color: "#fbbf24", label: "Open, due now" },
-  late: { color: "#fb923c", label: "Overdue" },
+  late: { color: "#fb7185", label: "Overdue" },
   lost: { color: "#e11d48", label: "Over a year late" },
 };
 
@@ -282,7 +282,7 @@ function Counters({ s, total, shown, running }: { s: ScanSummary; total: number;
     { n: s.recommendations, label: "follow-ups recommended", c: "var(--accent)" },
     { n: s.closed, label: "follow-ups closed with proof", c: "#059669" },
     { n: s.lostPatients, label: "patients with one unfinished", c: "#d97706" },
-    { n: s.overdue, label: "follow-ups overdue", c: "#ea580c" },
+    { n: s.overdue, label: "follow-ups overdue", c: "#be123c" },
     { n: s.overYear, label: "follow-ups over a year late", c: "#e11d48" },
   ];
   return (
@@ -481,9 +481,9 @@ function Funnel({ s }: { s: ScanSummary }) {
   const steps = [
     { label: "Follow-ups recommended", n: s.recommendations, c: "var(--accent)" },
     { label: "Closed with proof or a decision", n: s.closed, c: "#10b981" },
-    { label: "Not due yet", n: s.notDue, c: "#60a5fa" },
+    { label: "Not due yet", n: s.notDue, c: "#94a3b8" },
     { label: "Still unfinished", n: s.open, c: "#f59e0b" },
-    { label: "Past their window", n: s.overdue, c: "#f97316" },
+    { label: "Past their window", n: s.overdue, c: "#fb7185" },
     { label: "Over a year late", n: s.overYear, c: "#e11d48" },
   ];
   const max = Math.max(1, s.recommendations);
@@ -525,7 +525,7 @@ function Lateness({ result }: { result: Result }) {
         {buckets.map((b, i) => (
           <div key={b.label} className="flex h-full flex-1 flex-col items-center justify-end gap-1">
             <span className="text-[11.5px] font-semibold tabular-nums">{b.n}</span>
-            <div className="col-grow w-full rounded-t-md" style={{ height: `${(b.n / max) * 80}%`, background: i >= 3 ? "#e11d48" : "#f97316", opacity: 0.55 + i * 0.1, animationDelay: `${i * 80}ms` }} />
+            <div className="col-grow w-full rounded-t-md" style={{ height: `${(b.n / max) * 80}%`, background: i >= 3 ? "#e11d48" : "#fb7185", opacity: 0.55 + i * 0.1, animationDelay: `${i * 80}ms` }} />
             <span className="text-[10.5px] whitespace-nowrap text-ink-3">{b.label}</span>
           </div>
         ))}
@@ -718,8 +718,8 @@ function ProofCheck({ f }: { f: ScanFind }) {
   const shown = rows.filter(([, a]) => a);
   const ok = f.status === "closed" || f.status === "closed_outside";
   return (
-    <div className={`mb-3 overflow-hidden rounded-lg border ${ok ? "border-emerald-200" : "border-orange-200"}`}>
-      <div className={`flex items-center gap-2 px-3 py-2 text-[12.5px] font-semibold ${ok ? "bg-emerald-50 text-emerald-900" : "bg-orange-50 text-orange-900"}`}>
+    <div className={`mb-3 overflow-hidden rounded-lg border ${ok ? "border-emerald-200" : "border-amber-200"}`}>
+      <div className={`flex items-center gap-2 px-3 py-2 text-[12.5px] font-semibold ${ok ? "bg-emerald-50 text-emerald-900" : "bg-amber-50 text-amber-900"}`}>
         <GitCompareArrows size={14} /> Proof check: {ok ? "this later record completes the request" : "this later record does not complete the request"}
       </div>
       <div className="grid grid-cols-[90px_minmax(0,1fr)_minmax(0,1fr)_28px] gap-x-2 gap-y-1 px-3 py-2 text-[12px]">

@@ -314,7 +314,7 @@ export function VisitMode() {
             )}
           </div>
           {caught?.hasConversation && caught.missing > 0 && (
-            <div className="card fade border-orange-200 bg-orange-50/60 p-3.5 text-[12.5px]">
+            <div className="card fade border-amber-200 bg-amber-50/60 p-3.5 text-[12.5px]">
               <div className="mb-1 font-semibold text-orange">
                 {caught.missing} thing{caught.missing > 1 ? "s" : ""} said in the visit never made it into an order
               </div>

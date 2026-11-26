@@ -190,7 +190,7 @@ function TimeTravel({ state, asOf, setAsOf }: { state: CaseState; asOf: string |
   }, [playing, idx, points, setAsOf]);
   const doc = asOf ? state.documents.find((d) => d.receivedAt === asOf) : null;
   return (
-    <div className={`card mb-3 flex items-center gap-3 px-3 py-2 ${asOf ? "border-violet-300 bg-violet-50/40" : ""}`}>
+    <div className={`card mb-3 flex items-center gap-3 px-3 py-2 ${asOf ? "border-blue-300 bg-blue-50/40" : ""}`}>
       <button
         className="btn h-7 w-7 justify-center p-0"
         title={playing ? "Pause" : "Replay how the case was built"}

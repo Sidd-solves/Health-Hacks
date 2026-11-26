@@ -84,7 +84,7 @@ export function SourceViewer({ doc, plain = false, onClose }: { doc: Document | 
         )}
       </div>
       {doc.issues.length > 0 && (
-        <div className="flex flex-wrap gap-1 border-b border-[var(--line)] bg-orange-50/50 px-3.5 py-2">
+        <div className="flex flex-wrap gap-1 border-b border-[var(--line)] bg-amber-50/50 px-3.5 py-2">
           {doc.issues.map((x, i) => (
             <Chip key={i} tone={x.kind === "embedded_instructions_ignored" ? "violet" : "orange"} title={x.message}>
               {x.message.slice(0, 70)}

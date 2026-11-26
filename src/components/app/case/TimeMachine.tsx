@@ -25,17 +25,17 @@ function marksFor(s: CaseState, t: Task) {
   if (reportAt) marks.push({ at: reportAt, label: spoken ? "The visit note plans it. CareThread flags it the same day." : "The report recommends it. CareThread flags it the same day.", tone: "#2563eb" });
   if (w) {
     marks.push({ at: w.start, label: "Window opens. The follow-up is due.", tone: "#d97706" });
-    marks.push({ at: w.end, label: "Window closes.", tone: "#ea580c" });
+    marks.push({ at: w.end, label: "Window closes.", tone: "#9a4a05" });
   }
   for (const e of t.evidence) {
     const d = s.documents.find((x) => x.id === e.documentId);
     const at = (d?.occurredAt ?? d?.receivedAt)?.slice(0, 10);
-    if (at) marks.push({ at, label: e.supports === "against" ? `${d?.title}: looks like follow-up, but isn't. CareThread keeps it open.` : `${d?.title}: proof it happened.`, tone: e.supports === "against" ? "#c2410c" : "#059669" });
+    if (at) marks.push({ at, label: e.supports === "against" ? `${d?.title}: looks like follow-up, but isn't. CareThread keeps it open.` : `${d?.title}: proof it happened.`, tone: e.supports === "against" ? "#be123c" : "#059669" });
   }
   for (const b of s.barriers.filter((x) => x.taskId === t.id)) {
     const d = s.documents.find((x) => x.id === b.citations[0]?.documentId);
     const at = (d?.occurredAt ?? d?.receivedAt)?.slice(0, 10);
-    if (at) marks.push({ at, label: `Barrier reported: ${b.kind.replace(/_/g, " ")}. CareThread routes it to the coordinator.`, tone: "#7c3aed" });
+    if (at) marks.push({ at, label: `Barrier reported: ${b.kind.replace(/_/g, " ")}. CareThread routes it to the coordinator.`, tone: "#d97706" });
   }
   return { reportAt, spoken, window: w, marks: marks.sort((a, b) => a.at.localeCompare(b.at)) };
 }
@@ -65,7 +65,7 @@ export function TimeMachine() {
   const done = closedAt && at >= closedAt;
   const late = relDays(info.window.end, at);
   const status = !known ? "Not written yet" : done ? "Closed with proof" : at < info.window.start ? "Recommended, not due yet" : late <= 0 ? "Due now" : `Overdue by ${late} days`;
-  const statusTone = !known ? "text-ink-3" : done ? "text-emerald" : late > 0 && at >= info.window.start ? "text-orange" : "text-[var(--accent)]";
+  const statusTone = !known ? "text-ink-3" : done ? "text-emerald" : late > 0 && at >= info.window.start ? "text-rose" : "text-[var(--accent)]";
   const lastMark = [...info.marks].reverse().find((m) => m.at <= at);
   const missedDays = !closedAt ? relDays(info.window.end, today) : 0;
 

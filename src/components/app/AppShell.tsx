@@ -4,7 +4,7 @@ import { Tour, startTour } from "./Tour";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { AlertTriangle, Cable, CalendarClock, CheckCircle2, ChevronDown, FastForward, FlaskConical, Inbox, Info, ListChecks, Mic, Play, Radar, RefreshCcw, RotateCcw, ShieldCheck, Smartphone, Sun, Users, X } from "lucide-react";
+import { AlertTriangle, Cable, CalendarClock, CheckCircle2, ChevronDown, FastForward, FlaskConical, Inbox, Info, ListChecks, Mic, PanelLeft, PanelTop, Play, Radar, RefreshCcw, RotateCcw, ShieldCheck, Smartphone, Sun, Users, X } from "lucide-react";
 import type { Actor, WorklistRow } from "@/shared/types";
 import { STAFF, SessionContext, apiGet, apiPost, useApi, useSession, type Session } from "@/ui/api";
 import { fmtDate } from "@/ui/labels";
@@ -68,16 +68,34 @@ export function AppShell({ children }: { children: ReactNode }) {
     setToasts((x) => [...x.slice(-3), { id, ...t }]);
     setTimeout(() => setToasts((x) => x.filter((y) => y.id !== id)), t.tone === "error" ? 6500 : 3800);
   }, []);
+  const [layout, setLayoutState] = useState<"side" | "tabs">("side");
+  useEffect(() => {
+    const t = setTimeout(() => {
+      try {
+        const v = localStorage.getItem("ct-layout");
+        if (v === "tabs" || v === "side") setLayoutState(v);
+      } catch {}
+    }, 0);
+    return () => clearTimeout(t);
+  }, []);
+  const setLayout = useCallback((v: "side" | "tabs") => {
+    setLayoutState(v);
+    try {
+      localStorage.setItem("ct-layout", v);
+    } catch {}
+  }, []);
   const session: Session = useMemo(() => ({ actor, setActor, version, bump, toast }), [actor, setActor, version, bump, toast]);
 
   return (
     <SessionContext.Provider value={session}>
       <div className="app-body min-h-screen text-[13px]">
-        <Suspense>
-          <Sidebar />
-        </Suspense>
-        <div className="lg:pl-[232px]">
-          <TopBar />
+        {layout === "side" && (
+          <Suspense>
+            <Sidebar />
+          </Suspense>
+        )}
+        <div className={layout === "side" ? "lg:pl-[232px]" : ""}>
+          <TopBar layout={layout} setLayout={setLayout} />
           <main id="main" className="mx-auto w-full max-w-[1600px] px-4 pt-4 pb-16 sm:px-6">
             {children}
           </main>
@@ -91,7 +109,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   );
 }
 
-function TopBar() {
+function TopBar({ layout, setLayout }: { layout: "side" | "tabs"; setLayout: (v: "side" | "tabs") => void }) {
   const { actor, setActor, version } = useSession();
   const [clock, setClock] = useState<{ now: string; simulated: boolean } | null>(null);
   const wl = useApi<WorklistRow[]>("/api/worklist");
@@ -111,7 +129,7 @@ function TopBar() {
         Skip to content
       </a>
       <div className="mx-auto flex min-h-14 max-w-[1600px] flex-wrap items-center gap-x-4 px-4 sm:px-6 lg:h-14 lg:flex-nowrap">
-        <Link href="/" className="flex shrink-0 items-center gap-2 lg:hidden">
+        <Link href="/" className={`flex shrink-0 items-center gap-2 ${layout === "tabs" ? "lg:mr-2 lg:border-r lg:border-[var(--line)] lg:pr-5" : "lg:hidden"}`}>
           <Logo />
           <span className="text-[14px] font-semibold tracking-tight">CareThread</span>
         </Link>
@@ -129,6 +147,14 @@ function TopBar() {
               <CalendarClock size={13} /> Demo date {fmtDate(clock.now)}
             </span>
           )}
+          <button
+            className="btn hidden h-8 lg:inline-flex"
+            onClick={() => setLayout(layout === "side" ? "tabs" : "side")}
+            title={layout === "side" ? "Show the pages as tabs across the top" : "Show the pages in a sidebar"}
+            aria-label="Switch layout"
+          >
+            {layout === "side" ? <PanelTop size={13} /> : <PanelLeft size={13} />} <span className="hidden xl:inline">{layout === "side" ? "Tabs" : "Sidebar"}</span>
+          </button>
           <button className="btn h-8" onClick={startTour} title="A 60-second guided tour" aria-label="Start the 60-second tour">
             <Play size={12} /> <span className="hidden md:inline">Tour</span>
           </button>
@@ -137,6 +163,11 @@ function TopBar() {
           <RoleSwitch current={current.actor} onPick={setActor} />
         </div>
       </div>
+      {layout === "tabs" && (
+        <Suspense>
+          <TabBar />
+        </Suspense>
+      )}
     </header>
   );
 }
@@ -155,6 +186,35 @@ function Nav() {
           </Link>
         );
       })}
+    </nav>
+  );
+}
+
+/** Tabs layout: every page across the top, grouped, with a sliding underline on the active one. */
+function TabBar() {
+  const path = usePathname();
+  const wl = useApi<WorklistRow[]>("/api/worklist");
+  const open = (wl.data ?? []).filter((r) => !r.categories.includes("resolved")).length;
+  const groups = [...new Set(NAV.map((n) => n.group))];
+  return (
+    <nav aria-label="Workspace" className="hidden border-t border-[var(--line)] lg:block">
+      <div className="scroll-thin mx-auto flex max-w-[1600px] items-stretch gap-1 overflow-x-auto px-4 sm:px-6">
+        {groups.map((g, gi) => (
+          <div key={g} className={`flex items-stretch gap-0.5 ${gi ? "ml-2 border-l border-[var(--line)] pl-3" : ""}`}>
+            {NAV.filter((n) => n.group === g).map((n) => {
+              const active = isActive(n.href, path);
+              return (
+                <Link key={n.href} href={n.href} aria-current={active ? "page" : undefined} className={`relative flex h-10 shrink-0 items-center gap-1.5 px-2.5 text-[13px] transition-colors ${active ? "font-semibold text-ink" : "text-ink-3 hover:text-ink"}`}>
+                  <n.icon size={14} className={active ? "text-[var(--accent)]" : ""} />
+                  {n.label}
+                  {n.href === "/app" && wl.data && <span className="rounded bg-[var(--surface-3)] px-1.5 text-[11px] text-ink-2 tabular-nums">{open}</span>}
+                  {active && <span className="absolute inset-x-2 bottom-0 h-[2px] rounded-full bg-[var(--accent)]" />}
+                </Link>
+              );
+            })}
+          </div>
+        ))}
+      </div>
     </nav>
   );
 }

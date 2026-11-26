@@ -69,7 +69,7 @@ export function DueBar({ task, now }: { task: Task; now: string }) {
   const w = dueWindow(task.due.timing);
   if (!w)
     return (
-      <div className="flex items-center gap-2 rounded-md border border-dashed border-violet-300 bg-violet-50/60 px-2.5 py-2 text-[12px] text-ink-2">
+      <div className="flex items-center gap-2 rounded-md border border-dashed border-blue-300 bg-blue-50/60 px-2.5 py-2 text-[12px] text-ink-2">
         <HelpCircle size={13} className="shrink-0 text-violet" />
         {timingWords(task.due.timing)}. A clinician has to set it; CareThread will not invent a deadline.
       </div>
@@ -440,7 +440,7 @@ function QuestionBox({ id }: { id: string }) {
   const [v, setV] = useState("");
   const q = state.questions.find((x) => x.id === id)!;
   return (
-    <div className="rounded-md border border-violet-200 bg-violet-50/50 p-2.5">
+    <div className="rounded-md border border-blue-200 bg-blue-50/50 p-2.5">
       <div className="mb-0.5 flex items-center gap-1.5 text-[12.5px] font-semibold">
         <HelpCircle size={13} className="text-violet" /> {q.question}
       </div>

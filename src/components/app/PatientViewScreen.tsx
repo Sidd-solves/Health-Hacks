@@ -144,7 +144,7 @@ export function PatientViewScreen() {
               {openTasks.length ? (
                 <>
                   {patientSaid > 0 && (
-                    <div className="mb-1.5 rounded bg-violet-50 px-1.5 py-1 text-violet">
+                    <div className="mb-1.5 rounded bg-blue-50 px-1.5 py-1 text-violet">
                       {patientSaid} barrier{patientSaid > 1 ? "s" : ""} reported by {p?.name.split(" ")[0]}, now on the staff worklist.
                     </div>
                   )}
