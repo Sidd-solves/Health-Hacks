@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { ArrowUpRight, CheckCircle2, Download, FileText, Gauge, Play, Quote as QuoteIcon, Radar, RotateCcw, Search, ShieldCheck, X } from "lucide-react";
 import type { CaseState } from "@/shared/types";
 import { useApi } from "@/ui/api";
@@ -61,15 +61,12 @@ function fromCase(s: CaseState): ScanPatient {
 function runScan(size: number, demo: Map<string, CaseState> | null, today: string): Result {
   const generated = generateCohort(size, today);
   const real = demo ? [...demo.values()].map(fromCase) : [];
-  // Interleave the demo cases so they appear throughout the run, not in one clump.
-  const patients: ScanPatient[] = [];
-  const gap = real.length ? Math.max(1, Math.floor(generated.length / real.length)) : 0;
-  let r = 0;
-  generated.forEach((p, i) => {
-    if (gap && i % gap === 0 && r < real.length) patients.push(real[r++]);
-    patients.push(p);
-  });
-  while (r < real.length) patients.push(real[r++]);
+  // Mix the demo cases into the population.
+  // Scatter them at seeded random positions so they don't form a visible pattern in the grid.
+  const patients: ScanPatient[] = [...generated];
+  let seed = 12345;
+  const rand = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
+  for (const p of real) patients.splice(Math.floor(rand() * (patients.length + 1)), 0, p);
 
   const t0 = performance.now();
   const finds = patients.flatMap((p) => scanPatient(p, today));
@@ -247,18 +244,9 @@ function Grid({ result, shown, running }: { result: Result; shown: number; runni
       </div>
       <div className="p-3">
         <div className="grid gap-[3px]" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }} role="img" aria-label={`${counts.lost + counts.late + counts.open} of ${n} patients have an unfinished follow-up`}>
-          {result.patients.map((p, i) => {
-            const st: CellState = i < shown ? result.cell.get(p.id)! : "idle";
-            const reading = running && i >= shown && i < shown + cols;
-            return (
-              <span
-                key={p.id}
-                title={i < shown ? `${p.name}: ${CELL[st].label}${p.source === "demo" ? " (demo case)" : ""}` : undefined}
-                className={`aspect-square rounded-[3px] ${st !== "idle" ? "scan-pop" : ""} ${reading ? "scan-reading" : ""} ${p.source === "demo" && st !== "idle" ? "ring-1 ring-slate-500 ring-offset-1" : ""}`}
-                style={{ background: CELL[st].color }}
-              />
-            );
-          })}
+          {result.patients.map((p, i) => (
+            <Cell key={p.id} name={p.name} demo={p.source === "demo"} st={i < shown ? result.cell.get(p.id)! : "idle"} reading={running && i >= shown && i < shown + cols} />
+          ))}
         </div>
         <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[11.5px] text-ink-3">
           {(["lost", "late", "open", "waiting", "closed", "clear"] as CellState[]).map((k) => (
@@ -277,6 +265,16 @@ function Grid({ result, shown, running }: { result: Result; shown: number; runni
     </section>
   );
 }
+
+const Cell = memo(function Cell({ name, demo, st, reading }: { name: string; demo: boolean; st: CellState; reading: boolean }) {
+  return (
+    <span
+      title={st !== "idle" ? `${name}: ${CELL[st].label}${demo ? " (demo case)" : ""}` : undefined}
+      className={`aspect-square rounded-[3px] ${st !== "idle" ? "scan-pop" : ""} ${reading ? "scan-reading" : ""} ${demo && st !== "idle" ? "ring-1 ring-slate-500 ring-offset-1" : ""}`}
+      style={{ background: CELL[st].color }}
+    />
+  );
+});
 
 function Counters({ s, total, shown, running }: { s: ScanSummary; total: number; shown: number; running: boolean }) {
   const tiles: { n: number; label: string; c: string }[] = [
