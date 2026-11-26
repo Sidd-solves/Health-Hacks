@@ -9,7 +9,7 @@ import { AlertSequence, DotGrid, PatientStrip, RangeBar, RingStat, Source } from
 import { Clinician, Coordinator, Matrix, Patient, ROLES, Supervisor } from "../landing/Roles";
 import { CountUp } from "../landing/motion";
 import { Scale } from "../landing/Scale";
-import { Gears } from "../landing/Gears";
+import { Weave } from "../landing/Weave";
 import { Beat, Kicker, Words } from "./Beats";
 import { COLOR } from "./chapters";
 import { W, clamp } from "./state";
@@ -596,7 +596,7 @@ export default function Story() {
       <Gap />
       <Unravel />
       <Reveal />
-      <Gears />
+      <Weave />
       <How />
       <Features />
       <Proof />

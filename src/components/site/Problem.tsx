@@ -76,7 +76,7 @@ function SixtyFive() {
   const gone = Math.round(Math.min(1, Math.max(0, (p - 0.15) / 0.6)) * 46);
   const dark = new Set(ORDER.slice(0, gone));
   return (
-    <section ref={ref} className="relative" style={{ height: "260vh" }}>
+    <section ref={ref} className="relative overflow-x-clip" style={{ height: "260vh" }}>
       <div className="sticky top-0 flex min-h-[100svh] items-center px-5 sm:px-8">
         <div className="mx-auto grid w-full max-w-[1180px] items-center gap-12 lg:grid-cols-2">
           <div>
@@ -175,7 +175,7 @@ function Rosa() {
   const day = Math.round(Math.min(1, p / 0.9) * 226);
   const date = new Date(Date.UTC(2026, 2, 9 + day));
   return (
-    <section ref={ref} className="relative bg-[#0a1024]" style={{ height: "380vh" }}>
+    <section ref={ref} className="relative overflow-x-clip bg-[#0a1024]" style={{ height: "380vh" }}>
       <div className="sticky top-0 flex min-h-[100svh] items-center px-5 sm:px-8">
         <div className="mx-auto grid w-full max-w-[1180px] gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
           <div>
@@ -229,7 +229,7 @@ function Thread() {
   const path = pts.map(([x, y], i) => (i ? `S ${x - 60} ${y + (i % 2 ? 30 : -30)}, ${x} ${y}` : `M ${x} ${y}`)).join(" ");
   const reached = Math.floor(k * (HANDS.length - 1) + 0.0001);
   return (
-    <section ref={ref} className="relative" style={{ height: "300vh" }}>
+    <section ref={ref} className="relative overflow-x-clip" style={{ height: "300vh" }}>
       <div className="sticky top-0 flex min-h-[100svh] flex-col justify-center px-5 sm:px-8">
         <div className="mx-auto w-full max-w-[1180px]">
           <Kicker c="#a08cff">WHY IT HAPPENS</Kicker>
