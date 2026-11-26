@@ -35,6 +35,15 @@ export function actorFromHeader(req: Request): Actor {
 
 const bodyText = new WeakMap<Request, string>();
 
+/**
+ * Record what identifies this request's body for the Idempotency-Key fingerprint. readJson does it for
+ * JSON bodies; routes that read the body another way (multipart uploads) must call this themselves,
+ * otherwise two different uploads with the same key would look like the same request.
+ */
+export function rememberBody(req: Request, text: string) {
+  bodyText.set(req, text);
+}
+
 export async function readJson(req: Request): Promise<unknown> {
   const text = await req.text();
   bodyText.set(req, text);

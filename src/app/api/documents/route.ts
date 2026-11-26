@@ -1,8 +1,9 @@
+import { createHash } from "node:crypto";
 import { after } from "next/server";
 import { z } from "zod";
-import { actorFromHeader, handle, idempotencyKey, ok, parse } from "@/engine/http";
+import { actorFromHeader, handle, idempotencyKey, ok, parse, readJson, rememberBody } from "@/engine/http";
 import { assertAllowed } from "@/engine/permissions";
-import { patientUploadSource, receiveDocument, validateDocument } from "@/engine/pipeline/ingest";
+import { PATIENT_PORTAL, patientUploadSource, receiveDocument, validateDocument } from "@/engine/pipeline/ingest";
 import { extractText } from "@/engine/pipeline/extractText";
 import { getStore } from "@/engine/db";
 import * as S from "@/engine/schemas/contract";
@@ -40,10 +41,14 @@ export const POST = handle(async (req) => {
     const actor = parse(S.Actor, safeJson(fields.actor), "actor");
     delete fields.actor;
     const meta = parse(Meta, fields, "fields");
-    const ex = await extractText(new Uint8Array(await file.arrayBuffer()), file.type, file.name);
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    // Fingerprint the upload (fields + file content) so an Idempotency-Key is bound to this exact file.
+    rememberBody(req, `${JSON.stringify(fields)}\n${createHash("sha256").update(bytes).digest("hex")}\n${JSON.stringify(actor)}`);
+    const ex = await extractText(bytes, file.type, file.name);
     input = { ...meta, actor, text: ex.text, mimeType: ex.mimeType, extractionIssues: ex.issues, title: meta.title ?? file.name };
   } else {
-    const body = parse(PasteBody, await req.json().catch(() => ({})), "body");
+    // readJson (not req.json) so the Idempotency-Key fingerprint includes the pasted text.
+    const body = parse(PasteBody, await readJson(req).catch(() => ({})), "body");
     input = { ...body, mimeType: "text/plain" };
   }
   const a = input.actor;
@@ -52,6 +57,10 @@ export const POST = handle(async (req) => {
     // patient-reported (never clinician-authored evidence) and the sender can follow them.
     if (input.patientId && input.patientId !== a.patientId) throw new EngineError("forbidden", "You can only add records to your own case.");
     input = { ...input, patientId: a.patientId, type: "patient_message", sourceName: patientUploadSource(a.kind === "caregiver" ? `caregiver: ${a.name}` : "patient"), amends: undefined };
+  } else if (input.sourceName?.trim().toLowerCase().startsWith(PATIENT_PORTAL.toLowerCase())) {
+    // "Patient portal" marks what patients may read back. Only the server sets it (above), so staff
+    // can't make a clinical document patient-visible by typing the label.
+    throw new EngineError("validation_error", `"${PATIENT_PORTAL}" is reserved for messages patients send. Use another source name.`);
   }
   assertAllowed(input.actor, "upload_document", { patientId: input.patientId });
   let doc;
