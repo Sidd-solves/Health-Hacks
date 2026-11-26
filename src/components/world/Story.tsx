@@ -8,6 +8,7 @@ import { SceneAct, SceneGap, SceneIngest, SceneProve, SceneUnderstand } from "..
 import { AlertSequence, DotGrid, PatientStrip, RangeBar, RingStat, Source } from "../landing/Problem";
 import { Clinician, Coordinator, Matrix, Patient, ROLES, Supervisor } from "../landing/Roles";
 import { CountUp } from "../landing/motion";
+import { Scale } from "../landing/Scale";
 import { Beat, Kicker, Words } from "./Beats";
 import { COLOR } from "./chapters";
 import { W, clamp } from "./state";
@@ -597,6 +598,7 @@ export default function Story() {
       <How />
       <Features />
       <Proof />
+      <Scale />
       <Honest />
       <Cta />
     </main>

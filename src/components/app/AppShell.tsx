@@ -128,19 +128,45 @@ function TopBar() {
   );
 }
 
+const MORE = new Set(["/app/intake", "/app/quality", "/app/integrations"]);
+const isActive = (href: string, path: string) => (href === "/app" ? path === "/app" : path.startsWith(href) || (href === "/app/patients" && path.startsWith("/app/cases")));
+
 function Nav() {
   const path = usePathname();
+  const { open, setOpen, ref } = usePopover();
+  const link = (n: (typeof NAV)[number], extra = "") => {
+    const active = isActive(n.href, path);
+    return (
+      <Link key={n.href} href={n.href} aria-current={active ? "page" : undefined} className={`relative shrink-0 rounded-md px-2 py-1.5 text-[13px] transition-colors ${active ? "font-semibold text-ink" : "text-ink-3 hover:bg-[var(--surface-3)] hover:text-ink"} ${extra}`}>
+        {n.label}
+        {active && <span className="absolute inset-x-2.5 -bottom-[5px] h-[2px] rounded-full bg-[var(--accent)] md:-bottom-[9px]" />}
+      </Link>
+    );
+  };
+  const moreActive = NAV.some((n) => MORE.has(n.href) && isActive(n.href, path));
   return (
-    <nav className="scroll-thin flex min-w-0 items-center gap-0.5 overflow-x-auto">
-      {NAV.map((n) => {
-        const active = n.href === "/app" ? path === "/app" : path.startsWith(n.href) || (n.href === "/app/patients" && path.startsWith("/app/cases"));
-        return (
-          <Link key={n.href} href={n.href} aria-current={active ? "page" : undefined} className={`relative shrink-0 rounded-md px-2 py-1.5 text-[13px] transition-colors ${active ? "font-semibold text-ink" : "text-ink-3 hover:bg-[var(--surface-3)] hover:text-ink"}`}>
-            {n.label}
-            {active && <span className="absolute inset-x-2.5 -bottom-[5px] h-[2px] rounded-full bg-[var(--accent)] md:-bottom-[9px]" />}
-          </Link>
-        );
-      })}
+    <nav className="scroll-thin flex min-w-0 items-center gap-0.5 overflow-x-auto md:overflow-visible">
+      {NAV.map((n) => link(n, MORE.has(n.href) ? "md:hidden" : ""))}
+      <div ref={ref} className="relative hidden md:block">
+        <button
+          className={`relative flex items-center gap-1 rounded-md px-2 py-1.5 text-[13px] transition-colors ${moreActive ? "font-semibold text-ink" : "text-ink-3 hover:bg-[var(--surface-3)] hover:text-ink"}`}
+          aria-expanded={open}
+          aria-haspopup="menu"
+          onClick={() => setOpen(!open)}
+        >
+          More <ChevronDown size={12} className={`transition-transform ${open ? "rotate-180" : ""}`} />
+          {moreActive && <span className="absolute inset-x-2.5 -bottom-[9px] h-[2px] rounded-full bg-[var(--accent)]" />}
+        </button>
+        {open && (
+          <div role="menu" className="fade-up absolute left-0 z-50 mt-2 w-[190px] rounded-lg border border-[var(--line)] bg-white p-1 shadow-lg" onClick={() => setOpen(false)}>
+            {NAV.filter((n) => MORE.has(n.href)).map((n) => (
+              <Link key={n.href} role="menuitem" href={n.href} className={`block rounded-md px-2.5 py-1.5 text-[13px] hover:bg-[var(--surface-2)] ${isActive(n.href, path) ? "font-semibold text-ink" : "text-ink-2"}`}>
+                {n.label}
+              </Link>
+            ))}
+          </div>
+        )}
+      </div>
     </nav>
   );
 }

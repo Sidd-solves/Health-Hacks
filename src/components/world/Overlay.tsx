@@ -38,10 +38,11 @@ export function Loader() {
     const tick = () => {
       const el = (performance.now() - start) / 1000;
       // real readiness gates the last stretch: the world must be built and fonts loaded
-      const ready = W.ready && document.fonts.status === "loaded";
-      const target = ready ? 100 : Math.min(88, el * 55);
+      // never hold people on the loader: after 2.2 s the page opens even if the 3D world is still warming up
+      const ready = (W.ready && document.fonts.status === "loaded") || el > 2.2;
+      const target = ready ? 100 : Math.min(88, el * 70);
       const cur = Number(num.current?.dataset.v || 0);
-      const next = cur + (target - cur) * 0.08 + (ready ? 0.6 : 0);
+      const next = cur + (target - cur) * 0.14 + (ready ? 1.2 : 0);
       const v = Math.min(100, next);
       if (num.current) {
         num.current.dataset.v = String(v);
@@ -65,7 +66,7 @@ export function Loader() {
         t.style.boxShadow = on ? `0 0 24px -6px ${LOAD_TILES[i].c}` : "none";
         if (on) animate(t, { scale: [0.92, 1], duration: 500, ease: "outBack(3)" });
       });
-      if (v >= 99.9 && el > 1.4) {
+      if (v >= 99.9 && el > 1.0) {
         const r = root.current!;
         // the six records slide together into one case, then the curtain lifts
         const row = r.querySelector<HTMLElement>(".ld-row")!;
