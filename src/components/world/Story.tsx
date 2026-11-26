@@ -9,6 +9,7 @@ import { AlertSequence, DotGrid, PatientStrip, RangeBar, RingStat, Source } from
 import { Clinician, Coordinator, Matrix, Patient, ROLES, Supervisor } from "../landing/Roles";
 import { CountUp } from "../landing/motion";
 import { Scale } from "../landing/Scale";
+import { Gears } from "../landing/Gears";
 import { Beat, Kicker, Words } from "./Beats";
 import { COLOR } from "./chapters";
 import { W, clamp } from "./state";
@@ -46,7 +47,7 @@ function Hook() {
           <span className="text-[#ff5c7a]">Nobody did.</span>
         </h1>
         <p className="mt-5 max-w-[520px] text-[15px] leading-relaxed text-[#9aa6c8]">
-          Scans and tests often find something that needs a second look. Too often, nobody books it. CareThread finds those patients for their care team, with proof.
+          Scans and tests often find something that needs a second look. Too often, nobody books it. CareThread reads the records, finds those patients, and works with the care team until the follow-up is done.
         </p>
       </Beat>
 
@@ -201,16 +202,16 @@ function Reveal() {
     <Cinema id="reveal" vh={320}>
       <Beat ch="reveal" at={[0.07, 0.11, 0.24, 0.3]} className="absolute inset-0 grid place-items-center px-5 text-center">
         <div>
-          <div className={`${MONO} text-[#4cc9ff]`}>CH 05 · ENTER</div>
+          <div className={`${MONO} text-[#4cc9ff]`}>CH 05 · THE CARE TEAM&apos;S AI TEAMMATE</div>
           <div className="mt-3 text-[clamp(56px,12vw,180px)] font-semibold leading-none tracking-[-0.06em] text-[#eef2ff]">
             Care<span className="font-serif font-normal italic text-[#4cc9ff]">Thread</span>
           </div>
         </div>
       </Beat>
       {[
-        { t: "Understand the whole case.", at: [0.32, 0.38, 0.47, 0.55], c: COLOR.concern },
-        { t: "Find what remains unfinished.", at: [0.53, 0.59, 0.68, 0.76], c: COLOR.followup },
-        { t: "Help the right person move it forward.", at: [0.74, 0.8, 0.9, 0.99], c: COLOR.verified },
+        { t: "It reads every record.", at: [0.32, 0.38, 0.47, 0.55], c: COLOR.concern },
+        { t: "It finds what slipped.", at: [0.53, 0.59, 0.68, 0.76], c: COLOR.followup },
+        { t: "It moves care forward, with proof.", at: [0.74, 0.8, 0.9, 0.99], c: COLOR.verified },
       ].map((b, i) => (
         <Beat key={i} ch="reveal" mode="scatter" at={b.at as [number, number, number, number]} className="absolute inset-x-0 top-1/2 -translate-y-1/2 px-5 text-center">
           <div className={`${MONO}`} style={{ color: b.c }}>
@@ -227,10 +228,10 @@ function Reveal() {
 
 /* ================= 06 · HOW IT WORKS (pinned dial) ================= */
 const STEPS = [
-  { k: "Bring it in", title: "Every record, one case.", body: "Upload, paste, or pull from a connected system. You confirm the patient, type, dates and source before anything joins. An old report uploaded today never looks like a new exam.", c: COLOR.test, icon: FolderInput, Scene: SceneIngest },
+  { k: "Bring it in", title: "Every record, one case.", body: "Notes, reports, referrals, portal messages, even the conversation in the exam room. You confirm the patient and the dates before anything joins, so an old report never looks like a new exam.", c: COLOR.test, icon: FolderInput, Scene: SceneIngest },
   { k: "Understand", title: "The original question, recovered.", body: "Why was each test ordered? Every result links back to its reason, and every sentence CareThread writes points to the passage it came from. “Evaluate for” never becomes a diagnosis.", c: COLOR.concern, icon: ScanSearch, Scene: SceneUnderstand },
-  { k: "Find the gap", title: "What's unfinished, and why.", body: "The buried recommendation. The visit that only looks like progress. The “no ride” in a portal message. The task nobody accepted. Each reason cited.", c: COLOR.followup, icon: Sparkles, Scene: SceneGap },
-  { k: "Move it", title: "The right person, the next step.", body: "A focused proposal you can edit, approve, defer or reject. A draft is never a sent message, and a sent message is never proof it was read.", c: COLOR.barrier, icon: Send, Scene: SceneAct },
+  { k: "Find the gap", title: "What's unfinished, and why.", body: "The recommendation buried in paragraph three. The MRI promised out loud and never ordered. The visit that only looks like progress. The “no ride” in a portal message. Across one patient or a thousand.", c: COLOR.followup, icon: Sparkles, Scene: SceneGap },
+  { k: "Move it", title: "It does the next step with you.", body: "Writes the patient a plain explanation in their language. Calls them. Sends a “no ride” to the coordinator who can fix it. Hands each person their five things for today. You approve; nothing is sent on its own.", c: COLOR.barrier, icon: Send, Scene: SceneAct },
   { k: "Prove it", title: "Closed with evidence.", body: "The follow-up only closes when a document proves it happened and a clinician signs off. Amend that document and the case reopens itself.", c: COLOR.verified, icon: BadgeCheck, Scene: SceneProve },
 ];
 
@@ -569,7 +570,7 @@ function Cta() {
   return (
     <Cinema id="cta" vh={240}>
       <Beat ch="cta" at={[0.45, 0.55, 9, 9]} className="absolute inset-x-0 bottom-[11%] px-5 text-center">
-        <p className="mx-auto max-w-[620px] text-[16px] leading-relaxed text-[#c7d0ea]">Understand the whole case. Find what remains unfinished. Help the right person move it forward.</p>
+        <p className="mx-auto max-w-[620px] text-[16px] leading-relaxed text-[#c7d0ea]">Reads every record. Finds what slipped. Does the next step with your team. Closes it with proof.</p>
         <div className="pointer-events-auto mt-6 flex flex-wrap justify-center gap-2.5">
           <a href="/app" className="group flex h-11 items-center gap-2 rounded-full px-5 text-[14px] font-semibold text-[#04121a] shadow-[0_10px_34px_-10px_rgba(76,201,255,.9)] transition-transform duration-300 hover:scale-[1.04]" style={{ background: "linear-gradient(100deg,#2de2c3,#4cc9ff 45%,#a08cff)" }}>
             Open the workspace <ArrowUp size={15} className="rotate-45 transition-transform group-hover:translate-x-0.5" />
@@ -595,6 +596,7 @@ export default function Story() {
       <Gap />
       <Unravel />
       <Reveal />
+      <Gears />
       <How />
       <Features />
       <Proof />

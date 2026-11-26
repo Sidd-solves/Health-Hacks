@@ -14,7 +14,7 @@ const serif = Instrument_Serif({
 export const metadata: Metadata = {
   title: "CareThread: find the follow-up that slipped",
   description:
-    "CareThread connects every note, test, report and message into one case, finds unfinished follow-up care, and helps the right person close it with evidence.",
+    "CareThread is an AI teammate for care teams: it reads every record, finds the follow-ups that slipped, does the next step with the team, and closes each one with proof.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
