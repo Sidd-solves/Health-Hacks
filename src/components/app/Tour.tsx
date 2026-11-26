@@ -10,11 +10,12 @@ interface Step {
   body: string;
 }
 
-/** Seven stops, about 8 seconds each: the whole product in a minute. */
+/** Eight stops, about 8 seconds each: the whole product in about a minute. */
 const STEPS: Step[] = [
   { href: "/app", target: "kpis", title: "Every unfinished follow-up, in one place", body: "CareThread reads each patient's records and lists what is still open across everyone: overdue, blocked, or waiting on a decision." },
   { href: "/app/cases/pat_rosa_delgado", target: "followups", title: "A recommendation buried in a report", body: "Rosa's CT report recommended a follow-up scan. Nobody ordered it. A later visit was for her knee, and CareThread says so instead of closing it." },
   { href: "/app/cases/pat_rosa_delgado", target: "rightpane", title: "Every line points to its source", body: "Click any quote and the exact passage opens here. Use Ask to question the case; answers come only from the record." },
+  { href: "/app/scan", target: "scan", title: "Find everyone who slipped through", body: "Run a scan across hundreds of fictional patients. In seconds it lists every follow-up nobody finished, ranked, each with the sentence that proves it." },
   { href: "/app/visit", target: "visit", title: "Promises said out loud", body: "Play a short visit. The doctor promised an MRI, the written note never ordered it, and CareThread flags the gap." },
   { href: "/app/patient-view", target: "portal", title: "What the patient sees", body: "Only clinician-approved wording, in their language. The patient can tap “I need a ride” and it lands on the staff worklist." },
   { href: "/app/loops", target: "loops", title: "Did the loop close?", body: "Every order, and whether its result came back and was reviewed. A spoken promise shows as Never ordered." },

@@ -486,3 +486,18 @@ body {
 /* grid children never force the page wider than the screen */
 .app-body .grid > * { min-width: 0; }
 .app-body pre { max-width: 100%; overflow-x: auto; }
+/* ---- Lost Patients scan ---- */
+@keyframes ct-pop { 0% { transform: scale(0.3); opacity: 0.2; } 70% { transform: scale(1.18); } 100% { transform: scale(1); opacity: 1; } }
+.scan-pop { animation: ct-pop 0.34s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes ct-reading { 0%, 100% { background: #e2e8f0; } 50% { background: #bfdbfe; } }
+.scan-reading { animation: ct-reading 0.7s ease-in-out infinite; }
+@keyframes ct-grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.bar-grow { transform-origin: left; animation: ct-grow-x 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes ct-grow-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.col-grow { transform-origin: bottom; animation: ct-grow-y 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes ct-feed { from { opacity: 0; transform: translateX(10px); background: #eff6ff; } to { opacity: 1; transform: none; background: transparent; } }
+.feed-in { animation: ct-feed 0.45s ease-out both; }
+@keyframes ct-drawer { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+.drawer-in { animation: ct-drawer 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes ct-breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+.idle-breathe { animation: ct-breathe 2.6s ease-in-out infinite; }
