@@ -43,9 +43,9 @@ export function LoopTracker() {
     { label: "Waiting for a result", value: String(openLoops.length), hint: "ordered, nothing back yet", c: "var(--rose)" },
     { label: "Longest open", value: openLoops.length ? `${Math.max(...openLoops.map((l) => l.daysOpen ?? 0))} days` : "—", hint: openLoops.sort((a, b) => (b.daysOpen ?? 0) - (a.daysOpen ?? 0))[0]?.order.label ?? "", c: "var(--rose)" },
     { label: "Said, never ordered", value: String(neverOrdered.length), hint: "promised in a visit, no order exists", c: "var(--orange)" },
-    { label: "Closed loops", value: String(loops.length - openLoops.length - neverOrdered.length), hint: "result received or order stopped", c: "var(--emerald)" },
+    { label: "Closed loops", value: String(loops.filter((l) => l.status === "reviewed" || l.status === "canceled").length), hint: "result reviewed, or order stopped", c: "var(--emerald)" },
     { label: "Median days to result", value: median(closedDays) !== null ? `${median(closedDays)} days` : "—", hint: "for loops that closed", c: "var(--ink)" },
-    { label: "Results not reviewed", value: String(loops.filter((l) => l.status === "resulted").length), hint: "a result came back, nobody signed it", c: "var(--amber)" },
+    { label: "Results not reviewed", value: String(loops.filter((l) => l.status === "resulted").length), hint: "a result came back, nobody has signed it yet", c: "var(--amber)" },
   ];
   const head = (key: SortKey, label: string, cls = "") => (
     <th className={`${cls} cursor-pointer select-none`} onClick={() => setSort((s) => ({ key, dir: s.key === key ? ((-s.dir) as 1 | -1) : -1 }))}>
@@ -59,7 +59,7 @@ export function LoopTracker() {
     <div data-tour="loops">
       <div className="mb-3 flex flex-wrap items-end gap-3">
         <div>
-          <h1 className="text-[18px] font-semibold tracking-tight">Loop tracker</h1>
+          <h1 className="text-[18px] font-semibold tracking-tight">Open loops</h1>
           <p className="text-[12px] text-ink-3">Every test and referral across all patients: did it come back, and how long has it been open. A standard EHR has no cross-patient view like this.</p>
         </div>
         <div className="ml-auto flex flex-wrap items-center gap-2">
@@ -121,7 +121,7 @@ export function LoopTracker() {
                       </span>
                     </td>
                     <td className="max-w-0">
-                      <div className="truncate font-medium">{l.order.label}</div>
+                      <div className="truncate font-medium">{l.order.label.replace(/^Service requested:\s*/i, "")}</div>
                       <div className="truncate text-[11px] text-ink-3">{l.order.reason ? `For: ${l.order.reason}` : "Reason not documented"}</div>
                     </td>
                     <td className="text-ink-2 tabular-nums">{fmtDate(l.order.orderedAt)}</td>

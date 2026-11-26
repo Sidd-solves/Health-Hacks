@@ -70,7 +70,7 @@ export function Worklist() {
   // LookCloser's point, measured: most loops should close with no alert at all.
   const silent = cases
     ? [...cases.values()].reduce((n, s) => n + s.tasks.filter((t) => t.outcome === "verified" && !s.actions.some((a) => a.taskId === t.id)).length, 0)
-    : closed.length;
+    : null;
   if (wl.error && !wl.data) return <LoadError what="the worklist" message={wl.error.message} onRetry={wl.reload} />;
   if (wl.loading && !wl.data) return <ListSkeleton />;
   if (!rows.length) return <EmptyDemo />;
@@ -80,8 +80,8 @@ export function Worklist() {
     { label: "Overdue", n: open.filter((r) => r.due.state === "overdue").length, tone: "rose", hint: "past the documented window" },
     { label: "Need a decision", n: open.filter((r) => r.categories.includes("evidence_to_verify") || r.categories.includes("needs_review")).length, tone: "teal", hint: "evidence or a result to review" },
     { label: "Blocked", n: open.filter((r) => r.categories.includes("blocked")).length, tone: "orange", hint: "a barrier is in the way" },
-    { label: "No confirmed owner", n: open.filter((r) => r.categories.includes("unowned")).length, tone: "violet", hint: "suggested only, or nobody" },
-    { label: "Closed silently", n: silent, tone: "emerald", hint: "closed with evidence, nobody alerted" },
+    { label: "Nobody named", n: open.filter((r) => r.owner.state === "none").length, tone: "violet", hint: "no owner at all, not even suggested" },
+    { label: "Closed, no alert needed", n: silent ?? -1, tone: "emerald", hint: "proof arrived, nobody was bothered" },
   ];
 
   return (
@@ -108,6 +108,7 @@ export function Worklist() {
         <StandardInbox cases={cases} />
       ) : (
         <>
+          <div className="mb-1 text-[11px] font-medium tracking-wide text-ink-4 uppercase">All patients, all roles</div>
           <div data-tour="kpis" className="card mb-3 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 lg:divide-x lg:divide-[var(--line)]">
             {kpis.map((k) => (
               <div key={k.label} className="px-4 py-2.5">
@@ -116,9 +117,9 @@ export function Worklist() {
                   {k.label}
                 </div>
                 <div className="text-[22px] leading-tight font-semibold">
-                  <CountUp value={k.n} />
+                  {k.n < 0 ? <span className="text-ink-4">—</span> : <CountUp value={k.n} />}
                 </div>
-                <div className="truncate text-[11px] text-ink-4">{k.hint}</div>
+                <div className="text-[11px] leading-tight text-ink-4">{k.hint}</div>
               </div>
             ))}
           </div>
@@ -414,7 +415,7 @@ function ListSkeleton() {
   return (
     <div>
       <Skeleton className="mb-3 h-[74px]" />
-      <div className="mb-2 text-[12px] text-ink-3">Loading follow-ups from the case engine…</div>
+      <div className="mb-2 text-[12px] text-ink-3">Finding unfinished follow-ups…</div>
       {Array.from({ length: 9 }, (_, i) => (
         <Skeleton key={i} className="mb-1 h-10" />
       ))}

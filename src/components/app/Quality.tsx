@@ -55,7 +55,7 @@ export function Quality() {
       <div className="mb-3">
         <h1 className="text-[18px] font-semibold tracking-tight">Quality</h1>
         <p className="text-[12px] text-ink-3">
-          How closely the engine follows the records, measured on {r.data.cases.total} fictional cases ({r.data.cases.heldout} held out from tuning). Report from {fmtDate(r.data.generatedAt)}.
+          How closely the engine follows the records, measured on {r.data.cases.total} fictional cases ({r.data.cases.heldout} held out from tuning). Accuracy report generated {fmtDate(r.data.generatedAt)} (real date; patient dates follow the demo clock).
         </p>
       </div>
       <Impact />

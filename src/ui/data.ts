@@ -6,7 +6,7 @@
 import { useEffect, useState } from "react";
 import type { Actor, CaseState, Order, Patient, Task, WorklistRow } from "@/shared/types";
 import { apiGet, useSession } from "./api";
-import { relDays } from "./labels";
+import { plainWhy, relDays } from "./labels";
 import { dueWindow } from "./timing";
 
 export function useAllCases() {
@@ -73,7 +73,7 @@ export function orderLoops(cases: Map<string, CaseState>, now: string): OrderLoo
         daysOpen: o.orderedAt ? relDays(o.orderedAt, end ?? now) : null,
         resultTitle: linked ? s.documents.find((d) => d.id === linked.documentId)?.title : undefined,
         task,
-        reason: barrier ? (barrier.nextAction ?? barrier.kind.replace(/_/g, " ")) : task && !isClosed(task.outcome) ? task.due.why.split(".")[0] : undefined,
+        reason: barrier ? (barrier.nextAction ?? barrier.kind.replace(/_/g, " ")) : task && !isClosed(task.outcome) ? plainWhy(task.due.why).split(". ")[0] : undefined,
       });
     }
   }

@@ -11,6 +11,7 @@ import { alternativesIn, confidenceTally, rangeFlag } from "@/ui/clinical";
 import { Avatar, Chip, LoadError, Segmented, Skeleton } from "../ui";
 import { AgentRuns } from "./AgentRuns";
 import { Assistant } from "./Assistant";
+import { TimeMachine } from "./TimeMachine";
 import { Changes } from "./Changes";
 import { CaseContext, Cite, useCase, type CaseCtx } from "./context";
 import { SourceViewer } from "./SourceViewer";
@@ -135,6 +136,7 @@ export function CaseWorkspace() {
               <div className="eyebrow mb-2">Follow-ups</div>
               <TaskList selected={selected} onSelect={(id) => router.replace(`/app/cases/${patientId}?task=${id === selected ? "" : id}`, { scroll: false })} />
             </section>
+            <TimeMachine />
             <ClinicalQuestion />
             <Understanding />
             <OrdersTable />

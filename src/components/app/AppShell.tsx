@@ -11,10 +11,11 @@ import { fmtDate } from "@/ui/labels";
 import { Avatar } from "./ui";
 
 const NAV = [
+  { href: "/app/today", label: "Today" },
   { href: "/app", label: "Worklist" },
   { href: "/app/scan", label: "Scan" },
   { href: "/app/visit", label: "Visit mode" },
-  { href: "/app/loops", label: "Loop tracker" },
+  { href: "/app/loops", label: "Open loops" },
   { href: "/app/patients", label: "Patients" },
   { href: "/app/intake", label: "Intake" },
   { href: "/app/patient-view", label: "Patient view" },
@@ -104,19 +105,18 @@ function TopBar() {
             {open} open follow-ups
           </span>
         )}
-        <div className="order-last -mx-4 w-[calc(100%+2rem)] border-t border-[var(--line)] px-3 py-1 md:order-none md:mx-0 md:w-auto md:min-w-0 md:border-0 md:p-0">
+        <div className="order-last -mx-4 w-[calc(100%+2rem)] border-t border-[var(--line)] px-3 py-1 [mask-image:linear-gradient(to_right,black_82%,transparent)] md:[mask-image:none] md:order-none md:mx-0 md:w-auto md:min-w-0 md:border-0 md:p-0">
           <Suspense>
             <Nav />
           </Suspense>
         </div>
         <div className="ml-auto flex h-12 shrink-0 items-center gap-2">
           {clock && (
-            <span className="hidden items-center gap-1.5 text-[12px] text-ink-3 2xl:flex" title="Simulated date for the demo">
-              <CalendarClock size={13} /> {fmtDate(clock.now)}
-              <span className="text-[10.5px]">(simulated)</span>
+            <span className="hidden items-center gap-1.5 text-[12px] text-ink-3 xl:flex" title="Every patient date in the demo is measured from this simulated day">
+              <CalendarClock size={13} /> Demo date {fmtDate(clock.now)}
             </span>
           )}
-          <button className="btn h-8" onClick={startTour} title="A 60-second guided tour">
+          <button className="btn h-8" onClick={startTour} title="A 60-second guided tour" aria-label="Start the 60-second tour">
             <Play size={12} /> <span className="hidden md:inline">Tour</span>
           </button>
           <Notifications rows={wl.data ?? []} />
@@ -128,7 +128,7 @@ function TopBar() {
   );
 }
 
-const MORE = new Set(["/app/intake", "/app/quality", "/app/integrations"]);
+const MORE = new Set(["/app/loops", "/app/intake", "/app/quality", "/app/integrations"]);
 const isActive = (href: string, path: string) => (href === "/app" ? path === "/app" : path.startsWith(href) || (href === "/app/patients" && path.startsWith("/app/cases")));
 
 function Nav() {

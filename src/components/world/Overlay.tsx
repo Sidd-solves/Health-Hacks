@@ -1,5 +1,6 @@
 "use client";
 
+import { SiteNav } from "../site/SiteNav";
 import { animate, createTimeline, stagger } from "animejs";
 import { useEffect, useRef, useState } from "react";
 import { CHAPTERS } from "./chapters";
@@ -224,6 +225,10 @@ export function Hud() {
           <span style={{ color: c.color }}>CH {c.n}</span>
           <span data-title className="text-[#c7d0ea]">{c.title.toUpperCase()}</span>
         </span>
+      </div>
+      {/* top-center: site pages (Home selected on arrival) */}
+      <div className="absolute inset-x-0 top-14 flex justify-center sm:top-4">
+        <SiteNav />
       </div>
       {/* top-right: the case clock */}
       <div className="absolute right-4 top-4 text-right sm:right-7 sm:top-6">

@@ -1,13 +1,13 @@
 "use client";
 import Link from "next/link";
-import { memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import { ArrowUpRight, CheckCircle2, Download, FileText, Gauge, Play, Quote as QuoteIcon, Radar, RotateCcw, Search, ShieldCheck, X } from "lucide-react";
+import { Fragment as Frag, memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { ArrowUpRight, CheckCircle2, GitCompareArrows, Download, FileText, Gauge, Play, Quote as QuoteIcon, Radar, RotateCcw, Search, ShieldCheck, X } from "lucide-react";
 import type { CaseState } from "@/shared/types";
 import { useApi } from "@/ui/api";
 import { useAllCases } from "@/ui/data";
 import { fmtDate } from "@/ui/labels";
 import { generateCohort, type ScanDoc, type ScanPatient } from "@/ui/scan/cohort";
-import { isOpen, scanPatient, selfCheck, summarize, type ScanFind, type ScanSummary } from "@/ui/scan/scanner";
+import { describe, isOpen, scanPatient, selfCheck, summarize, type ScanFind, type ScanSummary } from "@/ui/scan/scanner";
 import { Chip, CountUp, Segmented, Skeleton } from "./ui";
 
 type Size = "100" | "250" | "500" | "1000";
@@ -672,6 +672,7 @@ function Drawer({ f, result, onClose }: { f: ScanFind; result: Result; onClose: 
               </ul>
             </div>
           )}
+          {(f.falseCompletion || f.evidence) && <ProofCheck f={f} />}
           <div className="eyebrow mb-2">Records, oldest first</div>
           <ol className="relative flex flex-col gap-3 border-l border-[var(--line)] pl-4">
             {p.docs.map((d) => (
@@ -698,6 +699,51 @@ function Drawer({ f, result, onClose }: { f: ScanFind; result: Result; onClose: 
             </Link>
           )}
         </div>
+      </div>
+    </div>
+  );
+}
+
+/** Proof check: the request next to the later record, compared on test, body site and side. */
+function ProofCheck({ f }: { f: ScanFind }) {
+  const other = f.falseCompletion ?? f.evidence!;
+  const want = describe(f.quote.text);
+  const got = describe(`${other.title} ${other.quote.text}`);
+  const rows: [string, string | undefined, string | undefined][] = [
+    ["Test", want.test, got.test],
+    ["Body site", want.site, got.site],
+    ["Side", want.side, got.side],
+  ];
+  const shown = rows.filter(([, a]) => a);
+  const ok = f.status === "closed" || f.status === "closed_outside";
+  return (
+    <div className={`mb-3 overflow-hidden rounded-lg border ${ok ? "border-emerald-200" : "border-orange-200"}`}>
+      <div className={`flex items-center gap-2 px-3 py-2 text-[12.5px] font-semibold ${ok ? "bg-emerald-50 text-emerald-900" : "bg-orange-50 text-orange-900"}`}>
+        <GitCompareArrows size={14} /> Proof check: {ok ? "this later record completes the request" : "this later record does not complete the request"}
+      </div>
+      <div className="grid grid-cols-[90px_minmax(0,1fr)_minmax(0,1fr)_28px] gap-x-2 gap-y-1 px-3 py-2 text-[12px]">
+        <span />
+        <span className="text-[11px] font-semibold text-ink-3">Requested ({fmtDate(f.reportDate)})</span>
+        <span className="text-[11px] font-semibold text-ink-3">
+          {other.title} ({fmtDate(other.date)})
+        </span>
+        <span />
+        {shown.map(([k, a, b]) => {
+          const match = !!b && a === b;
+          return (
+            <Frag key={k}>
+              <span className="text-ink-3">{k}</span>
+              <span className="font-medium">{a}</span>
+              <span className={match ? "font-medium" : "text-ink-3"}>{b ?? "not mentioned"}</span>
+              <span className={match ? "text-emerald" : "text-orange"} aria-label={match ? "matches" : "does not match"}>
+                {match ? "✓" : "✗"}
+              </span>
+            </Frag>
+          );
+        })}
+      </div>
+      <div className="border-t border-[var(--line)] px-3 py-1.5 text-[11.5px] text-ink-3">
+        {ok ? "Same test, same body site: it counts as done." : "A visit only counts when it is the same test on the same body site. This one stays open."}
       </div>
     </div>
   );

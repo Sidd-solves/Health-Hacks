@@ -314,3 +314,12 @@ export function selfCheck(patients: ScanPatient[], finds: ScanFind[]) {
   }
   return { right, total, misses };
 }
+
+/** What a sentence is about: test, body site, side. Used to explain a match or a mismatch. */
+export function describe(text: string): { test?: string; site?: string; side?: string } {
+  return {
+    test: MODALITIES.find((m) => m.key !== "imaging" && m.re.test(text))?.label ?? MODALITIES.find((m) => m.re.test(text))?.label,
+    site: SITES.find((s) => s.re.test(text))?.label,
+    side: SIDE.exec(text)?.[1]?.toLowerCase(),
+  };
+}

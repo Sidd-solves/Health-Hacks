@@ -5,7 +5,7 @@
  * record answers the question it says so instead of guessing.
  */
 import type { CaseState, Citation, Task } from "@/shared/types";
-import { BARRIER, fmtDate } from "./labels";
+import { BARRIER, fmtDate, plainWhy } from "./labels";
 
 export interface AnswerLine {
   text: string;
@@ -85,7 +85,7 @@ export function answer(s: CaseState, raw: string): Answer {
   const tasks = scopeTasks(s, q);
 
   if (/overdue|late|behind|why .*open|still open|status|what.?s open|outstanding|unfinished/.test(q)) {
-    const lines = tasks.map<AnswerLine>((t) => ({ text: `${t.title}: ${t.due.state === "overdue" ? "overdue" : t.due.state.replace(/_/g, " ")}. ${t.due.why}`, cite: originCite(s, t), tone: t.due.state === "overdue" ? "rose" : "amber" }));
+    const lines = tasks.map<AnswerLine>((t) => ({ text: `${t.title}: ${t.due.state === "overdue" ? "overdue" : t.due.state.replace(/_/g, " ")}. ${plainWhy(t.due.why)}`, cite: originCite(s, t), tone: t.due.state === "overdue" ? "rose" : "amber" }));
     const overdue = tasks.filter((t) => t.due.state === "overdue").length;
     return { headline: lines.length ? `${first} has ${lines.length} open follow-up${lines.length > 1 ? "s" : ""}${overdue ? `, ${overdue} overdue` : ""}.` : `${first} has no open follow-ups.`, lines, basis: "Open follow-ups and their documented timing", found: true };
   }

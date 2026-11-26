@@ -3,7 +3,7 @@ import { useState, type ReactNode } from "react";
 import { BadgeCheck, Ban, Bot, CalendarClock, Check, ChevronDown, CircleDashed, Cog, HelpCircle, Lock, Scale, Send, ShieldCheck, Undo2, UserCheck, X } from "lucide-react";
 import type { ProposedAction, Task } from "@/shared/types";
 import { apiGet, apiPost, mcpCall, useAction, useSession, STAFF } from "@/ui/api";
-import { BARRIER, DUE, EVIDENCE, OUTCOME, PROVENANCE, STEP_LABEL, TASK_KIND, TONE_VAR, fmtDate, relDays } from "@/ui/labels";
+import { BARRIER, DUE, EVIDENCE, OUTCOME, PROVENANCE, STEP_LABEL, TASK_KIND, TONE_VAR, fmtDate, relDays, plainWhy } from "@/ui/labels";
 import { dueWindow, timingWords } from "@/ui/timing";
 import { isClosed } from "@/ui/data";
 import { Avatar, Chip, Dropdown, Empty } from "../ui";
@@ -105,6 +105,7 @@ export function DueBar({ task, now }: { task: Task; now: string }) {
 export function dueWords(task: Pick<Task, "due" | "outcome">, now: string): string {
   const w = dueWindow(task.due.timing);
   if (isClosed(task.outcome)) return OUTCOME[task.outcome].label;
+  if (task.outcome === "evidence_found" || task.outcome === "awaiting_review") return "Proof arrived, check it";
   if (!w) return DUE[task.due.state].label;
   const late = relDays(w.end, now);
   if (task.due.state === "overdue") return `${late} days overdue`;
@@ -145,7 +146,7 @@ export function TaskCard({ task, open, onToggle, flat = false }: { task: Task; o
         <div className={`fade flex flex-col gap-4 ${flat ? "" : "px-4 pb-4"}`}>
           <div>
             <DueBar task={task} now={state.asOf} />
-            <p className="text-[12.5px] leading-relaxed text-ink-2">{task.due.why}</p>
+            <p className="text-[12.5px] leading-relaxed text-ink-2">{plainWhy(task.due.why)}</p>
           </div>
 
           <AgentTrail task={task} />

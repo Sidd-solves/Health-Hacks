@@ -504,3 +504,8 @@ body {
 /* arriving from the dark landing: the light workspace fades in instead of flashing */
 @keyframes ct-app-in { from { opacity: 0; filter: brightness(0.6); } to { opacity: 1; filter: none; } }
 .app-body > main, .app-body > header { animation: ct-app-in 0.45s ease-out both; }
+/* time machine slider */
+.tm-range { -webkit-appearance: none; appearance: none; background: transparent; height: 24px; cursor: grab; }
+.tm-range::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 999px; background: #fff; border: 2px solid var(--accent); box-shadow: 0 2px 8px rgb(37 99 235 / .35); transition: transform .15s; }
+.tm-range:active::-webkit-slider-thumb { transform: scale(1.2); cursor: grabbing; }
+.tm-range::-moz-range-thumb { width: 18px; height: 18px; border-radius: 999px; background: #fff; border: 2px solid var(--accent); }

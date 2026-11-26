@@ -153,3 +153,10 @@ export function hueFor(id: string): number {
   for (const c of id) h = (h * 31 + c.charCodeAt(0)) % 360;
   return h;
 }
+
+/** Plain display of an engine timing sentence: ISO dates become "Apr 2, 2026", a repeated window is said once. */
+export function plainWhy(text: string): string {
+  let t = text.replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g, (iso) => fmtDate(iso));
+  t = t.replace(/\s*Inside the window \(([^)]*)\)\./, (m, range) => (t.includes(range.split(" to ")[0]) ? " Inside the window now." : m));
+  return t.replace(/^Service requested:\s*/i, "");
+}

@@ -56,7 +56,7 @@ export function Scale() {
   return (
     <section className="relative px-5 py-[16vh] sm:px-12" style={{ background: "linear-gradient(to bottom, transparent, rgba(5,8,18,0.94) 12%, rgba(5,8,18,0.94) 88%, transparent)" }}>
       <div className="mx-auto max-w-[1240px]">
-        <div className="font-mono text-[10.5px] tracking-[0.16em] text-[#ff5c7a]">AT SCALE · ONE CASE IS A STORY, A HOSPITAL IS HUNDREDS</div>
+        <div className="font-mono text-[10.5px] tracking-[0.16em] text-[#ff5c7a]">AT SCALE · FIND EVERY MISSED FOLLOW-UP</div>
         <h2 className="mt-4 max-w-[860px] text-[clamp(34px,4.6vw,64px)] leading-[0.98] font-semibold tracking-[-0.04em] text-[#eef2ff]">Rosa wasn&apos;t the only one.</h2>
         <p className="mt-4 max-w-[640px] text-[16px] leading-relaxed text-[#9aa6c8]">Point CareThread at a whole population. It reads every record and lists everyone whose follow-up nobody finished, each with the sentence that proves it.</p>
 
@@ -90,7 +90,7 @@ export function Scale() {
 
           <div className="flex flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-5 backdrop-blur-sm">
             <div className="mb-3 flex items-center gap-2 font-mono text-[11px] tracking-[0.12em] text-[#9aa6c8]">
-              <Mic size={14} className="text-[#a08cff]" /> VISIT MODE · PROMISES SAID OUT LOUD
+              <Mic size={14} className="text-[#a08cff]" /> VISIT MODE · SAID, BUT NEVER ORDERED
             </div>
             <div className="flex flex-col gap-2 text-[14px]">
               <div className="rounded-lg bg-white/[0.05] p-3 text-[#c7d0ea]">

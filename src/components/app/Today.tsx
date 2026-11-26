@@ -1,0 +1,166 @@
+"use client";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { ArrowRight, Check, Coffee, Sparkles } from "lucide-react";
+import type { CaseState, WorklistRow } from "@/shared/types";
+import { useApi, useSession } from "@/ui/api";
+import { QUEUES, isClosed, lateness, useAllCases, type RoleKey } from "@/ui/data";
+import { BARRIER, fmtDate } from "@/ui/labels";
+import { Avatar, LoadError, Skeleton } from "./ui";
+
+interface Item {
+  row: WorklistRow;
+  score: number;
+  why: string[];
+  next: string;
+}
+
+function rank(row: WorklistRow, s: CaseState | undefined, role: RoleKey, now: string): Item {
+  const why: string[] = [];
+  let score = 0;
+  let next = "Schedule it with the patient";
+  const task = s?.tasks.find((t) => t.id === row.taskId);
+  const barrier = s?.barriers.find((b) => b.taskId === row.taskId && b.status !== "addressed");
+  const late = lateness(row, now) ?? -999;
+  if (barrier) {
+    score += barrier.provenance === "patient_reported" ? 400 : 250;
+    why.push(barrier.provenance === "patient_reported" ? `The patient told us: ${BARRIER[barrier.kind].toLowerCase()}` : `Blocked: ${BARRIER[barrier.kind].toLowerCase()}`);
+    next = barrier.nextAction ?? "Remove the barrier";
+  }
+  if (row.categories.includes("evidence_to_verify")) {
+    score += role === "clinician" ? 350 : 120;
+    why.push("Proof it was done has arrived");
+    next = "Check the proof and close it";
+  }
+  if (late > 0 && row.due.state === "overdue") {
+    score += Math.min(late, 365);
+    why.push(`${late} days past its window`);
+  } else if (row.due.state === "due") {
+    score += 90;
+    why.push("Due now");
+  }
+  if (row.categories.includes("transfer_pending")) {
+    score += 220;
+    why.push("Handed off, but nobody accepted it");
+    next = "Accept the handoff or send it back";
+  }
+  if (row.owner.state === "none") {
+    score += role === "coordinator" ? 160 : 60;
+    why.push("Nobody owns it");
+    if (!barrier) next = "Name an owner";
+  }
+  if (row.due.state === "needs_clarification") {
+    score += role === "clinician" ? 200 : 40;
+    why.push("Timing was never written down");
+    next = "Set the timing";
+  }
+  if (task && isClosed(task.outcome)) score = -1;
+  return { row, score, why: why.length ? why : ["Still open"], next };
+}
+
+const KEY = (d: string) => `ct-today-${d}`;
+
+/** Morning briefing: the five things to do first today, for whoever is signed in, and why each is first. */
+export function Today() {
+  const wl = useApi<WorklistRow[]>("/api/worklist");
+  const cases = useAllCases();
+  const { actor } = useSession();
+  const role = (actor.kind === "user" && ["clinician", "coordinator", "supervisor"].includes(actor.role) ? actor.role : "clinician") as RoleKey;
+  const name = actor.kind === "user" ? actor.name.replace(/^Dr\. /, "").split(" ")[0] : "there";
+  const now = (cases?.values().next().value as CaseState | undefined)?.asOf ?? "";
+  const day = now.slice(0, 10);
+  const [done, setDone] = useState<Set<string>>(new Set());
+  useEffect(() => {
+    if (!day) return;
+    const t = setTimeout(() => {
+      try {
+        setDone(new Set(JSON.parse(localStorage.getItem(KEY(day)) ?? "[]")));
+      } catch {}
+    }, 0);
+    return () => clearTimeout(t);
+  }, [day]);
+  const toggle = (id: string) => {
+    const n = new Set(done);
+    if (n.has(id)) n.delete(id);
+    else n.add(id);
+    setDone(n);
+    try {
+      localStorage.setItem(KEY(day), JSON.stringify([...n]));
+    } catch {}
+  };
+
+  if (wl.error && !wl.data) return <LoadError what="today's briefing" message={wl.error.message} onRetry={wl.reload} />;
+  if (!wl.data || !cases) return <Skeleton className="h-[60vh]" />;
+  const open = wl.data.filter((r) => !r.categories.includes("resolved"));
+  const mine = open.filter((r) => QUEUES[role].match(r, now));
+  const pool = mine.length >= 5 ? mine : open;
+  const items = pool
+    .map((r) => rank(r, cases.get(r.patientId), role, now))
+    .filter((x) => x.score >= 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 5);
+  const count = items.filter((i) => done.has(i.row.taskId)).length;
+  const pct = items.length ? count / items.length : 0;
+
+  return (
+    <div className="mx-auto max-w-[900px]">
+      <div className="mb-4 flex flex-wrap items-center gap-4">
+        <div className="relative h-16 w-16 shrink-0">
+          <svg viewBox="0 0 36 36" className="h-16 w-16 -rotate-90" aria-hidden>
+            <circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--surface-3)" strokeWidth="3" />
+            <circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--accent)" strokeWidth="3" strokeLinecap="round" strokeDasharray={`${pct * 97.4} 97.4`} className="transition-[stroke-dasharray] duration-700" />
+          </svg>
+          <span className="absolute inset-0 grid place-items-center text-[13px] font-semibold tabular-nums">
+            {count}/{items.length}
+          </span>
+        </div>
+        <div>
+          <h1 className="text-[20px] font-semibold tracking-tight">Good morning, {name}.</h1>
+          <p className="text-[13px] text-ink-3">
+            {items.length ? `Your ${items.length} most important follow-ups for ${fmtDate(day)}, out of ${open.length} open. Do these first.` : "Nothing needs you today."}
+          </p>
+        </div>
+      </div>
+
+      {count === items.length && items.length > 0 && (
+        <div className="fade-up mb-3 flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-[13.5px] text-emerald-900">
+          <Coffee size={16} /> All five done. The rest of the worklist can wait until after coffee.
+        </div>
+      )}
+
+      <ol className="flex flex-col gap-2">
+        {items.map((it, i) => {
+          const d = done.has(it.row.taskId);
+          return (
+            <li key={it.row.taskId} className={`card fade-up flex items-start gap-3 p-3.5 transition-opacity ${d ? "opacity-55" : ""}`} style={{ animationDelay: `${i * 70}ms` }}>
+              <button onClick={() => toggle(it.row.taskId)} aria-pressed={d} aria-label={d ? "Mark not done" : "Mark done"} className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border-2 transition-colors ${d ? "border-emerald-500 bg-emerald-500 text-white" : "border-[var(--line-2)] hover:border-[var(--accent)]"}`}>
+                {d ? <Check size={13} strokeWidth={3} /> : <span className="text-[11px] font-semibold text-ink-3">{i + 1}</span>}
+              </button>
+              <Avatar id={it.row.patientId} name={it.row.patientName} size={30} />
+              <div className="min-w-0 flex-1">
+                <div className="text-[13.5px] font-semibold">
+                  {it.row.patientName} <span className="font-normal text-ink-3">· {it.row.title}</span>
+                </div>
+                <div className="mt-0.5 text-[12.5px] text-ink-2">
+                  <b className="font-medium text-ink">Why first:</b> {it.why.join(" · ")}
+                </div>
+                <div className="mt-1 flex items-center gap-1.5 text-[12.5px] text-[var(--accent)]">
+                  <Sparkles size={12} /> {it.next}
+                </div>
+              </div>
+              <Link href={`/app/cases/${it.row.patientId}?task=${it.row.taskId}`} className="btn shrink-0">
+                Open <ArrowRight size={13} />
+              </Link>
+            </li>
+          );
+        })}
+      </ol>
+      <p className="mt-4 text-center text-[12px] text-ink-3">
+        Ranked from the worklist for your role. Switch role (top right) to see a different five.{" "}
+        <Link href="/app" className="text-[var(--accent)] hover:underline">
+          See the full worklist
+        </Link>
+      </p>
+    </div>
+  );
+}

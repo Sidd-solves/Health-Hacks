@@ -39,28 +39,28 @@ function Hook() {
   return (
     <Cinema id="hook" vh={330}>
       <Beat ch="hook" at={[-1, -0.9, 0.14, 0.24]} className="absolute inset-x-0 bottom-[14%] px-5 sm:bottom-[13%] sm:px-12">
-        <Kicker color={COLOR.followup}>CH 01 · ONE SENTENCE · FICTIONAL CASE</Kicker>
+        <Kicker color={COLOR.followup}>THE PROBLEM · ONE FICTIONAL CASE</Kicker>
         <h1 className={`${H1} mt-4 text-[clamp(40px,8.4vw,112px)]`}>
           The scan said <span className="font-serif italic font-normal text-[#ffb547]">follow&nbsp;up.</span>
           <br />
           <span className="text-[#ff5c7a]">Nobody did.</span>
         </h1>
         <p className="mt-5 max-w-[520px] text-[15px] leading-relaxed text-[#9aa6c8]">
-          This is the story of one case, told in the order it happened. CareThread is the software that would have caught it.
+          Scans and tests often find something that needs a second look. Too often, nobody books it. CareThread finds those patients for their care team, with proof.
         </p>
       </Beat>
 
       <Beat ch="hook" at={[0.32, 0.4, 0.62, 0.7]} className="absolute inset-x-5 bottom-[9%] sm:inset-x-auto sm:bottom-auto sm:right-14 sm:top-1/2 sm:w-[360px] sm:-translate-y-1/2">
         <div className={`${MONO} text-[#ffb547]`}>MAR 09 · CT CHEST · PARAGRAPH THREE</div>
         <p className="mt-3 text-[clamp(22px,2.4vw,32px)] font-semibold leading-[1.15] tracking-tight text-[#eef2ff]">
-          The pneumonia question gets answered. Something else gets found.
+          The CT ruled out pneumonia. It also found an 8 mm lung nodule.
         </p>
         <p className="mt-3 font-mono text-[13px] leading-relaxed text-[#ffcf85]">&ldquo;Recommend follow-up chest CT in 6–12 months.&rdquo;</p>
       </Beat>
 
       <Beat ch="hook" at={[0.72, 0.8, 0.95, 1.02]} className="absolute inset-x-0 bottom-[6%] text-center">
-        <p className={`${H1} text-[clamp(30px,4.6vw,64px)]`}>One sentence. Read once.</p>
-        <p className="mt-2 text-[15px] text-[#9aa6c8]">Then the record moved on.</p>
+        <p className={`${H1} text-[clamp(30px,4.6vw,64px)]`}>One line asked for a rescan.</p>
+        <p className="mt-2 text-[15px] text-[#9aa6c8]">Nobody booked it. Nobody noticed.</p>
       </Beat>
     </Cinema>
   );
@@ -72,9 +72,9 @@ function Scatter() {
     <Cinema id="scatter" vh={340}>
       <Beat ch="scatter" at={[0.04, 0.1, 0.24, 0.3]} className="absolute inset-x-0 top-[22%] px-5 text-center">
         <Kicker color="#9fb4d8">
-          <span className="mx-auto">CH 02 · SCATTERED</span>
+          <span className="mx-auto">CH 02 · WHY IT GETS LOST</span>
         </Kicker>
-        <p className={`${H1} mt-4 text-[clamp(32px,5.4vw,76px)]`}>A case never lives in one place.</p>
+        <p className={`${H1} mt-4 text-[clamp(32px,5.4vw,76px)]`}>Her care was split across three systems.</p>
       </Beat>
       <Beat ch="scatter" at={[0.5, 0.56, 0.7, 0.76]} className="absolute inset-x-0 bottom-[20%] px-5 text-center">
         <div className="mx-auto flex max-w-[720px] flex-wrap justify-center gap-x-8 gap-y-3">
@@ -93,9 +93,9 @@ function Scatter() {
       </Beat>
       <Beat ch="scatter" at={[0.8, 0.86, 0.97, 1.03]} className="absolute inset-x-0 top-1/2 -translate-y-1/2 px-5 text-center">
         <p className={`${H1} text-[clamp(30px,4.8vw,68px)]`}>
-          Every record true.
+          Each record was right.
           <br />
-          <span className="text-[#7c87b3]">None of them connected.</span>
+          <span className="text-[#7c87b3]">Nobody saw them together.</span>
         </p>
       </Beat>
     </Cinema>
@@ -108,11 +108,11 @@ function Gap() {
     <section data-ch="gap" data-dim="0.5" className="relative px-5 py-[18vh] sm:px-12">
       <div className="mx-auto max-w-[1240px]">
         <div className="max-w-[640px]">
-          <Kicker color={COLOR.missed}>CH 03 · THE GAP · REAL RESEARCH</Kicker>
+          <Kicker color={COLOR.missed}>CH 03 · HOW OFTEN THIS HAPPENS · PUBLISHED RESEARCH</Kicker>
           <h2 className={`${H1} mt-4 text-[clamp(34px,4.6vw,64px)]`}>
-            Medicine rarely loses the patient. <span className="text-[#ff5c7a]">It loses the thread.</span>
+            Results get read. <span className="text-[#ff5c7a]">The follow-up gets lost.</span>
           </h2>
-          <p className="mt-4 max-w-[520px] text-[15px] leading-relaxed text-[#9aa6c8]">Rosa isn&apos;t rare. Published studies keep finding the same gap between a recommendation and the follow-up that should come after it.</p>
+          <p className="mt-4 max-w-[520px] text-[15px] leading-relaxed text-[#9aa6c8]">Rosa isn&apos;t rare. Study after study finds the same gap between the follow-up a report recommends and the care that actually happens.</p>
         </div>
 
         <div className="mt-14 grid max-w-[760px] gap-3 sm:grid-cols-2">
@@ -179,9 +179,9 @@ function Unravel() {
     <Cinema id="unravel" vh={460}>
       <Beat ch="unravel" at={[-0.08, 0.0, 0.06, 0.1]} className="absolute inset-x-0 top-[16%] px-5 text-center">
         <Kicker color={COLOR.barrier}>
-          <span className="mx-auto">CH 04 · UNRAVEL · FOLLOW THE THREAD</span>
+          <span className="mx-auto">CH 04 · HOW A FOLLOW-UP SLIPS</span>
         </Kicker>
-        <p className={`${H1} mt-4 text-[clamp(30px,4.6vw,64px)]`}>Watch it come apart.</p>
+        <p className={`${H1} mt-4 text-[clamp(30px,4.6vw,64px)]`}>Watch it slip, step by step.</p>
       </Beat>
       <Beat ch="unravel" at={[0.9, 0.94, 1.02, 1.1]} className="absolute inset-x-0 top-1/2 -translate-y-1/2 px-5 text-center">
         <div className={`${MONO} text-[#a08cff]`}>06 · EVERYONE ASSUMES SOMEONE ELSE</div>
@@ -429,16 +429,16 @@ function Features() {
     <section data-ch="features" data-dim="0.8" className="relative lg:h-[560vh]">
       <div className="top-0 flex flex-col justify-center py-[12vh] lg:sticky lg:h-[100svh] lg:overflow-hidden lg:py-0">
         <div className="px-5 sm:px-12">
-          <Kicker color={COLOR.result}>CH 07 · FEATURES · EVERYTHING BELOW IS INTERACTIVE</Kicker>
+          <Kicker color={COLOR.result}>CH 07 · WHAT IT DOES · TRY EACH ONE</Kicker>
           <h2 className={`${H1} mt-3 text-[clamp(30px,3.8vw,52px)]`}>
-            Detection when it matters. <span className="text-[#7c87b3]">Restraint when it doesn&apos;t.</span>
+            Flags the real misses. <span className="text-[#7c87b3]">Stays quiet when care is done.</span>
           </h2>
         </div>
         <div ref={track} className="mt-8 flex flex-col gap-4 px-5 sm:px-12 lg:flex-row lg:items-start" style={{ willChange: "transform" }}>
-          <Tile k="LIVING CASE MAP" title="See how everything connects." c={COLOR.test} w={620}>
+          <Tile k="CASE MAP" title="Every test, linked to its reason." c={COLOR.test} w={620}>
             <CaseMap />
           </Tile>
-          <Tile k="TIME TRAVEL" title="What did we know, and when?" c={COLOR.concern} w={380}>
+          <Tile k="HISTORY" title="What was known on any date." c={COLOR.concern} w={380}>
             <TimeTravel />
           </Tile>
           <Tile k="EVERY CLAIM CITED" title="Hover a sentence, see its source." c={COLOR.result} w={380}>
@@ -456,7 +456,7 @@ function Features() {
           <Tile k="AI, INSPECTABLE" title="Every step it ran, on the record." c={COLOR.test} w={360}>
             <AIRuns />
           </Tile>
-          <Tile k="RESTRAINT" title="No alert. Correctly." c={COLOR.verified} w={360}>
+          <Tile k="NO FALSE ALARMS" title="Done on time? No alert." c={COLOR.verified} w={360}>
             <Restraint />
           </Tile>
           <RolesTile />
@@ -472,7 +472,7 @@ function Proof() {
     <Cinema id="proof" vh={420}>
       <Beat ch="proof" at={[0.02, 0.08, 0.2, 0.26]} className="absolute inset-x-0 top-[14%] px-5 text-center">
         <Kicker color={COLOR.verified}>
-          <span className="mx-auto">CH 08 · PROOF · OCT 20</span>
+          <span className="mx-auto">CH 08 · CLOSED WITH PROOF · OCT 20</span>
         </Kicker>
         <p className={`${H1} mt-4 text-[clamp(30px,4.6vw,64px)]`}>A new report arrives.</p>
         <p className="mt-2 text-[15px] text-[#9aa6c8]">The ride was arranged. The scan happened.</p>
@@ -547,7 +547,7 @@ function Honest() {
     <section data-ch="honest" data-dim="0.78" className="relative px-5 py-[18vh] sm:px-12">
       <div className="mx-auto max-w-[1240px]">
         <Kicker color="#eef2ff">CH 09 · BUILT HONEST</Kicker>
-        <h2 className={`${H1} mt-4 max-w-[760px] text-[clamp(34px,4.6vw,64px)]`}>In healthcare, trust is the feature.</h2>
+        <h2 className={`${H1} mt-4 max-w-[760px] text-[clamp(34px,4.6vw,64px)]`}>Built so a clinician can trust it.</h2>
         <div ref={ref} className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" style={{ perspective: 1200 }}>
           {HONEST.map((h) => (
             <div key={h.t} style={{ opacity: 0 }}>
