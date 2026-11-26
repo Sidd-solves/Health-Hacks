@@ -68,7 +68,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     setToasts((x) => [...x.slice(-3), { id, ...t }]);
     setTimeout(() => setToasts((x) => x.filter((y) => y.id !== id)), t.tone === "error" ? 6500 : 3800);
   }, []);
-  const [layout, setLayoutState] = useState<"side" | "tabs">("side");
+  const [layout, setLayoutState] = useState<"side" | "tabs">("tabs");
   useEffect(() => {
     const t = setTimeout(() => {
       try {
