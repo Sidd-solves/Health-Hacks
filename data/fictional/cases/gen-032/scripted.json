@@ -1,0 +1,87 @@
+{
+ "contextualize_result|Ultrasound pelvis": {
+  "descriptor": {
+   "modality": "ultrasound",
+   "body_site": "pelvis",
+   "laterality": "right",
+   "exam_date": "2025-09-05",
+   "exam_date_quote": "Exam date/time: 09/05/2025 11:35",
+   "order_reference": "ULTRASOUND PELVIS TRANSVAGINAL",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; 0.8 cm complex right ovarian cyst. Recommend follow-up pelvic ultrasound in 8 weeks.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. 0.8 cm complex right ovarian cyst. Recommend follow-up pelvic ultrasound in 8 weeks."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Ultrasound pelvis": {
+  "findings": [
+   {
+    "description": "0.8 cm complex right ovarian cyst",
+    "quote": "Ovaries: 0.8 cm complex cyst in the right ovary with a thin septation.",
+    "location": "pelvis",
+    "laterality": "right",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend follow-up pelvic ultrasound in 8 weeks.",
+     "modality": "ultrasound",
+     "body_site": "pelvis",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 8 weeks",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 8,
+      "max_value": null,
+      "unit": "weeks",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "review_completion|Dermatology visit: rash": {
+  "assessments": [
+   {
+    "task_id": "$TASK[pelvic ultrasound]",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "Reason for visit: itchy rash on both forearms."
+    ],
+    "explanation": "This visit was for a different problem, not the requested follow-up.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Ultrasound pelvis": "Patient: DUARTE, TERESA MRN: FIC-323721 DOB: 03/11/1973 RIVERBEND OUTPATIENT IMAGING - DEPARTMENT OF RADIOLOGY ULTRASOUN",
+  "Dermatology visit: rash": "Patient: DUARTE, TERESA MRN: FIC-323721 DOB: 03/11/1973 Date of visit: 10/08/2025 RIVERBEND OUTPATIENT IMAGING - OUTPATI"
+ }
+}

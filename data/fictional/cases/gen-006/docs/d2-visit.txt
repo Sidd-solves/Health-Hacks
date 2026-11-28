@@ -1,0 +1,12 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: COSTA, SOFIA     MRN: FIC-438181     DOB: 04/19/1946
+Date of visit: 02/23/2026
+
+NORTHGATE MEDICAL CENTER - OUTPATIENT CLINIC
+VISIT NOTE
+
+Reason for visit: right knee pain, worse on stairs.
+
+Assessment: right knee osteoarthritis. Plan: physical therapy and NSAIDs as needed.
+
+Signed: Amara Chen, MD

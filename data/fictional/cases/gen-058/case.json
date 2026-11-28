@@ -1,0 +1,56 @@
+{
+ "id": "gen-058",
+ "title": "Generated: false visit, breast",
+ "scenarios": [],
+ "split": "heldout",
+ "demoStartClock": "2026-11-30T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen058_mensah",
+  "name": "Ingrid Mensah",
+  "dob": "1958-02-18",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-058-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Diagnostic mammogram",
+   "author": "Samuel Okoro, MD",
+   "organization": "Bayside Diagnostic Imaging",
+   "occurredAt": "2026-04-14T15:05:00.000Z",
+   "documentedAt": "2026-04-14T15:12:00.000Z",
+   "availableAt": "2026-04-14T15:12:00.000Z",
+   "receivedAt": "2026-04-14T15:12:30.000Z",
+   "sourceName": "Bayside Diagnostic Imaging (demo data)"
+  },
+  {
+   "fixtureId": "gen-058-d2",
+   "file": "docs/d2-visit.txt",
+   "type": "visit_note",
+   "title": "Orthopedics visit: knee pain",
+   "author": "Daniel Brooks, MD",
+   "organization": "Bayside Diagnostic Imaging",
+   "occurredAt": "2026-09-18T11:00:00.000Z",
+   "documentedAt": "2026-09-18T13:00:00.000Z",
+   "availableAt": "2026-09-18T13:00:00.000Z",
+   "receivedAt": "2026-09-18T13:30:00.000Z",
+   "sourceName": "Bayside Diagnostic Imaging (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: false_visit. Follow-up kind: breast."
+}

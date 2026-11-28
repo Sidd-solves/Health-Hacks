@@ -1,0 +1,56 @@
+{
+ "id": "gen-047",
+ "title": "Generated: wrong exam, renal",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2027-03-05T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen047_hassan",
+  "name": "Ivan Hassan",
+  "dob": "1975-07-16",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-047-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "CT abdomen and pelvis with contrast",
+   "author": "Ingrid Halvorsen, MD",
+   "organization": "Bayside Diagnostic Imaging",
+   "occurredAt": "2026-02-22T17:35:00.000Z",
+   "documentedAt": "2026-02-22T17:27:00.000Z",
+   "availableAt": "2026-02-22T17:27:00.000Z",
+   "receivedAt": "2026-02-22T17:27:30.000Z",
+   "sourceName": "Bayside Diagnostic Imaging (demo data)"
+  },
+  {
+   "fixtureId": "gen-047-d2",
+   "file": "docs/d2-later.txt",
+   "type": "imaging_report",
+   "title": "Ultrasound thyroid",
+   "author": "Marcus Webb, MD",
+   "organization": "Bayside Diagnostic Imaging",
+   "occurredAt": "2027-01-24T11:00:00.000Z",
+   "documentedAt": "2027-01-24T13:00:00.000Z",
+   "availableAt": "2027-01-24T13:00:00.000Z",
+   "receivedAt": "2027-01-24T13:30:00.000Z",
+   "sourceName": "Bayside Diagnostic Imaging (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: wrong_exam. Follow-up kind: renal."
+}

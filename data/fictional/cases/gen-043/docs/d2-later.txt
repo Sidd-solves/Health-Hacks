@@ -1,0 +1,15 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: OBRIEN, GABRIEL     MRN: FIC-796518     DOB: 01/11/1960
+Exam date/time: 02/06/2026 11:00
+
+RIVERBEND OUTPATIENT IMAGING - DEPARTMENT OF RADIOLOGY
+MRI LIVER WITH AND WITHOUT CONTRAST
+Ordering: Helen Osei, MD
+
+COMPARISON: CT ABDOMEN AND PELVIS WITH IV CONTRAST 11/15/2025.
+
+FINDINGS:
+The segment 7 lesion is a typical benign hemangioma.
+
+IMPRESSION:
+1. The segment 7 lesion is a typical benign hemangioma. No further follow-up is needed.

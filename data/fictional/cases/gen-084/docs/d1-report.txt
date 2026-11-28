@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: LINDQVIST, THEO     MRN: FIC-321633     DOB: 09/22/1961
+
+LAKEVIEW IMAGING CENTER - DEPARTMENT OF RADIOLOGY
+CT CHEST WITHOUT CONTRAST
+Exam date/time: 10/03/2025 16:35
+Ordering: Thomas Whitfield, MD
+Interpreting: Renee Dubois, MD
+
+CLINICAL INDICATION: Cough and fever, eval pneumonia.
+COMPARISON: None.
+
+FINDINGS:
+Lungs: 7 mm solid nodule in the left upper lobe (series 3, image 49). No consolidation.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 7 mm solid nodule, left upper lobe. No follow-up imaging is needed for this finding.
+
+Dictated/signed: Renee Dubois, MD   10/03/2025 16:27

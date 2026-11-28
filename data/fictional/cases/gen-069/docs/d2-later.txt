@@ -1,0 +1,15 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: BRENNAN, INGRID     MRN: FIC-630940     DOB: 02/04/1977
+Exam date/time: 10/17/2025 11:00
+
+CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY
+MRI LIVER WITH AND WITHOUT CONTRAST
+Ordering: Lena Ortiz, MD
+
+COMPARISON: CT ABDOMEN AND PELVIS WITH IV CONTRAST 09/15/2025.
+
+FINDINGS:
+The segment 8 lesion is a typical benign hemangioma.
+
+IMPRESSION:
+1. The segment 8 lesion is a typical benign hemangioma. No further follow-up is needed.

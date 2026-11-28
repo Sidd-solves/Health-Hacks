@@ -1,0 +1,10 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+From: Adaeze Thompson (patient, MRN FIC-484880)
+Sent: 04/05/2026
+
+PATIENT PORTAL MESSAGE
+Subject: follow-up scan
+
+Hello, I got the reminder about my follow-up ultrasound. I can't afford the copay for another scan this month. What should I do?
+
+Adaeze

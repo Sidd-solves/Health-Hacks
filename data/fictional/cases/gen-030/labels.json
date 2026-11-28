@@ -1,0 +1,70 @@
+{
+ "caseId": "gen-030",
+ "labeledBy": "generator",
+ "concerns": [],
+ "orders": [],
+ "resultLinks": [],
+ "evidence": [
+  {
+   "taskKey": "fu",
+   "documentFixtureId": "gen-030-d2",
+   "supports": "completion"
+  }
+ ],
+ "barriers": [],
+ "conflicts": [],
+ "documentIssues": [],
+ "missingInfo": [],
+ "hedgedPhrases": [],
+ "findings": [
+  {
+   "documentFixtureId": "gen-030-d1",
+   "descriptionIncludes": "nodule",
+   "incidental": true,
+   "recommendation": {
+    "quote": "Recommend follow-up chest CT in 12 months.",
+    "timing": {
+     "kind": "interval",
+     "min": {
+      "value": 12,
+      "unit": "months"
+     },
+     "window": [
+      "2026-10-12",
+      "2026-10-12"
+     ]
+    }
+   }
+  }
+ ],
+ "tasks": [
+  {
+   "key": "fu",
+   "kind": "follow_up_recommendation",
+   "titleIncludes": "chest CT",
+   "expectations": [
+    {
+     "at": "2025-10-19",
+     "afterDocuments": [
+      "gen-030-d1"
+     ],
+     "outcome": "open",
+     "dueState": "upcoming"
+    },
+    {
+     "at": "2026-10-15",
+     "afterDocuments": [
+      "gen-030-d2"
+     ],
+     "outcome": "evidence_found"
+    },
+    {
+     "at": "2026-10-23",
+     "afterDocuments": [],
+     "outcome": "evidence_found"
+    }
+   ]
+  }
+ ],
+ "expectNoAlerts": false
+}

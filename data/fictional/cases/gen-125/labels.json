@@ -1,0 +1,72 @@
+{
+ "caseId": "gen-125",
+ "labeledBy": "generator",
+ "concerns": [],
+ "orders": [],
+ "resultLinks": [],
+ "evidence": [
+  {
+   "taskKey": "fu",
+   "documentFixtureId": "gen-125-d2",
+   "supports": "against"
+  }
+ ],
+ "barriers": [],
+ "conflicts": [],
+ "documentIssues": [],
+ "missingInfo": [],
+ "hedgedPhrases": [],
+ "findings": [
+  {
+   "documentFixtureId": "gen-125-d1",
+   "descriptionIncludes": "adrenal",
+   "incidental": true,
+   "recommendation": {
+    "quote": "Recommend dedicated adrenal protocol CT in 12 months.",
+    "timing": {
+     "kind": "interval",
+     "min": {
+      "value": 12,
+      "unit": "months"
+     },
+     "window": [
+      "2026-12-24",
+      "2026-12-24"
+     ]
+    }
+   }
+  }
+ ],
+ "tasks": [
+  {
+   "key": "fu",
+   "kind": "follow_up_recommendation",
+   "titleIncludes": "adrenal",
+   "expectations": [
+    {
+     "at": "2025-12-31",
+     "afterDocuments": [
+      "gen-125-d1"
+     ],
+     "outcome": "open",
+     "dueState": "upcoming"
+    },
+    {
+     "at": "2026-12-26",
+     "afterDocuments": [
+      "gen-125-d2"
+     ],
+     "outcome": "open",
+     "dueState": "due"
+    },
+    {
+     "at": "2027-01-28",
+     "afterDocuments": [],
+     "outcome": "open",
+     "dueState": "overdue"
+    }
+   ]
+  }
+ ],
+ "expectNoAlerts": false
+}

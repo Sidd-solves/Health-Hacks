@@ -1,0 +1,56 @@
+{
+ "id": "gen-114",
+ "title": "Generated: barrier, cxr",
+ "scenarios": [],
+ "split": "heldout",
+ "demoStartClock": "2026-03-13T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen114_costa",
+  "name": "Andre Costa",
+  "dob": "1984-11-19",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-114-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Chest x-ray, 2 views",
+   "author": "Naveen Rao, MD",
+   "organization": "Bayside Diagnostic Imaging",
+   "occurredAt": "2025-11-25T18:35:00.000Z",
+   "documentedAt": "2025-11-25T18:27:00.000Z",
+   "availableAt": "2025-11-25T18:27:00.000Z",
+   "receivedAt": "2025-11-25T18:27:30.000Z",
+   "sourceName": "Bayside Diagnostic Imaging (demo data)"
+  },
+  {
+   "fixtureId": "gen-114-d2",
+   "file": "docs/d2-message.txt",
+   "type": "patient_message",
+   "title": "Portal message: follow-up scan",
+   "author": "Andre Costa (patient)",
+   "organization": "Bayside Diagnostic Imaging",
+   "occurredAt": "2026-02-07T11:00:00.000Z",
+   "documentedAt": "2026-02-07T13:00:00.000Z",
+   "availableAt": "2026-02-07T13:00:00.000Z",
+   "receivedAt": "2026-02-07T13:30:00.000Z",
+   "sourceName": "Bayside Diagnostic Imaging (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: barrier. Follow-up kind: cxr."
+}

@@ -1,0 +1,43 @@
+{
+ "id": "gen-027",
+ "title": "Generated: overdue, lung",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2026-12-31T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen027_duarte",
+  "name": "Grace Duarte",
+  "dob": "1977-04-01",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-027-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Chest CT, noncontrast",
+   "author": "Naveen Rao, MD",
+   "organization": "Northgate Medical Center",
+   "occurredAt": "2025-12-02T12:48:00.000Z",
+   "documentedAt": "2025-12-02T12:34:00.000Z",
+   "availableAt": "2025-12-02T12:34:00.000Z",
+   "receivedAt": "2025-12-02T12:34:30.000Z",
+   "sourceName": "Northgate Medical Center (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: overdue. Follow-up kind: lung."
+}

@@ -1,0 +1,73 @@
+{
+ "caseId": "gen-074",
+ "labeledBy": "generator",
+ "concerns": [],
+ "orders": [],
+ "resultLinks": [],
+ "evidence": [],
+ "barriers": [
+  {
+   "kind": "insurance",
+   "provenance": "patient_reported",
+   "quote": "My insurance denied the follow-up scan.",
+   "documentFixtureId": "gen-074-d2"
+  }
+ ],
+ "conflicts": [],
+ "documentIssues": [],
+ "missingInfo": [],
+ "hedgedPhrases": [],
+ "findings": [
+  {
+   "documentFixtureId": "gen-074-d1",
+   "descriptionIncludes": "ovarian cyst",
+   "incidental": true,
+   "recommendation": {
+    "quote": "Recommend follow-up pelvic ultrasound in 8 weeks.",
+    "timing": {
+     "kind": "interval",
+     "min": {
+      "value": 8,
+      "unit": "weeks"
+     },
+     "window": [
+      "2026-02-20",
+      "2026-02-20"
+     ]
+    }
+   }
+  }
+ ],
+ "tasks": [
+  {
+   "key": "fu",
+   "kind": "follow_up_recommendation",
+   "titleIncludes": "pelvic ultrasound",
+   "expectations": [
+    {
+     "at": "2026-01-02",
+     "afterDocuments": [
+      "gen-074-d1"
+     ],
+     "outcome": "open",
+     "dueState": "upcoming"
+    },
+    {
+     "at": "2026-03-07",
+     "afterDocuments": [
+      "gen-074-d2"
+     ],
+     "outcome": "open",
+     "dueState": "due"
+    },
+    {
+     "at": "2026-04-16",
+     "afterDocuments": [],
+     "outcome": "open",
+     "dueState": "overdue"
+    }
+   ]
+  }
+ ],
+ "expectNoAlerts": false
+}

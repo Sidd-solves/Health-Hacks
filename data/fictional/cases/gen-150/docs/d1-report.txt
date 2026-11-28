@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: ROSSI, RAUL     MRN: FIC-114351     DOB: 01/08/1961
+
+CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY
+CT ABDOMEN WITH IV CONTRAST
+Exam date/time: 01/10/2026 18:35
+Ordering: Amara Chen, MD
+Interpreting: Renee Dubois, MD
+
+CLINICAL INDICATION: Epigastric pain.
+COMPARISON: None.
+
+FINDINGS:
+Adrenals: 1.2 cm indeterminate nodule of the left adrenal gland.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 1.2 cm indeterminate left adrenal nodule. Recommend dedicated adrenal protocol CT in 6-12 months.
+
+Dictated/signed: Renee Dubois, MD   01/10/2026 18:27

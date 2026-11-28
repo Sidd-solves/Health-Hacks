@@ -1,0 +1,56 @@
+{
+ "id": "gen-097",
+ "title": "Generated: false visit, cxr",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2026-01-21T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen097_park",
+  "name": "Maria Park",
+  "dob": "1985-08-27",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-097-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Chest x-ray, 2 views",
+   "author": "Ingrid Halvorsen, MD",
+   "organization": "Cedar Hollow Hospital",
+   "occurredAt": "2025-10-07T10:05:00.000Z",
+   "documentedAt": "2025-10-07T10:12:00.000Z",
+   "availableAt": "2025-10-07T10:12:00.000Z",
+   "receivedAt": "2025-10-07T10:12:30.000Z",
+   "sourceName": "Cedar Hollow Hospital (demo data)"
+  },
+  {
+   "fixtureId": "gen-097-d2",
+   "file": "docs/d2-visit.txt",
+   "type": "visit_note",
+   "title": "Orthopedics visit: knee pain",
+   "author": "Sofia Marquez, MD",
+   "organization": "Cedar Hollow Hospital",
+   "occurredAt": "2025-11-19T11:00:00.000Z",
+   "documentedAt": "2025-11-19T13:00:00.000Z",
+   "availableAt": "2025-11-19T13:00:00.000Z",
+   "receivedAt": "2025-11-19T13:30:00.000Z",
+   "sourceName": "Cedar Hollow Hospital (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: false_visit. Follow-up kind: cxr."
+}

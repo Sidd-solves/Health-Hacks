@@ -1,0 +1,50 @@
+{
+ "caseId": "gen-090",
+ "labeledBy": "generator",
+ "concerns": [],
+ "orders": [],
+ "resultLinks": [],
+ "evidence": [],
+ "barriers": [],
+ "conflicts": [],
+ "documentIssues": [],
+ "missingInfo": [],
+ "hedgedPhrases": [],
+ "findings": [
+  {
+   "documentFixtureId": "gen-090-d1",
+   "descriptionIncludes": "aneurysm",
+   "incidental": true,
+   "recommendation": {
+    "quote": "Recommend surveillance aortic ultrasound.",
+    "timing": {
+     "kind": "unspecified"
+    }
+   }
+  }
+ ],
+ "tasks": [
+  {
+   "key": "fu",
+   "kind": "follow_up_recommendation",
+   "titleIncludes": "aortic",
+   "expectations": [
+    {
+     "at": "2026-03-05",
+     "afterDocuments": [
+      "gen-090-d1"
+     ],
+     "outcome": "open",
+     "dueState": "needs_clarification"
+    },
+    {
+     "at": "2026-04-27",
+     "afterDocuments": [],
+     "outcome": "open",
+     "dueState": "needs_clarification"
+    }
+   ]
+  }
+ ],
+ "expectNoAlerts": false
+}

@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: GARCIA, IVAN     MRN: FIC-435618     DOB: 11/18/1965
+
+NORTHGATE MEDICAL CENTER - DEPARTMENT OF RADIOLOGY
+CT CHEST WITHOUT CONTRAST
+Exam date/time: 04/21/2026 12:48
+Ordering: Daniel Brooks, MD
+Interpreting: Renee Dubois, MD
+
+CLINICAL INDICATION: Cough and fever, eval pneumonia.
+COMPARISON: None.
+
+FINDINGS:
+Lungs: 7 mm solid nodule in the right upper lobe (series 3, image 33). No consolidation.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 7 mm solid nodule, right upper lobe. Recommend follow-up chest CT in 12 months.
+
+Dictated/signed: Renee Dubois, MD   04/21/2026 12:34

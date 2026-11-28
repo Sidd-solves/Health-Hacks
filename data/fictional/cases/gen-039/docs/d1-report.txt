@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: ROSSI, YUKI     MRN: FIC-523411     DOB: 04/26/1949
+
+BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY
+CT ABDOMEN WITH IV CONTRAST
+Exam date/time: 12/05/2025 18:05
+Ordering: Thomas Whitfield, MD
+Interpreting: Samuel Okoro, MD
+
+CLINICAL INDICATION: Epigastric pain.
+COMPARISON: None.
+
+FINDINGS:
+Adrenals: 1.2 cm indeterminate nodule of the right adrenal gland.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 1.2 cm indeterminate right adrenal nodule. Recommend dedicated adrenal protocol CT in 6-12 months.
+
+Dictated/signed: Samuel Okoro, MD   12/05/2025 18:12

@@ -1,0 +1,70 @@
+{
+ "caseId": "gen-109",
+ "labeledBy": "generator",
+ "concerns": [],
+ "orders": [],
+ "resultLinks": [],
+ "evidence": [
+  {
+   "taskKey": "fu",
+   "documentFixtureId": "gen-109-d2",
+   "supports": "completion"
+  }
+ ],
+ "barriers": [],
+ "conflicts": [],
+ "documentIssues": [],
+ "missingInfo": [],
+ "hedgedPhrases": [],
+ "findings": [
+  {
+   "documentFixtureId": "gen-109-d1",
+   "descriptionIncludes": "ovarian cyst",
+   "incidental": true,
+   "recommendation": {
+    "quote": "Recommend follow-up pelvic ultrasound in 8 weeks.",
+    "timing": {
+     "kind": "interval",
+     "min": {
+      "value": 8,
+      "unit": "weeks"
+     },
+     "window": [
+      "2026-02-09",
+      "2026-02-09"
+     ]
+    }
+   }
+  }
+ ],
+ "tasks": [
+  {
+   "key": "fu",
+   "kind": "follow_up_recommendation",
+   "titleIncludes": "pelvic ultrasound",
+   "expectations": [
+    {
+     "at": "2025-12-22",
+     "afterDocuments": [
+      "gen-109-d1"
+     ],
+     "outcome": "open",
+     "dueState": "upcoming"
+    },
+    {
+     "at": "2026-02-11",
+     "afterDocuments": [
+      "gen-109-d2"
+     ],
+     "outcome": "evidence_found"
+    },
+    {
+     "at": "2026-02-19",
+     "afterDocuments": [],
+     "outcome": "evidence_found"
+    }
+   ]
+  }
+ ],
+ "expectNoAlerts": false
+}

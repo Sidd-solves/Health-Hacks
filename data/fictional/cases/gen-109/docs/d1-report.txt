@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: LINDQVIST, GRACE     MRN: FIC-963158     DOB: 10/18/1950
+
+BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY
+ULTRASOUND PELVIS TRANSVAGINAL
+Exam date/time: 12/15/2025 15:20
+Ordering: Amara Chen, MD
+Interpreting: Ellen Marchetti, MD
+
+CLINICAL INDICATION: Pelvic pain.
+COMPARISON: None.
+
+FINDINGS:
+Ovaries: 1.2 cm complex cyst in the left ovary with a thin septation.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 1.2 cm complex left ovarian cyst. Recommend follow-up pelvic ultrasound in 8 weeks.
+
+Dictated/signed: Ellen Marchetti, MD   12/15/2025 15:20

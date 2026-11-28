@@ -1,0 +1,43 @@
+{
+ "id": "gen-120",
+ "title": "Generated: upcoming, renal",
+ "scenarios": [],
+ "split": "heldout",
+ "demoStartClock": "2026-06-18T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen120_alvarez",
+  "name": "James Alvarez",
+  "dob": "1957-10-10",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-120-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "CT abdomen and pelvis with contrast",
+   "author": "Renee Dubois, MD",
+   "organization": "Bayside Diagnostic Imaging",
+   "occurredAt": "2026-01-02T18:35:00.000Z",
+   "documentedAt": "2026-01-02T18:27:00.000Z",
+   "availableAt": "2026-01-02T18:27:00.000Z",
+   "receivedAt": "2026-01-02T18:27:30.000Z",
+   "sourceName": "Bayside Diagnostic Imaging (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: upcoming. Follow-up kind: renal."
+}

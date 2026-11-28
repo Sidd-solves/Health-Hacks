@@ -1,0 +1,15 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: HUANG, HANNAH     MRN: FIC-987652     DOB: 09/19/1950
+Exam date/time: 11/08/2025 11:00
+
+CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY
+MRI LUMBAR SPINE
+Ordering: Amara Chen, MD
+
+COMPARISON: None.
+
+FINDINGS:
+Mild degenerative disc disease at L4-L5.
+
+IMPRESSION:
+1. Mild degenerative disc disease at L4-L5. No follow-up imaging is needed.

@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: OKAFOR, GABRIEL     MRN: FIC-148428     DOB: 09/05/1957
+
+PINECREST REGIONAL MEDICAL CENTER - DEPARTMENT OF RADIOLOGY
+XR CHEST 2 VIEWS
+Exam date/time: 12/11/2025 09:48
+Ordering: Amara Chen, MD
+Interpreting: Renee Dubois, MD
+
+CLINICAL INDICATION: Cough and fever.
+COMPARISON: None.
+
+FINDINGS:
+Lungs: patchy airspace opacity in the left lower lobe.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. Left lower lobe airspace opacity. Recommend follow-up chest radiograph in 6-8 weeks to ensure resolution.
+
+Dictated/signed: Renee Dubois, MD   12/11/2025 09:34

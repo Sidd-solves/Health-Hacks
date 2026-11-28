@@ -1,0 +1,62 @@
+{
+ "caseId": "gen-014",
+ "labeledBy": "generator",
+ "concerns": [],
+ "orders": [],
+ "resultLinks": [],
+ "evidence": [],
+ "barriers": [],
+ "conflicts": [],
+ "documentIssues": [],
+ "missingInfo": [],
+ "hedgedPhrases": [],
+ "findings": [
+  {
+   "documentFixtureId": "gen-014-d1",
+   "descriptionIncludes": "opacity",
+   "incidental": true,
+   "recommendation": {
+    "quote": "Recommend follow-up chest radiograph in 6-8 weeks to ensure resolution.",
+    "timing": {
+     "kind": "interval",
+     "min": {
+      "value": 6,
+      "unit": "weeks"
+     },
+     "max": {
+      "value": 8,
+      "unit": "weeks"
+     },
+     "window": [
+      "2026-03-12",
+      "2026-03-26"
+     ]
+    }
+   }
+  }
+ ],
+ "tasks": [
+  {
+   "key": "fu",
+   "kind": "follow_up_recommendation",
+   "titleIncludes": "chest radiograph",
+   "expectations": [
+    {
+     "at": "2026-02-05",
+     "afterDocuments": [
+      "gen-014-d1"
+     ],
+     "outcome": "open",
+     "dueState": "upcoming"
+    },
+    {
+     "at": "2026-05-25",
+     "afterDocuments": [],
+     "outcome": "open",
+     "dueState": "overdue"
+    }
+   ]
+  }
+ ],
+ "expectNoAlerts": false
+}

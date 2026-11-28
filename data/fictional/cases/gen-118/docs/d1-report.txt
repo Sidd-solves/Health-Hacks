@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: CASTILLO, FATIMA     MRN: FIC-667055     DOB: 12/20/1952
+
+PINECREST REGIONAL MEDICAL CENTER - DEPARTMENT OF RADIOLOGY
+ULTRASOUND THYROID
+Exam date/time: 10/20/2025 13:48
+Ordering: Lena Ortiz, MD
+Interpreting: Ingrid Halvorsen, MD
+
+CLINICAL INDICATION: Palpable neck lump.
+COMPARISON: None.
+
+FINDINGS:
+Thyroid: 1.6 cm solid hypoechoic nodule in the right lobe (TI-RADS 4).
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 1.6 cm TI-RADS 4 nodule, right thyroid lobe. Recommend ultrasound-guided FNA biopsy within 4-6 weeks.
+
+Dictated/signed: Ingrid Halvorsen, MD   10/20/2025 13:34

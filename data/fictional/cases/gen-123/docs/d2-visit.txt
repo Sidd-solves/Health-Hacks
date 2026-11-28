@@ -1,0 +1,12 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: FISCHER, PRIYA     MRN: FIC-630293     DOB: 01/25/1978
+Date of visit: 01/30/2026
+
+LAKEVIEW IMAGING CENTER - OUTPATIENT CLINIC
+VISIT NOTE
+
+Reason for visit: sore throat for three days.
+
+Assessment: viral pharyngitis. Plan: fluids, rest, acetaminophen.
+
+Signed: Amara Chen, MD

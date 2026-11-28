@@ -1,0 +1,15 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: ABARA, LINH     MRN: FIC-947493     DOB: 01/28/1966
+Exam date/time: 02/16/2026 11:00
+
+CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY
+XR CHEST 2 VIEWS
+Ordering: Victor Lindgren, MD
+
+COMPARISON: XR CHEST 2 VIEWS 01/02/2026.
+
+FINDINGS:
+Interval resolution of the left lower lobe opacity.
+
+IMPRESSION:
+1. Interval resolution of the left lower lobe opacity. No further follow-up is needed.

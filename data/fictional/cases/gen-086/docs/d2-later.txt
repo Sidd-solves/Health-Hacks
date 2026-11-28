@@ -1,0 +1,15 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: OKAFOR, ELENA     MRN: FIC-853170     DOB: 06/19/1957
+Exam date/time: 11/06/2025 11:00
+
+CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY
+ULTRASOUND RENAL
+Ordering: Raj Patel, MD
+
+COMPARISON: None.
+
+FINDINGS:
+Normal kidneys. No hydronephrosis.
+
+IMPRESSION:
+1. Normal kidneys. No hydronephrosis. No follow-up imaging is needed.

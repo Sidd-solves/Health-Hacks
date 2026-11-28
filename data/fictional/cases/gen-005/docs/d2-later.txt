@@ -1,0 +1,15 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: DUARTE, IVAN     MRN: FIC-415026     DOB: 10/21/1972
+Exam date/time: 04/24/2028 11:00
+
+CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY
+ULTRASOUND AORTA
+Ordering: Victor Lindgren, MD
+
+COMPARISON: ULTRASOUND AORTA 03/27/2026.
+
+FINDINGS:
+The infrarenal aneurysm measures 3.6 cm, unchanged.
+
+IMPRESSION:
+1. The infrarenal aneurysm measures 3.6 cm, unchanged. No further follow-up is needed.

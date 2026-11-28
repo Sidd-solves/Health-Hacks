@@ -1,0 +1,56 @@
+{
+ "id": "gen-082",
+ "title": "Generated: completed, thyroid",
+ "scenarios": [],
+ "split": "heldout",
+ "demoStartClock": "2026-04-03T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen082_whitfield",
+  "name": "Adaeze Whitfield",
+  "dob": "1963-12-09",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-082-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Ultrasound thyroid",
+   "author": "Renee Dubois, MD",
+   "organization": "Bayside Diagnostic Imaging",
+   "occurredAt": "2026-02-23T15:35:00.000Z",
+   "documentedAt": "2026-02-23T15:27:00.000Z",
+   "availableAt": "2026-02-23T15:27:00.000Z",
+   "receivedAt": "2026-02-23T15:27:30.000Z",
+   "sourceName": "Bayside Diagnostic Imaging (demo data)"
+  },
+  {
+   "fixtureId": "gen-082-d2",
+   "file": "docs/d2-later.txt",
+   "type": "imaging_report",
+   "title": "Ultrasound-guided FNA thyroid",
+   "author": "Ellen Marchetti, MD",
+   "organization": "Bayside Diagnostic Imaging",
+   "occurredAt": "2026-03-24T11:00:00.000Z",
+   "documentedAt": "2026-03-24T13:00:00.000Z",
+   "availableAt": "2026-03-24T13:00:00.000Z",
+   "receivedAt": "2026-03-24T13:30:00.000Z",
+   "sourceName": "Bayside Diagnostic Imaging (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: completed. Follow-up kind: thyroid."
+}

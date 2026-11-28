@@ -1,0 +1,43 @@
+{
+ "id": "gen-141",
+ "title": "Generated: no followup, ovary",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2026-02-10T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen141_chen",
+  "name": "Mei Chen",
+  "dob": "1974-02-15",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-141-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Ultrasound pelvis",
+   "author": "Ellen Marchetti, MD",
+   "organization": "Riverbend Outpatient Imaging",
+   "occurredAt": "2026-01-11T18:48:00.000Z",
+   "documentedAt": "2026-01-11T18:34:00.000Z",
+   "availableAt": "2026-01-11T18:34:00.000Z",
+   "receivedAt": "2026-01-11T18:34:30.000Z",
+   "sourceName": "Riverbend Outpatient Imaging (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: no_followup. Follow-up kind: ovary."
+}

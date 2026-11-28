@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: COSTA, SOFIA     MRN: FIC-438181     DOB: 04/19/1946
+
+NORTHGATE MEDICAL CENTER - DEPARTMENT OF RADIOLOGY
+CT ABDOMEN AND PELVIS WITH IV CONTRAST
+Exam date/time: 12/13/2025 08:35
+Ordering: Amara Chen, MD
+Interpreting: Ingrid Halvorsen, MD
+
+CLINICAL INDICATION: Right upper quadrant pain.
+COMPARISON: None.
+
+FINDINGS:
+Liver: 3.1 cm indeterminate hypodense lesion in hepatic segment 4.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 3.1 cm indeterminate hypodense liver lesion, segment 4. Recommend MRI of the liver in 3 months for characterization.
+
+Dictated/signed: Ingrid Halvorsen, MD   12/13/2025 08:27

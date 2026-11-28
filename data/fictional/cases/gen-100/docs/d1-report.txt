@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: MENSAH, NOOR     MRN: FIC-642512     DOB: 07/05/1948
+
+NORTHGATE MEDICAL CENTER - DEPARTMENT OF RADIOLOGY
+CT CHEST WITHOUT CONTRAST
+Exam date/time: 09/11/2025 15:20
+Ordering: Raj Patel, MD
+Interpreting: Ingrid Halvorsen, MD
+
+CLINICAL INDICATION: Cough and fever, eval pneumonia.
+COMPARISON: None.
+
+FINDINGS:
+Lungs: 9 mm solid nodule in the right upper lobe (series 3, image 59). No consolidation.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 9 mm solid nodule, right upper lobe. Recommend follow-up chest CT in 6-12 months.
+
+Dictated/signed: Ingrid Halvorsen, MD   09/11/2025 15:20

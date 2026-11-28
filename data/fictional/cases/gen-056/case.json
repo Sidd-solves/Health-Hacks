@@ -1,0 +1,43 @@
+{
+ "id": "gen-056",
+ "title": "Generated: due now, renal",
+ "scenarios": [],
+ "split": "heldout",
+ "demoStartClock": "2027-04-22T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen056_kaur",
+  "name": "Hiroshi Kaur",
+  "dob": "1977-10-08",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-056-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "CT abdomen and pelvis with contrast",
+   "author": "Ellen Marchetti, MD",
+   "organization": "Riverbend Outpatient Imaging",
+   "occurredAt": "2026-04-21T14:48:00.000Z",
+   "documentedAt": "2026-04-21T14:34:00.000Z",
+   "availableAt": "2026-04-21T14:34:00.000Z",
+   "receivedAt": "2026-04-21T14:34:30.000Z",
+   "sourceName": "Riverbend Outpatient Imaging (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: due_now. Follow-up kind: renal."
+}

@@ -1,0 +1,56 @@
+{
+ "id": "gen-030",
+ "title": "Generated: completed, lung",
+ "scenarios": [],
+ "split": "heldout",
+ "demoStartClock": "2026-10-23T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen030_patel",
+  "name": "Arjun Patel",
+  "dob": "1958-08-28",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-030-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Chest CT, noncontrast",
+   "author": "Ellen Marchetti, MD",
+   "organization": "Cedar Hollow Hospital",
+   "occurredAt": "2025-10-12T08:35:00.000Z",
+   "documentedAt": "2025-10-12T08:27:00.000Z",
+   "availableAt": "2025-10-12T08:27:00.000Z",
+   "receivedAt": "2025-10-12T08:27:30.000Z",
+   "sourceName": "Cedar Hollow Hospital (demo data)"
+  },
+  {
+   "fixtureId": "gen-030-d2",
+   "file": "docs/d2-later.txt",
+   "type": "imaging_report",
+   "title": "CT chest follow-up",
+   "author": "Marcus Webb, MD",
+   "organization": "Cedar Hollow Hospital",
+   "occurredAt": "2026-10-13T11:00:00.000Z",
+   "documentedAt": "2026-10-13T13:00:00.000Z",
+   "availableAt": "2026-10-13T13:00:00.000Z",
+   "receivedAt": "2026-10-13T13:30:00.000Z",
+   "sourceName": "Cedar Hollow Hospital (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: completed. Follow-up kind: lung."
+}

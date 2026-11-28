@@ -1,0 +1,43 @@
+{
+ "id": "gen-041",
+ "title": "Generated: due now, aorta",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2028-03-26T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen041_whitfield",
+  "name": "Kwame Whitfield",
+  "dob": "1970-01-07",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-041-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Ultrasound abdominal aorta",
+   "author": "Ingrid Halvorsen, MD",
+   "organization": "Riverbend Outpatient Imaging",
+   "occurredAt": "2026-03-25T10:48:00.000Z",
+   "documentedAt": "2026-03-25T10:34:00.000Z",
+   "availableAt": "2026-03-25T10:34:00.000Z",
+   "receivedAt": "2026-03-25T10:34:30.000Z",
+   "sourceName": "Riverbend Outpatient Imaging (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: due_now. Follow-up kind: aorta."
+}

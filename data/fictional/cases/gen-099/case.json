@@ -1,0 +1,56 @@
+{
+ "id": "gen-099",
+ "title": "Generated: wrong exam, ovary",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2026-02-28T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen099_obrien",
+  "name": "Sofia OBrien",
+  "dob": "1956-08-15",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-099-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Ultrasound pelvis",
+   "author": "Ellen Marchetti, MD",
+   "organization": "Lakeview Imaging Center",
+   "occurredAt": "2025-10-26T12:48:00.000Z",
+   "documentedAt": "2025-10-26T12:34:00.000Z",
+   "availableAt": "2025-10-26T12:34:00.000Z",
+   "receivedAt": "2025-10-26T12:34:30.000Z",
+   "sourceName": "Lakeview Imaging Center (demo data)"
+  },
+  {
+   "fixtureId": "gen-099-d2",
+   "file": "docs/d2-later.txt",
+   "type": "imaging_report",
+   "title": "Ultrasound renal",
+   "author": "Julia Tanaka, MD",
+   "organization": "Lakeview Imaging Center",
+   "occurredAt": "2026-01-11T11:00:00.000Z",
+   "documentedAt": "2026-01-11T13:00:00.000Z",
+   "availableAt": "2026-01-11T13:00:00.000Z",
+   "receivedAt": "2026-01-11T13:30:00.000Z",
+   "sourceName": "Lakeview Imaging Center (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: wrong_exam. Follow-up kind: ovary."
+}

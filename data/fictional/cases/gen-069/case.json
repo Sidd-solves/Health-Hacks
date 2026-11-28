@@ -1,0 +1,56 @@
+{
+ "id": "gen-069",
+ "title": "Generated: completed, liver",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2025-10-27T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen069_brennan",
+  "name": "Ingrid Brennan",
+  "dob": "1977-02-04",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-069-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "CT abdomen and pelvis with contrast",
+   "author": "Renee Dubois, MD",
+   "organization": "Cedar Hollow Hospital",
+   "occurredAt": "2025-09-15T16:20:00.000Z",
+   "documentedAt": "2025-09-15T16:20:00.000Z",
+   "availableAt": "2025-09-15T16:20:00.000Z",
+   "receivedAt": "2025-09-15T16:20:30.000Z",
+   "sourceName": "Cedar Hollow Hospital (demo data)"
+  },
+  {
+   "fixtureId": "gen-069-d2",
+   "file": "docs/d2-later.txt",
+   "type": "imaging_report",
+   "title": "MRI liver",
+   "author": "Samuel Okoro, MD",
+   "organization": "Cedar Hollow Hospital",
+   "occurredAt": "2025-10-17T11:00:00.000Z",
+   "documentedAt": "2025-10-17T13:00:00.000Z",
+   "availableAt": "2025-10-17T13:00:00.000Z",
+   "receivedAt": "2025-10-17T13:30:00.000Z",
+   "sourceName": "Cedar Hollow Hospital (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: completed. Follow-up kind: liver."
+}

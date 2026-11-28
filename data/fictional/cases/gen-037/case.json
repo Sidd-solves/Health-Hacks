@@ -1,0 +1,43 @@
+{
+ "id": "gen-037",
+ "title": "Generated: no followup, renal",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2026-02-09T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen037_okafor",
+  "name": "Sergei Okafor",
+  "dob": "1952-01-01",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-037-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "CT abdomen and pelvis with contrast",
+   "author": "Ingrid Halvorsen, MD",
+   "organization": "Riverbend Outpatient Imaging",
+   "occurredAt": "2026-01-10T10:35:00.000Z",
+   "documentedAt": "2026-01-10T10:27:00.000Z",
+   "availableAt": "2026-01-10T10:27:00.000Z",
+   "receivedAt": "2026-01-10T10:27:30.000Z",
+   "sourceName": "Riverbend Outpatient Imaging (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: no_followup. Follow-up kind: renal."
+}

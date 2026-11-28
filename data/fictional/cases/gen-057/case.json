@@ -1,0 +1,56 @@
+{
+ "id": "gen-057",
+ "title": "Generated: completed, cxr",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2026-04-11T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen057_kaur",
+  "name": "Lucia Kaur",
+  "dob": "1960-04-19",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-057-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Chest x-ray, 2 views",
+   "author": "Naveen Rao, MD",
+   "organization": "Lakeview Imaging Center",
+   "occurredAt": "2026-02-15T15:35:00.000Z",
+   "documentedAt": "2026-02-15T15:27:00.000Z",
+   "availableAt": "2026-02-15T15:27:00.000Z",
+   "receivedAt": "2026-02-15T15:27:30.000Z",
+   "sourceName": "Lakeview Imaging Center (demo data)"
+  },
+  {
+   "fixtureId": "gen-057-d2",
+   "file": "docs/d2-later.txt",
+   "type": "imaging_report",
+   "title": "Follow-up chest x-ray",
+   "author": "Naveen Rao, MD",
+   "organization": "Lakeview Imaging Center",
+   "occurredAt": "2026-04-01T11:00:00.000Z",
+   "documentedAt": "2026-04-01T13:00:00.000Z",
+   "availableAt": "2026-04-01T13:00:00.000Z",
+   "receivedAt": "2026-04-01T13:30:00.000Z",
+   "sourceName": "Lakeview Imaging Center (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: completed. Follow-up kind: cxr."
+}

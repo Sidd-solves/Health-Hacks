@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: BRENNAN, NOOR     MRN: FIC-537045     DOB: 05/23/1964
+
+RIVERBEND OUTPATIENT IMAGING - DEPARTMENT OF RADIOLOGY
+CT ABDOMEN AND PELVIS WITH IV CONTRAST
+Exam date/time: 11/25/2025 08:20
+Ordering: Thomas Whitfield, MD
+Interpreting: Marcus Webb, MD
+
+CLINICAL INDICATION: Right upper quadrant pain.
+COMPARISON: None.
+
+FINDINGS:
+Liver: 3.1 cm indeterminate hypodense lesion in hepatic segment 8.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 3.1 cm indeterminate hypodense liver lesion, segment 8. No follow-up imaging is needed for this finding.
+
+Dictated/signed: Marcus Webb, MD   11/25/2025 08:20

@@ -1,0 +1,43 @@
+{
+ "id": "gen-003",
+ "title": "Generated: upcoming, aorta",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2027-12-15T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen003_moreau",
+  "name": "Raul Moreau",
+  "dob": "1960-12-15",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-003-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Ultrasound abdominal aorta",
+   "author": "Omar Farouk, MD",
+   "organization": "Pinecrest Regional Medical Center",
+   "occurredAt": "2026-01-07T09:35:00.000Z",
+   "documentedAt": "2026-01-07T09:27:00.000Z",
+   "availableAt": "2026-01-07T09:27:00.000Z",
+   "receivedAt": "2026-01-07T09:27:30.000Z",
+   "sourceName": "Pinecrest Regional Medical Center (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: upcoming. Follow-up kind: aorta."
+}

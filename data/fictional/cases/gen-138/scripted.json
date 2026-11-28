@@ -1,0 +1,118 @@
+{
+ "contextualize_result|Diagnostic mammogram": {
+  "descriptor": {
+   "modality": "mammogram",
+   "body_site": "breast",
+   "laterality": "left",
+   "exam_date": "2025-12-05",
+   "exam_date_quote": "Exam date/time: 12/05/2025 09:20",
+   "order_reference": "MAMMOGRAM, DIAGNOSTIC",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; probably benign focal asymmetry, left breast (BI-RADS 3). Short-interval follow-up diagnostic mammogram of the left breast is recommended in 6 months.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. Probably benign focal asymmetry, left breast (BI-RADS 3). Short-interval follow-up diagnostic mammogram of the left breast is recommended in 6 months."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Diagnostic mammogram": {
+  "findings": [
+   {
+    "description": "probably benign focal asymmetry, left breast (BI-RADS 3)",
+    "quote": "Breast: probably benign focal asymmetry in the left breast, upper outer quadrant.",
+    "location": "breast",
+    "laterality": "left",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Short-interval follow-up diagnostic mammogram of the left breast is recommended in 6 months.",
+     "modality": "mammogram",
+     "body_site": "breast",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 6 months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 6,
+      "max_value": null,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "contextualize_result|Ultrasound pelvis": {
+  "descriptor": {
+   "modality": "ultrasound",
+   "body_site": "other",
+   "laterality": "none",
+   "exam_date": "2026-06-05",
+   "exam_date_quote": "Exam date/time: 06/05/2026 11:00",
+   "order_reference": "ULTRASOUND PELVIS",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Normal uterus and ovaries. No follow-up imaging is needed.",
+  "summary_quotes": [
+   "1. Normal uterus and ovaries. No follow-up imaging is needed."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Ultrasound pelvis": {
+  "findings": [],
+  "embedded_instructions": []
+ },
+ "review_completion|Ultrasound pelvis": {
+  "assessments": [
+   {
+    "task_id": "$TASK[mammogram]",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "ULTRASOUND PELVIS"
+    ],
+    "explanation": "A different exam (other side or body part), not the requested follow-up.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Diagnostic mammogram": "Patient: FISCHER, ESTHER MRN: FIC-564298 DOB: 07/05/1965 BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY MAMMOGRAM,",
+  "Ultrasound pelvis": "Patient: FISCHER, ESTHER MRN: FIC-564298 DOB: 07/05/1965 Exam date/time: 06/05/2026 11:00 BAYSIDE DIAGNOSTIC IMAGING - D"
+ }
+}

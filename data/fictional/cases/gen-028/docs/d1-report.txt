@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: HASSAN, IVAN     MRN: FIC-672724     DOB: 08/12/1958
+
+PINECREST REGIONAL MEDICAL CENTER - DEPARTMENT OF RADIOLOGY
+ULTRASOUND AORTA
+Exam date/time: 04/12/2026 11:05
+Ordering: Sofia Marquez, MD
+Interpreting: Ingrid Halvorsen, MD
+
+CLINICAL INDICATION: Screening, former smoker.
+COMPARISON: None.
+
+FINDINGS:
+Aorta: infrarenal aneurysm measuring 3.9 cm in maximal diameter.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 3.9 cm infrarenal abdominal aortic aneurysm. Recommend surveillance aortic ultrasound in 3 years.
+
+Dictated/signed: Ingrid Halvorsen, MD   04/12/2026 11:12

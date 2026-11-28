@@ -1,0 +1,43 @@
+{
+ "id": "gen-116",
+ "title": "Generated: no timing, ovary",
+ "scenarios": [],
+ "split": "heldout",
+ "demoStartClock": "2026-01-17T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen116_castillo",
+  "name": "Priya Castillo",
+  "dob": "1946-02-05",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-116-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Ultrasound pelvis",
+   "author": "Samuel Okoro, MD",
+   "organization": "Bayside Diagnostic Imaging",
+   "occurredAt": "2025-11-18T16:05:00.000Z",
+   "documentedAt": "2025-11-18T16:12:00.000Z",
+   "availableAt": "2025-11-18T16:12:00.000Z",
+   "receivedAt": "2025-11-18T16:12:30.000Z",
+   "sourceName": "Bayside Diagnostic Imaging (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: no_timing. Follow-up kind: ovary."
+}

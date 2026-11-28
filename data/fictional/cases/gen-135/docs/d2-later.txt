@@ -1,0 +1,15 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: SATO, CARLOS     MRN: FIC-386862     DOB: 09/07/1983
+Exam date/time: 03/12/2026 11:00
+
+NORTHGATE MEDICAL CENTER - DEPARTMENT OF RADIOLOGY
+XR CHEST 2 VIEWS
+Ordering: Daniel Brooks, MD
+
+COMPARISON: XR CHEST 2 VIEWS 01/19/2026.
+
+FINDINGS:
+Interval resolution of the right lower lobe opacity.
+
+IMPRESSION:
+1. Interval resolution of the right lower lobe opacity. No further follow-up is needed.

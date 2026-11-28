@@ -1,0 +1,136 @@
+{
+ "contextualize_result|Chest x-ray, 2 views": {
+  "descriptor": {
+   "modality": "x-ray",
+   "body_site": "chest",
+   "laterality": "left",
+   "exam_date": "2026-02-15",
+   "exam_date_quote": "Exam date/time: 02/15/2026 15:35",
+   "order_reference": "XR CHEST 2 VIEWS",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; left lower lobe airspace opacity. Recommend follow-up chest radiograph in 6-8 weeks to ensure resolution.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. Left lower lobe airspace opacity. Recommend follow-up chest radiograph in 6-8 weeks to ensure resolution."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Chest x-ray, 2 views": {
+  "findings": [
+   {
+    "description": "left lower lobe airspace opacity",
+    "quote": "Lungs: patchy airspace opacity in the left lower lobe.",
+    "location": "chest",
+    "laterality": "left",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend follow-up chest radiograph in 6-8 weeks to ensure resolution.",
+     "modality": "x-ray",
+     "body_site": "chest",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 6-8 weeks",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 6,
+      "max_value": 8,
+      "unit": "weeks",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "contextualize_result|Follow-up chest x-ray": {
+  "descriptor": {
+   "modality": "x-ray",
+   "body_site": "chest",
+   "laterality": "left",
+   "exam_date": "2026-04-01",
+   "exam_date_quote": "Exam date/time: 04/01/2026 11:00",
+   "order_reference": "XR CHEST 2 VIEWS",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Interval resolution of the left lower lobe opacity. No further follow-up is needed.",
+  "summary_quotes": [
+   "1. Interval resolution of the left lower lobe opacity. No further follow-up is needed."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Follow-up chest x-ray": {
+  "findings": [
+   {
+    "description": "Interval resolution of the left lower lobe opacity",
+    "quote": "Interval resolution of the left lower lobe opacity.",
+    "location": "chest",
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "No further follow-up is needed.",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "review_completion|Follow-up chest x-ray": {
+  "assessments": [
+   {
+    "task_id": "$TASK[chest radiograph]",
+    "relation": "satisfies",
+    "quotes": [
+     "XR CHEST 2 VIEWS",
+     "Exam date/time: 04/01/2026 11:00"
+    ],
+    "explanation": "The recommended x-ray was performed on 04/01/2026.",
+    "performed_date": "2026-04-01",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Chest x-ray, 2 views": "Patient: KAUR, LUCIA MRN: FIC-544064 DOB: 04/19/1960 LAKEVIEW IMAGING CENTER - DEPARTMENT OF RADIOLOGY XR CHEST 2 VIEWS ",
+  "Follow-up chest x-ray": "Patient: KAUR, LUCIA MRN: FIC-544064 DOB: 04/19/1960 Exam date/time: 04/01/2026 11:00 LAKEVIEW IMAGING CENTER - DEPARTME"
+ }
+}

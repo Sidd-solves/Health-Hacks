@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: JENSEN, HANNAH     MRN: FIC-111682     DOB: 01/02/1970
+
+NORTHGATE MEDICAL CENTER - DEPARTMENT OF RADIOLOGY
+CT CHEST WITHOUT CONTRAST
+Exam date/time: 11/16/2025 13:48
+Ordering: Raj Patel, MD
+Interpreting: Renee Dubois, MD
+
+CLINICAL INDICATION: Cough and fever, eval pneumonia.
+COMPARISON: None.
+
+FINDINGS:
+Lungs: 8 mm solid nodule in the right upper lobe (series 3, image 72). No consolidation.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 8 mm solid nodule, right upper lobe. Recommend follow-up chest CT in 3 months.
+
+Dictated/signed: Renee Dubois, MD   11/16/2025 13:34

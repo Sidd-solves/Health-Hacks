@@ -1,0 +1,56 @@
+{
+ "id": "gen-008",
+ "title": "Generated: wrong exam, cxr",
+ "scenarios": [],
+ "split": "heldout",
+ "demoStartClock": "2026-01-19T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen008_thompson",
+  "name": "Diego Thompson",
+  "dob": "1952-01-22",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-008-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Chest x-ray, 2 views",
+   "author": "Ellen Marchetti, MD",
+   "organization": "Northgate Medical Center",
+   "occurredAt": "2025-11-06T11:48:00.000Z",
+   "documentedAt": "2025-11-06T11:34:00.000Z",
+   "availableAt": "2025-11-06T11:34:00.000Z",
+   "receivedAt": "2025-11-06T11:34:30.000Z",
+   "sourceName": "Northgate Medical Center (demo data)"
+  },
+  {
+   "fixtureId": "gen-008-d2",
+   "file": "docs/d2-later.txt",
+   "type": "imaging_report",
+   "title": "X-ray knee",
+   "author": "Naveen Rao, MD",
+   "organization": "Northgate Medical Center",
+   "occurredAt": "2025-12-26T11:00:00.000Z",
+   "documentedAt": "2025-12-26T13:00:00.000Z",
+   "availableAt": "2025-12-26T13:00:00.000Z",
+   "receivedAt": "2025-12-26T13:30:00.000Z",
+   "sourceName": "Northgate Medical Center (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: wrong_exam. Follow-up kind: cxr."
+}

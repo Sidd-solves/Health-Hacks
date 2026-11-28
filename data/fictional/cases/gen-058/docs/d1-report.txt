@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: MENSAH, INGRID     MRN: FIC-851123     DOB: 02/18/1958
+
+BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY
+MAMMOGRAM, DIAGNOSTIC
+Exam date/time: 04/14/2026 15:05
+Ordering: Daniel Brooks, MD
+Interpreting: Samuel Okoro, MD
+
+CLINICAL INDICATION: Callback from screening.
+COMPARISON: None.
+
+FINDINGS:
+Breast: probably benign focal asymmetry in the right breast, upper outer quadrant.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. Probably benign focal asymmetry, right breast (BI-RADS 3). Short-interval follow-up diagnostic mammogram of the right breast is recommended in 6 months.
+
+Dictated/signed: Samuel Okoro, MD   04/14/2026 15:12

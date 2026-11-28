@@ -1,0 +1,56 @@
+{
+ "id": "gen-124",
+ "title": "Generated: wrong side, lung",
+ "scenarios": [],
+ "split": "heldout",
+ "demoStartClock": "2026-12-15T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen124_yilmaz",
+  "name": "Malik Yilmaz",
+  "dob": "1957-12-03",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-124-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Chest CT, noncontrast",
+   "author": "Ellen Marchetti, MD",
+   "organization": "Northgate Medical Center",
+   "occurredAt": "2025-10-09T14:20:00.000Z",
+   "documentedAt": "2025-10-09T14:20:00.000Z",
+   "availableAt": "2025-10-09T14:20:00.000Z",
+   "receivedAt": "2025-10-09T14:20:30.000Z",
+   "sourceName": "Northgate Medical Center (demo data)"
+  },
+  {
+   "fixtureId": "gen-124-d2",
+   "file": "docs/d2-later.txt",
+   "type": "imaging_report",
+   "title": "CT chest follow-up, right",
+   "author": "Marcus Webb, MD",
+   "organization": "Northgate Medical Center",
+   "occurredAt": "2026-10-10T11:00:00.000Z",
+   "documentedAt": "2026-10-10T13:00:00.000Z",
+   "availableAt": "2026-10-10T13:00:00.000Z",
+   "receivedAt": "2026-10-10T13:30:00.000Z",
+   "sourceName": "Northgate Medical Center (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: wrong_side. Follow-up kind: lung."
+}

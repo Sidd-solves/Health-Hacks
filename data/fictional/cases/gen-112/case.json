@@ -1,0 +1,43 @@
+{
+ "id": "gen-112",
+ "title": "Generated: overdue, breast",
+ "scenarios": [],
+ "split": "heldout",
+ "demoStartClock": "2026-06-30T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen112_castillo",
+  "name": "Beatriz Castillo",
+  "dob": "1948-07-27",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-112-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Diagnostic mammogram",
+   "author": "Samuel Okoro, MD",
+   "organization": "Lakeview Imaging Center",
+   "occurredAt": "2025-10-05T08:20:00.000Z",
+   "documentedAt": "2025-10-05T08:20:00.000Z",
+   "availableAt": "2025-10-05T08:20:00.000Z",
+   "receivedAt": "2025-10-05T08:20:30.000Z",
+   "sourceName": "Lakeview Imaging Center (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: overdue. Follow-up kind: breast."
+}

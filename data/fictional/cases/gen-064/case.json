@@ -1,0 +1,43 @@
+{
+ "id": "gen-064",
+ "title": "Generated: no timing, thyroid",
+ "scenarios": [],
+ "split": "heldout",
+ "demoStartClock": "2025-12-12T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen064_fischer",
+  "name": "Hannah Fischer",
+  "dob": "1959-08-03",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-064-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Ultrasound thyroid",
+   "author": "Ellen Marchetti, MD",
+   "organization": "Riverbend Outpatient Imaging",
+   "occurredAt": "2025-10-13T14:05:00.000Z",
+   "documentedAt": "2025-10-13T14:12:00.000Z",
+   "availableAt": "2025-10-13T14:12:00.000Z",
+   "receivedAt": "2025-10-13T14:12:30.000Z",
+   "sourceName": "Riverbend Outpatient Imaging (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: no_timing. Follow-up kind: thyroid."
+}

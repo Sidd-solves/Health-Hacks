@@ -1,0 +1,43 @@
+{
+ "id": "gen-055",
+ "title": "Generated: upcoming, renal",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2026-10-09T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen055_gallagher",
+  "name": "Hannah Gallagher",
+  "dob": "1959-07-15",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-055-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "CT abdomen and pelvis with contrast",
+   "author": "Omar Farouk, MD",
+   "organization": "Pinecrest Regional Medical Center",
+   "occurredAt": "2026-04-18T16:20:00.000Z",
+   "documentedAt": "2026-04-18T16:20:00.000Z",
+   "availableAt": "2026-04-18T16:20:00.000Z",
+   "receivedAt": "2026-04-18T16:20:30.000Z",
+   "sourceName": "Pinecrest Regional Medical Center (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: upcoming. Follow-up kind: renal."
+}

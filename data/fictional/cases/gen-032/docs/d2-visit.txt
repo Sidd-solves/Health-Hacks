@@ -1,0 +1,12 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: DUARTE, TERESA     MRN: FIC-323721     DOB: 03/11/1973
+Date of visit: 10/08/2025
+
+RIVERBEND OUTPATIENT IMAGING - OUTPATIENT CLINIC
+VISIT NOTE
+
+Reason for visit: itchy rash on both forearms.
+
+Assessment: contact dermatitis. Plan: topical steroid for two weeks.
+
+Signed: Daniel Brooks, MD

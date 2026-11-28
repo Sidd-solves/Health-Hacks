@@ -1,0 +1,15 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: OKAFOR, ARJUN     MRN: FIC-297162     DOB: 06/12/1951
+Exam date/time: 03/10/2029 11:00
+
+RIVERBEND OUTPATIENT IMAGING - DEPARTMENT OF RADIOLOGY
+ULTRASOUND CAROTID
+Ordering: Lena Ortiz, MD
+
+COMPARISON: None.
+
+FINDINGS:
+Mild plaque without significant stenosis.
+
+IMPRESSION:
+1. Mild plaque without significant stenosis. No follow-up imaging is needed.

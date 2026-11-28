@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: BRENNAN, HANNAH     MRN: FIC-679559     DOB: 11/02/1950
+
+PINECREST REGIONAL MEDICAL CENTER - DEPARTMENT OF RADIOLOGY
+CT ABDOMEN AND PELVIS WITH IV CONTRAST
+Exam date/time: 01/08/2026 13:48
+Ordering: Daniel Brooks, MD
+Interpreting: Ellen Marchetti, MD
+
+CLINICAL INDICATION: Left lower quadrant pain, eval diverticulitis.
+COMPARISON: None.
+
+FINDINGS:
+Kidneys: 0.8 cm minimally complex cystic lesion in the right kidney with thin septations.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 0.8 cm minimally complex right renal cyst (Bosniak IIF). Recommend follow-up renal ultrasound in 1 year to document stability.
+
+Dictated/signed: Ellen Marchetti, MD   01/08/2026 13:34

@@ -1,0 +1,72 @@
+{
+ "caseId": "gen-006",
+ "labeledBy": "generator",
+ "concerns": [],
+ "orders": [],
+ "resultLinks": [],
+ "evidence": [
+  {
+   "taskKey": "fu",
+   "documentFixtureId": "gen-006-d2",
+   "supports": "against"
+  }
+ ],
+ "barriers": [],
+ "conflicts": [],
+ "documentIssues": [],
+ "missingInfo": [],
+ "hedgedPhrases": [],
+ "findings": [
+  {
+   "documentFixtureId": "gen-006-d1",
+   "descriptionIncludes": "lesion",
+   "incidental": true,
+   "recommendation": {
+    "quote": "Recommend MRI of the liver in 3 months for characterization.",
+    "timing": {
+     "kind": "interval",
+     "min": {
+      "value": 3,
+      "unit": "months"
+     },
+     "window": [
+      "2026-03-13",
+      "2026-03-13"
+     ]
+    }
+   }
+  }
+ ],
+ "tasks": [
+  {
+   "key": "fu",
+   "kind": "follow_up_recommendation",
+   "titleIncludes": "liver",
+   "expectations": [
+    {
+     "at": "2025-12-20",
+     "afterDocuments": [
+      "gen-006-d1"
+     ],
+     "outcome": "open",
+     "dueState": "upcoming"
+    },
+    {
+     "at": "2026-02-25",
+     "afterDocuments": [
+      "gen-006-d2"
+     ],
+     "outcome": "open",
+     "dueState": "upcoming"
+    },
+    {
+     "at": "2026-06-03",
+     "afterDocuments": [],
+     "outcome": "open",
+     "dueState": "overdue"
+    }
+   ]
+  }
+ ],
+ "expectNoAlerts": false
+}

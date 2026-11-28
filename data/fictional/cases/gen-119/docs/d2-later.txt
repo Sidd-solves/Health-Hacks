@@ -1,0 +1,15 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: OKONKWO, PRIYA     MRN: FIC-470239     DOB: 08/25/1951
+Exam date/time: 09/30/2026 11:00
+
+PINECREST REGIONAL MEDICAL CENTER - DEPARTMENT OF RADIOLOGY
+CT HEAD WITHOUT CONTRAST
+Ordering: Amara Chen, MD
+
+COMPARISON: None.
+
+FINDINGS:
+No acute intracranial abnormality.
+
+IMPRESSION:
+1. No acute intracranial abnormality. No follow-up imaging is needed.

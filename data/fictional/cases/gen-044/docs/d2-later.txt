@@ -1,0 +1,15 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: COSTA, ANDRE     MRN: FIC-320560     DOB: 01/28/1984
+Exam date/time: 10/12/2025 11:00
+
+NORTHGATE MEDICAL CENTER - DEPARTMENT OF RADIOLOGY
+ULTRASOUND-GUIDED FNA, THYROID
+Ordering: Lena Ortiz, MD
+
+COMPARISON: ULTRASOUND THYROID 09/10/2025.
+
+FINDINGS:
+Ultrasound-guided fine needle aspiration of the right thyroid nodule performed without complication.
+
+IMPRESSION:
+1. Ultrasound-guided fine needle aspiration of the right thyroid nodule performed without complication. No further follow-up is needed.

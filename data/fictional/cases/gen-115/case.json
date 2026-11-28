@@ -1,0 +1,43 @@
+{
+ "id": "gen-115",
+ "title": "Generated: no followup, breast",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2026-02-26T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen115_okonkwo",
+  "name": "Elena Okonkwo",
+  "dob": "1948-04-23",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-115-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Diagnostic mammogram",
+   "author": "Marcus Webb, MD",
+   "organization": "Northgate Medical Center",
+   "occurredAt": "2026-01-27T11:20:00.000Z",
+   "documentedAt": "2026-01-27T11:20:00.000Z",
+   "availableAt": "2026-01-27T11:20:00.000Z",
+   "receivedAt": "2026-01-27T11:20:30.000Z",
+   "sourceName": "Northgate Medical Center (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: no_followup. Follow-up kind: breast."
+}

@@ -1,0 +1,87 @@
+{
+ "contextualize_result|Diagnostic mammogram": {
+  "descriptor": {
+   "modality": "mammogram",
+   "body_site": "breast",
+   "laterality": "right",
+   "exam_date": "2025-09-02",
+   "exam_date_quote": "Exam date/time: 09/02/2025 08:20",
+   "order_reference": "MAMMOGRAM, DIAGNOSTIC",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; probably benign focal asymmetry, right breast (BI-RADS 3). Short-interval follow-up diagnostic mammogram of the right breast is recommended in 6 months.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. Probably benign focal asymmetry, right breast (BI-RADS 3). Short-interval follow-up diagnostic mammogram of the right breast is recommended in 6 months."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Diagnostic mammogram": {
+  "findings": [
+   {
+    "description": "probably benign focal asymmetry, right breast (BI-RADS 3)",
+    "quote": "Breast: probably benign focal asymmetry in the right breast, upper outer quadrant.",
+    "location": "breast",
+    "laterality": "right",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Short-interval follow-up diagnostic mammogram of the right breast is recommended in 6 months.",
+     "modality": "mammogram",
+     "body_site": "breast",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 6 months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 6,
+      "max_value": null,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "review_completion|Urgent care visit: sore throat": {
+  "assessments": [
+   {
+    "task_id": "$TASK[mammogram]",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "Reason for visit: sore throat for three days."
+    ],
+    "explanation": "This visit was for a different problem, not the requested follow-up.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Diagnostic mammogram": "Patient: FISCHER, PRIYA MRN: FIC-630293 DOB: 01/25/1978 LAKEVIEW IMAGING CENTER - DEPARTMENT OF RADIOLOGY MAMMOGRAM, DIA",
+  "Urgent care visit: sore throat": "Patient: FISCHER, PRIYA MRN: FIC-630293 DOB: 01/25/1978 Date of visit: 01/30/2026 LAKEVIEW IMAGING CENTER - OUTPATIENT C"
+ }
+}

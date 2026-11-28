@@ -1,0 +1,73 @@
+{
+ "caseId": "gen-062",
+ "labeledBy": "generator",
+ "concerns": [],
+ "orders": [],
+ "resultLinks": [],
+ "evidence": [],
+ "barriers": [
+  {
+   "kind": "insurance",
+   "provenance": "patient_reported",
+   "quote": "My insurance denied the follow-up scan.",
+   "documentFixtureId": "gen-062-d2"
+  }
+ ],
+ "conflicts": [],
+ "documentIssues": [],
+ "missingInfo": [],
+ "hedgedPhrases": [],
+ "findings": [
+  {
+   "documentFixtureId": "gen-062-d1",
+   "descriptionIncludes": "renal cyst",
+   "incidental": true,
+   "recommendation": {
+    "quote": "Recommend follow-up renal ultrasound in 1 year to document stability.",
+    "timing": {
+     "kind": "interval",
+     "min": {
+      "value": 1,
+      "unit": "years"
+     },
+     "window": [
+      "2027-01-08",
+      "2027-01-08"
+     ]
+    }
+   }
+  }
+ ],
+ "tasks": [
+  {
+   "key": "fu",
+   "kind": "follow_up_recommendation",
+   "titleIncludes": "renal",
+   "expectations": [
+    {
+     "at": "2026-01-15",
+     "afterDocuments": [
+      "gen-062-d1"
+     ],
+     "outcome": "open",
+     "dueState": "upcoming"
+    },
+    {
+     "at": "2027-01-26",
+     "afterDocuments": [
+      "gen-062-d2"
+     ],
+     "outcome": "open",
+     "dueState": "due"
+    },
+    {
+     "at": "2027-03-11",
+     "afterDocuments": [],
+     "outcome": "open",
+     "dueState": "overdue"
+    }
+   ]
+  }
+ ],
+ "expectNoAlerts": false
+}

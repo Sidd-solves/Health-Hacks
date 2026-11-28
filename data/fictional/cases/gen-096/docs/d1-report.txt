@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: DIALLO, AISHA     MRN: FIC-418213     DOB: 09/03/1976
+
+CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY
+ULTRASOUND PELVIS TRANSVAGINAL
+Exam date/time: 02/23/2026 09:05
+Ordering: Helen Osei, MD
+Interpreting: Naveen Rao, MD
+
+CLINICAL INDICATION: Pelvic pain.
+COMPARISON: None.
+
+FINDINGS:
+Ovaries: 2.1 cm complex cyst in the right ovary with a thin septation.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 2.1 cm complex right ovarian cyst. Recommend follow-up pelvic ultrasound in 8 weeks.
+
+Dictated/signed: Naveen Rao, MD   02/23/2026 09:12

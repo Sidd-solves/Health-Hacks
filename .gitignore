@@ -50,3 +50,4 @@ next-env.d.ts
 
 # local live-model spend log
 .cost-ledger.jsonl
+.p1/

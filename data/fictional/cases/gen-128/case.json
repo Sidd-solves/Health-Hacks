@@ -1,0 +1,43 @@
+{
+ "id": "gen-128",
+ "title": "Generated: no followup, renal",
+ "scenarios": [],
+ "split": "heldout",
+ "demoStartClock": "2026-04-18T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen128_chen",
+  "name": "Lucia Chen",
+  "dob": "1983-07-04",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-128-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "CT abdomen and pelvis with contrast",
+   "author": "Marcus Webb, MD",
+   "organization": "Northgate Medical Center",
+   "occurredAt": "2026-03-19T18:05:00.000Z",
+   "documentedAt": "2026-03-19T18:12:00.000Z",
+   "availableAt": "2026-03-19T18:12:00.000Z",
+   "receivedAt": "2026-03-19T18:12:30.000Z",
+   "sourceName": "Northgate Medical Center (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: no_followup. Follow-up kind: renal."
+}

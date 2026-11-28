@@ -1,0 +1,118 @@
+{
+ "contextualize_result|Chest CT, noncontrast": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "chest",
+   "laterality": "left",
+   "exam_date": "2025-09-16",
+   "exam_date_quote": "Exam date/time: 09/16/2025 12:48",
+   "order_reference": "CT CHEST WITHOUT CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; 7 mm solid nodule, left upper lobe. Recommend follow-up chest CT in 3 months.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. 7 mm solid nodule, left upper lobe. Recommend follow-up chest CT in 3 months."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Chest CT, noncontrast": {
+  "findings": [
+   {
+    "description": "7 mm solid nodule, left upper lobe",
+    "quote": "Lungs: 7 mm solid nodule in the left upper lobe (series 3, image 21). No consolidation.",
+    "location": "chest",
+    "laterality": "left",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend follow-up chest CT in 3 months.",
+     "modality": "CT",
+     "body_site": "chest",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 3 months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 3,
+      "max_value": null,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "contextualize_result|CT head without contrast": {
+  "descriptor": {
+   "modality": "ct",
+   "body_site": "other",
+   "laterality": "none",
+   "exam_date": "2025-12-17",
+   "exam_date_quote": "Exam date/time: 12/17/2025 11:00",
+   "order_reference": "CT HEAD WITHOUT CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute intracranial abnormality. No follow-up imaging is needed.",
+  "summary_quotes": [
+   "1. No acute intracranial abnormality. No follow-up imaging is needed."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|CT head without contrast": {
+  "findings": [],
+  "embedded_instructions": []
+ },
+ "review_completion|CT head without contrast": {
+  "assessments": [
+   {
+    "task_id": "$TASK[chest CT]",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "CT HEAD WITHOUT CONTRAST"
+    ],
+    "explanation": "A different exam (other side or body part), not the requested follow-up.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Chest CT, noncontrast": "Patient: ROSSI, GRACE MRN: FIC-895164 DOB: 02/08/1970 BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY CT CHEST WITH",
+  "CT head without contrast": "Patient: ROSSI, GRACE MRN: FIC-895164 DOB: 02/08/1970 Exam date/time: 12/17/2025 11:00 BAYSIDE DIAGNOSTIC IMAGING - DEPA"
+ }
+}

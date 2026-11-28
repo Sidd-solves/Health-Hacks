@@ -1,0 +1,56 @@
+{
+ "id": "gen-074",
+ "title": "Generated: barrier, ovary",
+ "scenarios": [],
+ "split": "heldout",
+ "demoStartClock": "2026-04-16T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen074_garcia",
+  "name": "Elena Garcia",
+  "dob": "1949-12-24",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-074-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Ultrasound pelvis",
+   "author": "Renee Dubois, MD",
+   "organization": "Riverbend Outpatient Imaging",
+   "occurredAt": "2025-12-26T14:20:00.000Z",
+   "documentedAt": "2025-12-26T14:20:00.000Z",
+   "availableAt": "2025-12-26T14:20:00.000Z",
+   "receivedAt": "2025-12-26T14:20:30.000Z",
+   "sourceName": "Riverbend Outpatient Imaging (demo data)"
+  },
+  {
+   "fixtureId": "gen-074-d2",
+   "file": "docs/d2-message.txt",
+   "type": "patient_message",
+   "title": "Portal message: follow-up scan",
+   "author": "Elena Garcia (patient)",
+   "organization": "Riverbend Outpatient Imaging",
+   "occurredAt": "2026-03-05T11:00:00.000Z",
+   "documentedAt": "2026-03-05T13:00:00.000Z",
+   "availableAt": "2026-03-05T13:00:00.000Z",
+   "receivedAt": "2026-03-05T13:30:00.000Z",
+   "sourceName": "Riverbend Outpatient Imaging (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: barrier. Follow-up kind: ovary."
+}

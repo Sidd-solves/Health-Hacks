@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: ANDERSEN, ZAINAB     MRN: FIC-918291     DOB: 03/10/1983
+
+LAKEVIEW IMAGING CENTER - DEPARTMENT OF RADIOLOGY
+CT ABDOMEN AND PELVIS WITH IV CONTRAST
+Exam date/time: 04/20/2026 12:48
+Ordering: Lena Ortiz, MD
+Interpreting: Marcus Webb, MD
+
+CLINICAL INDICATION: Left lower quadrant pain, eval diverticulitis.
+COMPARISON: None.
+
+FINDINGS:
+Kidneys: 2.4 cm minimally complex cystic lesion in the left kidney with thin septations.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 2.4 cm minimally complex left renal cyst (Bosniak IIF). Recommend follow-up renal ultrasound in 6 months to document stability.
+
+Dictated/signed: Marcus Webb, MD   04/20/2026 12:34

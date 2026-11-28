@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: ROSSI, GRACE     MRN: FIC-895164     DOB: 02/08/1970
+
+BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY
+CT CHEST WITHOUT CONTRAST
+Exam date/time: 09/16/2025 12:48
+Ordering: Sofia Marquez, MD
+Interpreting: Ingrid Halvorsen, MD
+
+CLINICAL INDICATION: Cough and fever, eval pneumonia.
+COMPARISON: None.
+
+FINDINGS:
+Lungs: 7 mm solid nodule in the left upper lobe (series 3, image 21). No consolidation.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 7 mm solid nodule, left upper lobe. Recommend follow-up chest CT in 3 months.
+
+Dictated/signed: Ingrid Halvorsen, MD   09/16/2025 12:34

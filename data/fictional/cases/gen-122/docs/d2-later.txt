@@ -1,0 +1,15 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: OKONKWO, ARJUN     MRN: FIC-729410     DOB: 06/28/1962
+Exam date/time: 06/23/2028 11:00
+
+CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY
+ULTRASOUND AORTA
+Ordering: Lena Ortiz, MD
+
+COMPARISON: ULTRASOUND AORTA 03/16/2026.
+
+FINDINGS:
+The infrarenal aneurysm measures 3.2 cm, unchanged.
+
+IMPRESSION:
+1. The infrarenal aneurysm measures 3.2 cm, unchanged. No further follow-up is needed.

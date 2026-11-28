@@ -1,0 +1,23 @@
+{
+ "caseId": "gen-011",
+ "labeledBy": "generator",
+ "concerns": [],
+ "orders": [],
+ "resultLinks": [],
+ "evidence": [],
+ "barriers": [],
+ "conflicts": [],
+ "documentIssues": [],
+ "missingInfo": [],
+ "hedgedPhrases": [],
+ "findings": [
+  {
+   "documentFixtureId": "gen-011-d1",
+   "descriptionIncludes": "lesion",
+   "incidental": true,
+   "noFollowUpNeeded": true
+  }
+ ],
+ "tasks": [],
+ "expectNoAlerts": true
+}

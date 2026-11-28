@@ -1,0 +1,43 @@
+{
+ "id": "gen-077",
+ "title": "Generated: upcoming, lung",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2027-02-06T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen077_costa",
+  "name": "Patrick Costa",
+  "dob": "1960-06-14",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-077-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Chest CT, noncontrast",
+   "author": "Ingrid Halvorsen, MD",
+   "organization": "Cedar Hollow Hospital",
+   "occurredAt": "2026-02-21T16:35:00.000Z",
+   "documentedAt": "2026-02-21T16:27:00.000Z",
+   "availableAt": "2026-02-21T16:27:00.000Z",
+   "receivedAt": "2026-02-21T16:27:30.000Z",
+   "sourceName": "Cedar Hollow Hospital (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: upcoming. Follow-up kind: lung."
+}
