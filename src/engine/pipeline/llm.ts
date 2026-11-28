@@ -103,7 +103,50 @@ async function ensureDevInvoker() {
   setModelInvoker(scriptedInvoker);
 }
 
+// ---------------- cost ledger + budget stop (live calls only) ----------------
+/** USD per million tokens. Cache writes are billed at 1.25x input, cache reads at the listed rate. */
+const PRICES: Record<string, { in: number; out: number; cacheRead: number }> = {
+  "claude-sonnet-5-5": { in: 2, out: 10, cacheRead: 0.1 },
+  "claude-opus-5-5": { in: 4, out: 20, cacheRead: 0.2 },
+  "claude-haiku-5-5": { in: 0.1, out: 0.5, cacheRead: 0.01 },
+};
+const LEDGER = () => process.env.CARETHREAD_COST_LEDGER || path.join(process.cwd(), ".cost-ledger.jsonl");
+type Usage = { input_tokens: number; output_tokens: number; cache_creation_input_tokens?: number | null; cache_read_input_tokens?: number | null };
+
+export function costOf(model: string, u: Usage): number {
+  const p = PRICES[model] ?? PRICES["claude-sonnet-5-5"];
+  const write = u.cache_creation_input_tokens ?? 0;
+  const read = u.cache_read_input_tokens ?? 0;
+  return (u.input_tokens * p.in + write * p.in * 1.25 + read * p.cacheRead + u.output_tokens * p.out) / 1_000_000;
+}
+
+/** Total spent so far according to the local ledger (every live call appends one line). */
+export function ledgerTotal(phase?: string): number {
+  const f = LEDGER();
+  if (!fs.existsSync(f)) return 0;
+  return fs
+    .readFileSync(f, "utf8")
+    .split("\n")
+    .filter(Boolean)
+    .map((l) => JSON.parse(l) as { usd: number; phase?: string })
+    .filter((r) => !phase || r.phase === phase)
+    .reduce((n, r) => n + (r.usd ?? 0), 0);
+}
+
+function recordCost(model: string, u: Usage) {
+  const usd = costOf(model, u);
+  fs.appendFileSync(LEDGER(), JSON.stringify({ at: new Date().toISOString(), phase: process.env.CARETHREAD_PHASE ?? "", model, input: u.input_tokens, output: u.output_tokens, cacheWrite: u.cache_creation_input_tokens ?? 0, cacheRead: u.cache_read_input_tokens ?? 0, usd }) + "\n");
+}
+
+/** Stops live calls once the budget (CARETHREAD_BUDGET_USD, default $60) is reached. */
+function assertBudget() {
+  const cap = Number(process.env.CARETHREAD_BUDGET_USD ?? 60);
+  const spent = ledgerTotal();
+  if (spent >= cap) throw new ModelUnavailableError(`Budget reached: $${spent.toFixed(2)} of $${cap.toFixed(2)} spent on live model calls. Raise CARETHREAD_BUDGET_USD to continue.`);
+}
+
 async function defaultInvoker(call: StepCall<unknown>) {
+  assertBudget();
   const { getClaude } = await import("@/shared/ai");
   const { zodOutputFormat } = await import("@anthropic-ai/sdk/helpers/zod");
   const client = getClaude();
@@ -116,6 +159,7 @@ async function defaultInvoker(call: StepCall<unknown>) {
     // structured outputs + caching recorded responses.
     output_config: { format: zodOutputFormat(call.schema as never), effort: call.effort },
   });
+  recordCost(call.model, res.usage);
   if (res.stop_reason === "refusal") throw new Error("Model declined the request (refusal)");
   if (res.stop_reason === "max_tokens") throw new Error("Model output was cut off (max_tokens)");
   if (res.parsed_output == null) throw new Error("Model returned no parseable structured output");

@@ -9,13 +9,14 @@
 import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
 
+/** Every step runs on Claude Sonnet 5.5 (Sidd's choice for the live AI run, 2026-11-28). */
 export const MODELS = {
   /** Default for extraction steps. */
   extraction: "claude-sonnet-5-5",
   /** Hard reasoning: completion review, result context, escalation. */
-  reasoning: "claude-opus-5-5",
+  reasoning: "claude-sonnet-5-5",
   /** Cheap, fast checks (e.g. the model-based injection screen). */
-  fast: "claude-haiku-5-5",
+  fast: "claude-sonnet-5-5",
 } as const;
 
 export type ModelId = (typeof MODELS)[keyof typeof MODELS];

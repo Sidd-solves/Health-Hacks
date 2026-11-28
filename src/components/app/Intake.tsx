@@ -9,6 +9,14 @@ import { DemoModeBanner } from "./DemoModeBanner";
 
 const TYPES = Object.entries(DOC_TYPE).filter(([k]) => k !== "fhir_resource") as [DocumentType, (typeof DOC_TYPE)[DocumentType]][];
 
+/** Multipart upload; errors surface the engine's own message. */
+async function uploadFile(fd: FormData) {
+  const res = await fetch("/api/documents", { method: "POST", headers: { "idempotency-key": crypto.randomUUID() }, body: fd });
+  const body = await res.json().catch(() => null);
+  if (!res.ok) throw new Error((body as { error?: { message?: string } } | null)?.error?.message ?? `Upload failed (${res.status})`);
+  return body;
+}
+
 export function Intake() {
   const inbox = useApi<Document[]>("/api/documents", { poll: 3000 });
   const patients = useApi<Patient[]>("/api/patients");
@@ -18,14 +26,25 @@ export function Intake() {
   const [pid, setPid] = useState<string | null>(null);
   const [type, setType] = useState<DocumentType | null>(null);
   const [drag, setDrag] = useState(false);
+  // PDFs and images are sent as files (the server extracts the text); plain text files are read here.
+  const [file, setFile] = useState<File | null>(null);
+  const takeFile = async (f: File) => {
+    const binary = /pdf|image\//i.test(f.type) || /\.(pdf|png|jpe?g)$/i.test(f.name);
+    if (binary) {
+      setFile(f);
+      setText("");
+    } else {
+      setFile(null);
+      setText(await f.text());
+    }
+    if (!title) setTitle(f.name.replace(/\.[a-z0-9]+$/i, ""));
+  };
 
   const onDrop = async (e: DragEvent) => {
     e.preventDefault();
     setDrag(false);
     const f = e.dataTransfer.files[0];
-    if (!f) return;
-    setText(await f.text());
-    if (!title) setTitle(f.name.replace(/\.[a-z0-9]+$/i, ""));
+    if (f) await takeFile(f);
   };
   const pending = (inbox.data ?? []).filter((d) => d.status !== "ready");
   const pOpts = (patients.data ?? []).map((p) => ({ value: p.id, label: p.name, icon: <Avatar id={p.id} name={p.name} size={18} /> }));
@@ -55,17 +74,32 @@ export function Intake() {
         >
           <input
             type="file"
-            accept=".txt,.md,text/plain"
+            accept=".pdf,.png,.jpg,.jpeg,.txt,.md,.json,application/pdf,image/png,image/jpeg,text/plain,application/json"
             className="hidden"
             onChange={async (e) => {
               const f = e.target.files?.[0];
-              if (f) {
-                setText(await f.text());
-                if (!title) setTitle(f.name.replace(/\.[a-z0-9]+$/i, ""));
-              }
+              if (f) await takeFile(f);
             }}
           />
-          <div className="mb-2 text-center text-[12px] text-ink-3">Drop a text file here, click to choose one, or paste below</div>
+          <div className="mb-2 text-center text-[12px] text-ink-3">Drop a PDF, photo or text file here, click to choose one, or paste below</div>
+          {file && (
+            <div className="mb-2 flex items-center gap-2 rounded-lg border border-[var(--line)] bg-white px-2.5 py-2 text-[12.5px]">
+              <FileUp size={14} className="text-[var(--accent)]" />
+              <span className="min-w-0 flex-1 truncate font-medium">{file.name}</span>
+              <span className="text-ink-3">{(file.size / 1024).toFixed(0)} KB</span>
+              <button
+                type="button"
+                className="btn btn-ghost h-6 px-1.5"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setFile(null);
+                }}
+                aria-label="Remove file"
+              >
+                ✕
+              </button>
+            </div>
+          )}
           <textarea
             value={text}
             onChange={(e) => setText(e.target.value)}
@@ -82,12 +116,27 @@ export function Intake() {
         </div>
         <button
           className="btn btn-primary w-full justify-center"
-          disabled={!text.trim() || !!busy}
+          disabled={(!text.trim() && !file) || !!busy}
           onClick={() =>
-            run("up", (a) => apiPost("/api/documents", a, { text, title: title || undefined, patientId: pid ?? undefined, type: type ?? undefined, sourceName: "Uploaded in demo" }), "Received. Checking it before it can join a case.").then((r) => {
+            run(
+              "up",
+              (a) => {
+                if (!file) return apiPost("/api/documents", a, { text, title: title || undefined, patientId: pid ?? undefined, type: type ?? undefined, sourceName: "Uploaded in demo" });
+                const fd = new FormData();
+                fd.set("file", file);
+                fd.set("actor", JSON.stringify(a));
+                if (title) fd.set("title", title);
+                if (pid) fd.set("patientId", pid);
+                if (type) fd.set("type", type);
+                fd.set("sourceName", "Uploaded in demo");
+                return uploadFile(fd);
+              },
+              "Received. Checking it before it can join a case.",
+            ).then((r) => {
               if (r) {
                 setText("");
                 setTitle("");
+                setFile(null);
               }
             })
           }
