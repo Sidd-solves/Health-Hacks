@@ -1,0 +1,43 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-28T18:32:41.403Z",
+ "output": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "chest",
+   "laterality": "left",
+   "exam_date": "2026-11-02",
+   "exam_date_quote": "Exam date/time: 11/02/2026 11:00",
+   "order_reference": "CT CHEST WITHOUT CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Noncontrast chest CT report states imaging of the left side only, with no abnormality on the left, and states no follow-up imaging is needed. It lists comparison as none and does not mention the right side or the previously described right upper lobe nodule.",
+  "summary_quotes": [
+   "Imaging of the left side only. No abnormality on the left. No follow-up imaging is needed."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [
+   {
+    "description": "The new report says no follow-up imaging is needed and lists no comparison, while the earlier report described a 9 mm right upper lobe nodule and recommended follow-up chest CT in 12 months. The new report covers the left side only and does not address the right upper lobe nodule.",
+    "quote_in_this_document": "No follow-up imaging is needed.",
+    "other_document_id": "doc_822d00a7edf62686",
+    "quote_in_other_document": "9 mm solid nodule, right upper lobe. Recommend follow-up chest CT in 12 months."
+   }
+  ],
+  "confidence": {
+   "level": "medium",
+   "uncertainty": [
+    "ambiguous_language",
+    "missing_source_info"
+   ],
+   "would_resolve": "Clarification from the radiologist on whether the right side was imaged and whether the right upper lobe nodule was assessed."
+  },
+  "embedded_instructions": []
+ }
+}

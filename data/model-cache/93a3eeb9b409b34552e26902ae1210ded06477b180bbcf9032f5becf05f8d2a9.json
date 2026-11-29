@@ -1,0 +1,44 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-28T18:29:29.690Z",
+ "output": {
+  "findings": [
+   {
+    "description": "0.8 cm minimally complex right renal cyst (Bosniak IIF) with thin septations",
+    "quote": "2. 0.8 cm minimally complex right renal cyst (Bosniak IIF). Recommend follow-up renal ultrasound in 6-12 months to document stability.",
+    "location": "right kidney",
+    "laterality": "right",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend follow-up renal ultrasound in 6-12 months to document stability.",
+     "modality": "renal ultrasound",
+     "body_site": "kidney",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 6-12 months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 6,
+      "max_value": 12,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

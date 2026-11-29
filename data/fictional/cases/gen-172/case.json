@@ -1,0 +1,43 @@
+{
+ "id": "gen-172",
+ "title": "Generated: upcoming, cxr",
+ "scenarios": [],
+ "split": "heldout",
+ "demoStartClock": "2026-05-03T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen172_silva",
+  "name": "Raul Silva",
+  "dob": "1959-01-26",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-172-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Chest x-ray, 2 views",
+   "author": "Samuel Okoro, MD",
+   "organization": "Northgate Medical Center",
+   "occurredAt": "2026-03-28T09:20:00.000Z",
+   "documentedAt": "2026-03-28T09:20:00.000Z",
+   "availableAt": "2026-03-28T09:20:00.000Z",
+   "receivedAt": "2026-03-28T09:20:30.000Z",
+   "sourceName": "Northgate Medical Center (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: upcoming. Follow-up kind: cxr."
+}

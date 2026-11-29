@@ -1,0 +1,43 @@
+{
+ "id": "gen-197",
+ "title": "Generated: due now, thyroid",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2025-11-24T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen197_sato",
+  "name": "Tomasz Sato",
+  "dob": "1972-04-08",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-197-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Ultrasound thyroid",
+   "author": "Omar Farouk, MD",
+   "organization": "Lakeview Imaging Center",
+   "occurredAt": "2025-10-26T13:48:00.000Z",
+   "documentedAt": "2025-10-26T13:34:00.000Z",
+   "availableAt": "2025-10-26T13:34:00.000Z",
+   "receivedAt": "2025-10-26T13:34:30.000Z",
+   "sourceName": "Lakeview Imaging Center (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: due_now. Follow-up kind: thyroid."
+}

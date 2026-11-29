@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-28T18:27:32.135Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "Recommend MRI of the liver for characterization.",
+    "description": "Radiologist recommends MRI of the liver to characterize the indeterminate 3.1 cm segment 8 lesion. The extraction only recorded this inside the finding and did not list it as a separate follow-up recommendation or order."
+   }
+  ]
+ }
+}

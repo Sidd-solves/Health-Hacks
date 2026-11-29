@@ -1,0 +1,71 @@
+{
+ "contextualize_result|Chest x-ray, 2 views": {
+  "descriptor": {
+   "modality": "x-ray",
+   "body_site": "chest",
+   "laterality": "right",
+   "exam_date": "2026-03-28",
+   "exam_date_quote": "Exam date/time: 03/28/2026 09:20",
+   "order_reference": "XR CHEST 2 VIEWS",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; right lower lobe airspace opacity. Recommend follow-up chest radiograph in 8 weeks to ensure resolution.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. Right lower lobe airspace opacity. Recommend follow-up chest radiograph in 8 weeks to ensure resolution."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Chest x-ray, 2 views": {
+  "findings": [
+   {
+    "description": "right lower lobe airspace opacity",
+    "quote": "Lungs: patchy airspace opacity in the right lower lobe.",
+    "location": "chest",
+    "laterality": "right",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend follow-up chest radiograph in 8 weeks to ensure resolution.",
+     "modality": "x-ray",
+     "body_site": "chest",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 8 weeks",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 8,
+      "max_value": null,
+      "unit": "weeks",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Chest x-ray, 2 views": "Patient: SILVA, RAUL MRN: FIC-290621 DOB: 01/26/1959 NORTHGATE MEDICAL CENTER - DEPARTMENT OF RADIOLOGY XR CHEST 2 VIEWS"
+ }
+}

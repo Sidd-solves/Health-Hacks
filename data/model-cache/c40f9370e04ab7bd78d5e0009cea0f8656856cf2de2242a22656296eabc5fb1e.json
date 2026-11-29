@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-28T18:27:36.943Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "GARCIA, MARCUS",
+  "patient_name_quote": "Patient: GARCIA, MARCUS",
+  "patient_dob": "1982-10-01",
+  "patient_dob_quote": "DOB: 10/01/1982",
+  "occurred": {
+   "date": "2026-02-03T15:35",
+   "quote": "Exam date/time: 02/03/2026 15:35"
+  },
+  "documented": {
+   "date": "2026-02-03T15:27",
+   "quote": "Dictated/signed: Omar Farouk, MD   02/03/2026 15:27"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Omar Farouk, MD",
+  "author_quote": "Interpreting: Omar Farouk, MD",
+  "organization": "BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY",
+  "organization_quote": "BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

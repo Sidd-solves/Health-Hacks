@@ -1,0 +1,43 @@
+{
+ "id": "gen-193",
+ "title": "Generated: no followup, breast",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2026-03-03T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen193_jensen",
+  "name": "Rosalind Jensen",
+  "dob": "1971-07-17",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-193-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Diagnostic mammogram",
+   "author": "Ingrid Halvorsen, MD",
+   "organization": "Cedar Hollow Hospital",
+   "occurredAt": "2026-02-01T13:20:00.000Z",
+   "documentedAt": "2026-02-01T13:20:00.000Z",
+   "availableAt": "2026-02-01T13:20:00.000Z",
+   "receivedAt": "2026-02-01T13:20:30.000Z",
+   "sourceName": "Cedar Hollow Hospital (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: no_followup. Follow-up kind: breast."
+}

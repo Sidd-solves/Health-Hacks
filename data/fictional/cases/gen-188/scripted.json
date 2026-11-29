@@ -1,0 +1,87 @@
+{
+ "contextualize_result|Chest x-ray, 2 views": {
+  "descriptor": {
+   "modality": "x-ray",
+   "body_site": "chest",
+   "laterality": "left",
+   "exam_date": "2025-09-27",
+   "exam_date_quote": "Exam date/time: 09/27/2025 10:48",
+   "order_reference": "XR CHEST 2 VIEWS",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; left lower lobe airspace opacity. Recommend follow-up chest radiograph in 8 weeks to ensure resolution.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. Left lower lobe airspace opacity. Recommend follow-up chest radiograph in 8 weeks to ensure resolution."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Chest x-ray, 2 views": {
+  "findings": [
+   {
+    "description": "left lower lobe airspace opacity",
+    "quote": "Lungs: patchy airspace opacity in the left lower lobe.",
+    "location": "chest",
+    "laterality": "left",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend follow-up chest radiograph in 8 weeks to ensure resolution.",
+     "modality": "x-ray",
+     "body_site": "chest",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 8 weeks",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 8,
+      "max_value": null,
+      "unit": "weeks",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "review_completion|Dermatology visit: rash": {
+  "assessments": [
+   {
+    "task_id": "$TASK[chest radiograph]",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "Reason for visit: itchy rash on both forearms."
+    ],
+    "explanation": "This visit was for a different problem, not the requested follow-up.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Chest x-ray, 2 views": "Patient: YILMAZ, RUTH MRN: FIC-679037 DOB: 02/04/1975 RIVERBEND OUTPATIENT IMAGING - DEPARTMENT OF RADIOLOGY XR CHEST 2 ",
+  "Dermatology visit: rash": "Patient: YILMAZ, RUTH MRN: FIC-679037 DOB: 02/04/1975 Date of visit: 10/31/2025 RIVERBEND OUTPATIENT IMAGING - OUTPATIEN"
+ }
+}

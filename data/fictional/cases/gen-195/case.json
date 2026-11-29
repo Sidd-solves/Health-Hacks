@@ -1,0 +1,43 @@
+{
+ "id": "gen-195",
+ "title": "Generated: overdue, breast",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2026-10-30T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen195_reyes",
+  "name": "Ruth Reyes",
+  "dob": "1954-09-03",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-195-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Diagnostic mammogram",
+   "author": "Renee Dubois, MD",
+   "organization": "Riverbend Outpatient Imaging",
+   "occurredAt": "2026-03-14T16:20:00.000Z",
+   "documentedAt": "2026-03-14T16:20:00.000Z",
+   "availableAt": "2026-03-14T16:20:00.000Z",
+   "receivedAt": "2026-03-14T16:20:30.000Z",
+   "sourceName": "Riverbend Outpatient Imaging (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: overdue. Follow-up kind: breast."
+}

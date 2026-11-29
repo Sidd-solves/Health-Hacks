@@ -1,0 +1,22 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-28T18:26:34.289Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_a2a75fe935317c2d",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "XR KNEE 3 VIEWS",
+     "Mild medial compartment narrowing. No follow-up imaging is needed."
+    ],
+    "explanation": "The new document is a knee X-ray (3 views) showing mild medial compartment narrowing. The task requires a follow-up chest radiograph for a left lower lobe opacity, so the modality is the same (X-ray) but the body site is different. It does not satisfy the task.",
+    "performed_date": "2025-12-26",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

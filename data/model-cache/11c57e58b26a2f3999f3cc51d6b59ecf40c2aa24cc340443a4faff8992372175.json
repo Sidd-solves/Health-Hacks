@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-28T18:29:35.494Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "MBEKI, INGRID",
+  "patient_name_quote": "Patient: MBEKI, INGRID",
+  "patient_dob": "1962-11-15",
+  "patient_dob_quote": "DOB: 11/15/1962",
+  "occurred": {
+   "date": "2026-02-06T13:20",
+   "quote": "Exam date/time: 02/06/2026 13:20"
+  },
+  "documented": {
+   "date": "2026-02-06T13:20",
+   "quote": "Dictated/signed: Naveen Rao, MD   02/06/2026 13:20"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Naveen Rao, MD",
+  "author_quote": "Interpreting: Naveen Rao, MD",
+  "organization": "Northgate Medical Center - Department of Radiology",
+  "organization_quote": "NORTHGATE MEDICAL CENTER - DEPARTMENT OF RADIOLOGY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

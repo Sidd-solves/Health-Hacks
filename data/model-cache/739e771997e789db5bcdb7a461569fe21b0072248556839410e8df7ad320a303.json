@@ -1,0 +1,26 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-28T18:25:55.177Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "right knee osteoarthritis",
+    "status": "established",
+    "status_words": "Assessment: right knee osteoarthritis.",
+    "quote": "Assessment: right knee osteoarthritis.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [],
+  "appointments": [],
+  "suggested_reasons": [],
+  "awaited_records": [],
+  "embedded_instructions": []
+ }
+}

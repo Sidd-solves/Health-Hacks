@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-28T18:29:11.579Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "decision",
+    "quote": "No further follow-up is needed.",
+    "description": "Radiology states no further follow-up is needed for the resolved right lower lobe opacity. This is a documented decision that closes the follow-up and was not extracted."
+   }
+  ]
+ }
+}

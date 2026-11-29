@@ -1,0 +1,43 @@
+{
+ "id": "gen-159",
+ "title": "Generated: upcoming, thyroid",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2026-01-13T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen159_okafor",
+  "name": "Mateo Okafor",
+  "dob": "1959-06-28",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-159-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Ultrasound thyroid",
+   "author": "Naveen Rao, MD",
+   "organization": "Bayside Diagnostic Imaging",
+   "occurredAt": "2026-01-10T18:48:00.000Z",
+   "documentedAt": "2026-01-10T18:34:00.000Z",
+   "availableAt": "2026-01-10T18:34:00.000Z",
+   "receivedAt": "2026-01-10T18:34:30.000Z",
+   "sourceName": "Bayside Diagnostic Imaging (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: upcoming. Follow-up kind: thyroid."
+}

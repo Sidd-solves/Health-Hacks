@@ -1,0 +1,47 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-28T22:45:08.400Z",
+ "output": {
+  "descriptor": {
+   "modality": "Ultrasound",
+   "body_site": "pelvis transvaginal",
+   "laterality": "left",
+   "exam_date": "2025-10-16",
+   "exam_date_quote": "Exam date/time: 10/16/2025 10:35",
+   "order_reference": "ULTRASOUND PELVIS TRANSVAGINAL",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Transvaginal pelvic ultrasound reports a 1.6 cm complex cyst in the left ovary with a thin septation, with no acute abnormality to explain the presenting symptoms. Follow-up pelvic ultrasound in 8 weeks is recommended.",
+  "summary_quotes": [
+   "No acute abnormality to explain the presenting symptoms.",
+   "1.6 cm complex left ovarian cyst. Recommend follow-up pelvic ultrasound in 8 weeks."
+  ],
+  "values": [
+   {
+    "name": "Left ovarian complex cyst size",
+    "value": "1.6",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Ovaries: 1.6 cm complex cyst in the left ovary with a thin septation."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "No acute abnormality to explain the presenting symptoms. 1.6 cm complex left ovarian cyst. Recommend follow-up pelvic ultrasound in 8 weeks.",
+   "author": "Ellen Marchetti, MD",
+   "quote": "2. 1.6 cm complex left ovarian cyst. Recommend follow-up pelvic ultrasound in 8 weeks."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

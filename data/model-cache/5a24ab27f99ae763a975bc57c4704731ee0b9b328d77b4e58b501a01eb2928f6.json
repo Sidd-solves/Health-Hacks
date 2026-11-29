@@ -1,0 +1,27 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-28T18:26:39.122Z",
+ "output": {
+  "findings": [
+   {
+    "description": "2.4 cm left adrenal nodule, stable, consistent with adenoma",
+    "quote": "The 2.4 cm left adrenal nodule is stable, consistent with adenoma.",
+    "location": "left adrenal",
+    "laterality": "left",
+    "incidental": false,
+    "previously_documented": true,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "No further follow-up is needed.",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

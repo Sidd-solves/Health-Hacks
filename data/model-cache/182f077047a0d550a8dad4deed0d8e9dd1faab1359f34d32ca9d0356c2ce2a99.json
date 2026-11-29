@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-28T18:29:38.616Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "HASSAN, IVAN",
+  "patient_name_quote": "Patient: HASSAN, IVAN",
+  "patient_dob": "1975-07-16",
+  "patient_dob_quote": "DOB: 07/16/1975",
+  "occurred": {
+   "date": "2027-01-24T11:00",
+   "quote": "Exam date/time: 01/24/2027 11:00"
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": null,
+  "author_quote": null,
+  "organization": "BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY",
+  "organization_quote": "BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

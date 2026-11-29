@@ -1,0 +1,71 @@
+{
+ "contextualize_result|Ultrasound pelvis": {
+  "descriptor": {
+   "modality": "ultrasound",
+   "body_site": "pelvis",
+   "laterality": "right",
+   "exam_date": "2025-10-14",
+   "exam_date_quote": "Exam date/time: 10/14/2025 13:20",
+   "order_reference": "ULTRASOUND PELVIS TRANSVAGINAL",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; 1.6 cm complex right ovarian cyst. Recommend follow-up pelvic ultrasound in 6-12 weeks.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. 1.6 cm complex right ovarian cyst. Recommend follow-up pelvic ultrasound in 6-12 weeks."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Ultrasound pelvis": {
+  "findings": [
+   {
+    "description": "1.6 cm complex right ovarian cyst",
+    "quote": "Ovaries: 1.6 cm complex cyst in the right ovary with a thin septation.",
+    "location": "pelvis",
+    "laterality": "right",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend follow-up pelvic ultrasound in 6-12 weeks.",
+     "modality": "ultrasound",
+     "body_site": "pelvis",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 6-12 weeks",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 6,
+      "max_value": 12,
+      "unit": "weeks",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Ultrasound pelvis": "Patient: MBEKI, YUKI MRN: FIC-738983 DOB: 08/23/1951 CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY ULTRASOUND PELVIS T"
+ }
+}

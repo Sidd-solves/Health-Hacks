@@ -1,0 +1,56 @@
+{
+ "id": "gen-165",
+ "title": "Generated: barrier, adrenal",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2026-11-23T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen165_friedman",
+  "name": "Carlos Friedman",
+  "dob": "1960-01-08",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-165-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "CT abdomen with contrast",
+   "author": "Naveen Rao, MD",
+   "organization": "Bayside Diagnostic Imaging",
+   "occurredAt": "2025-11-06T08:20:00.000Z",
+   "documentedAt": "2025-11-06T08:20:00.000Z",
+   "availableAt": "2025-11-06T08:20:00.000Z",
+   "receivedAt": "2025-11-06T08:20:30.000Z",
+   "sourceName": "Bayside Diagnostic Imaging (demo data)"
+  },
+  {
+   "fixtureId": "gen-165-d2",
+   "file": "docs/d2-message.txt",
+   "type": "patient_message",
+   "title": "Portal message: follow-up scan",
+   "author": "Carlos Friedman (patient)",
+   "organization": "Bayside Diagnostic Imaging",
+   "occurredAt": "2026-05-15T11:00:00.000Z",
+   "documentedAt": "2026-05-15T13:00:00.000Z",
+   "availableAt": "2026-05-15T13:00:00.000Z",
+   "receivedAt": "2026-05-15T13:30:00.000Z",
+   "sourceName": "Bayside Diagnostic Imaging (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: barrier. Follow-up kind: adrenal."
+}

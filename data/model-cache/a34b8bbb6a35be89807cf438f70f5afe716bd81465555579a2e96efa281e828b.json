@@ -1,0 +1,22 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-28T18:25:51.739Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_4d1dd2bde5108957",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "CT HEAD WITHOUT CONTRAST",
+     "No acute intracranial abnormality."
+    ],
+    "explanation": "The document is a CT of the head without contrast. The task requires a follow-up chest CT for a left upper lobe lung nodule. The modality is the same but the body site is different, so the chest CT was not performed.",
+    "performed_date": "2025-12-17",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

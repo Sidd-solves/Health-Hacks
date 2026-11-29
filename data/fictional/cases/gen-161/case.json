@@ -1,0 +1,56 @@
+{
+ "id": "gen-161",
+ "title": "Generated: completed, cxr",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2026-01-06T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen161_okafor",
+  "name": "Mei Okafor",
+  "dob": "1955-05-13",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-161-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Chest x-ray, 2 views",
+   "author": "Renee Dubois, MD",
+   "organization": "Riverbend Outpatient Imaging",
+   "occurredAt": "2025-11-08T16:20:00.000Z",
+   "documentedAt": "2025-11-08T16:20:00.000Z",
+   "availableAt": "2025-11-08T16:20:00.000Z",
+   "receivedAt": "2025-11-08T16:20:30.000Z",
+   "sourceName": "Riverbend Outpatient Imaging (demo data)"
+  },
+  {
+   "fixtureId": "gen-161-d2",
+   "file": "docs/d2-later.txt",
+   "type": "imaging_report",
+   "title": "Follow-up chest x-ray",
+   "author": "Naveen Rao, MD",
+   "organization": "Riverbend Outpatient Imaging",
+   "occurredAt": "2025-12-27T11:00:00.000Z",
+   "documentedAt": "2025-12-27T13:00:00.000Z",
+   "availableAt": "2025-12-27T13:00:00.000Z",
+   "receivedAt": "2025-12-27T13:30:00.000Z",
+   "sourceName": "Riverbend Outpatient Imaging (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: completed. Follow-up kind: cxr."
+}

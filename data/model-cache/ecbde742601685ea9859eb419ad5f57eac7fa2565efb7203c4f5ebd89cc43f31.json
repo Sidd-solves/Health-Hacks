@@ -1,0 +1,22 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-28T22:38:32.181Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_a5d52b6cbeac7f8a",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "CT CHEST WITHOUT CONTRAST",
+     "No pulmonary nodule or consolidation. No follow-up imaging is needed."
+    ],
+    "explanation": "The document is a noncontrast chest CT. The task requires a dedicated adrenal protocol CT for the left adrenal nodule. The body site and protocol differ, and the report does not mention the adrenal gland. The 'no follow-up imaging is needed' statement refers only to the lungs.",
+    "performed_date": "2026-11-24",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

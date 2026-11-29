@@ -1,0 +1,70 @@
+{
+ "caseId": "gen-196",
+ "labeledBy": "generator",
+ "concerns": [],
+ "orders": [],
+ "resultLinks": [],
+ "evidence": [
+  {
+   "taskKey": "fu",
+   "documentFixtureId": "gen-196-d2",
+   "supports": "completion"
+  }
+ ],
+ "barriers": [],
+ "conflicts": [],
+ "documentIssues": [],
+ "missingInfo": [],
+ "hedgedPhrases": [],
+ "findings": [
+  {
+   "documentFixtureId": "gen-196-d1",
+   "descriptionIncludes": "adrenal",
+   "incidental": true,
+   "recommendation": {
+    "quote": "Recommend dedicated adrenal protocol CT in 12 months.",
+    "timing": {
+     "kind": "interval",
+     "min": {
+      "value": 12,
+      "unit": "months"
+     },
+     "window": [
+      "2026-10-30",
+      "2026-10-30"
+     ]
+    }
+   }
+  }
+ ],
+ "tasks": [
+  {
+   "key": "fu",
+   "kind": "follow_up_recommendation",
+   "titleIncludes": "adrenal",
+   "expectations": [
+    {
+     "at": "2025-11-06",
+     "afterDocuments": [
+      "gen-196-d1"
+     ],
+     "outcome": "open",
+     "dueState": "upcoming"
+    },
+    {
+     "at": "2026-11-02",
+     "afterDocuments": [
+      "gen-196-d2"
+     ],
+     "outcome": "evidence_found"
+    },
+    {
+     "at": "2026-11-10",
+     "afterDocuments": [],
+     "outcome": "evidence_found"
+    }
+   ]
+  }
+ ],
+ "expectNoAlerts": false
+}

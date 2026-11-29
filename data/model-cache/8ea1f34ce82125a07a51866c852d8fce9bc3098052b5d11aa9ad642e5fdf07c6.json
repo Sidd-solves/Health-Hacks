@@ -1,0 +1,22 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-28T22:45:00.549Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_c38323b959dc57e9",
+    "relation": "satisfies",
+    "quotes": [
+     "Ultrasound-guided fine needle aspiration of the left thyroid nodule performed without complication.",
+     "Exam date/time: 02/13/2026 11:00"
+    ],
+    "explanation": "The report documents that an ultrasound-guided FNA of the left thyroid nodule was performed on 02/13/2026, matching the requested exam (same modality, site, side), after the 01/14/2026 comparison ultrasound. It states 'No further follow-up is needed' but this is the radiology report itself, not a separate clinician review of the result, so it is not clinician_reviewed_complete.",
+    "performed_date": "2026-02-13",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

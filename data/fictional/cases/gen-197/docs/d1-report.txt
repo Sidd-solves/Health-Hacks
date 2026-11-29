@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: SATO, TOMASZ     MRN: FIC-491232     DOB: 04/08/1972
+
+LAKEVIEW IMAGING CENTER - DEPARTMENT OF RADIOLOGY
+ULTRASOUND THYROID
+Exam date/time: 10/26/2025 13:48
+Ordering: Victor Lindgren, MD
+Interpreting: Omar Farouk, MD
+
+CLINICAL INDICATION: Palpable neck lump.
+COMPARISON: None.
+
+FINDINGS:
+Thyroid: 2.1 cm solid hypoechoic nodule in the right lobe (TI-RADS 4).
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 2.1 cm TI-RADS 4 nodule, right thyroid lobe. Recommend ultrasound-guided FNA biopsy in 4-6 weeks.
+
+Dictated/signed: Omar Farouk, MD   10/26/2025 13:34

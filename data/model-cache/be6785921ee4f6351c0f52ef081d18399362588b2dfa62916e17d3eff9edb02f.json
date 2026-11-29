@@ -1,0 +1,39 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-28T18:26:30.234Z",
+ "output": {
+  "descriptor": {
+   "modality": "X-ray",
+   "body_site": "knee",
+   "laterality": "unknown",
+   "exam_date": "2025-12-26",
+   "exam_date_quote": "Exam date/time: 12/26/2025 11:00",
+   "order_reference": "XR KNEE 3 VIEWS",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Knee x-ray (3 views) reports mild medial compartment narrowing and states no follow-up imaging is needed. Laterality is not stated in the report.",
+  "summary_quotes": [
+   "Mild medial compartment narrowing. No follow-up imaging is needed."
+  ],
+  "values": [],
+  "clinician_interpretation": {
+   "text": "Mild medial compartment narrowing. No follow-up imaging is needed.",
+   "author": "Naveen Rao, MD",
+   "quote": "Mild medial compartment narrowing. No follow-up imaging is needed."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [
+    "missing_source_info"
+   ],
+   "would_resolve": "Laterality of the knee is not stated in the report."
+  },
+  "embedded_instructions": []
+ }
+}

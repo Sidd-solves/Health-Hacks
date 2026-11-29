@@ -1,0 +1,33 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-28T18:32:27.169Z",
+ "output": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "head",
+   "laterality": "none",
+   "exam_date": "2026-09-30",
+   "exam_date_quote": "Exam date/time: 09/30/2026 11:00",
+   "order_reference": "CT HEAD WITHOUT CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Noncontrast CT head reports no acute intracranial abnormality and states no follow-up imaging is needed. No comparison exam is listed.",
+  "summary_quotes": [
+   "No acute intracranial abnormality. No follow-up imaging is needed."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

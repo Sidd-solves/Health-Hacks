@@ -1,0 +1,35 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-28T22:44:31.105Z",
+ "output": {
+  "descriptor": {
+   "modality": "ULTRASOUND PELVIS TRANSVAGINAL",
+   "body_site": "pelvis",
+   "laterality": "none",
+   "exam_date": "2026-03-19",
+   "exam_date_quote": "Exam date/time: 03/19/2026 11:00",
+   "order_reference": "ULTRASOUND PELVIS TRANSVAGINAL",
+   "comparison_dates": [
+    "2026-01-30"
+   ],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Follow-up transvaginal pelvic ultrasound states that the previously seen right ovarian cyst has resolved and that no further follow-up is needed.",
+  "summary_quotes": [
+   "The previously seen right ovarian cyst has resolved. No further follow-up is needed."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

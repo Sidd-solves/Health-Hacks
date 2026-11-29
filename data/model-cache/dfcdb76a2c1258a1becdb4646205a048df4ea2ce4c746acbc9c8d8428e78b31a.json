@@ -1,0 +1,22 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-28T18:33:07.518Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_c32801f23cfa3e6c",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "ULTRASOUND ABDOMEN",
+     "Normal liver and gallbladder. No follow-up imaging is needed."
+    ],
+    "explanation": "The new document is an abdominal ultrasound showing a normal liver and gallbladder. The task requires an ultrasound-guided FNA biopsy of the left thyroid nodule. This is a different body site and a different procedure (a diagnostic ultrasound, not a biopsy), and it does not mention the thyroid.",
+    "performed_date": "2025-12-24",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

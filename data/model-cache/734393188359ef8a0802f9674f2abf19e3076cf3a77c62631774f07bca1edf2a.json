@@ -1,0 +1,24 @@
+{
+ "step": "find_barriers",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_barriers@4",
+ "recordedAt": "2026-11-28T18:34:40.243Z",
+ "output": {
+  "barriers": [
+   {
+    "kind": "referral_not_received",
+    "quote": "Nobody ever called me to schedule it.",
+    "speaker": "patient",
+    "task_id": "task_44a70ed45012e7e4",
+    "next_action": "Contact the patient to schedule the follow-up aortic ultrasound"
+   }
+  ],
+  "patient_says_already_done": [],
+  "patient_questions": [
+   {
+    "quote": "What should I do?"
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

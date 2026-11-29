@@ -1,0 +1,23 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-28T18:24:35.974Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_18f4b479bd009b94",
+    "relation": "satisfies",
+    "quotes": [
+     "XR CHEST 2 VIEWS",
+     "Exam date/time: 02/16/2026 11:00",
+     "Interval resolution of the left lower lobe opacity."
+    ],
+    "explanation": "A 2-view chest x-ray was performed on 02/16/2026 and shows interval resolution of the left lower lobe opacity. This is the same modality and body site as the requested follow-up chest radiograph. It was done about 6 weeks after the 01/02/2026 comparison film. The radiologist's statement that no further follow-up is needed is not a clinician review of the result, so the relation is satisfies and not clinician_reviewed_complete.",
+    "performed_date": "2026-02-16",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

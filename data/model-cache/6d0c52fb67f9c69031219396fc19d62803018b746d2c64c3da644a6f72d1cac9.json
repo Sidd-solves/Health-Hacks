@@ -1,0 +1,21 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-28T18:31:06.983Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_3ba7d6055d11ffa3",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "Nobody ever called me to schedule it."
+    ],
+    "explanation": "The patient message says the follow-up CT has not been scheduled and asks what to do. It does not show that a chest CT was performed, scheduled, declined or deferred. The task remains open.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,118 @@
+{
+ "contextualize_result|Chest CT, noncontrast": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "chest",
+   "laterality": "left",
+   "exam_date": "2026-04-23",
+   "exam_date_quote": "Exam date/time: 04/23/2026 09:35",
+   "order_reference": "CT CHEST WITHOUT CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; 7 mm solid nodule, left upper lobe. Recommend follow-up chest CT in 12 months.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. 7 mm solid nodule, left upper lobe. Recommend follow-up chest CT in 12 months."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Chest CT, noncontrast": {
+  "findings": [
+   {
+    "description": "7 mm solid nodule, left upper lobe",
+    "quote": "Lungs: 7 mm solid nodule in the left upper lobe (series 3, image 76). No consolidation.",
+    "location": "chest",
+    "laterality": "left",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend follow-up chest CT in 12 months.",
+     "modality": "CT",
+     "body_site": "chest",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 12 months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 12,
+      "max_value": null,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "contextualize_result|CT chest follow-up, right": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "chest",
+   "laterality": "right",
+   "exam_date": "2027-04-24",
+   "exam_date_quote": "Exam date/time: 04/24/2027 11:00",
+   "order_reference": "CT CHEST WITHOUT CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Imaging of the right side only. No abnormality on the right. No follow-up imaging is needed.",
+  "summary_quotes": [
+   "1. Imaging of the right side only. No abnormality on the right. No follow-up imaging is needed."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|CT chest follow-up, right": {
+  "findings": [],
+  "embedded_instructions": []
+ },
+ "review_completion|CT chest follow-up, right": {
+  "assessments": [
+   {
+    "task_id": "$TASK[chest CT]",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "CT CHEST WITHOUT CONTRAST"
+    ],
+    "explanation": "A different exam (other side or body part), not the requested follow-up.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Chest CT, noncontrast": "Patient: PARK, ZAINAB MRN: FIC-102047 DOB: 05/02/1950 RIVERBEND OUTPATIENT IMAGING - DEPARTMENT OF RADIOLOGY CT CHEST WI",
+  "CT chest follow-up, right": "Patient: PARK, ZAINAB MRN: FIC-102047 DOB: 05/02/1950 Exam date/time: 04/24/2027 11:00 RIVERBEND OUTPATIENT IMAGING - DE"
+ }
+}

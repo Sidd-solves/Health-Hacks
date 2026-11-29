@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: JENSEN, BAO     MRN: FIC-962151     DOB: 12/28/1972
+
+NORTHGATE MEDICAL CENTER - DEPARTMENT OF RADIOLOGY
+CT ABDOMEN AND PELVIS WITH IV CONTRAST
+Exam date/time: 09/02/2025 13:20
+Ordering: Raj Patel, MD
+Interpreting: Renee Dubois, MD
+
+CLINICAL INDICATION: Left lower quadrant pain, eval diverticulitis.
+COMPARISON: None.
+
+FINDINGS:
+Kidneys: 2.4 cm minimally complex cystic lesion in the right kidney with thin septations.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 2.4 cm minimally complex right renal cyst (Bosniak IIF). Recommend follow-up renal ultrasound in 6-12 months to document stability.
+
+Dictated/signed: Renee Dubois, MD   09/02/2025 13:20

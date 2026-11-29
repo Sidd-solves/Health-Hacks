@@ -1,0 +1,43 @@
+{
+ "id": "gen-156",
+ "title": "Generated: overdue, renal",
+ "scenarios": [],
+ "split": "heldout",
+ "demoStartClock": "2027-01-05T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen156_diallo",
+  "name": "Patrick Diallo",
+  "dob": "1975-07-04",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-156-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "CT abdomen and pelvis with contrast",
+   "author": "Samuel Okoro, MD",
+   "organization": "Pinecrest Regional Medical Center",
+   "occurredAt": "2025-10-09T12:20:00.000Z",
+   "documentedAt": "2025-10-09T12:20:00.000Z",
+   "availableAt": "2025-10-09T12:20:00.000Z",
+   "receivedAt": "2025-10-09T12:20:30.000Z",
+   "sourceName": "Pinecrest Regional Medical Center (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: overdue. Follow-up kind: renal."
+}

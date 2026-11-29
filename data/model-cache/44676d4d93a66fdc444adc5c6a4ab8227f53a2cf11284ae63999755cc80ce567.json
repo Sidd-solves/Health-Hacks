@@ -1,0 +1,24 @@
+{
+ "step": "find_barriers",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_barriers@4",
+ "recordedAt": "2026-11-28T22:42:35.100Z",
+ "output": {
+  "barriers": [
+   {
+    "kind": "no_appointment",
+    "quote": "I called twice and they had no appointments available.",
+    "speaker": "patient",
+    "task_id": "task_57c3570bea2a779a",
+    "next_action": "Help the patient get a follow-up adrenal protocol CT scheduled, for example by finding another imaging site or a wait list slot"
+   }
+  ],
+  "patient_says_already_done": [],
+  "patient_questions": [
+   {
+    "quote": "What should I do?"
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

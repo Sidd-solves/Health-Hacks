@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: PARK, BEATRIZ     MRN: FIC-374542     DOB: 03/01/1978
+
+RIVERBEND OUTPATIENT IMAGING - DEPARTMENT OF RADIOLOGY
+CT ABDOMEN WITH IV CONTRAST
+Exam date/time: 11/23/2025 12:05
+Ordering: Helen Osei, MD
+Interpreting: Omar Farouk, MD
+
+CLINICAL INDICATION: Epigastric pain.
+COMPARISON: None.
+
+FINDINGS:
+Adrenals: 3.1 cm indeterminate nodule of the left adrenal gland.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 3.1 cm indeterminate left adrenal nodule. Recommend dedicated adrenal protocol CT in 12 months.
+
+Dictated/signed: Omar Farouk, MD   11/23/2025 12:12

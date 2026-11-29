@@ -1,0 +1,21 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-28T18:25:29.592Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_513f7740544fd274",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "Imaging of the right side only. No abnormality on the right."
+    ],
+    "explanation": "The task requires ultrasound-guided FNA biopsy of the nodule in the left thyroid lobe. This document is an ultrasound-guided FNA of the thyroid that imaged the right side only and reports no abnormality on the right, so it is a different side and does not complete the left lobe biopsy.",
+    "performed_date": "2025-10-25",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,136 @@
+{
+ "contextualize_result|CT abdomen and pelvis with contrast": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "abdomen and pelvis",
+   "laterality": "right",
+   "exam_date": "2026-02-24",
+   "exam_date_quote": "Exam date/time: 02/24/2026 18:35",
+   "order_reference": "CT ABDOMEN AND PELVIS WITH IV CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; 3.1 cm minimally complex right renal cyst (Bosniak IIF). Recommend follow-up renal ultrasound in 6 months to document stability.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. 3.1 cm minimally complex right renal cyst (Bosniak IIF). Recommend follow-up renal ultrasound in 6 months to document stability."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|CT abdomen and pelvis with contrast": {
+  "findings": [
+   {
+    "description": "3.1 cm minimally complex right renal cyst (Bosniak IIF)",
+    "quote": "Kidneys: 3.1 cm minimally complex cystic lesion in the right kidney with thin septations.",
+    "location": "abdomen and pelvis",
+    "laterality": "right",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend follow-up renal ultrasound in 6 months to document stability.",
+     "modality": "ultrasound",
+     "body_site": "kidney",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 6 months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 6,
+      "max_value": null,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "contextualize_result|Renal ultrasound follow-up": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "abdomen and pelvis",
+   "laterality": "right",
+   "exam_date": "2026-08-25",
+   "exam_date_quote": "Exam date/time: 08/25/2026 11:00",
+   "order_reference": "ULTRASOUND RENAL",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "The 3.1 cm right renal cyst is stable in size and appearance. No further follow-up is needed.",
+  "summary_quotes": [
+   "1. The 3.1 cm right renal cyst is stable in size and appearance. No further follow-up is needed."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Renal ultrasound follow-up": {
+  "findings": [
+   {
+    "description": "The 3.1 cm right renal cyst is stable in size and appearance",
+    "quote": "The 3.1 cm right renal cyst is stable in size and appearance.",
+    "location": "abdomen and pelvis",
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "No further follow-up is needed.",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "review_completion|Renal ultrasound follow-up": {
+  "assessments": [
+   {
+    "task_id": "$TASK[renal]",
+    "relation": "satisfies",
+    "quotes": [
+     "ULTRASOUND RENAL",
+     "Exam date/time: 08/25/2026 11:00"
+    ],
+    "explanation": "The recommended ultrasound was performed on 08/25/2026.",
+    "performed_date": "2026-08-25",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "CT abdomen and pelvis with contrast": "Patient: THOMPSON, LUCIA MRN: FIC-226238 DOB: 05/08/1971 BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY CT ABDOMEN",
+  "Renal ultrasound follow-up": "Patient: THOMPSON, LUCIA MRN: FIC-226238 DOB: 05/08/1971 Exam date/time: 08/25/2026 11:00 BAYSIDE DIAGNOSTIC IMAGING - D"
+ }
+}

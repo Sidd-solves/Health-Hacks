@@ -1,0 +1,21 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-28T18:27:44.843Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_48d0fdb3ded58cc3",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "My insurance denied the follow-up scan. What should I do?"
+    ],
+    "explanation": "The patient says the follow-up scan was denied by insurance and asks what to do. No MRI of the liver was performed, no appointment is documented, and no decision to decline, defer or replace is recorded. The task remains open. The message does not say the MRI is of the liver.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

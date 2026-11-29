@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-28T18:25:42.773Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "GARCIA, IVAN",
+  "patient_name_quote": "Patient: GARCIA, IVAN",
+  "patient_dob": "1965-11-18",
+  "patient_dob_quote": "DOB: 11/18/1965",
+  "occurred": {
+   "date": "2026-04-21T12:48",
+   "quote": "Exam date/time: 04/21/2026 12:48"
+  },
+  "documented": {
+   "date": "2026-04-21T12:34",
+   "quote": "Dictated/signed: Renee Dubois, MD   04/21/2026 12:34"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Renee Dubois, MD",
+  "author_quote": "Interpreting: Renee Dubois, MD",
+  "organization": "Northgate Medical Center",
+  "organization_quote": "NORTHGATE MEDICAL CENTER - DEPARTMENT OF RADIOLOGY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

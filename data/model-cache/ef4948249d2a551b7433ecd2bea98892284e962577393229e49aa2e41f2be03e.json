@@ -1,0 +1,48 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-28T18:28:40.637Z",
+ "output": {
+  "descriptor": {
+   "modality": "Ultrasound",
+   "body_site": "AORTA",
+   "laterality": "none",
+   "exam_date": "2029-01-27",
+   "exam_date_quote": "Exam date/time: 01/27/2029 11:00",
+   "order_reference": "ULTRASOUND AORTA",
+   "comparison_dates": [
+    "2026-04-06"
+   ],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Aortic ultrasound states the infrarenal aneurysm measures 3.6 cm, unchanged compared with 04/06/2026, and states no further follow-up is needed.",
+  "summary_quotes": [
+   "The infrarenal aneurysm measures 3.6 cm, unchanged. No further follow-up is needed."
+  ],
+  "values": [
+   {
+    "name": "Infrarenal aneurysm maximal diameter",
+    "value": "3.6",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "The infrarenal aneurysm measures 3.6 cm, unchanged."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "The infrarenal aneurysm measures 3.6 cm, unchanged. No further follow-up is needed.",
+   "author": "Julia Tanaka, MD",
+   "quote": "The infrarenal aneurysm measures 3.6 cm, unchanged. No further follow-up is needed."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

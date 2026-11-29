@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: FRIEDMAN, CARLOS     MRN: FIC-678275     DOB: 01/08/1960
+
+BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY
+CT ABDOMEN WITH IV CONTRAST
+Exam date/time: 11/06/2025 08:20
+Ordering: Victor Lindgren, MD
+Interpreting: Naveen Rao, MD
+
+CLINICAL INDICATION: Epigastric pain.
+COMPARISON: None.
+
+FINDINGS:
+Adrenals: 0.8 cm indeterminate nodule of the right adrenal gland.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 0.8 cm indeterminate right adrenal nodule. Recommend dedicated adrenal protocol CT in 6-12 months.
+
+Dictated/signed: Naveen Rao, MD   11/06/2025 08:20

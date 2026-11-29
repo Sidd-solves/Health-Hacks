@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: KOWALCZYK, GABRIEL     MRN: FIC-563420     DOB: 08/15/1982
+
+NORTHGATE MEDICAL CENTER - DEPARTMENT OF RADIOLOGY
+CT ABDOMEN AND PELVIS WITH IV CONTRAST
+Exam date/time: 12/28/2025 09:35
+Ordering: Sofia Marquez, MD
+Interpreting: Renee Dubois, MD
+
+CLINICAL INDICATION: Left lower quadrant pain, eval diverticulitis.
+COMPARISON: None.
+
+FINDINGS:
+Kidneys: 2.1 cm minimally complex cystic lesion in the left kidney with thin septations.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 2.1 cm minimally complex left renal cyst (Bosniak IIF). Recommend follow-up renal ultrasound in 6-12 months to document stability.
+
+Dictated/signed: Renee Dubois, MD   12/28/2025 09:27

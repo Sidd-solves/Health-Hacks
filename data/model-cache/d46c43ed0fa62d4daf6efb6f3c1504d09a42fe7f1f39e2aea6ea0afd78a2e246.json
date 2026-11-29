@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-28T18:27:14.734Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "DIALLO, JAMES",
+  "patient_name_quote": "Patient: DIALLO, JAMES",
+  "patient_dob": "1957-11-15",
+  "patient_dob_quote": "DOB: 11/15/1957",
+  "occurred": {
+   "date": "2026-03-29T14:05",
+   "quote": "Exam date/time: 03/29/2026 14:05"
+  },
+  "documented": {
+   "date": "2026-03-29T14:12",
+   "quote": "Dictated/signed: Marcus Webb, MD   03/29/2026 14:12"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Marcus Webb, MD",
+  "author_quote": "Interpreting: Marcus Webb, MD",
+  "organization": "BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY",
+  "organization_quote": "BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

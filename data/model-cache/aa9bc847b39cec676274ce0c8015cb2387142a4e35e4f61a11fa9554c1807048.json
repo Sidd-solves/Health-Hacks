@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-28T18:28:19.460Z",
+ "output": {
+  "detected_type": "patient_message",
+  "patient_name": "Linh Mbeki",
+  "patient_name_quote": "From: Linh Mbeki (patient, MRN FIC-839887)",
+  "patient_dob": null,
+  "patient_dob_quote": null,
+  "occurred": {
+   "date": "2026-04-30",
+   "quote": "Sent: 04/30/2026"
+  },
+  "documented": {
+   "date": "2026-04-30",
+   "quote": "Sent: 04/30/2026"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Linh Mbeki",
+  "author_quote": "From: Linh Mbeki (patient, MRN FIC-839887)",
+  "organization": null,
+  "organization_quote": null,
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

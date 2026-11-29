@@ -1,0 +1,22 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-28T18:29:31.301Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_d1abb305efe9a6fd",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "Reason for visit: itchy rash on both forearms.",
+     "Assessment: contact dermatitis. Plan: topical steroid for two weeks."
+    ],
+    "explanation": "Visit was a dermatology/outpatient visit for an itchy forearm rash (contact dermatitis); the task requires a follow-up chest CT for a left upper lobe nodule. No chest imaging was performed or mentioned.",
+    "performed_date": "2026-04-25",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-28T18:28:06.157Z",
+ "output": {
+  "user_id": null,
+  "team": null,
+  "reason": "The ordering clinician, Daniel Brooks, MD, is not on the care team list. The report does not say who should arrange the follow-up ultrasound, so no listed team member can be clearly assigned.",
+  "quote": "Ordering: Daniel Brooks, MD"
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-28T18:30:18.141Z",
+ "output": {
+  "descriptor": {
+   "modality": "ultrasound",
+   "body_site": "pelvis",
+   "laterality": "none",
+   "exam_date": "2026-06-05",
+   "exam_date_quote": "Exam date/time: 06/05/2026 11:00",
+   "order_reference": "ULTRASOUND PELVIS",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Pelvic ultrasound report states normal uterus and ovaries and that no follow-up imaging is needed. No comparison exam is listed.",
+  "summary_quotes": [
+   "Normal uterus and ovaries. No follow-up imaging is needed."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [
+    "missing_source_info"
+   ],
+   "would_resolve": "The report is unsigned, so the interpreting radiologist is not named in the text."
+  },
+  "embedded_instructions": []
+ }
+}

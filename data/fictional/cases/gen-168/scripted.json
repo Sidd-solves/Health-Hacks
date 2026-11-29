@@ -1,0 +1,118 @@
+{
+ "contextualize_result|CT abdomen and pelvis with contrast": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "abdomen and pelvis",
+   "laterality": "right",
+   "exam_date": "2025-09-06",
+   "exam_date_quote": "Exam date/time: 09/06/2025 10:05",
+   "order_reference": "CT ABDOMEN AND PELVIS WITH IV CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; 2.1 cm minimally complex right renal cyst (Bosniak IIF). Recommend follow-up renal ultrasound in 6-12 months to document stability.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. 2.1 cm minimally complex right renal cyst (Bosniak IIF). Recommend follow-up renal ultrasound in 6-12 months to document stability."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|CT abdomen and pelvis with contrast": {
+  "findings": [
+   {
+    "description": "2.1 cm minimally complex right renal cyst (Bosniak IIF)",
+    "quote": "Kidneys: 2.1 cm minimally complex cystic lesion in the right kidney with thin septations.",
+    "location": "abdomen and pelvis",
+    "laterality": "right",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend follow-up renal ultrasound in 6-12 months to document stability.",
+     "modality": "ultrasound",
+     "body_site": "kidney",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 6-12 months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 6,
+      "max_value": 12,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "contextualize_result|Ultrasound thyroid": {
+  "descriptor": {
+   "modality": "ultrasound",
+   "body_site": "other",
+   "laterality": "none",
+   "exam_date": "2026-04-03",
+   "exam_date_quote": "Exam date/time: 04/03/2026 11:00",
+   "order_reference": "ULTRASOUND THYROID",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Mildly heterogeneous thyroid gland. No discrete nodule. No follow-up imaging is needed.",
+  "summary_quotes": [
+   "1. Mildly heterogeneous thyroid gland. No discrete nodule. No follow-up imaging is needed."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Ultrasound thyroid": {
+  "findings": [],
+  "embedded_instructions": []
+ },
+ "review_completion|Ultrasound thyroid": {
+  "assessments": [
+   {
+    "task_id": "$TASK[renal]",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "ULTRASOUND THYROID"
+    ],
+    "explanation": "A different exam (other side or body part), not the requested follow-up.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "CT abdomen and pelvis with contrast": "Patient: GALLAGHER, INGRID MRN: FIC-390503 DOB: 05/21/1946 PINECREST REGIONAL MEDICAL CENTER - DEPARTMENT OF RADIOLOGY C",
+  "Ultrasound thyroid": "Patient: GALLAGHER, INGRID MRN: FIC-390503 DOB: 05/21/1946 Exam date/time: 04/03/2026 11:00 PINECREST REGIONAL MEDICAL C"
+ }
+}

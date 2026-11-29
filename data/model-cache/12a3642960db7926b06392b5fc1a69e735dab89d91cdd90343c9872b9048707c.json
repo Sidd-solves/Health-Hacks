@@ -1,0 +1,47 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-28T18:27:27.954Z",
+ "output": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "abdomen and pelvis",
+   "laterality": "none",
+   "exam_date": "2025-12-16",
+   "exam_date_quote": "Exam date/time: 12/16/2025 08:48",
+   "order_reference": "CT ABDOMEN AND PELVIS WITH IV CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "CT abdomen and pelvis with IV contrast reports no acute abnormality to explain the presenting symptoms, and a 3.1 cm indeterminate hypodense lesion in hepatic segment 8. MRI of the liver is recommended for characterization.",
+  "summary_quotes": [
+   "No acute abnormality to explain the presenting symptoms.",
+   "3.1 cm indeterminate hypodense liver lesion, segment 8. Recommend MRI of the liver for characterization."
+  ],
+  "values": [
+   {
+    "name": "Liver lesion size, hepatic segment 8",
+    "value": "3.1",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Liver: 3.1 cm indeterminate hypodense lesion in hepatic segment 8."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "No acute abnormality to explain the presenting symptoms; 3.1 cm indeterminate hypodense liver lesion, segment 8; MRI of the liver recommended for characterization.",
+   "author": "Omar Farouk, MD",
+   "quote": "2. 3.1 cm indeterminate hypodense liver lesion, segment 8. Recommend MRI of the liver for characterization."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

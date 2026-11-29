@@ -1,0 +1,25 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-28T18:25:00.500Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "contact dermatitis",
+    "status": "established",
+    "status_words": "Assessment: contact dermatitis.",
+    "quote": "Assessment: contact dermatitis.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [],
+  "appointments": [],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-28T22:40:43.424Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_736186fd783d3818",
+    "relation": "satisfies",
+    "quotes": [
+     "ULTRASOUND AORTA",
+     "The infrarenal aneurysm measures 3.9 cm, unchanged."
+    ],
+    "explanation": "An aortic ultrasound was performed on 12/13/2028, exactly 3 years after the 12/13/2025 comparison study. It re-measured the infrarenal aneurysm at 3.9 cm, so it is the same modality and body site as the requested surveillance ultrasound. The radiologist's statement that no further follow-up is needed is not a documented review by the ordering clinician, so this is not clinician_reviewed_complete.",
+    "performed_date": "2028-12-13",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

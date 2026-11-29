@@ -1,0 +1,22 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-28T18:26:57.138Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_8441c391ad12c818",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "Reason for visit: blood pressure follow-up.",
+     "Assessment: hypertension, controlled. Plan: continue lisinopril."
+    ],
+    "explanation": "Visit was a primary care blood pressure check; the task requires a follow-up renal ultrasound of the right kidney. No imaging was performed or mentioned, and the renal cyst is not addressed.",
+    "performed_date": "2026-04-15",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

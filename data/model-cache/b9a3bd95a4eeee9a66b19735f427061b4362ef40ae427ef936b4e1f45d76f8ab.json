@@ -1,0 +1,46 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-28T18:28:03.071Z",
+ "output": {
+  "findings": [
+   {
+    "description": "2.1 cm complex right ovarian cyst with a thin septation",
+    "quote": "2.1 cm complex right ovarian cyst. Recommend follow-up pelvic ultrasound.",
+    "location": "right ovary",
+    "laterality": "right",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend follow-up pelvic ultrasound.",
+     "modality": "pelvic ultrasound",
+     "body_site": "pelvis",
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [
+      "unclear_timing"
+     ],
+     "would_resolve": "A stated follow-up interval or date for the pelvic ultrasound"
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

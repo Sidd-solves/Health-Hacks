@@ -1,0 +1,43 @@
+{
+ "id": "gen-167",
+ "title": "Generated: no followup, thyroid",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2026-01-01T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen167_mbeki",
+  "name": "Tomasz Mbeki",
+  "dob": "1950-11-19",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-167-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Ultrasound thyroid",
+   "author": "Naveen Rao, MD",
+   "organization": "Northgate Medical Center",
+   "occurredAt": "2025-12-02T11:05:00.000Z",
+   "documentedAt": "2025-12-02T11:12:00.000Z",
+   "availableAt": "2025-12-02T11:12:00.000Z",
+   "receivedAt": "2025-12-02T11:12:30.000Z",
+   "sourceName": "Northgate Medical Center (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: no_followup. Follow-up kind: thyroid."
+}

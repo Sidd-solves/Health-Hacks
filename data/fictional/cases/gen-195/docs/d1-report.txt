@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: REYES, RUTH     MRN: FIC-263464     DOB: 09/03/1954
+
+RIVERBEND OUTPATIENT IMAGING - DEPARTMENT OF RADIOLOGY
+MAMMOGRAM, DIAGNOSTIC
+Exam date/time: 03/14/2026 16:20
+Ordering: Daniel Brooks, MD
+Interpreting: Renee Dubois, MD
+
+CLINICAL INDICATION: Callback from screening.
+COMPARISON: None.
+
+FINDINGS:
+Breast: probably benign focal asymmetry in the right breast, upper outer quadrant.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. Probably benign focal asymmetry, right breast (BI-RADS 3). Short-interval follow-up diagnostic mammogram of the right breast is recommended in 6 months.
+
+Dictated/signed: Renee Dubois, MD   03/14/2026 16:20

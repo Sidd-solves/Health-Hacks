@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-28T18:27:46.449Z",
+ "output": {
+  "user_id": "usr_amara_chen",
+  "team": "Primary Care",
+  "reason": "The imaging report lists Amara Chen, MD as the ordering clinician for the aortic ultrasound that produced the surveillance recommendation. No other document assigns responsibility to anyone else.",
+  "quote": "Ordering: Amara Chen, MD"
+ }
+}

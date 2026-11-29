@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-28T18:26:46.064Z",
+ "output": {
+  "detected_type": "patient_message",
+  "patient_name": "Carlos Hassan",
+  "patient_name_quote": "From: Carlos Hassan (patient, MRN FIC-934538)",
+  "patient_dob": null,
+  "patient_dob_quote": null,
+  "occurred": {
+   "date": "2028-01-01",
+   "quote": "Sent: 01/01/2028"
+  },
+  "documented": {
+   "date": "2028-01-01",
+   "quote": "Sent: 01/01/2028"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Carlos Hassan",
+  "author_quote": "From: Carlos Hassan (patient, MRN FIC-934538)",
+  "organization": null,
+  "organization_quote": null,
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "contextualize_result|CT abdomen and pelvis with contrast": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "abdomen and pelvis",
+   "laterality": "none",
+   "exam_date": "2025-10-14",
+   "exam_date_quote": "Exam date/time: 10/14/2025 15:05",
+   "order_reference": "CT ABDOMEN AND PELVIS WITH IV CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; 2.4 cm indeterminate hypodense liver lesion, segment 6. Recommend MRI of the liver for characterization.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. 2.4 cm indeterminate hypodense liver lesion, segment 6. Recommend MRI of the liver for characterization."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|CT abdomen and pelvis with contrast": {
+  "findings": [
+   {
+    "description": "2.4 cm indeterminate hypodense liver lesion, segment 6",
+    "quote": "Liver: 2.4 cm indeterminate hypodense lesion in hepatic segment 6.",
+    "location": "abdomen and pelvis",
+    "laterality": "none",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend MRI of the liver for characterization.",
+     "modality": "MRI",
+     "body_site": "liver",
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "CT abdomen and pelvis with contrast": "Patient: LARSEN, HANNAH MRN: FIC-626821 DOB: 10/02/1967 LAKEVIEW IMAGING CENTER - DEPARTMENT OF RADIOLOGY CT ABDOMEN AND"
+ }
+}

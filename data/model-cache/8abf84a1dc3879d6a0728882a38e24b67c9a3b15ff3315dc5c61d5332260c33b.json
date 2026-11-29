@@ -1,0 +1,22 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-28T18:28:17.549Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_89fe233e4a505c8e",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "Imaging of the left side only. No abnormality on the left.",
+     "Follow-up pelvic ultrasound, left"
+    ],
+    "explanation": "The task requires follow-up ultrasound of a 2.1 cm complex right ovarian cyst. This exam imaged the left side only and found no abnormality on the left, so it does not re-image the right ovary and does not satisfy the task. Its statement that no follow-up imaging is needed refers to the left side only.",
+    "performed_date": "2026-03-01",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

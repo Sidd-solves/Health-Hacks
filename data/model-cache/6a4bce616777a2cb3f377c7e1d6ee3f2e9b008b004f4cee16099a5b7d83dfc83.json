@@ -1,0 +1,21 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-28T18:32:20.274Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_847916de62d20f42",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "Imaging of the right side only. No abnormality on the right."
+    ],
+    "explanation": "The task requires a dedicated adrenal protocol CT for the nodule of the LEFT adrenal gland. This CT adrenal protocol imaged the right side only and reported no abnormality on the right, so the left adrenal nodule was not re-imaged. The statement 'No follow-up imaging is needed' refers to the right side only.",
+    "performed_date": "2027-02-10",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

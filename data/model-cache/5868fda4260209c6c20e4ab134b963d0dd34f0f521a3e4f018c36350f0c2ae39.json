@@ -1,0 +1,43 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-28T18:30:26.640Z",
+ "output": {
+  "descriptor": {
+   "modality": "Ultrasound-guided FNA",
+   "body_site": "thyroid",
+   "laterality": "right",
+   "exam_date": "2026-02-01",
+   "exam_date_quote": "Exam date/time: 02/01/2026 11:00",
+   "order_reference": "ULTRASOUND-GUIDED FNA, THYROID",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Report states imaging of the right side only, with no abnormality on the right, and states no follow-up imaging is needed. It does not mention the left lobe or any biopsy sample or result.",
+  "summary_quotes": [
+   "Imaging of the right side only. No abnormality on the right. No follow-up imaging is needed."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [
+   {
+    "description": "The earlier ultrasound found a nodule in the left thyroid lobe and recommended FNA. This FNA report covers only the right side, finds no abnormality, and says no follow-up imaging is needed, so it does not address the left nodule.",
+    "quote_in_this_document": "Imaging of the right side only. No abnormality on the right. No follow-up imaging is needed.",
+    "other_document_id": "doc_1838d80b87194cc7",
+    "quote_in_other_document": "3.1 cm TI-RADS 4 nodule, left thyroid lobe. Recommend ultrasound-guided FNA biopsy in 4-6 weeks."
+   }
+  ],
+  "confidence": {
+   "level": "medium",
+   "uncertainty": [
+    "ambiguous_language",
+    "missing_source_info"
+   ],
+   "would_resolve": "Clarification of whether the left lobe nodule was sampled, and any cytology result, would resolve this."
+  },
+  "embedded_instructions": []
+ }
+}

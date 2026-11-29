@@ -1,0 +1,9 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-28T18:25:15.336Z",
+ "output": {
+  "missed": []
+ }
+}

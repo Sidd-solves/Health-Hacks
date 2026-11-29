@@ -1,0 +1,38 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-28T18:30:07.082Z",
+ "output": {
+  "descriptor": {
+   "modality": "Mammogram, diagnostic",
+   "body_site": "left breast, upper outer quadrant",
+   "laterality": "left",
+   "exam_date": "2025-12-05",
+   "exam_date_quote": "Exam date/time: 12/05/2025 09:20",
+   "order_reference": "MAMMOGRAM, DIAGNOSTIC",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Diagnostic mammogram performed for a callback from screening describes a probably benign focal asymmetry in the left breast, upper outer quadrant (BI-RADS 3), with short-interval follow-up diagnostic mammogram of the left breast recommended in 6 months. No comparison exams were available.",
+  "summary_quotes": [
+   "Probably benign focal asymmetry, left breast (BI-RADS 3). Short-interval follow-up diagnostic mammogram of the left breast is recommended in 6 months.",
+   "No acute abnormality to explain the presenting symptoms."
+  ],
+  "values": [],
+  "clinician_interpretation": {
+   "text": "Probably benign focal asymmetry, left breast (BI-RADS 3); short-interval follow-up diagnostic mammogram of the left breast recommended in 6 months.",
+   "author": "Renee Dubois, MD",
+   "quote": "Probably benign focal asymmetry, left breast (BI-RADS 3). Short-interval follow-up diagnostic mammogram of the left breast is recommended in 6 months."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

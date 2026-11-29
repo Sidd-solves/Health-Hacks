@@ -1,0 +1,21 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-28T22:45:19.096Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_3c172e71e6e3fff8",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "My insurance denied the follow-up scan. What should I do?"
+    ],
+    "explanation": "Patient message says insurance denied the follow-up scan and asks what to do. It does not show the pelvic ultrasound was performed, scheduled, declined by the patient, or deferred by a clinician. The task remains open and a barrier is stated.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

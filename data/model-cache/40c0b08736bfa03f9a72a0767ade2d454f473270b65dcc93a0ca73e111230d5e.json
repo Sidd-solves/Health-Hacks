@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-28T18:31:03.444Z",
+ "output": {
+  "detected_type": "patient_message",
+  "patient_name": "Olga Haddad",
+  "patient_name_quote": "From: Olga Haddad (patient, MRN FIC-220628)",
+  "patient_dob": null,
+  "patient_dob_quote": null,
+  "occurred": {
+   "date": "2026-10-07",
+   "quote": "Sent: 10/07/2026"
+  },
+  "documented": {
+   "date": "2026-10-07",
+   "quote": "Sent: 10/07/2026"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Olga Haddad",
+  "author_quote": "From: Olga Haddad (patient, MRN FIC-220628)",
+  "organization": null,
+  "organization_quote": null,
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

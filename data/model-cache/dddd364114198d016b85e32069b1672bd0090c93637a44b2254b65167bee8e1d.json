@@ -1,0 +1,21 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-28T18:30:41.033Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_f8fc1f45d38c3f3d",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "My insurance denied the follow-up scan. What should I do?"
+    ],
+    "explanation": "The patient message says the insurance denied the follow-up scan and asks what to do. No ultrasound was performed, scheduled, declined, or deferred by a documented decision, so the follow-up renal ultrasound remains outstanding. The message also does not specify the body site or modality.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

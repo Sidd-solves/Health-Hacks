@@ -1,0 +1,62 @@
+{
+ "caseId": "gen-183",
+ "labeledBy": "generator",
+ "concerns": [],
+ "orders": [],
+ "resultLinks": [],
+ "evidence": [],
+ "barriers": [],
+ "conflicts": [],
+ "documentIssues": [],
+ "missingInfo": [],
+ "hedgedPhrases": [],
+ "findings": [
+  {
+   "documentFixtureId": "gen-183-d1",
+   "descriptionIncludes": "lesion",
+   "incidental": true,
+   "recommendation": {
+    "quote": "Recommend MRI of the liver in 1-3 months for characterization.",
+    "timing": {
+     "kind": "interval",
+     "min": {
+      "value": 1,
+      "unit": "months"
+     },
+     "max": {
+      "value": 3,
+      "unit": "months"
+     },
+     "window": [
+      "2026-02-23",
+      "2026-04-23"
+     ]
+    }
+   }
+  }
+ ],
+ "tasks": [
+  {
+   "key": "fu",
+   "kind": "follow_up_recommendation",
+   "titleIncludes": "liver",
+   "expectations": [
+    {
+     "at": "2026-01-30",
+     "afterDocuments": [
+      "gen-183-d1"
+     ],
+     "outcome": "open",
+     "dueState": "upcoming"
+    },
+    {
+     "at": "2026-05-06",
+     "afterDocuments": [],
+     "outcome": "open",
+     "dueState": "overdue"
+    }
+   ]
+  }
+ ],
+ "expectNoAlerts": false
+}

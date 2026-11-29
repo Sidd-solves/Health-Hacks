@@ -1,0 +1,58 @@
+{
+ "caseId": "gen-185",
+ "labeledBy": "generator",
+ "concerns": [],
+ "orders": [],
+ "resultLinks": [],
+ "evidence": [],
+ "barriers": [],
+ "conflicts": [],
+ "documentIssues": [],
+ "missingInfo": [],
+ "hedgedPhrases": [],
+ "findings": [
+  {
+   "documentFixtureId": "gen-185-d1",
+   "descriptionIncludes": "asymmetry",
+   "incidental": true,
+   "recommendation": {
+    "quote": "Short-interval follow-up diagnostic mammogram of the right breast is recommended in 6 months.",
+    "timing": {
+     "kind": "interval",
+     "min": {
+      "value": 6,
+      "unit": "months"
+     },
+     "window": [
+      "2026-10-03",
+      "2026-10-03"
+     ]
+    }
+   }
+  }
+ ],
+ "tasks": [
+  {
+   "key": "fu",
+   "kind": "follow_up_recommendation",
+   "titleIncludes": "mammogram",
+   "expectations": [
+    {
+     "at": "2026-04-10",
+     "afterDocuments": [
+      "gen-185-d1"
+     ],
+     "outcome": "open",
+     "dueState": "upcoming"
+    },
+    {
+     "at": "2026-09-15",
+     "afterDocuments": [],
+     "outcome": "open",
+     "dueState": "upcoming"
+    }
+   ]
+  }
+ ],
+ "expectNoAlerts": false
+}

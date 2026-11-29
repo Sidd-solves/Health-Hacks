@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-28T18:32:01.905Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "MENSAH, INGRID",
+  "patient_name_quote": "Patient: MENSAH, INGRID",
+  "patient_dob": "1958-02-18",
+  "patient_dob_quote": "DOB: 02/18/1958",
+  "occurred": {
+   "date": "2026-04-14T15:05",
+   "quote": "Exam date/time: 04/14/2026 15:05"
+  },
+  "documented": {
+   "date": "2026-04-14T15:12",
+   "quote": "Dictated/signed: Samuel Okoro, MD   04/14/2026 15:12"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Samuel Okoro, MD",
+  "author_quote": "Interpreting: Samuel Okoro, MD",
+  "organization": "BAYSIDE DIAGNOSTIC IMAGING",
+  "organization_quote": "BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

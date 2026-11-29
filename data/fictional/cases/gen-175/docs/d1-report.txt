@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: KAUR, CARMEN     MRN: FIC-329488     DOB: 08/01/1964
+
+BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY
+ULTRASOUND PELVIS TRANSVAGINAL
+Exam date/time: 10/16/2025 10:35
+Ordering: Helen Osei, MD
+Interpreting: Ellen Marchetti, MD
+
+CLINICAL INDICATION: Pelvic pain.
+COMPARISON: None.
+
+FINDINGS:
+Ovaries: 1.6 cm complex cyst in the left ovary with a thin septation.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 1.6 cm complex left ovarian cyst. Recommend follow-up pelvic ultrasound in 8 weeks.
+
+Dictated/signed: Ellen Marchetti, MD   10/16/2025 10:27

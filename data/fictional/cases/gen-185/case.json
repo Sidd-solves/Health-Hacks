@@ -1,0 +1,43 @@
+{
+ "id": "gen-185",
+ "title": "Generated: upcoming, breast",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2026-09-15T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen185_rossi",
+  "name": "Linh Rossi",
+  "dob": "1977-10-21",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-185-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Diagnostic mammogram",
+   "author": "Ingrid Halvorsen, MD",
+   "organization": "Pinecrest Regional Medical Center",
+   "occurredAt": "2026-04-03T15:05:00.000Z",
+   "documentedAt": "2026-04-03T15:12:00.000Z",
+   "availableAt": "2026-04-03T15:12:00.000Z",
+   "receivedAt": "2026-04-03T15:12:30.000Z",
+   "sourceName": "Pinecrest Regional Medical Center (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: upcoming. Follow-up kind: breast."
+}

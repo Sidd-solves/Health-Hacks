@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-28T18:28:16.515Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "Recommend ultrasound-guided FNA biopsy within 4-6 weeks.",
+    "description": "The radiologist's recommendation for ultrasound-guided FNA biopsy within 4-6 weeks is a separate follow-up action (an order to be placed and a timeframe) that was captured only as part of the finding."
+   }
+  ]
+ }
+}

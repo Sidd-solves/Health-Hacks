@@ -1,0 +1,47 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-28T18:26:56.826Z",
+ "output": {
+  "descriptor": {
+   "modality": "CT with IV contrast",
+   "body_site": "abdomen",
+   "laterality": "none",
+   "exam_date": "2025-12-05",
+   "exam_date_quote": "Exam date/time: 12/05/2025 18:05",
+   "order_reference": "CT ABDOMEN WITH IV CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "CT abdomen with IV contrast for epigastric pain reports no acute abnormality to explain the presenting symptoms and a 1.2 cm indeterminate right adrenal nodule, with a recommendation for dedicated adrenal protocol CT in 6-12 months.",
+  "summary_quotes": [
+   "No acute abnormality to explain the presenting symptoms.",
+   "1.2 cm indeterminate right adrenal nodule. Recommend dedicated adrenal protocol CT in 6-12 months."
+  ],
+  "values": [
+   {
+    "name": "Right adrenal nodule size",
+    "value": "1.2 cm",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Adrenals: 1.2 cm indeterminate nodule of the right adrenal gland."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "No acute abnormality to explain the presenting symptoms. 1.2 cm indeterminate right adrenal nodule. Recommend dedicated adrenal protocol CT in 6-12 months.",
+   "author": "Samuel Okoro, MD",
+   "quote": "2. 1.2 cm indeterminate right adrenal nodule. Recommend dedicated adrenal protocol CT in 6-12 months."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

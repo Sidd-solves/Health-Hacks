@@ -1,0 +1,71 @@
+{
+ "contextualize_result|Ultrasound thyroid": {
+  "descriptor": {
+   "modality": "ultrasound",
+   "body_site": "thyroid",
+   "laterality": "right",
+   "exam_date": "2026-01-10",
+   "exam_date_quote": "Exam date/time: 01/10/2026 18:48",
+   "order_reference": "ULTRASOUND THYROID",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; 1.2 cm TI-RADS 4 nodule, right thyroid lobe. Recommend ultrasound-guided FNA biopsy within 4-6 weeks.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. 1.2 cm TI-RADS 4 nodule, right thyroid lobe. Recommend ultrasound-guided FNA biopsy within 4-6 weeks."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Ultrasound thyroid": {
+  "findings": [
+   {
+    "description": "1.2 cm TI-RADS 4 nodule, right thyroid lobe",
+    "quote": "Thyroid: 1.2 cm solid hypoechoic nodule in the right lobe (TI-RADS 4).",
+    "location": "thyroid",
+    "laterality": "right",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend ultrasound-guided FNA biopsy within 4-6 weeks.",
+     "modality": "biopsy",
+     "body_site": "thyroid",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "within 4-6 weeks",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 4,
+      "max_value": 6,
+      "unit": "weeks",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Ultrasound thyroid": "Patient: OKAFOR, MATEO MRN: FIC-739756 DOB: 06/28/1959 BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY ULTRASOUND T"
+ }
+}

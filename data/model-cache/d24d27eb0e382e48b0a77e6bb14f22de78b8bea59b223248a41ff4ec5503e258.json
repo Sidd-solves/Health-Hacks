@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-28T22:38:47.963Z",
+ "output": {
+  "detected_type": "patient_message",
+  "patient_name": "Gabriel Kowalczyk",
+  "patient_name_quote": "From: Gabriel Kowalczyk (patient, MRN FIC-563420)",
+  "patient_dob": null,
+  "patient_dob_quote": null,
+  "occurred": {
+   "date": "2026-07-18",
+   "quote": "Sent: 07/18/2026"
+  },
+  "documented": {
+   "date": "2026-07-18",
+   "quote": "Sent: 07/18/2026"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Gabriel Kowalczyk",
+  "author_quote": "From: Gabriel Kowalczyk (patient, MRN FIC-563420)",
+  "organization": null,
+  "organization_quote": null,
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

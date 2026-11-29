@@ -1,0 +1,22 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-28T18:25:23.728Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_2e6d1fb340ea0c3c",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "Reason for visit: sore throat for three days.",
+     "Assessment: viral pharyngitis. Plan: fluids, rest, acetaminophen."
+    ],
+    "explanation": "The visit was for a sore throat (viral pharyngitis). No right breast diagnostic mammogram was performed or scheduled, so it does not complete the requested follow-up.",
+    "performed_date": "2026-01-30",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

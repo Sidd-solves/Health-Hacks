@@ -1,0 +1,43 @@
+{
+ "id": "gen-194",
+ "title": "Generated: no timing, liver",
+ "scenarios": [],
+ "split": "heldout",
+ "demoStartClock": "2026-01-10T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen194_obrien",
+  "name": "Linh OBrien",
+  "dob": "1947-03-05",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-194-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "CT abdomen and pelvis with contrast",
+   "author": "Samuel Okoro, MD",
+   "organization": "Lakeview Imaging Center",
+   "occurredAt": "2025-11-11T11:20:00.000Z",
+   "documentedAt": "2025-11-11T11:20:00.000Z",
+   "availableAt": "2025-11-11T11:20:00.000Z",
+   "receivedAt": "2025-11-11T11:20:30.000Z",
+   "sourceName": "Lakeview Imaging Center (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: no_timing. Follow-up kind: liver."
+}

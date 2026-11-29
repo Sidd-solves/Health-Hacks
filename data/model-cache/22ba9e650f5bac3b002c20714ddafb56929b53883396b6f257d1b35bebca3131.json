@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-28T22:40:19.481Z",
+ "output": {
+  "user_id": "usr_amara_chen",
+  "team": "Primary Care",
+  "reason": "The imaging report lists Amara Chen, MD as the ordering clinician for the thyroid ultrasound that produced the FNA biopsy recommendation.",
+  "quote": "Ordering: Amara Chen, MD"
+ }
+}

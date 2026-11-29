@@ -1,0 +1,22 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-28T18:32:31.770Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_60704af18f88a696",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "CT HEAD WITHOUT CONTRAST",
+     "No acute intracranial abnormality. No follow-up imaging is needed."
+    ],
+    "explanation": "The new document is a CT of the head without contrast. The open task requires a follow-up chest CT for a 6 mm left upper lobe nodule. Different body site, so it does not satisfy the task. The 'no follow-up imaging is needed' statement applies only to the head CT findings.",
+    "performed_date": "2026-09-30",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

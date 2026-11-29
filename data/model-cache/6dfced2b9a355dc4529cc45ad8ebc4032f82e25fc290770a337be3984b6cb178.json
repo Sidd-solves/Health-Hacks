@@ -1,0 +1,33 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-28T18:29:41.073Z",
+ "output": {
+  "descriptor": {
+   "modality": "Ultrasound",
+   "body_site": "thyroid",
+   "laterality": "none",
+   "exam_date": "2027-01-24",
+   "exam_date_quote": "Exam date/time: 01/24/2027 11:00",
+   "order_reference": "ULTRASOUND THYROID",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Thyroid ultrasound describes a mildly heterogeneous thyroid gland with no discrete nodule, and states no follow-up imaging is needed. No comparison exam is listed.",
+  "summary_quotes": [
+   "Mildly heterogeneous thyroid gland. No discrete nodule. No follow-up imaging is needed."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

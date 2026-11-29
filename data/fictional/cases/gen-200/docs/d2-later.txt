@@ -1,0 +1,15 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: ABARA, ROSALIND     MRN: FIC-181043     DOB: 11/21/1952
+Exam date/time: 08/04/2026 11:00
+
+PINECREST REGIONAL MEDICAL CENTER - DEPARTMENT OF RADIOLOGY
+MAMMOGRAM, DIAGNOSTIC
+Ordering: Raj Patel, MD
+
+COMPARISON: MAMMOGRAM, DIAGNOSTIC 02/04/2026.
+
+FINDINGS:
+The left breast focal asymmetry is stable. BI-RADS 2.
+
+IMPRESSION:
+1. The left breast focal asymmetry is stable. BI-RADS 2. No further follow-up is needed.

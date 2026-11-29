@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-28T18:27:23.332Z",
+ "output": {
+  "detected_type": "patient_message",
+  "patient_name": "Noor Mensah",
+  "patient_name_quote": "From: Noor Mensah (patient, MRN FIC-642512)",
+  "patient_dob": null,
+  "patient_dob_quote": null,
+  "occurred": {
+   "date": "2026-03-22",
+   "quote": "Sent: 03/22/2026"
+  },
+  "documented": {
+   "date": "2026-03-22",
+   "quote": "Sent: 03/22/2026"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Noor Mensah",
+  "author_quote": "From: Noor Mensah (patient, MRN FIC-642512)",
+  "organization": null,
+  "organization_quote": null,
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

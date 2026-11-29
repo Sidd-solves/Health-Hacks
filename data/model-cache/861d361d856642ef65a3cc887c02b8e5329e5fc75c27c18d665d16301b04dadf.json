@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-28T18:32:45.075Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "decision",
+    "quote": "No further follow-up is needed.",
+    "description": "Radiologist states no further follow-up imaging is needed for the unchanged 3.2 cm infrarenal aneurysm. This documented decision ends surveillance and was not extracted."
+   }
+  ]
+ }
+}

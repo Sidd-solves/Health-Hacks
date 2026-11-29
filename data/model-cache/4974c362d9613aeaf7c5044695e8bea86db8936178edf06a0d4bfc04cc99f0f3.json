@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-28T18:30:37.502Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "CASTILLO, BEATRIZ",
+  "patient_name_quote": "Patient: CASTILLO, BEATRIZ",
+  "patient_dob": "1948-07-27",
+  "patient_dob_quote": "DOB: 07/27/1948",
+  "occurred": {
+   "date": "2025-10-05T08:20",
+   "quote": "Exam date/time: 10/05/2025 08:20"
+  },
+  "documented": {
+   "date": "2025-10-05T08:20",
+   "quote": "Dictated/signed: Samuel Okoro, MD   10/05/2025 08:20"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Samuel Okoro, MD",
+  "author_quote": "Dictated/signed: Samuel Okoro, MD",
+  "organization": "LAKEVIEW IMAGING CENTER - DEPARTMENT OF RADIOLOGY",
+  "organization_quote": "LAKEVIEW IMAGING CENTER - DEPARTMENT OF RADIOLOGY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

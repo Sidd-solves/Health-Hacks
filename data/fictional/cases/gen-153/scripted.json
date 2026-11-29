@@ -1,0 +1,86 @@
+{
+ "contextualize_result|CT abdomen and pelvis with contrast": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "abdomen and pelvis",
+   "laterality": "right",
+   "exam_date": "2025-09-02",
+   "exam_date_quote": "Exam date/time: 09/02/2025 13:20",
+   "order_reference": "CT ABDOMEN AND PELVIS WITH IV CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; 2.4 cm minimally complex right renal cyst (Bosniak IIF). Recommend follow-up renal ultrasound in 6-12 months to document stability.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. 2.4 cm minimally complex right renal cyst (Bosniak IIF). Recommend follow-up renal ultrasound in 6-12 months to document stability."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|CT abdomen and pelvis with contrast": {
+  "findings": [
+   {
+    "description": "2.4 cm minimally complex right renal cyst (Bosniak IIF)",
+    "quote": "Kidneys: 2.4 cm minimally complex cystic lesion in the right kidney with thin septations.",
+    "location": "abdomen and pelvis",
+    "laterality": "right",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend follow-up renal ultrasound in 6-12 months to document stability.",
+     "modality": "ultrasound",
+     "body_site": "kidney",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 6-12 months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 6,
+      "max_value": 12,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "find_barriers|Portal message: follow-up scan": {
+  "barriers": [
+   {
+    "kind": "insurance",
+    "quote": "My insurance denied the follow-up scan.",
+    "speaker": "patient",
+    "task_id": "$TASK[renal]",
+    "next_action": null
+   }
+  ],
+  "patient_says_already_done": [],
+  "patient_questions": [],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "CT abdomen and pelvis with contrast": "Patient: JENSEN, BAO MRN: FIC-962151 DOB: 12/28/1972 NORTHGATE MEDICAL CENTER - DEPARTMENT OF RADIOLOGY CT ABDOMEN AND P",
+  "Portal message: follow-up scan": "From: Bao Jensen (patient, MRN FIC-962151) Sent: 03/20/2026 PATIENT PORTAL MESSAGE Subject: follow-up scan Hello, I got "
+ }
+}

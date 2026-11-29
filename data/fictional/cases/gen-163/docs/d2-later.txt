@@ -1,0 +1,15 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: PARK, ZAINAB     MRN: FIC-102047     DOB: 05/02/1950
+Exam date/time: 04/24/2027 11:00
+
+RIVERBEND OUTPATIENT IMAGING - DEPARTMENT OF RADIOLOGY
+CT CHEST WITHOUT CONTRAST
+Ordering: Raj Patel, MD
+
+COMPARISON: None.
+
+FINDINGS:
+Imaging of the right side only. No abnormality on the right.
+
+IMPRESSION:
+1. Imaging of the right side only. No abnormality on the right. No follow-up imaging is needed.

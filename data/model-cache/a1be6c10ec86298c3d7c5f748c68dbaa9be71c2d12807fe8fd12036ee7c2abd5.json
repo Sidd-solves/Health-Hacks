@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-28T18:25:55.987Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "PATEL, MARCUS",
+  "patient_name_quote": "Patient: PATEL, MARCUS",
+  "patient_dob": "1950-01-13",
+  "patient_dob_quote": "DOB: 01/13/1950",
+  "occurred": {
+   "date": "2025-11-01T18:20",
+   "quote": "Exam date/time: 11/01/2025 18:20"
+  },
+  "documented": {
+   "date": "2025-11-01T18:20",
+   "quote": "Dictated/signed: Marcus Webb, MD   11/01/2025 18:20"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Marcus Webb, MD",
+  "author_quote": "Interpreting: Marcus Webb, MD",
+  "organization": "BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY",
+  "organization_quote": "BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

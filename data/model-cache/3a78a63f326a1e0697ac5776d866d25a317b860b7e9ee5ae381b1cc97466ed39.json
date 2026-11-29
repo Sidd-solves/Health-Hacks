@@ -1,0 +1,47 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-28T18:32:16.078Z",
+ "output": {
+  "descriptor": {
+   "modality": "CT adrenal protocol",
+   "body_site": "adrenal",
+   "laterality": "right",
+   "exam_date": "2027-02-10",
+   "exam_date_quote": "Exam date/time: 02/10/2027 11:00",
+   "order_reference": "CT ADRENAL PROTOCOL",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Adrenal protocol CT reported as imaging of the right side only with no abnormality on the right. The report states no follow-up imaging is needed and does not describe the left side.",
+  "summary_quotes": [
+   "Imaging of the right side only. No abnormality on the right. No follow-up imaging is needed."
+  ],
+  "values": [],
+  "clinician_interpretation": {
+   "text": "Imaging of the right side only. No abnormality on the right. No follow-up imaging is needed.",
+   "author": "Samuel Okoro, MD",
+   "quote": "Imaging of the right side only. No abnormality on the right. No follow-up imaging is needed."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [
+   {
+    "description": "The earlier CT described an indeterminate nodule of the LEFT adrenal gland with a recommendation for follow-up adrenal protocol CT. The new report covers the right side only, states no follow-up imaging is needed, and says COMPARISON: None, so the left adrenal nodule is not addressed.",
+    "quote_in_this_document": "No follow-up imaging is needed.",
+    "other_document_id": "doc_655eb68e41718cb8",
+    "quote_in_other_document": "1.6 cm indeterminate left adrenal nodule. Recommend dedicated adrenal protocol CT in 12 months."
+   }
+  ],
+  "confidence": {
+   "level": "medium",
+   "uncertainty": [
+    "ambiguous_language",
+    "conflicting_records"
+   ],
+   "would_resolve": "Clarification from the radiologist on whether the left adrenal was imaged and whether the left adrenal nodule from 02/10/2026 was reassessed."
+  },
+  "embedded_instructions": []
+ }
+}

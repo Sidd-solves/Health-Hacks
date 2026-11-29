@@ -1,0 +1,37 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-28T18:27:39.619Z",
+ "output": {
+  "descriptor": {
+   "modality": "MRI",
+   "body_site": "lumbar spine",
+   "laterality": "none",
+   "exam_date": "2025-11-08",
+   "exam_date_quote": "Exam date/time: 11/08/2025 11:00",
+   "order_reference": "MRI LUMBAR SPINE",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "MRI of the lumbar spine reports mild degenerative disc disease at L4-L5, and states no follow-up imaging is needed. No comparison exams are listed.",
+  "summary_quotes": [
+   "Mild degenerative disc disease at L4-L5. No follow-up imaging is needed."
+  ],
+  "values": [],
+  "clinician_interpretation": {
+   "text": "Mild degenerative disc disease at L4-L5. No follow-up imaging is needed.",
+   "author": "Ingrid Halvorsen, MD",
+   "quote": "Mild degenerative disc disease at L4-L5. No follow-up imaging is needed."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}
