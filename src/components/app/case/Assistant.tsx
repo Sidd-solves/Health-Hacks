@@ -90,7 +90,12 @@ export function Assistant() {
                 {t.a.headline}
               </div>
               <ul className="flex flex-col gap-2">
-                {t.a.lines.map((l, j) => (
+                {t.a.lines.map((l, j) =>
+                  l.section ? (
+                    <li key={j} className="fade-up mt-1 text-[10.5px] font-semibold tracking-wide text-ink-3 uppercase first:mt-0" style={{ animationDelay: `${j * 50}ms` }}>
+                      {l.text}
+                    </li>
+                  ) : (
                   <li key={j} className="fade-up" style={{ animationDelay: `${j * 50}ms` }}>
                     <div className="mb-1 flex gap-1.5 text-[12.5px] leading-snug">
                       <span className="mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: TONE_VAR[l.tone ?? "slate"] }} />
@@ -98,7 +103,8 @@ export function Assistant() {
                     </div>
                     {l.cite && <Cite c={l.cite} tone={l.tone === "rose" ? "rose" : "sky"} />}
                   </li>
-                ))}
+                  ),
+                )}
               </ul>
               <div className="mt-2 border-t border-[var(--line)] pt-1.5 text-[11px] text-ink-4">
                 From: {t.a.basis} ·{" "}

@@ -399,8 +399,8 @@ const JOBS: { job: string; verb: string; c: string; items: F[] }[] = [
     verb: "It finds what slipped.",
     c: "#ff8a3d",
     items: [
-      { id: "scan", name: "Lost Patients scan", line: "Reads a whole population in seconds and lists everyone with an unfinished follow-up, ranked.", href: "/app/scan", Demo: ScanDemo },
-      { id: "worklist", name: "Worklist", line: "Every unfinished follow-up across patients. The most overdue rises to the top.", href: "/app", Demo: WorklistDemo },
+      { id: "scan", name: "Lost Patients scan", line: "A quick rule-based pass over a whole population ranks the unfinished follow-ups it detects. A deeper AI read checks the top ones.", href: "/app/scan", Demo: ScanDemo },
+      { id: "worklist", name: "Worklist", line: "Every unfinished follow-up CareThread is tracking, across patients. The most overdue rises to the top.", href: "/app", Demo: WorklistDemo },
       { id: "visit", name: "Visit mode", line: "Listens to the visit. Catches the test that was promised and never ordered.", href: "/app/visit", Demo: VisitDemo },
       { id: "proof", name: "Proof check", line: "A visit only counts if it's the same test on the same body part.", href: "/app/scan", Demo: ProofDemo },
     ],

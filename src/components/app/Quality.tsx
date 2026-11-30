@@ -2,6 +2,7 @@
 import { FlaskConical } from "lucide-react";
 import { useApi } from "@/ui/api";
 import { fmtDate } from "@/ui/labels";
+import { useModelMode } from "@/ui/data";
 import { LoadError, Skeleton } from "./ui";
 import { Impact } from "./Impact";
 
@@ -69,6 +70,7 @@ export function Quality() {
         <p className="text-[12px] text-ink-3">
           How closely the engine follows the records, measured on {r.data.cases.total} fictional cases ({r.data.cases.heldout} held out from tuning). Accuracy report generated {fmtDate(r.data.generatedAt)} (real date; patient dates follow the demo clock).
         </p>
+        <BuildLine run={r.data.generatedAt} mode={(r.data as { mode?: string }).mode} />
       </div>
       <Impact />
       <div className="card mb-3 flex items-start gap-2.5 border-amber-200 bg-amber-50/60 p-3 text-[12px] text-ink-2">
@@ -161,6 +163,21 @@ export function Quality() {
           </div>
         ))}
       </div>
+    </div>
+  );
+}
+
+/** Which code, which evaluation run, and whether live AI is on right now: three different things, shown apart. */
+function BuildLine({ run, mode }: { run: string; mode?: string }) {
+  const ai = useModelMode();
+  const chip = "rounded-full border border-[var(--line)] bg-[var(--surface-2)] px-2 py-0.5 font-mono text-[10.5px] text-ink-2";
+  return (
+    <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+      <span className={chip}>build {process.env.NEXT_PUBLIC_BUILD}</span>
+      <span className={chip}>eval run {run.replace(/[-:]/g, "").slice(0, 13)} · {mode === "recorded" ? "recorded Sonnet 5.5 answers" : mode ?? "unknown"}</span>
+      <span className={chip} style={{ color: ai === "live" ? "var(--emerald)" : "var(--amber)" }}>
+        live AI in this deployment: {ai === "live" ? "on" : ai ? "off" : "checking"}
+      </span>
     </div>
   );
 }

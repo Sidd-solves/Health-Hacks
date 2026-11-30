@@ -64,10 +64,10 @@ export function PatientViewScreen() {
               <div className="flex flex-col gap-4">
                 {view.nextSteps.length === 0 ? (
                   <div className="flex items-start gap-3 rounded-lg border border-[var(--line)] bg-[var(--surface-2)] p-4">
-                    <CheckCircle2 size={20} className="mt-0.5 shrink-0 text-emerald" />
+                    <MessageSquare size={20} className="mt-0.5 shrink-0 text-sky" />
                     <div>
-                      <div className="text-[15px] font-semibold">Nothing for you to do right now</div>
-                      <div className="text-[13.5px] leading-relaxed text-ink-2">When your care team has something to share about your follow-up care, it will appear here in plain words.</div>
+                      <div className="text-[15px] font-semibold">Your care team has not shared any next steps here yet</div>
+                      <div className="text-[13.5px] leading-relaxed text-ink-2">This does not mean everything is done. When your care team shares a next step, it will appear here in plain words. If you have questions about your care, contact your clinic.</div>
                     </div>
                   </div>
                 ) : (

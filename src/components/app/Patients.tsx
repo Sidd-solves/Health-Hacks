@@ -93,7 +93,7 @@ export function Patients() {
                     {closed > 0 && <div className="text-[11px] text-ink-3">{closed} closed</div>}
                   </td>
                   <td className="max-w-0">
-                    {worst ? <div className="truncate font-medium">{worst.title}</div> : <div className="text-ink-3">Nothing unfinished. CareThread raised no alert.</div>}
+                    {worst ? <div className="truncate font-medium">{worst.title}</div> : <div className="text-ink-3">No open tracked follow-ups. CareThread raised no alert.</div>}
                   </td>
                   <td>{worst ? <span style={{ color: TONE_VAR[DUE[worst.due.state].tone] }}>{dueWords(worst, s.asOf)}</span> : <span className="text-ink-4">—</span>}</td>
                   <td className="hidden max-w-0 lg:table-cell">

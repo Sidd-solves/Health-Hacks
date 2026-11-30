@@ -216,15 +216,15 @@ export function TaskCard({ task, open, onToggle, flat = false }: { task: Task; o
           )}
 
           {barriers.length > 0 && (
-            <Block title="Barriers" icon={<Ban size={12} />}>
+            <Block title={isClosed(task.outcome) ? "Previous barriers" : "Barriers"} icon={<Ban size={12} />}>
               {barriers.map((b) => (
                 <div key={b.id} className="rounded-md border border-[var(--line)] p-2.5">
                   <div className="mb-1 flex flex-wrap items-center gap-1.5">
                     <Chip tone="orange">{BARRIER[b.kind]}</Chip>
                     <Chip tone={PROVENANCE[b.provenance].tone}>{PROVENANCE[b.provenance].label}</Chip>
-                    <span className="text-[11px] text-ink-3 capitalize">{b.status}</span>
+                    {isClosed(task.outcome) ? <span className="text-[11px] text-ink-3">Affected this follow-up before it closed</span> : <span className="text-[11px] text-ink-3 capitalize">{b.status}</span>}
                   </div>
-                  {b.nextAction && <div className="mb-1.5 text-[12.5px]">Next: {b.nextAction}</div>}
+                  {b.nextAction && !isClosed(task.outcome) && <div className="mb-1.5 text-[12.5px]">Next: {b.nextAction}</div>}
                   {b.citations.slice(0, 1).map((c, j) => (
                     <Cite key={j} c={c} tone="pink" />
                   ))}

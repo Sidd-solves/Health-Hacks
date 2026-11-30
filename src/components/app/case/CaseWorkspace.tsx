@@ -7,6 +7,7 @@ import type { CaseState, Citation } from "@/shared/types";
 import { apiPost, useAction, useApi, useSession } from "@/ui/api";
 import { DOC_TYPE, PROVENANCE, TONE_VAR, UNCERTAINTY, fmtDate, relDays, type Tone } from "@/ui/labels";
 import { ageOf, isClosed } from "@/ui/data";
+import { caseGaps } from "@/ui/caseGaps";
 import { alternativesIn, confidenceTally, rangeFlag, spokenOnly } from "@/ui/clinical";
 import { Avatar, Chip, LoadError, Segmented, Skeleton } from "../ui";
 import { AgentRuns } from "./AgentRuns";
@@ -69,8 +70,8 @@ export function CaseWorkspace() {
   const fallback = state.documents.find((d) => d.id === origin) ?? [...state.documents].sort((a, b) => b.receivedAt.localeCompare(a.receivedAt))[0] ?? null;
   const doc = state.documents.find((d) => d.id === docId) ?? fallback;
   const p = state.patient;
-  const open = state.tasks.filter((t) => !isClosed(t.outcome));
-  const overdue = open.filter((t) => t.due.state === "overdue").length;
+  const gaps = caseGaps(state);
+  const { open, overdue } = gaps;
 
   return (
     <CaseContext.Provider value={ctx}>
@@ -82,8 +83,11 @@ export function CaseWorkspace() {
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-[17px] font-semibold tracking-tight">{p.name}</h1>
-            {open.length ? <Chip tone="amber">{open.length} open follow-up{open.length > 1 ? "s" : ""}</Chip> : <Chip tone="emerald">Nothing unfinished</Chip>}
+            {open.length ? <Chip tone="amber">{open.length} open follow-up{open.length > 1 ? "s" : ""}</Chip> : <Chip tone="emerald">No open tracked follow-ups</Chip>}
             {overdue > 0 && <Chip tone="rose">{overdue} overdue</Chip>}
+            {gaps.unreviewed > 0 && <Chip tone="sky">{gaps.unreviewed} result{gaps.unreviewed > 1 ? "s" : ""} awaiting review</Chip>}
+            {gaps.waitingOrders > 0 && <Chip tone="slate">{gaps.waitingOrders} order{gaps.waitingOrders > 1 ? "s" : ""} waiting</Chip>}
+            {gaps.unanalyzed.length > 0 && <Chip tone="violet">{gaps.unanalyzed.length} record{gaps.unanalyzed.length > 1 ? "s" : ""} not analyzed yet</Chip>}
             <span className="text-[11px] text-ink-4">Fictional patient</span>
           </div>
           <div className="text-[12px] text-ink-3">

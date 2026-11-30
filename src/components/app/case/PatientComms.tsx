@@ -83,11 +83,11 @@ export function ExplainPanel({ task, onDone }: { task: Task; onDone: () => void 
       <div className="mb-2 flex flex-wrap items-center gap-2">
         <Languages size={14} className="text-ink-3" />
         <span className="text-[12.5px] font-semibold">Explain to the patient</span>
-        <Dropdown value={lang} width={170} options={LANGS.map((l) => ({ value: l.value, label: l.label, hint: l.template ? undefined : "Needs the AI model" }))} onChange={setLang} />
+        <Dropdown value={lang} width={170} options={LANGS.map((l) => ({ value: l.value, label: l.label, hint: l.template ? "Reviewed template" : "Untested · live AI only" }))} onChange={setLang} />
         <button className="btn btn-primary" disabled={!lang || !!busy} onClick={write}>
           <Bot size={12} /> {draft ? "Write again" : "Write draft"}
         </button>
-        {L && !L.template && <span className="text-[11px] text-ink-3">Needs live AI (off in this preview).</span>}
+        {L && !L.template && <span className="text-[11px] text-ink-3">Not tested yet. Only patient explanations, never record reading or Ask, and it needs live AI (off in this preview).</span>}
       </div>
       {draft && (
         <div className="fade">

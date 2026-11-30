@@ -96,7 +96,7 @@ export function Scale() {
               <div className="rounded-lg bg-white/[0.05] p-3 text-[#c7d0ea]">
                 <span className="font-mono text-[10.5px] text-[#4a5679]">03:05 · DOCTOR</span>
                 <br />
-                “We&apos;ll get an MRI of that knee, just to be safe.”
+                “I also want to get an MRI of your right shoulder.”
               </div>
               <div className="rounded-lg bg-white/[0.05] p-3 text-[#c7d0ea]">
                 <span className="font-mono text-[10.5px] text-[#4a5679]">WRITTEN NOTE · ORDERS</span>
@@ -104,7 +104,7 @@ export function Scale() {
                 Physical therapy referral. <span className="text-[#4a5679]">No MRI.</span>
               </div>
               <div className="flex items-center gap-2 rounded-lg border border-[#ff5c7a]/40 bg-[#ff5c7a]/10 p-3 text-[#ffd1da]">
-                <span className="h-2 w-2 animate-pulse rounded-full bg-[#ff5c7a]" /> Said in the visit, never ordered: MRI knee
+                <span className="h-2 w-2 animate-pulse rounded-full bg-[#ff5c7a]" /> Said in the visit, never ordered: MRI right shoulder
               </div>
             </div>
             <p className="mt-3 text-[13px] leading-relaxed text-[#9aa6c8]">CareThread compares what was said with what was written, and flags the promise that never became an order.</p>

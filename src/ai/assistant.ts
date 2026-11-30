@@ -16,6 +16,7 @@ import { z } from "zod";
 import type { CaseState, Citation } from "@/shared/types";
 import { MODELS } from "@/shared/ai";
 import { sha256 } from "@/engine/ids";
+import { unanalyzedDocs } from "@/ui/caseGaps";
 import { assertBudget, liveCallsAllowed, recordCost, wrapDocument } from "@/engine/pipeline/llm";
 
 export const ASK_VERSION = "ask@1";
@@ -68,7 +69,9 @@ function caseFacts(s: CaseState): string {
   });
   const concerns = s.concerns.map((c) => `- ${c.label} (${c.status})`);
   const orders = s.orders.map((o) => `- ${o.label} | ${o.state}${o.orderedAt ? ` | ordered ${o.orderedAt.slice(0, 10)}` : ""}`);
-  return [`As of ${s.asOf.slice(0, 10)} (demo clock). Patient: ${s.patient.name}.`, "Follow-ups:", ...tasks, "Clinical questions:", ...concerns, "Orders:", ...orders].join("\n");
+  const unread = unanalyzedDocs(s).map((d) => `- ${d.title} (id ${d.id}): in the case, NOT analyzed by CareThread yet, so nothing in it is tracked`);
+  // Only added when such records exist, so recorded answers for fully analyzed cases still replay.
+  return [`As of ${s.asOf.slice(0, 10)} (demo clock). Patient: ${s.patient.name}.`, "Follow-ups:", ...tasks, "Clinical questions:", ...concerns, "Orders:", ...orders, ...(unread.length ? ["Records not analyzed yet:", ...unread] : [])].join("\n");
 }
 
 /** Find a quote in a record: exact first, then ignoring case and runs of whitespace. Offsets are into the original text. */
