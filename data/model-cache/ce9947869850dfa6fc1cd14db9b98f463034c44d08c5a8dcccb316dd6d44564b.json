@@ -1,0 +1,46 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-30T18:11:29.382Z",
+ "output": {
+  "descriptor": {
+   "modality": "ultrasound",
+   "body_site": "thyroid",
+   "laterality": "left",
+   "exam_date": "2026-10-01",
+   "exam_date_quote": "Exam date: 10/01/2026",
+   "order_reference": "THYROID ULTRASOUND",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Thyroid ultrasound reports a 1.4 cm solid hypoechoic nodule in the left thyroid lobe, TI-RADS 4, with a normal right lobe. The report recommends fine needle aspiration within 4 weeks.",
+  "summary_quotes": [
+   "Impression: TI-RADS 4 nodule, 1.4 cm. Recommend fine needle aspiration within 4 weeks."
+  ],
+  "values": [
+   {
+    "name": "Left thyroid nodule size",
+    "value": "1.4 cm",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "1.4 cm solid hypoechoic nodule in the left thyroid lobe, TI-RADS 4."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "TI-RADS 4 nodule, 1.4 cm. Recommend fine needle aspiration within 4 weeks.",
+   "author": "Samuel Okoro, MD",
+   "quote": "Impression: TI-RADS 4 nodule, 1.4 cm. Recommend fine needle aspiration within 4 weeks."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

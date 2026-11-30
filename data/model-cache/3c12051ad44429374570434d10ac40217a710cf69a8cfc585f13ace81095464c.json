@@ -1,0 +1,77 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-30T18:20:10.587Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Iron deficiency anemia, likely GI blood loss. Hgb 9.8.",
+    "quote": "Assessment: Iron deficiency anemia, likely GI blood loss.",
+    "location": null,
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Refer to GI for colonoscopy within 6 weeks.",
+     "modality": "colonoscopy",
+     "body_site": null,
+     "timing": {
+      "kind": "interval",
+      "timing_words": "within 6 weeks",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 6,
+      "max_value": null,
+      "unit": "weeks",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   },
+   {
+    "description": "Iron deficiency anemia, likely GI blood loss. Hgb 9.8. (CBC recheck)",
+    "quote": "Assessment: Iron deficiency anemia, likely GI blood loss.",
+    "location": null,
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recheck CBC in 3 months.",
+     "modality": "CBC",
+     "body_site": null,
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 3 months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 3,
+      "max_value": null,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

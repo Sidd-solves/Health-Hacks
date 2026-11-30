@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-30T18:11:24.348Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "Rosa Delgado",
+  "patient_name_quote": "Patient: Rosa Delgado",
+  "patient_dob": "1968-04-17",
+  "patient_dob_quote": "DOB: 04/17/1968",
+  "occurred": {
+   "date": "2026-10-01",
+   "quote": "Exam date: 10/01/2026"
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Samuel Okoro, MD",
+  "author_quote": "Read by: Samuel Okoro, MD",
+  "organization": null,
+  "organization_quote": null,
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

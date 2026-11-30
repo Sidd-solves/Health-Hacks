@@ -1,0 +1,49 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-30T18:20:07.394Z",
+ "output": {
+  "descriptor": {
+   "modality": null,
+   "body_site": null,
+   "laterality": "unknown",
+   "exam_date": null,
+   "exam_date_quote": null,
+   "order_reference": null,
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Outside progress note (visit date 09/02/2026) assessing iron deficiency anemia, 'likely GI blood loss', with Hgb 9.8. Plan states referral to GI for colonoscopy within 6 weeks and a CBC recheck in 3 months.",
+  "summary_quotes": [
+   "Assessment: Iron deficiency anemia, likely GI blood loss. Hgb 9.8.",
+   "Plan: Refer to GI for colonoscopy within 6 weeks. Recheck CBC in 3 months."
+  ],
+  "values": [
+   {
+    "name": "Hgb",
+    "value": "9.8",
+    "unit": null,
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Hgb 9.8"
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "Iron deficiency anemia, likely GI blood loss.",
+   "author": "Amara Chen, MD",
+   "quote": "Assessment: Iron deficiency anemia, likely GI blood loss. Hgb 9.8."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [
+    "unclear_timing"
+   ],
+   "would_resolve": "Hgb unit, reference range and collection date are not stated; the visit date is given but no explicit exam or collection date."
+  },
+  "embedded_instructions": []
+ }
+}
