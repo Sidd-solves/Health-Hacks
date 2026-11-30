@@ -497,7 +497,8 @@ async function rulesPassInner(patientId: string, trigger: string, ctx: RulesCont
       const f = state.findings.find((ff) => ff.id === x.recommendationOf);
       return Boolean(f && [...f.citations, ...(f.recommendation?.citations ?? [])].some(sameSentence));
     });
-    if (spokenOnly && trackedLater) continue;
+    // Written or spoken, a planned recheck that is already a tracked follow-up is not also a result to wait for.
+    if (trackedLater) continue;
     if (spokenOnly && !writtenMention(o, state)) {
       const conv = state.documents.find((d) => d.id === o.citations[0].documentId)!;
       const said = (conv.occurredAt ?? conv.documentedAt ?? o.orderedAt).slice(0, 10);
