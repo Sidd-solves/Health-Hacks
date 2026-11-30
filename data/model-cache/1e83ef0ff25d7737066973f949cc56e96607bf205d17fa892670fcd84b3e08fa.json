@@ -1,0 +1,30 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-30T02:17:13.434Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "reccomend dedicated\nadrenal protocol CT in 12 monhts to confirm stability.",
+    "description": "Recommendation for adrenal protocol CT in 12 months to confirm stability of the left adrenal nodule. The extraction captured this only as part of the finding, not as a separate follow-up recommendation with its timing."
+   },
+   {
+    "kind": "finding",
+    "quote": "Left adrenal nodlue, likely adenoma (see findings).",
+    "description": "The impression describes the left adrenal nodule as 'likely adenoma', which is not a confirmed diagnosis. It is relevant to adrenal follow-up."
+   },
+   {
+    "kind": "decision",
+    "quote": "No further imaging is needed for the liver lesion.",
+    "description": "Documented decision that the stable hepatic hemangioma needs no further imaging."
+   },
+   {
+    "kind": "decision",
+    "quote": "no folow-up needed for this cyst",
+    "description": "Documented decision that the simple 9 mm right renal cyst needs no follow-up."
+   }
+  ]
+ }
+}

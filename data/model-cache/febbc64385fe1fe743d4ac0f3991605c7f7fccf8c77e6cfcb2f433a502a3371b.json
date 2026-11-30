@@ -1,0 +1,22 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-30T02:19:55.825Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_c32d76e6b28196e9",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "There is a 7\nmm solid nodule in the left lower lobe (series 4, image 88),\nnot seen on prior imaging.",
+     "Recommend follow-up chest CT in 6-12\nmonths."
+    ],
+    "explanation": "This CT chest on 07/10/2026 is the report that identifies the 7 mm left lower lobe nodule and itself recommends a follow-up chest CT in 6-12 months. It is the source of the recommendation, not a completed follow-up exam, so the task stays open.",
+    "performed_date": "2026-07-10",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

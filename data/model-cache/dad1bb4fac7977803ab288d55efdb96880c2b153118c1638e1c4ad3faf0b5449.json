@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-30T02:22:36.471Z",
+ "output": {
+  "user_id": "usr_maria_alvarez",
+  "team": "Northgate Internal Medicine",
+  "reason": "Maria Alvarez, NP authored the referral letter and states she is making the GI referral for upper endoscopy and colonoscopy, so she is the responsible clinician for the outstanding consult.",
+  "quote": "I am referring him for GI evaluation including upper endoscopy and colonoscopy."
+ }
+}

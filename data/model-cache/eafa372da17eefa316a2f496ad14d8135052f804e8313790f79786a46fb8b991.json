@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-30T02:25:18.266Z",
+ "output": {
+  "user_id": "usr_maria_alvarez",
+  "team": "Northgate Internal Medicine",
+  "reason": "Maria Alvarez, NP is documented as the ordering clinician on the MRI abdomen report that contains the adrenal imaging recommendation. Her results note addresses only the liver lesion, so the adrenal follow-up has not been handled by anyone else.",
+  "quote": "Ordering: Maria Alvarez, NP"
+ }
+}

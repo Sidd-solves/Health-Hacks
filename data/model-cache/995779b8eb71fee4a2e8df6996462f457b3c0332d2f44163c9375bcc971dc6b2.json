@@ -1,0 +1,59 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-30T02:14:55.543Z",
+ "output": {
+  "descriptor": {
+   "modality": "Surgical pathology",
+   "body_site": "Colon (ascending colon and sigmoid colon polyps)",
+   "laterality": "none",
+   "exam_date": "2026-07-10",
+   "exam_date_quote": "Procedure date: 07/10/2026 Procedure: Colonoscopy with polypectomy",
+   "order_reference": "Case: S26-08812",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Pathology of two colon polyps removed by cold snare at colonoscopy: tubular adenomas (6 mm ascending, 4 mm sigmoid), negative for high-grade dysplasia. The comment states they were completely removed and recommends surveillance colono... (text is cut off in the document, so the recommended interval is not stated).",
+  "summary_quotes": [
+   "A. Tubular adenoma, 6 mm. Negative for high-grade dysplasia.",
+   "B. Tubular adenoma, 4 mm. Negative for high-grade dysplasia.",
+   "Comment: Two small tubular adenomas, completely removed."
+  ],
+  "values": [
+   {
+    "name": "Specimen A, ascending colon polyp",
+    "value": "Tubular adenoma, 6 mm. Negative for high-grade dysplasia.",
+    "unit": null,
+    "ref_range": null,
+    "collected_at": "07/10/2026",
+    "quote": "A. Tubular adenoma, 6 mm. Negative for high-grade dysplasia."
+   },
+   {
+    "name": "Specimen B, sigmoid colon polyp",
+    "value": "Tubular adenoma, 4 mm. Negative for high-grade dysplasia.",
+    "unit": null,
+    "ref_range": null,
+    "collected_at": "07/10/2026",
+    "quote": "B. Tubular adenoma, 4 mm. Negative for high-grade dysplasia."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "Two small tubular adenomas, completely removed. Per current guidelines, recommend surveillance colono",
+   "author": "Grace Liu, MD",
+   "quote": "Comment: Two small tubular adenomas, completely removed. Per current guidelines, recommend surveillance colono"
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "medium",
+   "uncertainty": [
+    "incomplete_extraction",
+    "missing_source_info"
+   ],
+   "would_resolve": "The full comment text, including the recommended surveillance colonoscopy interval, which is cut off in the document."
+  },
+  "embedded_instructions": []
+ }
+}

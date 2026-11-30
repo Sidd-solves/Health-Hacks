@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-30T02:12:30.869Z",
+ "output": {
+  "detected_type": "lab_report",
+  "patient_name": "Daniel Okafor",
+  "patient_name_quote": "Patient: Daniel Okafor",
+  "patient_dob": "1979-11-02",
+  "patient_dob_quote": "DOB: 11/02/1979",
+  "occurred": {
+   "date": "2026-07-10",
+   "quote": "Procedure date: 07/10/2026"
+  },
+  "documented": {
+   "date": "2026-07-12",
+   "quote": "Electronically signed: Grace Liu, MD 07/12/2026"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Grace Liu, MD",
+  "author_quote": "Electronically signed: Grace Liu, MD 07/12/2026",
+  "organization": "Riverside Pathology Associates",
+  "organization_quote": "Riverside Pathology Associates",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": true,
+  "incomplete_reason": "The comment is cut off mid-word (\"recommend surveillance colono\"), so the surveillance recommendation and its interval are missing.",
+  "embedded_instructions": []
+ }
+}

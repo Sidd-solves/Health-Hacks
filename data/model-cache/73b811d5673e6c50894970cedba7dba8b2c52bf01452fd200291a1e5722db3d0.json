@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-30T02:13:23.915Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "Daniel Okafor",
+  "patient_name_quote": "Patient: Daniel Okafor DOB: 11/02/1979",
+  "patient_dob": "1979-11-02",
+  "patient_dob_quote": "DOB: 11/02/1979",
+  "occurred": {
+   "date": "2026-07-10",
+   "quote": "Exam date: 07/10/2026"
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": "2026-07-14T09:47",
+   "quote": "FAX 07/14/2026 09:47"
+  },
+  "author": "Owen Park, MD",
+  "author_quote": "Electronically signed: Owen Park, MD",
+  "organization": "Lakeshore Imaging Center",
+  "organization_quote": "Lakeshore Imaging Center",
+  "readability": "partly_unreadable",
+  "unreadable_reason": "Minor OCR noise in fax header/footer and some words (e.g., 'FR0M', 'nodlue', 'monhts', '07/10/2O26'), but clinical content is legible.",
+  "incomplete": true,
+  "incomplete_reason": "Fax header indicates page P.2/3, so the document appears to be part of a three-page fax and only one page is present.",
+  "embedded_instructions": []
+ }
+}

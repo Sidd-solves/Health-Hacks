@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-30T02:18:03.672Z",
+ "output": {
+  "user_id": "usr_maria_alvarez",
+  "team": "Northgate Internal Medicine",
+  "reason": "The original chest CT that found the nodule lists Maria Alvarez, NP as the ordering clinician. No document assigns the follow-up to anyone else.",
+  "quote": "Ordering: Maria Alvarez, NP"
+ }
+}

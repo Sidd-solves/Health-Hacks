@@ -1,0 +1,41 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-30T02:19:47.759Z",
+ "output": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "chest",
+   "laterality": "none",
+   "exam_date": "2026-07-10",
+   "exam_date_quote": "Exam date: 07/10/2026",
+   "order_reference": "CT CHEST WITHOUT CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Chest CT without contrast reports no bronchiectasis and a 7 mm solid left lower lobe nodule not seen on prior imaging, with a recommendation for follow-up chest CT in 6-12 months. This appears to be a faxed duplicate copy of an earlier-received report (same accession LIC-7741203).",
+  "summary_quotes": [
+   "1. No bronchiectasis to explain the",
+   "7 mm solid left lower lobe nodule.",
+   "Recommend follow-up chest CT in 6-12"
+  ],
+  "values": [],
+  "clinician_interpretation": {
+   "text": "No bronchiectasis; 7 mm solid left lower lobe nodule; follow-up chest CT recommended in 6-12 months.",
+   "author": "Owen Park, MD",
+   "quote": "Electronically signed: Owen Park, MD 07/10/2026"
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "medium",
+   "uncertainty": [
+    "poor_readability"
+   ],
+   "would_resolve": "Confirmation that this fax is a duplicate of the earlier report with accession LIC-7741203; the fax has OCR-type character errors and wrapped lines."
+  },
+  "embedded_instructions": []
+ }
+}

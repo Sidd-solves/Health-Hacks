@@ -1,0 +1,59 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-30T02:20:18.122Z",
+ "output": {
+  "descriptor": {
+   "modality": "Surgical pathology",
+   "body_site": "Ascending colon and sigmoid colon polyps",
+   "laterality": "none",
+   "exam_date": "2026-07-10",
+   "exam_date_quote": "Procedure date: 07/10/2026 Procedure: Colonoscopy",
+   "order_reference": "Case: S26-08812",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Surgical pathology from colonoscopy with polypectomy reports two small tubular adenomas (ascending colon 6 mm, sigmoid 4 mm), each negative for high-grade dysplasia, completely removed; surveillance colonoscopy in 7-10 years is recommended. The text has some OCR-like typos.",
+  "summary_quotes": [
+   "Two smal1 tubular adenomas, completely",
+   "removed. Per current guidelines, reccomend",
+   "surveil1ance colonoscopy in 7-10 years."
+  ],
+  "values": [
+   {
+    "name": "A. Ascending colon polyp",
+    "value": "Tubu1ar adenoma, 6 mm. Negative for high-grade dysplasia.",
+    "unit": null,
+    "ref_range": null,
+    "collected_at": "07/10/2026",
+    "quote": "A. Tubu1ar adenoma, 6 mm. Negative for"
+   },
+   {
+    "name": "B. Sigmoid colon polyp",
+    "value": "Tubular adenoma, 4 mm. Negative for high-grade dysplasia.",
+    "unit": null,
+    "ref_range": null,
+    "collected_at": "07/10/2026",
+    "quote": "B. Tubular adenoma, 4 mm. Negative for"
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "Two small tubular adenomas, completely removed; surveillance colonoscopy recommended in 7-10 years.",
+   "author": "Grace Liu, MD",
+   "quote": "Per current guidelines, reccomend"
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "medium",
+   "uncertainty": [
+    "poor_readability",
+    "missing_source_info"
+   ],
+   "would_resolve": "Confirmation that the colonoscopy was ordered and that this result was received and reviewed by the ordering team; the fax shows 07/14/2026 but the document was received 2026-08-01."
+  },
+  "embedded_instructions": []
+ }
+}

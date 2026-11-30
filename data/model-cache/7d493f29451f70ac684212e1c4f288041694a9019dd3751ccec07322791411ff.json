@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-30T02:23:20.603Z",
+ "output": {
+  "user_id": "usr_maria_alvarez",
+  "team": "Northgate Internal Medicine",
+  "reason": "Maria Alvarez, NP is documented as the ordering clinician of the CT chest that identified the 7 mm left lower lobe nodule and recommended follow-up CT.",
+  "quote": "Ordering: Maria Alvarez, NP"
+ }
+}

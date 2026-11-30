@@ -1,0 +1,31 @@
+FAX O7/14/2026 09:49 FROM: 55S-0143  TO: NORTHGATE IM  P.1/3
+FICTIONAL RECORD -  SYNTHETIC DEMO DATA
+- NOT A REAL PATIENT
+
+Lakeshore Imaging Center
+CT CHEST WITHOUT CONTRAST
+Patient: Daniel Okafor    D0B:
+11/02/1979    MRN: FIC-551902
+Exam date: 07/10/2026    Accession: LIC-7741203
+Ordering: Maria Alvarez, NP    Radiologist: Owen
+Park, MD
+
+Clinica1 history: Chronic cough,
+former smoker (12 pack-years).
+Evaluate for bronchiectasis.
+
+FINDINGS: No bronchiectasis. Airways are patent. There is a 7
+mm solid nodule in the left lower lobe (series 4, image 88),
+not seen on prior imaging. No consolidation or effusion.
+Heart size normal. Visualized upper abdomen unremarkable.
+
+IMPRESSlON:
+1. No bronchiectasis to explain the
+cough.
+2. 7 mm solid left lower lobe nodule.
+Recommend follow-up chest CT in 6-12
+months.
+
+Electronically signed: Owen Park, MD 07/10/2026
+15:02
+FAX 07/14/2026 09:49 FROM: 555-O143  TO: NORTHGATE lM  P.1/3

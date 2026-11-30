@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-30T02:23:42.109Z",
+ "output": {
+  "detected_type": "unknown",
+  "patient_name": null,
+  "patient_name_quote": null,
+  "patient_dob": null,
+  "patient_dob_quote": null,
+  "occurred": {
+   "date": null,
+   "quote": null
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": null,
+  "author_quote": null,
+  "organization": null,
+  "organization_quote": null,
+  "readability": "unreadable",
+  "unreadable_reason": "Document contains no extractable text; page 1 is blank.",
+  "incomplete": true,
+  "incomplete_reason": "Only a page marker with no content is present; the document appears empty or the scan failed to capture text.",
+  "embedded_instructions": []
+ }
+}

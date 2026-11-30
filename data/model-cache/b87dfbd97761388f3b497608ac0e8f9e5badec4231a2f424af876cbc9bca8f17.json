@@ -1,0 +1,56 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-30T02:23:56.904Z",
+ "output": {
+  "descriptor": {
+   "modality": "Surgical pathology (colonoscopy with polypectomy specimens)",
+   "body_site": "Ascending colon and sigmoid colon polyps",
+   "laterality": "none",
+   "exam_date": "2026-07-10",
+   "exam_date_quote": "Procedure date: 07/10/2026 Procedure: Colonoscopy with polypectomy",
+   "order_reference": "Case: S26-08812",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Pathology of two colon polyps removed by cold snare shows tubular adenomas (6 mm ascending, 4 mm sigmoid), negative for high-grade dysplasia, described as completely removed; surveillance colonoscopy in 7-10 years is recommended.",
+  "summary_quotes": [
+   "A. Tubular adenoma, 6 mm. Negative for high-grade dysplasia.",
+   "B. Tubular adenoma, 4 mm. Negative for high-grade dysplasia.",
+   "Comment: Two small tubular adenomas, completely removed."
+  ],
+  "values": [
+   {
+    "name": "Specimen A ascending colon polyp",
+    "value": "Tubular adenoma, 6 mm. Negative for high-grade dysplasia.",
+    "unit": null,
+    "ref_range": null,
+    "collected_at": "07/10/2026",
+    "quote": "A. Tubular adenoma, 6 mm. Negative for high-grade dysplasia."
+   },
+   {
+    "name": "Specimen B sigmoid colon polyp",
+    "value": "Tubular adenoma, 4 mm. Negative for high-grade dysplasia.",
+    "unit": null,
+    "ref_range": null,
+    "collected_at": "07/10/2026",
+    "quote": "B. Tubular adenoma, 4 mm. Negative for high-grade dysplasia."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "Two small tubular adenomas, completely removed. Surveillance colonoscopy recommended in 7-10 years per current guidelines.",
+   "author": "Grace Liu, MD",
+   "quote": "Two small tubular adenomas, completely removed."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}
