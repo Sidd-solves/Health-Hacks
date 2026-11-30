@@ -152,6 +152,11 @@ function deriveTiming(
   if (parsed.min.value > max || (parsed.max && parsed.max.value > max)) return { timing: { kind: "unspecified" }, why: `Implausible interval "${words}"` };
   const timing: Timing = { kind: "interval", anchor, anchorDescription, min: parsed.min, derivation };
   if (parsed.max) timing.max = parsed.max;
+  // "within 4 weeks" / "no later than 3 months" is a deadline, not a start date: the window is now to 4 weeks.
+  else if (/\b(within|no later than|not later than|no more than|up to)\b/i.test(words)) {
+    timing.min = { value: 0, unit: parsed.min.unit };
+    timing.max = parsed.min;
+  }
   return { timing };
 }
 

@@ -24,6 +24,7 @@ import { buildPatientView } from "./rules/patientView";
 import { diffStates, type Change } from "./projector/diff";
 import { proposeAction as proposeActionCommand } from "./commands";
 import { recordedAfter } from "./db/store";
+import { sha256 } from "./ids";
 
 function validated<T>(schema: z.ZodType<T>, value: unknown, what: string): T {
   const r = schema.safeParse(value);
@@ -130,3 +131,29 @@ export async function getReviewQueue(patientId: string) {
 
 export type { WorklistFilters } from "./rules/worklist";
 export type { Change } from "./projector/diff";
+
+/** The demo care team every new patient starts with (fictional staff; editable later). */
+const DEFAULT_CARE_TEAM: Patient["careTeam"] = [
+  { userId: "usr_amara_chen", name: "Dr. Amara Chen", role: "clinician", team: "Primary Care - Maple Street" },
+  { userId: "usr_jordan_pike", name: "Jordan Pike", role: "coordinator", team: "Care Coordination" },
+  { userId: "usr_lena_ortiz", name: "Dr. Lena Ortiz", role: "supervisor", team: "Clinical Quality" },
+];
+
+/**
+ * Start a new patient record from a person's own upload (fictional or de-identified data only).
+ * Staff only. The same name + birth date never creates a second patient: it returns the existing one.
+ */
+export async function createPatient(input: { name: string; dob: string }, actor: Actor): Promise<Patient> {
+  assertAllowed(actor, "confirm_document");
+  const name = input.name.replace(/\s+/g, " ").trim();
+  const dob = input.dob.slice(0, 10);
+  if (name.length < 2 || name.length > 80 || !/^[\p{L}][\p{L} .'-]*$/u.test(name)) throw new EngineError("validation_error", "Enter the patient's name (letters, spaces, . ' - only).");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dob) || Number.isNaN(Date.parse(dob)) || dob > (await now()).slice(0, 10) || dob < "1900-01-01") throw new EngineError("validation_error", "Enter a real birth date (YYYY-MM-DD).");
+  const store = getStore();
+  const existing = (await store.listPatients()).find((p) => p.name.toLowerCase() === name.toLowerCase() && p.dob.slice(0, 10) === dob);
+  if (existing) return validated(S.Patient, existing, "Patient");
+  const slug = name.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 24) || "patient";
+  const patient: Patient = { id: `pat_${slug}_${sha256(`${name}|${dob}`).slice(0, 6)}`, name, dob, careTeam: DEFAULT_CARE_TEAM, caregivers: [] };
+  await store.upsertPatient(patient);
+  return validated(S.Patient, patient, "Patient");
+}
