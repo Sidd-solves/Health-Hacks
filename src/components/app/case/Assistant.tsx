@@ -2,17 +2,32 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUp, MessageCircleQuestion, SearchX } from "lucide-react";
 import { answer, SUGGESTED, type Answer } from "@/ui/assistant";
+import { apiPost, useSession } from "@/ui/api";
+import type { Citation } from "@/shared/types";
 import { TONE_VAR } from "@/ui/labels";
 import { Cite, useCase } from "./context";
 
 interface Turn {
   q: string;
-  a: Answer;
+  a: Answer | null; // null while Claude is reading
+  by: "model" | "rules";
+  model?: string;
+  cached?: boolean;
+}
+
+interface ModelAnswer {
+  source: "model" | "unavailable";
+  headline?: string;
+  answered?: boolean;
+  lines?: { text: string; cite: Citation }[];
+  model?: string;
+  cached?: boolean;
 }
 
 /** Ask the case: answers come only from this patient's record, each line with its source passage. */
 export function Assistant() {
-  const { state } = useCase();
+  const { state, readOnly } = useCase();
+  const { actor } = useSession();
   const [turns, setTurns] = useState<Turn[]>([]);
   const [q, setQ] = useState("");
   const end = useRef<HTMLDivElement>(null);
@@ -23,8 +38,24 @@ export function Assistant() {
   const ask = (text: string) => {
     const t = text.trim();
     if (!t) return;
-    setTurns((x) => [...x, { q: t, a: answer(state, t) }]);
     setQ("");
+    // Viewing an earlier date: the rules answer reflects that date exactly, so use it.
+    if (readOnly) return setTurns((x) => [...x, { q: t, a: answer(state, t), by: "rules" }]);
+    const idx = turns.length;
+    setTurns((x) => [...x, { q: t, a: null, by: "model" }]);
+    const settle = (turn: Turn) => setTurns((x) => x.map((y, k) => (k === idx ? turn : y)));
+    apiPost<ModelAnswer>("/api/assistant", actor, { patientId: state.patient.id, question: t })
+      .then((r) => {
+        if (r.source !== "model" || !r.lines) return settle({ q: t, a: answer(state, t), by: "rules" });
+        settle({
+          q: t,
+          by: "model",
+          model: r.model,
+          cached: r.cached,
+          a: { headline: r.headline ?? "", found: Boolean(r.answered), basis: "this patient's records", lines: r.lines.map((l) => ({ text: l.text, cite: l.cite, tone: "sky" as const })) },
+        });
+      })
+      .catch(() => settle({ q: t, a: answer(state, t), by: "rules" }));
   };
 
   return (
@@ -48,6 +79,11 @@ export function Assistant() {
         {turns.map((t, i) => (
           <div key={i} className="fade-up mb-4">
             <div className="mb-2 ml-auto w-fit max-w-[85%] rounded-lg rounded-br-sm bg-[var(--accent)] px-2.5 py-1.5 text-[12.5px] text-white">{t.q}</div>
+            {!t.a ? (
+              <div className="flex items-center gap-2 rounded-lg border border-[var(--line)] bg-[var(--surface-2)] p-2.5 text-[12.5px] text-ink-2">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-[var(--accent)]" /> Reading {state.patient.name.split(" ")[0]}&apos;s records and checking every quote…
+              </div>
+            ) : (
             <div className="rounded-lg border border-[var(--line)] bg-[var(--surface-2)] p-2.5">
               <div className="mb-1.5 flex items-start gap-1.5 text-[13px] font-semibold">
                 {!t.a.found && <SearchX size={14} className="mt-0.5 text-ink-3" />}
@@ -64,8 +100,12 @@ export function Assistant() {
                   </li>
                 ))}
               </ul>
-              <div className="mt-2 border-t border-[var(--line)] pt-1.5 text-[11px] text-ink-4">From: {t.a.basis} · answered by rules, no AI model</div>
+              <div className="mt-2 border-t border-[var(--line)] pt-1.5 text-[11px] text-ink-4">
+                From: {t.a.basis} ·{" "}
+                {t.by === "model" ? `answered by Claude (${t.model ?? "Sonnet"}${t.cached ? ", recorded answer" : ""}); every quote checked against the record` : "answered by rules (live AI is off)"}
+              </div>
             </div>
+            )}
           </div>
         ))}
         {turns.length > 0 && (
