@@ -446,7 +446,8 @@ function ClinicalQuestion() {
         const open = c.status === "suspected" || c.status === "investigating";
         const lastAt = steps[steps.length - 1]?.at;
         const idle = lastAt ? relDays(lastAt, state.asOf) : 0;
-        const stalled = open && !waiting.length && !answered.length && idle > 30;
+        // Stalled = a workup was started and then nothing: no test waiting, no answer, 30+ days. (A passing impression is not "stalled".)
+        const stalled = c.status === "investigating" && !waiting.length && !answered.length && idle > 30;
         return (
           <div key={c.id} className="border-b border-[var(--line)] px-3.5 py-3 last:border-0">
             <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
