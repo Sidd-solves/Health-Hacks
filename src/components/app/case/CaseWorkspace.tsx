@@ -412,16 +412,24 @@ function ReviewFlags({ patientId }: { patientId: string }) {
   );
 }
 
-/** Tracer-style "original hypothesis": the documented clinical question, the alternatives the note names, and what was ordered for it. */
+/** Question journey: each documented clinical question, why it has its status, how it moved across the records, and what would settle it. */
 function ClinicalQuestion() {
-  const { state } = useCase();
+  const { state, setActive } = useCase();
   if (!state.concerns.length) return null;
-  const STATUS: Record<string, string> = { suspected: "Suspected", investigating: "Being investigated", established: "Established", previously_considered: "Previously considered", not_pursued: "Not pursued", unclear: "Status unclear" };
+  const STATUS: Record<string, { label: string; tone: "violet" | "sky" | "emerald" | "slate" | "amber" }> = {
+    suspected: { label: "Suspected", tone: "violet" },
+    investigating: { label: "Being investigated", tone: "sky" },
+    established: { label: "Established", tone: "emerald" },
+    previously_considered: { label: "Previously considered", tone: "slate" },
+    not_pursued: { label: "Ruled out / not pursued", tone: "slate" },
+    unclear: { label: "Status unclear", tone: "amber" },
+  };
+  const DOT: Record<string, string> = { violet: "var(--violet)", sky: "var(--sky)", emerald: "var(--emerald)", slate: "var(--ink-4)", amber: "var(--amber)" };
   return (
     <section className="card">
       <div className="card-head">
-        <Target size={13} className="text-ink-3" /> Clinical question
-        <span className="font-normal text-ink-3">what the ordering clinician was trying to find out, in their words</span>
+        <Target size={13} className="text-ink-3" /> Question journey
+        <span className="font-normal text-ink-3">what the clinician was trying to find out, and how far it got</span>
       </div>
       {state.concerns.map((c) => {
         const quote = c.citations[0]?.quote ?? "";
@@ -430,32 +438,78 @@ function ClinicalQuestion() {
         const lbl = c.label.toLowerCase();
         const alts = alternativesIn(`${c.label} ${sentence}`).filter((a) => !lbl.includes(a.toLowerCase()) && !a.toLowerCase().includes(lbl.replace(/^(evaluate for|r\/o|rule out)\s+/, "")));
         const tests = state.orders.filter((o) => o.concernIds.includes(c.id));
+        const st = STATUS[c.status] ?? { label: c.status, tone: "slate" as const };
+        const steps = c.history?.length ? c.history : [{ documentId: c.citations[0]?.documentId ?? "", at: (doc?.occurredAt ?? doc?.receivedAt ?? state.asOf).slice(0, 10), status: c.status, citation: c.citations[0], reason: "", by: "ai" as const }];
+        // What would settle it: a linked test still waiting, an answer that arrived, or nothing ordered at all.
+        const answered = tests.map((o) => ({ o, r: state.results.find((r) => r.orderId === o.id) })).filter((x) => x.r);
+        const waiting = tests.filter((o) => !state.results.some((r) => r.orderId === o.id) && o.state !== "canceled" && o.state !== "replaced");
+        const open = c.status === "suspected" || c.status === "investigating";
+        const lastAt = steps[steps.length - 1]?.at;
+        const idle = lastAt ? relDays(lastAt, state.asOf) : 0;
+        const stalled = open && !waiting.length && !answered.length && idle > 30;
         return (
-          <div key={c.id} className="grid gap-x-4 gap-y-2 border-b border-[var(--line)] px-3.5 py-3 last:border-0 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-            <div>
-              <div className="mb-1 flex flex-wrap items-center gap-1.5">
-                <span className="text-[14px] font-semibold">{c.label}</span>
-                <Chip tone="violet">{STATUS[c.status] ?? c.status}</Chip>
-                {c.confidence.level !== "high" && <Chip tone="amber">Extraction confidence {c.confidence.level}</Chip>}
+          <div key={c.id} className="border-b border-[var(--line)] px-3.5 py-3 last:border-0">
+            <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
+              <span className="text-[14px] font-semibold">{c.label}</span>
+              <Chip tone={st.tone}>{st.label}</Chip>
+              {stalled && <Chip tone="amber">Stalled {idle} days</Chip>}
+              {c.confidence.level !== "high" && <Chip tone="slate">Extraction confidence {c.confidence.level}</Chip>}
+            </div>
+            {c.statusReason && (
+              <div className="mb-2 flex items-start gap-1.5 text-[12px] text-ink-2">
+                <span className={`mt-px shrink-0 rounded px-1 text-[10.5px] font-semibold ${c.statusReason.by === "rules" ? "bg-[var(--surface-3)] text-ink-2" : "bg-violet-50 text-violet-700"}`}>{c.statusReason.by === "rules" ? "Rule" : "AI judge"}</span>
+                <span>{c.statusReason.text}</span>
               </div>
-              {alts.length > 0 && (
-                <div className="mb-1 text-[12px] text-ink-2">
-                  <span className="text-ink-3">Alternatives the note names: </span>
-                  {alts.join(" · ")}
+            )}
+            <ol className="relative mb-2 flex flex-wrap items-stretch gap-x-1 gap-y-2">
+              {steps.map((h, k) => {
+                const t = STATUS[h.status] ?? STATUS.unclear;
+                const d = state.documents.find((x) => x.id === h.documentId);
+                return (
+                  <li key={`${h.documentId}-${k}`} className="fade-up flex items-stretch" style={{ animationDelay: `${k * 70}ms` }}>
+                    {k > 0 && <span className="mx-1 self-center text-ink-4">→</span>}
+                    <button type="button" onClick={() => h.citation && setActive(h.citation, "violet")} className="group max-w-[260px] rounded-md border border-[var(--line)] px-2 py-1.5 text-left transition hover:-translate-y-px hover:border-[var(--line-2)] hover:bg-[var(--surface-2)]" title={h.reason || undefined}>
+                      <div className="flex items-center gap-1.5 text-[11px] text-ink-3">
+                        <span className="h-2 w-2 rounded-full" style={{ background: DOT[t.tone] }} />
+                        {fmtDate(h.at)} · {d?.title ?? "record"}
+                      </div>
+                      <div className="text-[12px] font-semibold">{t.label}</div>
+                      {h.citation && <div className="line-clamp-2 text-[11.5px] text-ink-2 italic">“{h.citation.quote}”</div>}
+                    </button>
+                  </li>
+                );
+              })}
+              <li className="fade-up flex items-stretch" style={{ animationDelay: `${steps.length * 70}ms` }}>
+                <span className="mx-1 self-center text-ink-4">→</span>
+                <div className={`max-w-[280px] rounded-md border border-dashed px-2 py-1.5 text-[12px] ${stalled ? "border-amber-300 bg-amber-50/60" : "border-[var(--line-2)]"}`}>
+                  <div className="text-[11px] text-ink-3">What would settle it</div>
+                  {answered.length > 0 ? (
+                    answered.map(({ o, r }) => (
+                      <button key={o.id} type="button" className="block text-left font-medium text-[var(--accent)] hover:underline" onClick={() => r!.summaryCitations[0] && setActive(r!.summaryCitations[0], "teal")}>
+                        Answer arrived: {o.label}
+                      </button>
+                    ))
+                  ) : waiting.length > 0 ? (
+                    waiting.map((o) => (
+                      <div key={o.id} className="font-medium">
+                        Waiting on {o.label}
+                        {o.orderedAt ? <span className="font-normal text-ink-3"> · ordered {fmtDate(o.orderedAt)}</span> : null}
+                      </div>
+                    ))
+                  ) : open ? (
+                    <div className="font-medium">{stalled ? "Nothing ordered to answer it, and nothing new for " + idle + " days" : "Nothing ordered to answer it yet"}</div>
+                  ) : (
+                    <div className="font-medium">{c.status === "established" ? "Answered: documented as established" : c.status === "not_pursued" ? "Closed: ruled out or no longer pursued" : "Needs the original record"}</div>
+                  )}
                 </div>
-              )}
-              {tests.length > 0 && (
-                <div className="text-[12px] text-ink-2">
-                  <span className="text-ink-3">Ordered to answer it: </span>
-                  {tests.map((t) => t.label).join(" · ")}
-                </div>
-              )}
-            </div>
-            <div className="flex flex-col gap-1">
-              {c.citations.slice(0, 1).map((x, j) => (
-                <Cite key={j} c={x} tone="violet" />
-              ))}
-            </div>
+              </li>
+            </ol>
+            {alts.length > 0 && (
+              <div className="text-[12px] text-ink-2">
+                <span className="text-ink-3">Alternatives the note names: </span>
+                {alts.join(" · ")}
+              </div>
+            )}
           </div>
         );
       })}
