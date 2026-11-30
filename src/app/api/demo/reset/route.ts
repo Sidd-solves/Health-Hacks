@@ -14,6 +14,7 @@ export const POST = handle(async (req) => {
     "body",
   );
   assertAllowed(b.actor, "demo_control");
-  const ids = b.cases === "all" ? listCaseIds() : (b.cases ?? MAIN_CASES);
+  // "all" = the hand-made demo cases; generated eval cases (gen-*) never load into the demo.
+  const ids = b.cases === "all" ? listCaseIds().filter((id) => !id.startsWith("gen-")) : (b.cases ?? MAIN_CASES);
   return ok(await resetDemo(ids));
 });

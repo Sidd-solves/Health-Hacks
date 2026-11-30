@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-30T00:30:28.641Z",
+ "output": {
+  "detected_type": "visit_note",
+  "patient_name": "Dennis Kowalski",
+  "patient_name_quote": "Patient: Dennis Kowalski",
+  "patient_dob": "1968-03-11",
+  "patient_dob_quote": "DOB 03/11/1968",
+  "occurred": {
+   "date": "2026-10-14",
+   "quote": "Date: 10/14/2026"
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Dr. Amara Chen",
+  "author_quote": "Dr. Amara Chen (clinician)",
+  "organization": "Maple Street Primary Care",
+  "organization_quote": "Maple Street Primary Care",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

@@ -488,6 +488,16 @@ async function rulesPassInner(patientId: string, trigger: string, ctx: RulesCont
     // Promise Catcher: an order that exists only in what was SAID in the visit (a consented transcript),
     // with no order record and no signed note naming it, is flagged before it can silently disappear.
     const spokenOnly = o.citations.length > 0 && o.citations.every((c) => isConversationDoc(state.documents.find((d) => d.id === c.documentId)));
+    // A plan said for LATER ("We'll recheck your thyroid level in about three months") is already a tracked
+    // follow-up; it is not an order that should exist today, so it is never "said, never ordered".
+    const sameSentence = (c: { documentId: string; start: number; end: number }) =>
+      o.citations.some((q) => q.documentId === c.documentId && q.start < c.end && c.start < q.end);
+    const trackedLater = [...state.tasks, ...newTasks].some((x) => {
+      if (x.kind !== "follow_up_recommendation" || !x.recommendationOf) return false;
+      const f = state.findings.find((ff) => ff.id === x.recommendationOf);
+      return Boolean(f && [...f.citations, ...(f.recommendation?.citations ?? [])].some(sameSentence));
+    });
+    if (spokenOnly && trackedLater) continue;
     if (spokenOnly && !writtenMention(o, state)) {
       const conv = state.documents.find((d) => d.id === o.citations[0].documentId)!;
       const said = (conv.occurredAt ?? conv.documentedAt ?? o.orderedAt).slice(0, 10);
