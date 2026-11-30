@@ -38,7 +38,8 @@ export type AIStep =
   | "review_completion"
   | "propose_escalation"
   | "find_barriers"
-  | "prepare_action";
+  | "prepare_action"
+  | "judge_concern_status";
 
 /** Points at the exact text a statement came from. Powers click-to-source. */
 export interface Citation {
@@ -139,6 +140,15 @@ export interface Patient {
 
 export type ConcernStatus = "suspected" | "investigating" | "established" | "previously_considered" | "not_pursued" | "unclear";
 
+export interface ConcernStep {
+  documentId: ID;
+  at: ISODate; // when the document says it happened
+  status: ConcernStatus;
+  citation: Citation; // the words that set this status
+  reason: string; // plain-words rule that decided it
+  by: "rules" | "ai"; // rulebook decided, or the AI judge on a borderline case
+}
+
 export interface Concern {
   id: ID;
   label: string; // "Evaluate for pulmonary nodule", never upgraded to a diagnosis
@@ -146,6 +156,10 @@ export interface Concern {
   provenance: Provenance;
   citations: Citation[];
   confidence: Confidence;
+  /** Why the current status (optional; added 2026-11-30). */
+  statusReason?: { text: string; by: "rules" | "ai" };
+  /** How the question moved, one step per record that spoke to it (optional; added 2026-11-30). */
+  history?: ConcernStep[];
 }
 
 export interface Order {

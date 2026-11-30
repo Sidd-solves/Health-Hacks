@@ -44,6 +44,7 @@ export const AIStep = z.enum([
   "propose_escalation",
   "find_barriers",
   "prepare_action",
+  "judge_concern_status",
 ]);
 
 export const Actor = z.discriminatedUnion("kind", [
@@ -177,6 +178,15 @@ export const ConcernStatus = z.enum([
   "unclear",
 ]);
 
+export const ConcernStep = z.object({
+  documentId: ID,
+  at: z.string(),
+  status: ConcernStatus,
+  citation: Citation,
+  reason: z.string(),
+  by: z.enum(["rules", "ai"]),
+});
+
 export const Concern = z.object({
   id: ID,
   label: z.string(),
@@ -184,6 +194,8 @@ export const Concern = z.object({
   provenance: Provenance,
   citations: z.array(Citation),
   confidence: Confidence,
+  statusReason: z.object({ text: z.string(), by: z.enum(["rules", "ai"]) }).optional(),
+  history: z.array(ConcernStep).optional(),
 });
 
 export const OrderState = z.enum([
