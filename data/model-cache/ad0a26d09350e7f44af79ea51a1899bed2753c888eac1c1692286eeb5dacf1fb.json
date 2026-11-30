@@ -1,0 +1,20 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-30T03:57:24.014Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "reccomend dedicated\nadrenal protocol CT in 12 months to confirm\nstability.",
+    "description": "Follow-up adrenal protocol CT recommended in 12 months to confirm stability of the left adrenal nodule. It was extracted only as part of a finding, not as a separate recommendation with timing."
+   },
+   {
+    "kind": "finding",
+    "quote": "Left adrenal nodule, likely adenoma (see findings).",
+    "description": "Impression lists the left adrenal nodule as 'likely adenoma', which is not a confirmed diagnosis. The nodule needs follow-up imaging."
+   }
+  ]
+ }
+}

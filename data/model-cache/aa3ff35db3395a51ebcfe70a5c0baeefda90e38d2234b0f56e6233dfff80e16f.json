@@ -1,0 +1,21 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-30T03:59:15.174Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_46a9f9d9cbaaa143",
+    "relation": "no_relation",
+    "quotes": [
+     "There is a 7 mm solid nodule in the left lower lobe (series 4, image 88), not seen on prior imaging."
+    ],
+    "explanation": "The document is a CT chest dated 07/10/2026 that describes the same 7 mm solid left lower lobe nodule, but it appears to be the report where the nodule was found (\"not seen on prior imaging\"), not a follow-up exam. The document's recommendation date is not stated, so it cannot be shown to be a follow-up performed after the recommendation. The impression is truncated (\"remainder of page not received\"), so no follow-up recommendation or completion is documented here.",
+    "performed_date": "2026-07-10",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

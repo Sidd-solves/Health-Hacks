@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-30T03:58:08.817Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "Daniel Okafor",
+  "patient_name_quote": "Patient: Daniel Okafor",
+  "patient_dob": "1979-11-02",
+  "patient_dob_quote": "11/02/1979",
+  "occurred": {
+   "date": "2026-07-10",
+   "quote": "Exam date: 07/10/2026"
+  },
+  "documented": {
+   "date": "2026-07-10T15:02",
+   "quote": "Electronically signed: Owen Park, MD 07/10/2026"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Owen Park, MD",
+  "author_quote": "Electronically signed: Owen Park, MD",
+  "organization": "Lakeshore Imaging Center",
+  "organization_quote": "Lakeshore Imaging Center",
+  "readability": "partly_unreadable",
+  "unreadable_reason": "Minor OCR noise in some characters (e.g., 'D0B', 'Clinica1', 'IMPRESSlON', 'O7/14/2026'), but content remains interpretable.",
+  "incomplete": true,
+  "incomplete_reason": "Fax header shows P.1/3, indicating only page 1 of 3 is present in this document.",
+  "embedded_instructions": []
+ }
+}

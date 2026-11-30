@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-30T04:02:08.709Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "Recommend folow-up chest CT in\n6-12 monhts.",
+    "description": "Radiologist recommends follow-up chest CT in 6-12 months for the 7 mm solid left lower lobe nodule. Only the finding was extracted; the recommendation and its timeframe were not captured as a separate follow-up item."
+   }
+  ]
+ }
+}

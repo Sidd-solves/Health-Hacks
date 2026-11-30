@@ -1,0 +1,30 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-30T03:59:12.512Z",
+ "output": {
+  "findings": [
+   {
+    "description": "7 mm solid nodule, left lower lobe, not seen on prior imaging",
+    "quote": "There is a 7 mm solid nodule in the left lower lobe (series 4, image 88), not seen on prior imaging.",
+    "location": "left lower lobe",
+    "laterality": "left",
+    "incidental": true,
+    "previously_documented": false,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": null,
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "missing_source_info",
+      "incomplete_extraction"
+     ],
+     "would_resolve": "The remainder of the report (rest of the impression) was not received; it may contain a follow-up recommendation for the nodule."
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

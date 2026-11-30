@@ -133,13 +133,13 @@ export function ledgerTotal(phase?: string): number {
     .reduce((n, r) => n + (r.usd ?? 0), 0);
 }
 
-function recordCost(model: string, u: Usage) {
+export function recordCost(model: string, u: Usage) {
   const usd = costOf(model, u);
   fs.appendFileSync(LEDGER(), JSON.stringify({ at: new Date().toISOString(), phase: process.env.CARETHREAD_PHASE ?? "", model, input: u.input_tokens, output: u.output_tokens, cacheWrite: u.cache_creation_input_tokens ?? 0, cacheRead: u.cache_read_input_tokens ?? 0, usd }) + "\n");
 }
 
 /** Stops live calls once the budget (CARETHREAD_BUDGET_USD, default $60) is reached. */
-function assertBudget() {
+export function assertBudget() {
   const cap = Number(process.env.CARETHREAD_BUDGET_USD ?? 60);
   const spent = ledgerTotal();
   if (spent >= cap) throw new ModelUnavailableError(`Budget reached: $${spent.toFixed(2)} of $${cap.toFixed(2)} spent on live model calls. Raise CARETHREAD_BUDGET_USD to continue.`);
