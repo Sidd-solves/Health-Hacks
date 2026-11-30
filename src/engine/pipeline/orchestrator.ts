@@ -1029,17 +1029,23 @@ async function rulesPassInner(patientId: string, trigger: string, ctx: RulesCont
   pc = await loadCase(patientId);
   state = pc.state;
   const suggestedFor = new Set((await getStore().listEvents(patientId, { types: ["owner.suggested"] })).map((e) => (e.payload as { taskId?: string }).taskId));
-  for (const task of state.tasks.filter((x) => x.owner.state === "none" && !isClosed(x, t))) {
-    if (suggestedFor.has(task.id)) continue;
-    const docs = state.documents.filter((d) => task.recommendationOf ? state.findings.find((f) => f.id === task.recommendationOf)?.citations.some((c) => c.documentId === d.id) : task.orderId ? state.orders.find((o) => o.id === task.orderId)?.citations.some((c) => c.documentId === d.id) : false);
-    const ordering = state.documents.filter((d) => d.type === "visit_note" || d.type === "order" || d.type === "discharge").slice(-2);
-    try {
-      const r = await runProposeOwner(task, state, trigger, [...docs, ...ordering].filter((d, i, a) => a.findIndex((x) => x.id === d.id) === i));
-      const actor: Actor = { kind: "ai", step: "propose_owner", model: r.model, runId: r.runId };
-      await write([{ patientId, type: "owner.suggested", actor, payload: { taskId: task.id, ownership: r.ownership ?? { state: "none" }, reason: r.reason } }]);
-    } catch {
-      // Owner proposal failure leaves the task unowned (visible in the ownership-review queue).
-    }
+  // Proposals are independent of each other: ask for them together, then record them in task order.
+  const unowned = state.tasks.filter((x) => x.owner.state === "none" && !isClosed(x, t) && !suggestedFor.has(x.id));
+  const proposals = await Promise.all(
+    unowned.map(async (task) => {
+      const docs = state.documents.filter((d) => task.recommendationOf ? state.findings.find((f) => f.id === task.recommendationOf)?.citations.some((c) => c.documentId === d.id) : task.orderId ? state.orders.find((o) => o.id === task.orderId)?.citations.some((c) => c.documentId === d.id) : false);
+      const ordering = state.documents.filter((d) => d.type === "visit_note" || d.type === "order" || d.type === "discharge").slice(-2);
+      try {
+        return { task, r: await runProposeOwner(task, state, trigger, [...docs, ...ordering].filter((d, i, a) => a.findIndex((x) => x.id === d.id) === i)) };
+      } catch {
+        return null; // Owner proposal failure leaves the task unowned (visible in the ownership-review queue).
+      }
+    }),
+  );
+  for (const p of proposals) {
+    if (!p) continue;
+    const actor: Actor = { kind: "ai", step: "propose_owner", model: p.r.model, runId: p.r.runId };
+    await write([{ patientId, type: "owner.suggested", actor, payload: { taskId: p.task.id, ownership: p.r.ownership ?? { state: "none" }, reason: p.r.reason } }]);
   }
 
   // 9. Escalation (clock advance): rules decide; the model only drafts text.
