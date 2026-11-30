@@ -1,9 +1,9 @@
 "use client";
 import Link from "next/link";
 import { Fragment as Frag, memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import { ArrowUpRight, CheckCircle2, GitCompareArrows, Download, FileText, Gauge, Play, Quote as QuoteIcon, Radar, RotateCcw, Search, ShieldCheck, X } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Sparkles, GitCompareArrows, Download, FileText, Gauge, Play, Quote as QuoteIcon, Radar, RotateCcw, Search, ShieldCheck, X } from "lucide-react";
 import type { CaseState } from "@/shared/types";
-import { useApi } from "@/ui/api";
+import { apiPost, useApi, useSession } from "@/ui/api";
 import { useAllCases } from "@/ui/data";
 import { fmtDate } from "@/ui/labels";
 import { generateCohort, type ScanDoc, type ScanPatient } from "@/ui/scan/cohort";
@@ -351,7 +351,42 @@ function LateChip({ f }: { f: ScanFind }) {
 
 type Filter = "open" | "lost" | "fake" | "barrier" | "closed" | "not_needed";
 
+interface Deep {
+  verdict?: "confirmed_open" | "actually_done" | "no_real_recommendation" | "not_due_yet" | "needs_a_person";
+  summary?: string;
+  quotes?: { label: string; docId: string; quote: string }[];
+  cached?: boolean;
+  unavailable?: boolean;
+}
+const VERDICT: Record<NonNullable<Deep["verdict"]>, { label: string; tone: "amber" | "emerald" | "slate" | "sky" | "violet" }> = {
+  confirmed_open: { label: "AI confirms: still open", tone: "amber" },
+  actually_done: { label: "AI disagrees: looks done", tone: "emerald" },
+  no_real_recommendation: { label: "AI disagrees: no real recommendation", tone: "slate" },
+  not_due_yet: { label: "AI: not due yet", tone: "sky" },
+  needs_a_person: { label: "AI: needs a person", tone: "violet" },
+};
+const findKey = (f: ScanFind) => `${f.patientId}-${f.reportDocId}-${f.quote.start}`;
+
 function Results({ result }: { result: Result }) {
+  const { actor } = useSession();
+  const [deep, setDeep] = useState<Map<string, Deep | "loading">>(new Map());
+  const deepRead = (fs: ScanFind[]) => {
+    for (const f of fs) {
+      const k = findKey(f);
+      if (deep.has(k)) continue;
+      setDeep((m) => new Map(m).set(k, "loading"));
+      const p = result.patients.find((x) => x.id === f.patientId);
+      apiPost<Deep>("/api/scan/deep-read", actor, {
+        patientName: f.patientName,
+        today: result.today,
+        test: f.test,
+        scanStatus: f.status,
+        docs: (p?.docs ?? []).map((d) => ({ id: d.id, type: d.type, title: d.title, date: d.date, text: d.text.slice(0, 8000) })),
+      })
+        .then((r) => setDeep((m) => new Map(m).set(k, r)))
+        .catch(() => setDeep((m) => new Map(m).set(k, { unavailable: true })));
+    }
+  };
   const s = result.summary;
   const [filter, setFilter] = useState<Filter>("open");
   const [q, setQ] = useState("");
@@ -399,6 +434,9 @@ function Results({ result }: { result: Result }) {
       <section className="card overflow-hidden">
         <div className="flex flex-wrap items-center gap-2 border-b border-[var(--line)] px-3 py-2">
           <span className="text-[13px] font-semibold">Review list</span>
+          <button className="btn h-7" onClick={() => deepRead(rows.slice(0, 5))} aria-label="Deep read top 5 with AI" title="Claude re-reads each patient's records and confirms or corrects the rules, with exact quotes">
+            <Sparkles size={12} /> Deep read top 5 with AI
+          </button>
           <span className="text-[11.5px] text-ink-3">ordered by how late, raised by the report&apos;s urgent wording. A priority for review, not a clinical risk score.</span>
           <div className="ml-auto flex max-w-full flex-wrap items-center gap-2">
             <div className="scroll-thin max-w-full overflow-x-auto [&>div]:w-max">
@@ -452,7 +490,26 @@ function Results({ result }: { result: Result }) {
                   <td>
                     <LateChip f={f} />
                   </td>
-                  <td className="max-w-[340px] text-[12px] text-ink-2">{f.why.length ? f.why.join(" · ") : f.evidence ? `Proof: ${f.evidence.title}, ${fmtDate(f.evidence.date)}` : "—"}</td>
+                  <td className="max-w-[340px] text-[12px] text-ink-2">
+                    {f.why.length ? f.why.join(" · ") : f.evidence ? `Proof: ${f.evidence.title}, ${fmtDate(f.evidence.date)}` : "—"}
+                    {(() => {
+                      const d = deep.get(findKey(f));
+                      if (!d) return null;
+                      if (d === "loading") return <div className="mt-1 flex items-center gap-1.5 text-[11.5px] text-ink-3"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--accent)]" /> Claude is re-reading the records…</div>;
+                      if (d.unavailable || !d.verdict) return <div className="mt-1 text-[11.5px] text-ink-3">Deep read unavailable (live AI is off in this preview).</div>;
+                      return (
+                        <div className="fade mt-1.5 rounded-md border border-[var(--line)] bg-[var(--surface-2)] p-1.5">
+                          <Chip tone={VERDICT[d.verdict].tone}>{VERDICT[d.verdict].label}</Chip>
+                          <div className="mt-1 text-[11.5px] leading-snug text-ink-2">{d.summary}</div>
+                          {d.quotes?.slice(0, 2).map((q) => (
+                            <div key={q.label} className="mt-1 line-clamp-2 text-[11px] text-ink-3 italic">
+                              {q.label}: “{q.quote}”
+                            </div>
+                          ))}
+                        </div>
+                      );
+                    })()}
+                  </td>
                 </tr>
               ))}
               {rows.length === 0 && (
