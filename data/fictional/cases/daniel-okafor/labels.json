@@ -33,7 +33,7 @@
       "kind": "follow_up_recommendation",
       "titleIncludes": "MRI",
       "expectations": [
-        { "at": "2026-07-16", "afterDocuments": ["okafor-d1", "okafor-d2", "okafor-d3", "okafor-d4"], "outcome": "evidence_found" },
+        { "at": "2026-07-16", "afterDocuments": ["okafor-d1", "okafor-d2", "okafor-d3", "okafor-d4"], "outcome": "verified", "note": "signed clinician note documents review of the completing exam (CONFIG.quietUpdatePolicy.allowVerifiedFromDocumentedClinicianReview)" },
         { "at": "2026-07-16", "afterDocuments": [], "outcome": "verified", "note": "after the clinician verifies" }
       ]
     }

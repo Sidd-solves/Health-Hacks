@@ -22,7 +22,7 @@
   ],
   "evidence": [
     { "taskKey": "derm-referral", "documentFixtureId": "mon-d2", "supports": "against" },
-    { "taskKey": "derm-referral", "documentFixtureId": "mon-d3", "supports": "completion" }
+    { "taskKey": "derm-referral", "documentFixtureId": "mon-d3", "supports": "against", "note": "the tracking note's 'completed' cites the 6/2 booking; scheduled never counts as completion, and the conflict with the cancellation is raised separately" }
   ],
   "barriers": [
     { "kind": "no_appointment", "provenance": "documented_fact", "quote": "Not rescheduled - next new-patient opening with Dr. Raines not yet released.", "documentFixtureId": "mon-d2" }
