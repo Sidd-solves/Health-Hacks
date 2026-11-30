@@ -128,6 +128,23 @@ export function dueWords(task: Pick<Task, "due" | "outcome">, now: string): stri
   return DUE[task.due.state].label;
 }
 
+/** The closure rule the engine applies to this follow-up, in plain words (the "contract" for what counts as done). */
+function doneWhen(t: Task): string {
+  const what = t.title.replace(/\s*\(.*\)\s*$/, "").replace(/^(Said in the visit, never ordered|Result not received|Consult not received|Review result|Review outside record):\s*/i, "");
+  switch (t.kind) {
+    case "follow_up_recommendation":
+      return `a later record shows ${what.charAt(0).toLowerCase()}${what.slice(1)} was actually performed: same exam, same body part and side. Scheduled, canceled, or a visit for something else never counts. Then a clinician verifies it.`;
+    case "missing_result":
+      return `the ${/consult/i.test(t.title) ? "consult note" : "result"} for ${what} arrives and is linked to this order. A clinician then reviews it.`;
+    case "result_review":
+      return "a clinician marks the result reviewed. Reviewing a result never closes a follow-up by itself.";
+    case "clarification":
+      return `${what} is written down (an order record or the signed note names it), or a clinician documents that it is not needed.`;
+    default:
+      return "the documented action happens and a person confirms it. Removing a barrier never completes the follow-up itself.";
+  }
+}
+
 export function TaskCard({ task, open, onToggle, flat = false }: { task: Task; open: boolean; onToggle?: () => void; flat?: boolean }) {
   const { state, readOnly } = useCase();
   const o = OUTCOME[task.outcome];
@@ -161,6 +178,10 @@ export function TaskCard({ task, open, onToggle, flat = false }: { task: Task; o
           <div>
             <DueBar task={task} now={state.asOf} />
             <p className="text-[12.5px] leading-relaxed text-ink-2">{plainWhy(task.due.why)}</p>
+            <p className="mt-1.5 rounded-md bg-[var(--surface-2)] px-2.5 py-1.5 text-[12px] leading-snug text-ink-2">
+              <b className="font-semibold text-ink">Done when: </b>
+              {doneWhen(task)}
+            </p>
           </div>
 
           {actions.length > 0 && (
@@ -548,9 +569,34 @@ function Decisions({ task }: { task: Task }) {
       "Proposed: loop in the reporting radiologist. It waits for approval in Proposed next steps.",
     );
 
+  // A promise said in the visit that was never ordered: draft the order, ready for the clinician to sign (simulated).
+  const spokenOrder = task.kind === "clarification" && task.orderId && /said in the visit/i.test(task.title) ? state.orders.find((o) => o.id === task.orderId) : undefined;
+  const orderDrafted = spokenOrder ? state.actions.some((a) => a.taskId === task.id && /draft order/i.test(a.what)) : true;
+  const draftOrder = () =>
+    run(
+      "order",
+      (a) =>
+        mcpCall(a, "propose_action", {
+          patientId,
+          taskId: task.id,
+          kind: "clarify_recommendation",
+          what: `Draft order for signature: ${spokenOrder!.label}`,
+          why: `Said in the visit but never ordered or written in the signed note. Drafted from the clinician's own words so it can be signed in one step, or dismissed if it is no longer wanted.`,
+          performer: state.patient.careTeam.find((m) => m.role === "clinician")?.name ?? "Ordering clinician",
+          citations: spokenOrder!.citations.slice(0, 1),
+          draft: `ORDER (draft, not placed): ${spokenOrder!.label}\nPatient: ${state.patient.name}, DOB ${fmtDate(state.patient.dob)}\nReason, in the visit's words: "${spokenOrder!.citations[0]?.quote ?? ""}"\nOrdering clinician: ${state.patient.careTeam.find((m) => m.role === "clinician")?.name ?? "to confirm"}\nSign in the EHR to place it. (Fictional demo; nothing is ordered here.)`,
+        }),
+      "Order drafted. It waits for the clinician's approval in Proposed next steps.",
+    );
+
   return (
     <div className="border-t border-[var(--line)] pt-3">
       <div className="flex flex-wrap items-center gap-1.5">
+        {!closed && spokenOrder && !orderDrafted && (
+          <button className="btn btn-primary" disabled={!!busy} onClick={draftOrder}>
+            Draft the order for signature
+          </button>
+        )}
         {task.outcome === "evidence_found" &&
           (clinician ? (
             <button className="btn btn-primary" disabled={!!busy} onClick={() => review("verified", { note: "Reviewed the cited completion evidence" }, "Verified complete, with the evidence attached")}>
