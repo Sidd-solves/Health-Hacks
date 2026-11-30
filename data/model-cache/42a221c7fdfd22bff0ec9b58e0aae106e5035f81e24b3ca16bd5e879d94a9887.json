@@ -1,0 +1,27 @@
+{
+ "step": "ask",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "ask@1",
+ "recordedAt": "2026-11-30T04:05:13.680Z",
+ "output": {
+  "headline": "Nothing is blocking care right now, but the physical therapy consult note has not been received and is still open.",
+  "answered": true,
+  "lines": [
+   {
+    "text": "A PT referral was placed on 10/14/2026 for the suspected rotator cuff problem.",
+    "document_id": "doc_499b6acb8c1b3934",
+    "quote": "Referral to physical therapy (Lakeside Physical Therapy) placed today."
+   },
+   {
+    "text": "CareThread shows the consult follow-up as open and not yet due. The window opens Nov 13, 2026. This is administrative, not clinical urgency. Owner is Dr. Amara Chen.",
+    "document_id": "doc_499b6acb8c1b3934",
+    "quote": "Referral to physical therapy (Lakeside Physical Therapy) placed today."
+   },
+   {
+    "text": "The fatigue question is still unclear. TSH was mildly elevated and discussed with the patient. The note records no further plan.",
+    "document_id": "doc_499b6acb8c1b3934",
+    "quote": "Fatigue - TSH mildly elevated; discussed with patient."
+   }
+  ]
+ }
+}

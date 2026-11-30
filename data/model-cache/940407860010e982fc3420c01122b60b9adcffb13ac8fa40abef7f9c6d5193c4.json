@@ -1,0 +1,37 @@
+{
+ "step": "ask",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "ask@1",
+ "recordedAt": "2026-11-30T04:04:50.232Z",
+ "output": {
+  "headline": "On Sep 15, 2026 Rosa messaged that she got a letter about another lung scan, did not know she needed one, and has no way to get to the imaging center.",
+  "answered": true,
+  "lines": [
+   {
+    "text": "She got a letter saying she needs another lung scan and says no one told her at her visit.",
+    "document_id": "doc_1be99a06639c37e6",
+    "quote": "I got a letter in the mail saying I should have another scan of my lungs, I think from the imaging place? I didn't know I needed one, nobody told me at my visit."
+   },
+   {
+    "text": "She asked whether the scan is important.",
+    "document_id": "doc_1be99a06639c37e6",
+    "quote": "Is it important?"
+   },
+   {
+    "text": "She has a transportation barrier: her daughter, who used to drive her, moved away, and she avoids highways.",
+    "document_id": "doc_1be99a06639c37e6",
+    "quote": "My daughter used to drive me but she moved to Phoenix in August and the imaging center is across town. I don't drive on the highway anymore."
+   },
+   {
+    "text": "She asked if there is another way to get there.",
+    "document_id": "doc_1be99a06639c37e6",
+    "quote": "Is there any other way?"
+   },
+   {
+    "text": "At the Mar 2 visit she reported a productive cough with low-grade fevers, fatigue and mild shortness of breath on stairs.",
+    "document_id": "doc_bf86debdbe6bcf71",
+    "quote": "57 y/o F presents w/ productive cough for approx 3 weeks, yellowish sputum. Reports low-grade fevers at home (Tmax 100.4F), fatigue, mild SOB on stairs."
+   }
+  ]
+ }
+}

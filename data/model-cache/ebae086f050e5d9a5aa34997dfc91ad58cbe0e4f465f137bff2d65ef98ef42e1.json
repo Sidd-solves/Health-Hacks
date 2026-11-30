@@ -1,0 +1,17 @@
+{
+ "step": "ask",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "ask@1",
+ "recordedAt": "2026-11-30T04:05:10.374Z",
+ "output": {
+  "headline": "There is one follow-up, the missing physical therapy consult note, and CareThread lists Dr. Amara Chen as its owner.",
+  "answered": true,
+  "lines": [
+   {
+    "text": "The referral to physical therapy was placed by Dr. Chen on the visit date, and the consult note from Lakeside is still open. It is not yet due; the window opens Nov 13, 2026.",
+    "document_id": "doc_499b6acb8c1b3934",
+    "quote": "Referral to physical therapy (Lakeside Physical Therapy) placed today."
+   }
+  ]
+ }
+}
