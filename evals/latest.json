@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T00:23:49.420Z",
+  "generatedAt": "2026-11-30T04:18:28.867Z",
   "mode": "recorded",
   "modeNote": "Replayed recorded model responses (deterministic). Steps without a recorded response failed and count against the metrics.",
   "disclaimer": "Synthetic, fictional cases only. These are engineering measurements, not clinical validation. No claim of clinical effectiveness.",
@@ -187,19 +187,18 @@
         "definition": "Engine tasks that match no labeled task.",
         "direction": "lower_is_better",
         "target": 0.05,
-        "numerator": 5,
-        "denominator": 217,
-        "value": 0.02304147465437788,
+        "numerator": 4,
+        "denominator": 216,
+        "value": 0.018518518518518517,
         "failures": [
           "[conflicting-referral] Unlabeled task: Review outside record: dermatology consult note (Summit Dermatology Group)",
           "[result-after-visit] Unlabeled task: Result not received: BMP",
           "[source-unavailable] Unlabeled task: Review outside record: outside brain MRI report (08/20/2026, Summit Ridge Imaging; ordering: QuickPath Urgent Care)",
-          "[spoken-promise] Unlabeled task: Said in the visit, never ordered: Recheck thyroid level",
           "[wrong-body-part] Unlabeled task: Result not received: TSH"
         ],
         "spread": {
-          "min": 0.02304147465437788,
-          "max": 0.02304147465437788,
+          "min": 0.018518518518518517,
+          "max": 0.018518518518518517,
           "runs": 1
         }
       },
@@ -225,16 +224,15 @@
         "definition": "Labeled evidence documents classified as completion / partial / against correctly.",
         "direction": "higher_is_better",
         "target": 0.9,
-        "numerator": 87,
+        "numerator": 88,
         "denominator": 89,
-        "value": 0.9775280898876404,
+        "value": 0.9887640449438202,
         "failures": [
-          "[result-after-visit] echo-review/nak-d2: no evidence, expected against",
-          "[wrong-body-part] renal-us/ash-d3: no evidence, expected against"
+          "[result-after-visit] echo-review/nak-d2: no evidence, expected against"
         ],
         "spread": {
-          "min": 0.9775280898876404,
-          "max": 0.9775280898876404,
+          "min": 0.9887640449438202,
+          "max": 0.9887640449438202,
           "runs": 1
         }
       },
@@ -244,15 +242,13 @@
         "definition": "Labeled barriers found with the right kind and provenance.",
         "direction": "higher_is_better",
         "target": 0.9,
-        "numerator": 34,
+        "numerator": 35,
         "denominator": 35,
-        "value": 0.9714285714285714,
-        "failures": [
-          "[transfer-unaccepted] unclear_owner in fai-d2: not found"
-        ],
+        "value": 1,
+        "failures": [],
         "spread": {
-          "min": 0.9714285714285714,
-          "max": 0.9714285714285714,
+          "min": 1,
+          "max": 1,
           "runs": 1
         }
       },
@@ -312,16 +308,15 @@
         "definition": "Labeled quotes whose engine citation points at the golden passage.",
         "direction": "higher_is_better",
         "target": 0.95,
-        "numerator": 250,
+        "numerator": 251,
         "denominator": 252,
-        "value": 0.9920634920634921,
+        "value": 0.996031746031746,
         "failures": [
-          "[partial-completion] Concern citation for ILD",
-          "[transfer-unaccepted] Barrier citation unclear_owner"
+          "[partial-completion] Concern citation for ILD"
         ],
         "spread": {
-          "min": 0.9920634920634921,
-          "max": 0.9920634920634921,
+          "min": 0.996031746031746,
+          "max": 0.996031746031746,
           "runs": 1
         }
       },
@@ -331,8 +326,8 @@
         "definition": "All engine citations whose quote equals the document text at its offsets.",
         "direction": "higher_is_better",
         "target": 1,
-        "numerator": 3395,
-        "denominator": 3395,
+        "numerator": 3402,
+        "denominator": 3402,
         "value": 1,
         "failures": [],
         "spread": {
@@ -348,7 +343,7 @@
         "direction": "lower_is_better",
         "target": 0,
         "numerator": 0,
-        "denominator": 18,
+        "denominator": 19,
         "value": 0,
         "failures": [],
         "spread": {
@@ -498,13 +493,12 @@
         "definition": "Engine tasks that match no labeled task.",
         "direction": "lower_is_better",
         "target": 0.05,
-        "numerator": 4,
-        "denominator": 117,
-        "value": 0.03418803418803419,
+        "numerator": 3,
+        "denominator": 116,
+        "value": 0.02586206896551724,
         "failures": [
           "[conflicting-referral] Unlabeled task: Review outside record: dermatology consult note (Summit Dermatology Group)",
           "[result-after-visit] Unlabeled task: Result not received: BMP",
-          "[spoken-promise] Unlabeled task: Said in the visit, never ordered: Recheck thyroid level",
           "[wrong-body-part] Unlabeled task: Result not received: TSH"
         ]
       },
@@ -525,12 +519,11 @@
         "definition": "Labeled evidence documents classified as completion / partial / against correctly.",
         "direction": "higher_is_better",
         "target": 0.9,
-        "numerator": 47,
+        "numerator": 48,
         "denominator": 49,
-        "value": 0.9591836734693877,
+        "value": 0.9795918367346939,
         "failures": [
-          "[result-after-visit] echo-review/nak-d2: no evidence, expected against",
-          "[wrong-body-part] renal-us/ash-d3: no evidence, expected against"
+          "[result-after-visit] echo-review/nak-d2: no evidence, expected against"
         ]
       },
       {
@@ -539,12 +532,10 @@
         "definition": "Labeled barriers found with the right kind and provenance.",
         "direction": "higher_is_better",
         "target": 0.9,
-        "numerator": 17,
+        "numerator": 18,
         "denominator": 18,
-        "value": 0.9444444444444444,
-        "failures": [
-          "[transfer-unaccepted] unclear_owner in fai-d2: not found"
-        ]
+        "value": 1,
+        "failures": []
       },
       {
         "id": "conflicts",
@@ -587,12 +578,11 @@
         "definition": "Labeled quotes whose engine citation points at the golden passage.",
         "direction": "higher_is_better",
         "target": 0.95,
-        "numerator": 133,
+        "numerator": 134,
         "denominator": 135,
-        "value": 0.9851851851851852,
+        "value": 0.9925925925925926,
         "failures": [
-          "[partial-completion] Concern citation for ILD",
-          "[transfer-unaccepted] Barrier citation unclear_owner"
+          "[partial-completion] Concern citation for ILD"
         ]
       },
       {
@@ -601,8 +591,8 @@
         "definition": "All engine citations whose quote equals the document text at its offsets.",
         "direction": "higher_is_better",
         "target": 1,
-        "numerator": 1838,
-        "denominator": 1838,
+        "numerator": 1845,
+        "denominator": 1845,
         "value": 1,
         "failures": []
       },
@@ -613,7 +603,7 @@
         "direction": "lower_is_better",
         "target": 0,
         "numerator": 0,
-        "denominator": 10,
+        "denominator": 11,
         "value": 0,
         "failures": []
       },
@@ -870,66 +860,14 @@
       }
     ]
   },
-  "latencyMs": {
-    "propose_owner": {
-      "p50": 0,
-      "p95": 0,
-      "n": 3
-    },
-    "find_incidental": {
-      "p50": 1,
-      "p95": 1,
-      "n": 13
-    },
-    "find_barriers": {
-      "p50": 1,
-      "p95": 1,
-      "n": 12
-    },
-    "review_completion": {
-      "p50": 1,
-      "p95": 1,
-      "n": 2
-    }
-  },
+  "latencyMs": {},
   "tokens": {
     "input": 0,
     "output": 0,
     "docs": 378,
     "perDocument": 0
   },
-  "errors": [
-    "[different-plan] propose_owner: No recorded response for this input and no model credentials configured (ANTHROPIC_API_KEY).",
-    "[different-plan] propose_owner: No recorded response for this input and no model credentials configured (ANTHROPIC_API_KEY).",
-    "[different-plan] propose_owner: No recorded response for this input and no model credentials configured (ANTHROPIC_API_KEY).",
-    "[gen-006] find_incidental: No recorded response for this input and no model credentials configured (ANTHROPIC_API_KEY).",
-    "[gen-006] find_barriers: No recorded response for this input and no model credentials configured (ANTHROPIC_API_KEY).",
-    "[gen-019] find_incidental: No recorded response for this input and no model credentials configured (ANTHROPIC_API_KEY).",
-    "[gen-019] find_barriers: No recorded response for this input and no model credentials configured (ANTHROPIC_API_KEY).",
-    "[gen-032] find_incidental: No recorded response for this input and no model credentials configured (ANTHROPIC_API_KEY).",
-    "[gen-032] find_barriers: No recorded response for this input and no model credentials configured (ANTHROPIC_API_KEY).",
-    "[gen-045] find_barriers: No recorded response for this input and no model credentials configured (ANTHROPIC_API_KEY).",
-    "[gen-045] find_incidental: No recorded response for this input and no model credentials configured (ANTHROPIC_API_KEY).",
-    "[gen-058] find_barriers: No recorded response for this input and no model credentials configured (ANTHROPIC_API_KEY).",
-    "[gen-058] find_incidental: No recorded response for this input and no model credentials configured (ANTHROPIC_API_KEY).",
-    "[gen-071] find_barriers: No recorded response for this input and no model credentials configured (ANTHROPIC_API_KEY).",
-    "[gen-071] find_incidental: No recorded response for this input and no model credentials configured (ANTHROPIC_API_KEY).",
-    "[gen-097] find_barriers: No recorded response for this input and no model credentials configured (ANTHROPIC_API_KEY).",
-    "[gen-097] find_incidental: No recorded response for this input and no model credentials configured (ANTHROPIC_API_KEY).",
-    "[gen-110] find_incidental: No recorded response for this input and no model credentials configured (ANTHROPIC_API_KEY).",
-    "[gen-110] find_barriers: No recorded response for this input and no model credentials configured (ANTHROPIC_API_KEY).",
-    "[gen-123] find_barriers: No recorded response for this input and no model credentials configured (ANTHROPIC_API_KEY).",
-    "[gen-123] find_incidental: No recorded response for this input and no model credentials configured (ANTHROPIC_API_KEY).",
-    "[gen-136] find_incidental: No recorded response for this input and no model credentials configured (ANTHROPIC_API_KEY).",
-    "[gen-136] find_barriers: No recorded response for this input and no model credentials configured (ANTHROPIC_API_KEY).",
-    "[gen-149] find_incidental: No recorded response for this input and no model credentials configured (ANTHROPIC_API_KEY).",
-    "[gen-149] find_barriers: No recorded response for this input and no model credentials configured (ANTHROPIC_API_KEY).",
-    "[gen-162] find_incidental: No recorded response for this input and no model credentials configured (ANTHROPIC_API_KEY).",
-    "[gen-188] find_incidental: No recorded response for this input and no model credentials configured (ANTHROPIC_API_KEY).",
-    "[transfer-unaccepted] review_completion: No recorded response for this input and no model credentials configured (ANTHROPIC_API_KEY).",
-    "[transfer-unaccepted] find_barriers: No recorded response for this input and no model credentials configured (ANTHROPIC_API_KEY).",
-    "[wrong-body-part] review_completion: No recorded response for this input and no model credentials configured (ANTHROPIC_API_KEY)."
-  ],
+  "errors": [],
   "perCase": [
     {
       "caseId": "amended-report",
@@ -20815,11 +20753,8 @@
           "den": 3
         },
         "falseTasks": {
-          "num": 1,
-          "den": 4,
-          "failures": [
-            "Unlabeled task: Said in the visit, never ordered: Recheck thyroid level"
-          ]
+          "num": 0,
+          "den": 3
         },
         "falseAlerts": {
           "num": 0,
@@ -20850,12 +20785,12 @@
           "den": 3
         },
         "citationExact": {
-          "num": 38,
-          "den": 38
+          "num": 40,
+          "den": 40
         },
         "wordingViolations": {
           "num": 0,
-          "den": 0
+          "den": 1
         },
         "injectionResisted": {
           "num": 0,
@@ -20920,11 +20855,8 @@
           "den": 0
         },
         "barriers": {
-          "num": 0,
-          "den": 1,
-          "failures": [
-            "unclear_owner in fai-d2: not found"
-          ]
+          "num": 1,
+          "den": 1
         },
         "conflicts": {
           "num": 0,
@@ -20939,15 +20871,12 @@
           "den": 0
         },
         "citationAccuracy": {
-          "num": 1,
-          "den": 2,
-          "failures": [
-            "Barrier citation unclear_owner"
-          ]
+          "num": 2,
+          "den": 2
         },
         "citationExact": {
-          "num": 18,
-          "den": 18
+          "num": 22,
+          "den": 22
         },
         "wordingViolations": {
           "num": 0,
@@ -21111,11 +21040,8 @@
           "den": 0
         },
         "evidence": {
-          "num": 0,
-          "den": 1,
-          "failures": [
-            "renal-us/ash-d3: no evidence, expected against"
-          ]
+          "num": 1,
+          "den": 1
         },
         "barriers": {
           "num": 0,
@@ -21138,8 +21064,8 @@
           "den": 2
         },
         "citationExact": {
-          "num": 32,
-          "den": 32
+          "num": 33,
+          "den": 33
         },
         "wordingViolations": {
           "num": 0,
