@@ -1,0 +1,58 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-30T04:44:49.384Z",
+ "output": {
+  "descriptor": {
+   "modality": "CT (low dose)",
+   "body_site": "chest",
+   "laterality": "none",
+   "exam_date": "2026-10-20",
+   "exam_date_quote": "Exam date: 10/20/2026 13:05",
+   "order_reference": "ORD-91877",
+   "comparison_dates": [
+    "2026-03-09"
+   ],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Follow-up CT chest reports a stable 8 mm right upper lobe nodule compared with 03/09/2026, no new pulmonary nodules, and resolution of previously seen bronchial wall thickening.",
+  "summary_quotes": [
+   "Stable 8 mm right upper lobe nodule compared with 03/09/2026.",
+   "Resolution of previously seen bronchial wall thickening."
+  ],
+  "values": [
+   {
+    "name": "Right upper lobe nodule size",
+    "value": "8 mm",
+    "unit": "mm",
+    "ref_range": null,
+    "collected_at": "2026-10-20",
+    "quote": "Right upper lobe nodule measures 8 mm, unchanged compared with 03/09/2026."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "Stable 8 mm right upper lobe nodule compared with 03/09/2026. Resolution of previously seen bronchial wall thickening.",
+   "author": "Priya Raman, MD",
+   "quote": "Stable 8 mm right upper lobe nodule compared with 03/09/2026."
+  },
+  "answers_concerns": [
+   {
+    "concern_label": "Acute bronchitis",
+    "report_words": "Previously seen bronchial wall thickening has resolved."
+   },
+   {
+    "concern_label": "Evaluate for community-acquired pneumonia",
+    "report_words": "No consolidation or effusion."
+   }
+  ],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

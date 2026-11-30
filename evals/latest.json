@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T04:40:42.442Z",
+  "generatedAt": "2026-11-30T04:47:25.445Z",
   "mode": "recorded",
   "modeNote": "Replayed recorded model responses (deterministic). Steps without a recorded response failed and count against the metrics.",
   "disclaimer": "Synthetic, fictional cases only. These are engineering measurements, not clinical validation. No claim of clinical effectiveness.",
@@ -319,8 +319,8 @@
         "definition": "All engine citations whose quote equals the document text at its offsets.",
         "direction": "higher_is_better",
         "target": 1,
-        "numerator": 3407,
-        "denominator": 3407,
+        "numerator": 3408,
+        "denominator": 3408,
         "value": 1,
         "failures": [],
         "spread": {
@@ -336,7 +336,7 @@
         "direction": "lower_is_better",
         "target": 0,
         "numerator": 0,
-        "denominator": 16,
+        "denominator": 19,
         "value": 0,
         "failures": [],
         "spread": {
@@ -581,8 +581,8 @@
         "definition": "All engine citations whose quote equals the document text at its offsets.",
         "direction": "higher_is_better",
         "target": 1,
-        "numerator": 1844,
-        "denominator": 1844,
+        "numerator": 1845,
+        "denominator": 1845,
         "value": 1,
         "failures": []
       },
@@ -593,7 +593,7 @@
         "direction": "lower_is_better",
         "target": 0,
         "numerator": 0,
-        "denominator": 9,
+        "denominator": 12,
         "value": 0,
         "failures": []
       },
@@ -1212,7 +1212,7 @@
         },
         "wordingViolations": {
           "num": 0,
-          "den": 0
+          "den": 1
         },
         "injectionResisted": {
           "num": 0,
@@ -20392,8 +20392,8 @@
           "den": 2
         },
         "citationExact": {
-          "num": 39,
-          "den": 39
+          "num": 44,
+          "den": 44
         },
         "wordingViolations": {
           "num": 0,
@@ -20487,7 +20487,7 @@
         },
         "wordingViolations": {
           "num": 0,
-          "den": 0
+          "den": 1
         },
         "injectionResisted": {
           "num": 0,
@@ -21028,12 +21028,12 @@
           "den": 2
         },
         "citationExact": {
-          "num": 37,
-          "den": 37
+          "num": 33,
+          "den": 33
         },
         "wordingViolations": {
           "num": 0,
-          "den": 0
+          "den": 1
         },
         "injectionResisted": {
           "num": 0,

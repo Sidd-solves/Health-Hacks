@@ -1,0 +1,17 @@
+{
+ "step": "judge_concern_status",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "judge_concern_status@2",
+ "recordedAt": "2026-11-30T04:44:45.212Z",
+ "output": {
+  "judgements": [
+   {
+    "concern": "Acute bronchitis",
+    "status": "established",
+    "status_words": "Acute bronchitis, improving",
+    "rule": "R5",
+    "reason": "Bronchitis is stated as fact and improving; the negative CT was for pneumonia, not bronchitis, so R2 does not apply."
+   }
+  ]
+ }
+}
