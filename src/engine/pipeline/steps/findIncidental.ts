@@ -18,7 +18,9 @@ import { EmbeddedInstructions, ModelConfidence, PostCheck, toConfidence, type St
 /** Words too generic to tie a "no follow-up" sentence to one finding. */
 const GENERIC_WORDS = new Set(["right", "left", "with", "without", "this", "that", "small", "mild", "large", "seen", "previously", "noted", "finding", "findings", "lobe", "upper", "lower", "clock", "o'clock", "completely", "measuring", "appearance", "benign"]);
 
-export const PROMPT_VERSION = "find_incidental@5";
+export const PROMPT_VERSION = "find_incidental@4";
+/** Notes got their own rules in @5; reports keep @4 so their recorded answers stay valid. */
+export const NOTE_PROMPT_VERSION = "find_incidental@5";
 
 const ModelTiming = z.object({
   kind: z.enum(["date", "interval", "range", "conditional", "unspecified"]),
@@ -93,7 +95,7 @@ export async function runFindIncidental(input: StepInput): Promise<StepOutcome> 
     {
       step: "find_incidental",
       model: MODELS.extraction,
-      promptVersion: PROMPT_VERSION,
+      promptVersion: NOTE_TYPES.has(doc.type) ? NOTE_PROMPT_VERSION : PROMPT_VERSION,
       effort: "high",
       system: NOTE_TYPES.has(doc.type) ? `${SYSTEM}\n\n${NOTE_RULES}` : SYSTEM,
       prompt: `Reason the exam was ordered (if known): ${
