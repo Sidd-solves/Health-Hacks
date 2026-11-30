@@ -334,7 +334,7 @@ function OrdersTable() {
                               style={{ borderColor: f ? "#fecdd3" : "var(--line)", color: f ? "var(--rose)" : "var(--ink-2)" }}
                             >
                               {v.name} {v.value}
-                              {v.unit ? ` ${v.unit}` : ""} {f && <b>{f}</b>}
+                              {v.unit && !String(v.value).trim().toLowerCase().endsWith(v.unit.toLowerCase()) ? ` ${v.unit}` : ""} {f && <b>{f}</b>}
                               {critical && <b> critical</b>}
                             </button>
                           );

@@ -200,7 +200,7 @@ function TabBar() {
     <nav aria-label="Workspace" className="hidden border-t border-[var(--line)] lg:block">
       <div className="scroll-thin mx-auto flex max-w-[1600px] items-stretch gap-1 overflow-x-auto px-4 sm:px-6">
         {groups.map((g, gi) => (
-          <div key={g} className={`flex items-stretch gap-0.5 ${gi ? "ml-2 border-l border-[var(--line)] pl-3" : ""}`}>
+          <div key={g} className={`flex shrink-0 items-stretch gap-0.5 ${gi ? "ml-2 border-l border-[var(--line)] pl-3" : ""}`}>
             {NAV.filter((n) => n.group === g).map((n) => {
               const active = isActive(n.href, path);
               return (
