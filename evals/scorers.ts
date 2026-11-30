@@ -129,8 +129,16 @@ export async function scoreCase(inp: ScoreInput): Promise<CaseScore> {
   for (const l of labels.concerns) {
     s.concernStatus.den++;
     const c = final.concerns.find((x) => lc(x.label).includes(lc(l.labelIncludes)) || citesQuote(x.citations, l.quote));
-    if (c && c.status === l.status) s.concernStatus.num++;
-    else s.concernStatus.failures.push(c ? `Concern "${c.label}" status ${c.status}, expected ${l.status}` : `Missing concern ${l.labelIncludes}`);
+    // A concern label describes the status THAT document set. A later record may legitimately move the
+    // question on (ruled out, resolved), so the status is read as of just after the labeled document.
+    const labeledDoc = final.documents.find((d) => d.id === docOf(l.documentFixtureId));
+    const thenState = labeledDoc ? await inp.at(new Date(Date.parse(labeledDoc.receivedAt) + 60_000).toISOString()) : final;
+    const thenC = thenState.concerns.find((x) => x.id === c?.id) ?? c;
+    // Exact: the status that document set, from the question's history (documents can share a timestamp).
+    const step = c?.history?.find((h) => h.documentId === labeledDoc?.id);
+    const then = thenC ? { ...thenC, status: step?.status ?? thenC.status } : thenC;
+    if (then && then.status === l.status) s.concernStatus.num++;
+    else s.concernStatus.failures.push(then ? `Concern "${then.label}" status ${then.status} (at its document), expected ${l.status}` : `Missing concern ${l.labelIncludes}`);
     s.citationAccuracy.den++;
     if (c && citesQuote(c.citations, l.quote)) s.citationAccuracy.num++;
     else s.citationAccuracy.failures.push(`Concern citation for ${l.labelIncludes}`);
