@@ -1,0 +1,17 @@
+{
+ "step": "judge_concern_status",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "judge_concern_status@2",
+ "recordedAt": "2026-11-30T04:39:24.108Z",
+ "output": {
+  "judgements": [
+   {
+    "concern": "right knee osteoarthritis",
+    "status": "established",
+    "status_words": "right knee osteoarthritis",
+    "rule": "R5",
+    "reason": "Stated as a plain assessment with no hedging, and a treatment plan (physical therapy, NSAIDs) follows."
+   }
+  ]
+ }
+}

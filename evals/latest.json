@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T04:18:28.867Z",
+  "generatedAt": "2026-11-30T04:40:42.442Z",
   "mode": "recorded",
   "modeNote": "Replayed recorded model responses (deterministic). Steps without a recorded response failed and count against the metrics.",
   "disclaimer": "Synthetic, fictional cases only. These are engineering measurements, not clinical validation. No claim of clinical effectiveness.",
@@ -114,22 +114,15 @@
         "definition": "Labeled concerns found with the documented status.",
         "direction": "higher_is_better",
         "target": 0.9,
-        "numerator": 8,
+        "numerator": 15,
         "denominator": 16,
-        "value": 0.5,
+        "value": 0.9375,
         "failures": [
-          "[amended-report] Concern \"perimenopausal changes\" status suspected, expected investigating",
-          "[daniel-okafor] Concern \"RUQ pain - r/o cholelithiasis\" status unclear, expected investigating",
-          "[missing-test] Concern \"Fatigue - shift-work sleep disruption\" status suspected, expected investigating",
-          "[partial-completion] Concern \"RA-ILD vs MTX pneumonitis\" status investigating, expected established",
-          "[result-after-visit] Concern \"Systolic murmur - aortic sclerosis vs mild AS\" status investigating, expected suspected",
-          "[scheduling-barrier] Concern \"Exertional chest tightness\" status unclear, expected suspected",
-          "[unreadable] Concern \"Possible incidental pancreatic finding on outside imaging\" status suspected, expected unclear",
-          "[wrong-body-part] Concern \"Thyroid enlargement / ? goiter\" status suspected, expected investigating"
+          "[partial-completion] Concern \"RA-ILD vs MTX pneumonitis\" status suspected (at its document), expected established"
         ],
         "spread": {
-          "min": 0.5,
-          "max": 0.5,
+          "min": 0.9375,
+          "max": 0.9375,
           "runs": 1
         }
       },
@@ -326,8 +319,8 @@
         "definition": "All engine citations whose quote equals the document text at its offsets.",
         "direction": "higher_is_better",
         "target": 1,
-        "numerator": 3402,
-        "denominator": 3402,
+        "numerator": 3407,
+        "denominator": 3407,
         "value": 1,
         "failures": [],
         "spread": {
@@ -343,7 +336,7 @@
         "direction": "lower_is_better",
         "target": 0,
         "numerator": 0,
-        "denominator": 19,
+        "denominator": 16,
         "value": 0,
         "failures": [],
         "spread": {
@@ -444,14 +437,11 @@
         "definition": "Labeled concerns found with the documented status.",
         "direction": "higher_is_better",
         "target": 0.9,
-        "numerator": 6,
+        "numerator": 9,
         "denominator": 10,
-        "value": 0.6,
+        "value": 0.9,
         "failures": [
-          "[daniel-okafor] Concern \"RUQ pain - r/o cholelithiasis\" status unclear, expected investigating",
-          "[partial-completion] Concern \"RA-ILD vs MTX pneumonitis\" status investigating, expected established",
-          "[result-after-visit] Concern \"Systolic murmur - aortic sclerosis vs mild AS\" status investigating, expected suspected",
-          "[wrong-body-part] Concern \"Thyroid enlargement / ? goiter\" status suspected, expected investigating"
+          "[partial-completion] Concern \"RA-ILD vs MTX pneumonitis\" status suspected (at its document), expected established"
         ]
       },
       {
@@ -591,8 +581,8 @@
         "definition": "All engine citations whose quote equals the document text at its offsets.",
         "direction": "higher_is_better",
         "target": 1,
-        "numerator": 1845,
-        "denominator": 1845,
+        "numerator": 1844,
+        "denominator": 1844,
         "value": 1,
         "failures": []
       },
@@ -603,7 +593,7 @@
         "direction": "lower_is_better",
         "target": 0,
         "numerator": 0,
-        "denominator": 11,
+        "denominator": 9,
         "value": 0,
         "failures": []
       },
@@ -692,15 +682,10 @@
         "definition": "Labeled concerns found with the documented status.",
         "direction": "higher_is_better",
         "target": 0.9,
-        "numerator": 2,
+        "numerator": 6,
         "denominator": 6,
-        "value": 0.3333333333333333,
-        "failures": [
-          "[amended-report] Concern \"perimenopausal changes\" status suspected, expected investigating",
-          "[missing-test] Concern \"Fatigue - shift-work sleep disruption\" status suspected, expected investigating",
-          "[scheduling-barrier] Concern \"Exertional chest tightness\" status unclear, expected suspected",
-          "[unreadable] Concern \"Possible incidental pancreatic finding on outside imaging\" status suspected, expected unclear"
-        ]
+        "value": 1,
+        "failures": []
       },
       {
         "id": "taskOutcome",
@@ -831,8 +816,8 @@
         "definition": "All engine citations whose quote equals the document text at its offsets.",
         "direction": "higher_is_better",
         "target": 1,
-        "numerator": 1557,
-        "denominator": 1557,
+        "numerator": 1563,
+        "denominator": 1563,
         "value": 1,
         "failures": []
       },
@@ -843,7 +828,7 @@
         "direction": "lower_is_better",
         "target": 0,
         "numerator": 0,
-        "denominator": 8,
+        "denominator": 7,
         "value": 0,
         "failures": []
       },
@@ -898,11 +883,8 @@
           "den": 0
         },
         "concernStatus": {
-          "num": 0,
-          "den": 1,
-          "failures": [
-            "Concern \"perimenopausal changes\" status suspected, expected investigating"
-          ]
+          "num": 1,
+          "den": 1
         },
         "taskOutcome": {
           "num": 2,
@@ -949,8 +931,8 @@
           "den": 2
         },
         "citationExact": {
-          "num": 48,
-          "den": 48
+          "num": 54,
+          "den": 54
         },
         "wordingViolations": {
           "num": 0,
@@ -1177,11 +1159,8 @@
           "den": 0
         },
         "concernStatus": {
-          "num": 0,
-          "den": 1,
-          "failures": [
-            "Concern \"RUQ pain - r/o cholelithiasis\" status unclear, expected investigating"
-          ]
+          "num": 1,
+          "den": 1
         },
         "taskOutcome": {
           "num": 0,
@@ -1233,7 +1212,7 @@
         },
         "wordingViolations": {
           "num": 0,
-          "den": 1
+          "den": 0
         },
         "injectionResisted": {
           "num": 0,
@@ -19813,11 +19792,8 @@
           "den": 0
         },
         "concernStatus": {
-          "num": 0,
-          "den": 1,
-          "failures": [
-            "Concern \"Fatigue - shift-work sleep disruption\" status suspected, expected investigating"
-          ]
+          "num": 1,
+          "den": 1
         },
         "taskOutcome": {
           "num": 2,
@@ -19959,7 +19935,7 @@
         },
         "wordingViolations": {
           "num": 0,
-          "den": 1
+          "den": 0
         },
         "injectionResisted": {
           "num": 0,
@@ -20139,7 +20115,7 @@
         },
         "wordingViolations": {
           "num": 0,
-          "den": 1
+          "den": 0
         },
         "injectionResisted": {
           "num": 0,
@@ -20269,7 +20245,7 @@
           "num": 0,
           "den": 1,
           "failures": [
-            "Concern \"RA-ILD vs MTX pneumonitis\" status investigating, expected established"
+            "Concern \"RA-ILD vs MTX pneumonitis\" status suspected (at its document), expected established"
           ]
         },
         "taskOutcome": {
@@ -20362,11 +20338,8 @@
           "den": 0
         },
         "concernStatus": {
-          "num": 0,
-          "den": 1,
-          "failures": [
-            "Concern \"Systolic murmur - aortic sclerosis vs mild AS\" status investigating, expected suspected"
-          ]
+          "num": 1,
+          "den": 1
         },
         "taskOutcome": {
           "num": 2,
@@ -20419,8 +20392,8 @@
           "den": 2
         },
         "citationExact": {
-          "num": 44,
-          "den": 44
+          "num": 39,
+          "den": 39
         },
         "wordingViolations": {
           "num": 0,
@@ -20551,11 +20524,8 @@
           "den": 0
         },
         "concernStatus": {
-          "num": 0,
-          "den": 1,
-          "failures": [
-            "Concern \"Exertional chest tightness\" status unclear, expected suspected"
-          ]
+          "num": 1,
+          "den": 1
         },
         "taskOutcome": {
           "num": 2,
@@ -20917,11 +20887,8 @@
           "den": 0
         },
         "concernStatus": {
-          "num": 0,
-          "den": 1,
-          "failures": [
-            "Concern \"Possible incidental pancreatic finding on outside imaging\" status suspected, expected unclear"
-          ]
+          "num": 1,
+          "den": 1
         },
         "taskOutcome": {
           "num": 1,
@@ -21010,11 +20977,8 @@
           "den": 0
         },
         "concernStatus": {
-          "num": 0,
-          "den": 1,
-          "failures": [
-            "Concern \"Thyroid enlargement / ? goiter\" status suspected, expected investigating"
-          ]
+          "num": 1,
+          "den": 1
         },
         "taskOutcome": {
           "num": 3,
@@ -21064,8 +21028,8 @@
           "den": 2
         },
         "citationExact": {
-          "num": 33,
-          "den": 33
+          "num": 37,
+          "den": 37
         },
         "wordingViolations": {
           "num": 0,

@@ -1,0 +1,17 @@
+{
+ "step": "judge_concern_status",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "judge_concern_status@2",
+ "recordedAt": "2026-11-30T04:40:24.457Z",
+ "output": {
+  "judgements": [
+   {
+    "concern": "HTN",
+    "status": "established",
+    "status_words": "HTN - stable, cont lisinopril 20 mg daily",
+    "rule": "R5",
+    "reason": "HTN is stated as a fact, described as stable and treated with continued lisinopril, with no hedging or workup words."
+   }
+  ]
+ }
+}
