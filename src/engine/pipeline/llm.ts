@@ -220,7 +220,14 @@ export async function runStep<O>(call: StepCall<O>, ctx: StepContext): Promise<S
   let lastErr: unknown;
   for (let attempt = 0; attempt <= CONFIG.maxStepRetries; attempt++) {
     try {
-      const { output, inputTokens, outputTokens } = await invoke(call as StepCall<unknown>);
+      // A slow model never holds a document hostage: each attempt has a hard time limit.
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const { output, inputTokens, outputTokens } = await Promise.race([
+        invoke(call as StepCall<unknown>),
+        new Promise<never>((_, rej) => {
+          timer = setTimeout(() => rej(new Error(`Model call timed out after ${Math.round(CONFIG.stepTimeoutMs / 1000)}s`)), CONFIG.stepTimeoutMs);
+        }),
+      ]).finally(() => clearTimeout(timer));
       const parsed = call.schema.safeParse(output);
       if (!parsed.success) throw new Error(`Output failed schema validation: ${parsed.error.issues[0]?.message}`);
       if (!invoker) {
@@ -238,12 +245,25 @@ export async function runStep<O>(call: StepCall<O>, ctx: StepContext): Promise<S
       return { runId, output: parsed.data, cacheHit: false, model: modelLabel };
     } catch (e) {
       lastErr = e;
+      // Out of credits, budget reached, bad key, refused request: retrying can't help, so fail fast.
+      if (isPermanent(e)) break;
       if (attempt < CONFIG.maxStepRetries) await new Promise((r) => setTimeout(r, 500 * 2 ** attempt));
     }
   }
   const error = lastErr instanceof Error ? lastErr.message : String(lastErr);
   await store.updateRun(runId, { status: "failed", error, finishedAt: await now(), needsHumanReview: true, latencyMs: Date.now() - wall0 });
   throw new Error(`${call.step} failed: ${error}`);
+}
+
+/** Errors a retry cannot fix. */
+export function isPermanent(e: unknown): boolean {
+  const m = e instanceof Error ? e.message : String(e);
+  const status = (e as { status?: number })?.status;
+  return (
+    e instanceof ModelUnavailableError ||
+    status === 400 || status === 401 || status === 403 || status === 404 ||
+    /credit balance|budget reached|invalid x-api-key|authentication|permission|not_found_error|refusal/i.test(m)
+  );
 }
 
 /** Record the post-check verdict on a run (e.g. rejected facts -> needs review). */

@@ -72,6 +72,9 @@ export const CONFIG = {
   /** Pipeline: model call retries before a run is marked failed + needs review. */
   maxStepRetries: 2,
 
+  /** Pipeline: a single model call that takes longer than this is abandoned (and retried, then marked failed). */
+  stepTimeoutMs: Number(process.env.CARETHREAD_STEP_TIMEOUT_MS ?? 90_000),
+
   /** Upload limits. */
   upload: {
     maxBytes: 8 * 1024 * 1024,
