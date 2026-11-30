@@ -1,9 +1,10 @@
 "use client";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Fragment as Frag, memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import { ArrowUpRight, CheckCircle2, Sparkles, GitCompareArrows, Download, FileText, Gauge, Play, Quote as QuoteIcon, Radar, RotateCcw, Search, ShieldCheck, X } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Loader2, UserPlus, Sparkles, GitCompareArrows, Download, FileText, Gauge, Play, Quote as QuoteIcon, Radar, RotateCcw, Search, ShieldCheck, X } from "lucide-react";
 import type { CaseState } from "@/shared/types";
-import { apiPost, useApi, useSession } from "@/ui/api";
+import { apiGet, apiPost, useApi, useSession } from "@/ui/api";
 import { useAllCases } from "@/ui/data";
 import { fmtDate } from "@/ui/labels";
 import { generateCohort, type ScanDoc, type ScanPatient } from "@/ui/scan/cohort";
@@ -140,7 +141,7 @@ export function Scan() {
           <h1 className="flex items-center gap-2 text-[18px] font-semibold tracking-tight">
             <Radar size={18} className="text-[var(--accent)]" /> Lost Patients scan
           </h1>
-          <p className="text-[12px] text-ink-3">Read every record in a population and find the people whose follow-up nobody finished, each with the sentence that proves it.</p>
+          <p className="text-[12px] text-ink-3">A simulated clinic of fictional patients, generated for this screen, plus the patients already in CareThread. Find everyone whose follow-up nobody finished, each with the sentence that proves it.</p>
         </div>
       </div>
 
@@ -158,9 +159,9 @@ export function Scan() {
         />
         <label className="flex cursor-pointer items-center gap-1.5 text-[12.5px]">
           <input type="checkbox" checked={withDemo} disabled={running} onChange={(e) => setWithDemo(e.target.checked)} className="accent-[var(--accent)]" />
-          Include the {demoCases?.size ?? 25} demo cases
+          Include your {demoCases?.size ?? 0} CareThread patients
         </label>
-        <span className="text-[11.5px] text-ink-4">Quick scan: plain rules in your browser, no AI. Opening a case runs the full engine. All patients are fictional.</span>
+        <span className="text-[11.5px] text-ink-4">The population is a simulated clinic (fictional, generated here); only patients with a full case appear in Patients. Quick scan: plain rules, no AI. Any patient can become a full case in one click.</span>
         <div className="ml-auto flex items-center gap-2">
           {running && (
             <button className="btn" onClick={skip}>
@@ -751,10 +752,12 @@ function Drawer({ f, result, onClose }: { f: ScanFind; result: Result; onClose: 
         </div>
         <div className="flex items-center gap-2 border-t border-[var(--line)] px-4 py-2.5 text-[11.5px] text-ink-3">
           <QuoteIcon size={12} /> Highlights are the exact sentences the scan used.
-          {p.source === "demo" && (
+          {p.source === "demo" ? (
             <Link href={`/app/cases/${p.id}`} className="btn btn-primary ml-auto h-8">
               Open full case <ArrowUpRight size={13} />
             </Link>
+          ) : (
+            <BuildCase p={p} />
           )}
         </div>
       </div>
@@ -869,4 +872,40 @@ function toFhir(r: Result) {
 
 export function ScanSkeleton() {
   return <Skeleton className="h-[70vh]" />;
+}
+
+/** Turn a scanned (simulated) patient into a real CareThread case: their records go through the full engine. */
+function BuildCase({ p }: { p: ScanPatient }) {
+  const { actor, bump, toast } = useSession();
+  const router = useRouter();
+  const [state, setState] = useState<string | null>(null);
+  const go = async () => {
+    setState("Starting");
+    try {
+      const year = new Date().getFullYear() - p.age;
+      const type = (t: ScanDoc["type"]) => (t === "procedure_report" ? "imaging_report" : t);
+      const r = await apiPost<{ patientId: string; documents: { id: string }[] }>("/api/packets/import", actor, {
+        patient: { name: p.name, dob: `${year}-01-01` },
+        records: p.docs.map((d) => ({ title: d.title, type: type(d.type), text: d.text, occurredAt: d.date })),
+        sourceName: "Lost Patients scan (simulated clinic)",
+      });
+      for (let i = 0; i < 120; i++) {
+        const c = await apiGet<CaseState>(`/api/cases/${r.patientId}`, actor).catch(() => null);
+        const done = c ? c.documents.filter((d) => ["ready", "needs_attention", "failed"].includes(d.status)).length : 0;
+        setState(`Reading ${Math.min(done + 1, r.documents.length)} of ${r.documents.length} records`);
+        if (c && done >= r.documents.length) break;
+        await new Promise((res) => setTimeout(res, 1000));
+      }
+      bump();
+      router.push(`/app/cases/${r.patientId}`);
+    } catch (e) {
+      setState(null);
+      toast({ tone: "error", text: e instanceof Error ? e.message : String(e) });
+    }
+  };
+  return (
+    <button className="btn btn-primary ml-auto h-8" disabled={!!state} onClick={go} title="Runs the full engine on this patient's records and adds them to Patients (birth year estimated from age: simulated patient)">
+      {state ? <Loader2 size={13} className="animate-spin" /> : <UserPlus size={13} />} {state ?? "Build a full case"}
+    </button>
+  );
 }

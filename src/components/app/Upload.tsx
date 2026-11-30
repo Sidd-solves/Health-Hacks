@@ -363,7 +363,7 @@ export function Upload() {
                   disabled={!keep.some(Boolean) || (!(match && useMatch) && (name.trim().length < 2 || !/^\d{4}-\d{2}-\d{2}$/.test(dob)))}
                   onClick={build}
                 >
-                  {match && useMatch ? <Sparkles size={14} /> : <UserPlus size={14} />} Build {(match && useMatch ? match.name : name).split(" ")[0] || "the"}&apos;s case
+                  {match && useMatch ? <Sparkles size={14} /> : <UserPlus size={14} />} {match && useMatch ? `Add to ${match.name.split(" ")[0]}'s case` : `Build ${name.split(" ")[0] || "the"}'s case`}
                 </button>
                 <p className="mt-2 text-[11px] text-ink-3">
                   Read in {secs(readMs)} · split {packet.splitBy === "ai" ? "by AI, checked line by line by code" : "one record per page (AI splitting off)"}. You are confirming the patient and these records.
@@ -371,7 +371,7 @@ export function Upload() {
               </div>
               <div className="min-w-0">
                 <div className="mb-2 flex items-center gap-2 text-[13px] font-semibold">
-                  {packet.records.length} records found <span className="text-[11.5px] font-normal text-ink-3">oldest first · uncheck any that don&apos;t belong</span>
+                  {packet.records.length} record{packet.records.length === 1 ? "" : "s"} found <span className="text-[11.5px] font-normal text-ink-3">oldest first · uncheck any that don&apos;t belong</span>
                 </div>
                 <div className="flex flex-col gap-1.5">
                   {packet.records.map((r, i) => (
@@ -476,6 +476,8 @@ function Building({ built, cs, done, ms, readMs }: { built: { patientId: string;
     const o = cs.orders.filter((x) => x.citations.some(fromDoc(id))).length;
     const b = cs.barriers.filter((x) => x.citations.some(fromDoc(id))).length;
     const against = cs.tasks.flatMap((t) => t.evidence).filter((e) => e.documentId === id && e.supports === "against").length;
+    const proof = cs.tasks.filter((t) => t.evidence.some((e) => e.documentId === id && e.supports === "completion")).length;
+    if (proof) out.push(`proof that ${proof} follow-up${proof > 1 ? "s were" : " was"} done (a clinician verifies)`);
     if (f) out.push(`${f} follow-up${f > 1 ? "s" : ""} recommended`);
     if (q) out.push(`${q} clinical question${q > 1 ? "s" : ""}`);
     if (o) out.push(`${o} order${o > 1 ? "s" : ""}`);

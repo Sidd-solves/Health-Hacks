@@ -36,7 +36,7 @@ export function Patients() {
         <div className="page-head">
           <h1 className="text-[18px] font-semibold tracking-tight">Patients</h1>
           <p className="text-[12px] text-ink-3">
-            {rows.length} patients (fictional or added by you) · {rows.filter((r) => r.open.length).length} with open follow-ups · {rows.filter((r) => !r.open.length).length} with nothing unfinished (no alert raised)
+            {rows.length} patients with a full case (fictional or added by you; the Lost Patients scan screens a simulated clinic of hundreds more) · {rows.filter((r) => r.open.length).length} with open follow-ups · {rows.filter((r) => !r.open.length).length} with nothing unfinished (no alert raised)
           </p>
         </div>
         <div className="ml-auto flex items-center gap-2">
