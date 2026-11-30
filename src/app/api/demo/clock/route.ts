@@ -7,5 +7,7 @@ import { handle, ok } from "@/engine/http";
 export const GET = handle(async () => {
   await connection(); // never prerendered: the clock is live
   const s = await getStore().getDemoState();
-  return ok({ now: s.clock ?? new Date().toISOString(), simulated: s.clock !== null, scenario: s.scenario, store: getStore().kind });
+  // What the AI can do right now: "live" reads new documents; "recorded" only replays saved answers; "scripted" is the test double.
+  const ai = process.env.CARETHREAD_SCRIPTED_MODEL === "1" ? "scripted" : process.env.CARETHREAD_OFFLINE === "1" || !(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN) ? "recorded" : "live";
+  return ok({ now: s.clock ?? new Date().toISOString(), simulated: s.clock !== null, scenario: s.scenario, store: getStore().kind, ai });
 });
