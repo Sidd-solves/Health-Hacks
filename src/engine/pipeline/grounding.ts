@@ -250,7 +250,15 @@ export function parseTimingWords(w: string): { min: Duration; max?: Duration } |
     .toLowerCase()
     .replace(/–|—/g, "-")
     .replace(/['’]s\b/g, "")
-    .replace(/\btwenty[- ]four\b/g, "24");
+    .replace(/\btwenty[- ]four\b/g, "24")
+    // Typos and scan/OCR damage a person reads straight through: "monhts", "rnonths", "6-l2", "1O".
+    .replace(/\b(?:monhts|mnths|montsh|moths|monthes|rnonths|m0nths|rnonhts)\b/g, "months")
+    .replace(/\b(?:weks|wekes|vveeks|weeeks)\b/g, "weeks")
+    .replace(/\b(?:yeras|yaers|yeers|vears)\b/g, "years")
+    .replace(/(\d)[lI](?=\d|\b)/g, "$11")
+    .replace(/(?<=[\s-]|^)[lI](\d)/g, "1$1")
+    .replace(/(\d)[oO](?=\d|\b)/g, "$10")
+    .replace(/(?<=[\s-]|^)[oO](\d)/g, "0$1");
   if (/\b(annual(ly)?|yearly|every year|once a year)\b/.test(t)) return { min: { value: 12, unit: "months" } };
   // Several separate numbers that are not one range are ambiguous.
   if (/\d+\s*,\s*\d+.*\band\b/.test(t) || /\b\d+\s*\/\s*\d+\s*(months?|weeks?)\b/.test(t)) return null;
