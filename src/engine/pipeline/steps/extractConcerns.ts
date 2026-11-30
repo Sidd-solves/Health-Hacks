@@ -10,6 +10,7 @@ import type { Appointment, Concern, Order } from "@/shared/types";
 import { MODELS } from "@/shared/ai";
 import { stableId } from "../../ids";
 import { examTraits } from "../../rules/matching";
+import { judgeConcerns, locateConcern, problemBlock, ruleStatus, RULE_TEXT, type JudgeItem } from "../concernStatus";
 import { runStep, SHARED_RULES, wrapDocument } from "../llm";
 import { checkConcernStatus, isUpgrade } from "../wording";
 import { clipWords, dateAppearsIn, groundLabel, negatedInContext, normalizeIsoDate, sentenceAround } from "../grounding";
@@ -96,10 +97,33 @@ export async function runExtractConcerns(input: StepInput): Promise<StepOutcome>
     },
     { patientId: input.patientId, trigger: input.trigger, inputDocumentIds: docs.map((d) => d.id) },
   );
-  return postCheck(res.output, input, res.runId, res.model);
+  // Status: the rulebook decides clear cases; the AI judge breaks ties on borderline ones (one small call).
+  const doc = docs[0];
+  const verdicts: Verdicts = new Map();
+  const judge: JudgeItem[] = [];
+  for (const c of res.output.concerns) {
+    const at = locateConcern(doc.text, c.quote);
+    if (at < 0) continue;
+    const block = problemBlock(doc.text, at, at + c.quote.trim().length);
+    const linked = res.output.orders.filter((o) => o.concern_labels.some((l) => l.toLowerCase() === c.label.toLowerCase())).map((o) => o.label);
+    const r = ruleStatus(block, linked.length > 0);
+    if (r) verdicts.set(c.label, { status: r.status, reason: RULE_TEXT[r.rule], by: "rules" });
+    else judge.push({ label: c.label, block, linkedOrders: linked });
+  }
+  if (judge.length) {
+    try {
+      const j = await judgeConcerns(judge, { patientId: input.patientId, trigger: input.trigger, documentId: doc.id });
+      for (const [label, v] of j) verdicts.set(label, { status: v.status, reason: `${RULE_TEXT[v.rule] ?? v.reason} (AI judge: "${v.words}")`, by: "ai" });
+    } catch {
+      // judge unavailable: the model's status stands, still checked by the wording guard below
+    }
+  }
+  return postCheck(res.output, input, res.runId, res.model, verdicts);
 }
 
-export function postCheck(out: Output, input: StepInput, runId: string, model: string): StepOutcome {
+export type Verdicts = Map<string, { status: Concern["status"]; reason: string; by: "rules" | "ai" }>;
+
+export function postCheck(out: Output, input: StepInput, runId: string, model: string, verdicts: Verdicts = new Map()): StepOutcome {
   const pc = new PostCheck(input.documents);
   const doc = input.documents[0];
   const concernIdByLabel = new Map<string, string>();
@@ -122,6 +146,10 @@ export function postCheck(out: Output, input: StepInput, runId: string, model: s
     let status: Concern["status"] = wording.ok ? c.status : reused ? reused.status : wording.allowed.includes("investigating") ? "investigating" : "unclear";
     const quoteSentence = sentenceAround(doc.text, cite.start, cite.end).text;
     if (status === "established" && negatedInContext(cite.quote, quoteSentence)) status = "unclear";
+    const verdict = verdicts.get(c.label);
+    if (verdict) status = verdict.status;
+    // Safety net after any verdict: a negated diagnosis is never "established".
+    if (status === "established" && negatedInContext(cite.quote, quoteSentence)) status = "unclear";
     const downgraded = status !== c.status;
     if (downgraded)
       pc.review({ documentId: doc.id, reason: `Wording guard: "${c.status}" is not supported by "${ctx.text.trim().slice(0, 120)}"; kept as "${status}"`, sources: ["ambiguous_language"] });
@@ -142,6 +170,13 @@ export function postCheck(out: Output, input: StepInput, runId: string, model: s
     };
     const prior = input.state.concerns.find((x) => x.id === id);
     if (prior) concern.citations = dedupeCites([...prior.citations, cite]);
+    // The question's journey: one step per record that spoke to it.
+    const reason = verdict?.reason ?? "Set from the note's own words (checked by the wording guard).";
+    concern.statusReason = { text: reason, by: verdict?.by ?? "ai" };
+    concern.history = [
+      ...(prior?.history ?? []).filter((h) => h.documentId !== doc.id),
+      { documentId: doc.id, at: (doc.occurredAt ?? doc.receivedAt).slice(0, 10), status, citation: wordsCite ?? cite, reason, by: verdict?.by ?? "ai" },
+    ];
     pc.add("concerns", concern);
   }
 
