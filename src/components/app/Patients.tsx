@@ -1,7 +1,8 @@
 "use client";
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Search } from "lucide-react";
+import { Search, UserPlus } from "lucide-react";
 import type { CaseState } from "@/shared/types";
 import { DOC_TYPE, DUE, TONE_VAR, fmtDate } from "@/ui/labels";
 import { ageOf, isClosed, lateness, useAllCases } from "@/ui/data";
@@ -35,10 +36,13 @@ export function Patients() {
         <div className="page-head">
           <h1 className="text-[18px] font-semibold tracking-tight">Patients</h1>
           <p className="text-[12px] text-ink-3">
-            {rows.length} fictional patients · {rows.filter((r) => r.open.length).length} with open follow-ups · {rows.filter((r) => !r.open.length).length} with nothing unfinished (no alert raised)
+            {rows.length} patients (fictional or added by you) · {rows.filter((r) => r.open.length).length} with open follow-ups · {rows.filter((r) => !r.open.length).length} with nothing unfinished (no alert raised)
           </p>
         </div>
         <div className="ml-auto flex items-center gap-2">
+          <Link href="/app/intake" className="btn btn-primary">
+            <UserPlus size={13} /> Add a patient from a record
+          </Link>
           <Segmented
             value={filter}
             onChange={setFilter}

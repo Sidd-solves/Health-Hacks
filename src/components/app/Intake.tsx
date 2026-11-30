@@ -1,11 +1,18 @@
 "use client";
-import { useState, type CSSProperties, type DragEvent } from "react";
-import { AlertTriangle, CheckCircle2, FileUp, Inbox, Loader2, ShieldAlert } from "lucide-react";
-import type { Document, DocumentType, Patient } from "@/shared/types";
+import Link from "next/link";
+import { useMemo, useState, type CSSProperties, type DragEvent } from "react";
+import { AlertTriangle, ArrowRight, CheckCircle2, FileUp, Inbox, Loader2, ShieldAlert, Sparkles, UserPlus } from "lucide-react";
+import type { CaseState, Document, DocumentType, Patient } from "@/shared/types";
 import { apiPost, useAction, useApi } from "@/ui/api";
+import { useModelMode } from "@/ui/data";
+import { guessTitle, guessType, readIdentity } from "@/ui/identity";
 import { DOC_TYPE, fmtDate } from "@/ui/labels";
 import { Avatar, Chip, Dropdown, Skeleton } from "./ui";
 import { DemoModeBanner } from "./DemoModeBanner";
+
+const NEW = "__new";
+type Added = { docId: string; title: string; patientId: string; patientName: string; created: boolean };
+type POpt = { value: string; label: string; icon: React.ReactNode; hint?: string };
 
 const TYPES = Object.entries(DOC_TYPE).filter(([k]) => k !== "fhir_resource") as [DocumentType, (typeof DOC_TYPE)[DocumentType]][];
 
@@ -46,14 +53,24 @@ export function Intake() {
     const f = e.dataTransfer.files[0];
     if (f) await takeFile(f);
   };
+  const [added, setAdded] = useState<Added[]>([]);
+  const mode = useModelMode();
   const pending = (inbox.data ?? []).filter((d) => d.status !== "ready");
-  const pOpts = (patients.data ?? []).map((p) => ({ value: p.id, label: p.name, icon: <Avatar id={p.id} name={p.name} size={18} /> }));
+  const pOpts = useMemo<POpt[]>(
+    () => [
+      { value: NEW, label: "New patient", hint: "read from the record", icon: <UserPlus size={14} className="text-[var(--accent)]" /> },
+      ...(patients.data ?? []).map((p) => ({ value: p.id, label: p.name, icon: <Avatar id={p.id} name={p.name} size={18} /> })),
+    ],
+    [patients.data],
+  );
 
   return (
     <div className="mx-auto max-w-[1300px]">
       <div className="page-head mb-3">
-        <h1 className="text-[18px] font-semibold tracking-tight">Intake</h1>
-        <p className="text-[12px] text-ink-3">New records wait here until a person confirms the patient, type and dates. Records that look wrong are held, not guessed.</p>
+        <div className="flex flex-wrap items-center gap-2">
+          <h1 className="text-[18px] font-semibold tracking-tight">Add records</h1>
+        </div>
+        <p className="text-[12px] text-ink-3">Bring your own record or start a new patient from one. A person confirms the patient, type and dates before anything joins a case.</p>
       </div>
       <DemoModeBanner what="A new upload" />
     <div className="grid gap-4 lg:grid-cols-[420px_1fr]">
@@ -61,6 +78,18 @@ export function Intake() {
       <div className="card h-fit p-4">
         <div className="mb-3 flex items-center gap-2 text-[14px] font-semibold">
           <FileUp size={16} className="text-sky" /> Add a record
+          {mode === "live" && (
+            <span className="fade ml-auto inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11.5px] font-medium text-emerald-700">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+              </span>
+              Live: Claude reads every new record
+            </span>
+          )}
+        </div>
+        <div className="mb-2.5 flex items-start gap-1.5 rounded-md bg-amber-50/70 px-2.5 py-1.5 text-[11.5px] leading-snug text-ink-2">
+          <ShieldAlert size={13} className="mt-0.5 shrink-0 text-amber" /> Fictional or de-identified records only. Never upload real patient data.
         </div>
         <label
           onDragOver={(e) => {
@@ -121,17 +150,18 @@ export function Intake() {
             run(
               "up",
               (a) => {
-                if (!file) return apiPost("/api/documents", a, { text, title: title || undefined, patientId: pid ?? undefined, type: type ?? undefined, sourceName: "Uploaded in demo" });
+                const patientId = pid && pid !== NEW ? pid : undefined;
+                if (!file) return apiPost("/api/documents", a, { text, title: title || guessTitle(text) || undefined, patientId, type: type ?? guessType(text) ?? undefined, sourceName: "Uploaded in demo" });
                 const fd = new FormData();
                 fd.set("file", file);
                 fd.set("actor", JSON.stringify(a));
                 if (title) fd.set("title", title);
-                if (pid) fd.set("patientId", pid);
+                if (patientId) fd.set("patientId", patientId);
                 if (type) fd.set("type", type);
                 fd.set("sourceName", "Uploaded in demo");
                 return uploadFile(fd);
               },
-              "Received. Checking it before it can join a case.",
+              pid === NEW ? "Received. Check the patient it names, then create the case." : "Received. Checking it before it can join a case.",
             ).then((r) => {
               if (r) {
                 setText("");
@@ -149,7 +179,7 @@ export function Intake() {
         <div className="mb-3 text-[13px] font-semibold">What happens to a new record</div>
         <ol className="flex flex-col gap-3">
           {[
-            ["Checked", "Patient name and birth date compared with the chart; mismatches are held here, never merged."],
+            ["Checked", "Patient name and birth date compared with the chart; mismatches are held here, never merged. A new name can start a new patient."],
             ["Confirmed", "A person confirms the patient, type and the four dates (done, written, available, received)."],
             ["Read", "Follow-ups, results and barriers are pulled out, each with its exact sentence."],
             ["Matched", "If it proves an open follow-up was done, the clinician is asked to close it."],
@@ -178,22 +208,49 @@ export function Intake() {
         )}
         <div className="flex flex-col gap-2">
           {pending.map((d, i) => (
-            <InboxItem key={d.id} d={d} i={i} pOpts={pOpts} />
+            <InboxItem key={d.id} d={d} i={i} pOpts={pOpts} patients={patients.data ?? []} onAdded={(x) => setAdded((y) => [x, ...y.filter((z) => z.docId !== x.docId)].slice(0, 6))} />
           ))}
         </div>
+        {added.length > 0 && <Recent added={added} />}
       </div>
     </div>
     </div>
   );
 }
 
-function InboxItem({ d, i, pOpts }: { d: Document; i: number; pOpts: { value: string; label: string; icon: React.ReactNode }[] }) {
+function InboxItem({ d, i, pOpts, patients, onAdded }: { d: Document; i: number; pOpts: POpt[]; patients: Patient[]; onAdded: (a: Added) => void }) {
   const { run, busy } = useAction();
-  const [pid, setPid] = useState<string | null>(d.patientId);
-  const [type, setType] = useState<DocumentType | null>(d.type);
+  const who = useMemo(() => readIdentity(d.text), [d.text]);
+  const known = who.name ? patients.find((p) => p.name.toLowerCase() === who.name!.toLowerCase()) : undefined;
+  const [pid, setPid] = useState<string | null>(d.patientId ?? known?.id ?? (who.name ? NEW : null));
+  const guessed = d.type === "outside_record" ? guessType(d.text) : null;
+  const [type, setType] = useState<DocumentType | null>(guessed ?? d.type);
+  const [name, setName] = useState(who.name ?? "");
+  const [dob, setDob] = useState(who.dob ?? "");
   const working = d.status === "received" || d.status === "validating" || d.status === "extracting";
+  const isNew = pid === NEW;
+  const dobOk = /^\d{4}-\d{2}-\d{2}$/.test(dob);
+
+  const confirm = () =>
+    run(
+      "c",
+      async (a) => {
+        let patientId = pid!;
+        let patientName = patients.find((p) => p.id === pid)?.name ?? "";
+        if (isNew) {
+          const p = await apiPost<Patient>("/api/patients", a, { name, dob });
+          patientId = p.id;
+          patientName = p.name;
+        }
+        await apiPost(`/api/documents/${d.id}/confirm`, a, { patientId, type: type ?? undefined });
+        onAdded({ docId: d.id, title: d.title, patientId, patientName, created: isNew });
+        return true;
+      },
+      isNew ? "New patient created. CareThread is reading the record." : "Confirmed into the case.",
+    );
+
   return (
-    <div className="card p-3" style={{ "--i": i } as CSSProperties}>
+    <div className="card fade-up p-3" style={{ "--i": i, animationDelay: `${i * 50}ms` } as CSSProperties}>
       <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
         <Chip tone={DOC_TYPE[d.type].tone}>{DOC_TYPE[d.type].label}</Chip>
         <span className="text-[13px] font-semibold">{d.title}</span>
@@ -216,14 +273,84 @@ function InboxItem({ d, i, pOpts }: { d: Document; i: number; pOpts: { value: st
       )}
       <pre className="scroll-thin mb-2 max-h-24 overflow-auto rounded-md bg-[var(--surface-2)] p-2 font-mono text-[11px] whitespace-pre-wrap text-ink-3">{d.text.slice(0, 600)}</pre>
       {!working && (
-        <div className="flex flex-wrap items-center gap-2">
-          <Dropdown value={pid} placeholder="Select patient..." width={200} options={pOpts} onChange={setPid} />
-          <Dropdown value={type} placeholder="Select type..." width={170} options={TYPES.map(([k, v]) => ({ value: k, label: v.label, tone: v.tone }))} onChange={setType} />
-          <button className="btn btn-primary ml-auto" disabled={!pid || !!busy} onClick={() => run("c", (a) => apiPost(`/api/documents/${d.id}/confirm`, a, { patientId: pid, type: type ?? undefined }), "Confirmed into the case.")}>
-            <CheckCircle2 size={13} /> Confirm into case
-          </button>
-        </div>
+        <>
+          {isNew && (
+            <div className="fade mb-2 rounded-lg border border-[var(--accent)]/30 bg-blue-50/50 p-2.5">
+              <div className="mb-1.5 flex items-center gap-1.5 text-[12.5px] font-semibold">
+                <UserPlus size={13} className="text-[var(--accent)]" /> New patient
+                {who.name && <span className="text-[11px] font-normal text-ink-3">read from the record header; check it</span>}
+              </div>
+              <div className="grid grid-cols-[1fr_130px] gap-2">
+                <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Full name" aria-label="Patient name" className="field" />
+                <input value={dob} onChange={(e) => setDob(e.target.value)} placeholder="Birth date YYYY-MM-DD" aria-label="Birth date (YYYY-MM-DD)" className="field font-mono" style={{ borderColor: dob && !dobOk ? "var(--amber)" : undefined }} />
+              </div>
+              {known && <div className="mt-1.5 text-[11.5px] text-ink-3">A patient named {known.name} already exists. Pick them above if this is the same person.</div>}
+            </div>
+          )}
+          <div className="flex flex-wrap items-center gap-2">
+            <Dropdown value={pid} placeholder="Select patient..." width={200} options={pOpts} onChange={setPid} />
+            <Dropdown value={type} placeholder="Select type..." width={170} options={TYPES.map(([k, v]) => ({ value: k, label: v.label, tone: v.tone, hint: guessed === k ? "guessed from the text" : undefined }))} onChange={setType} />
+            <button className="btn btn-primary ml-auto" disabled={!pid || (isNew && (name.trim().length < 2 || !dobOk)) || !!busy} onClick={confirm}>
+              {busy === "c" ? <Loader2 size={13} className="animate-spin" /> : isNew ? <UserPlus size={13} /> : <CheckCircle2 size={13} />}
+              {isNew ? "Create patient and add record" : "Confirm into case"}
+            </button>
+          </div>
+        </>
       )}
     </div>
   );
+}
+
+/** What was just added, with a way straight into each case while CareThread reads it. */
+function Recent({ added }: { added: Added[] }) {
+  return (
+    <div className="mt-4">
+      <div className="mb-2 flex items-center gap-2 text-[14px] font-semibold">
+        <Sparkles size={15} className="text-violet" /> Just added
+      </div>
+      <div className="flex flex-col gap-1.5">
+        {added.map((a, i) => (
+          <Link
+            key={a.docId}
+            href={`/app/cases/${a.patientId}`}
+            className="card fade-up group flex items-center gap-2.5 px-3 py-2 transition hover:-translate-y-px hover:border-[var(--accent)]"
+            style={{ animationDelay: `${i * 40}ms` }}
+          >
+            <Avatar id={a.patientId} name={a.patientName} size={24} />
+            <div className="min-w-0 flex-1">
+              <div className="truncate text-[12.5px] font-medium">{a.title}</div>
+              <div className="text-[11px] text-ink-3">
+                {a.patientName}
+                {a.created ? " · new patient" : ""}
+              </div>
+            </div>
+            <ReadStatus a={a} />
+            {a.created && <Chip tone="violet">New</Chip>}
+            <span className="flex items-center gap-1 text-[12px] font-medium text-[var(--accent)]">
+              Open case <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
+            </span>
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Live progress for a just-added record: reading, then what CareThread found in it. */
+function ReadStatus({ a }: { a: Added }) {
+  const c = useApi<CaseState>(`/api/cases/${a.patientId}`, { poll: 3000 });
+  const s = c.data;
+  if (!s) return <Loader2 size={13} className="animate-spin text-ink-3" />;
+  const runs = s.aiRuns.filter((r) => r.inputDocumentIds.includes(a.docId));
+  const doc = s.documents.find((d) => d.id === a.docId);
+  if (!doc || runs.some((r) => r.status === "running") || !runs.length)
+    return (
+      <span className="flex items-center gap-1 text-[11.5px] text-sky">
+        <Loader2 size={11} className="animate-spin" /> Claude is reading
+      </span>
+    );
+  const failed = runs.filter((r) => r.status === "failed").length;
+  const found = s.tasks.filter((t) => [...t.evidence.flatMap((e) => e.citations), ...s.findings.filter((f) => f.id === t.recommendationOf).flatMap((f) => f.citations), ...s.orders.filter((o) => o.id === t.orderId).flatMap((o) => o.citations)].some((x) => x.documentId === a.docId)).length;
+  if (failed) return <Chip tone="amber">Not fully read</Chip>;
+  return <Chip tone={found ? "amber" : "emerald"}>{found ? `${found} follow-up${found === 1 ? "" : "s"} found` : "No follow-up found"}</Chip>;
 }

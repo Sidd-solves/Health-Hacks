@@ -18,7 +18,7 @@ const NAV = [
   { href: "/app/patients", label: "Patients", icon: Users, group: "Patients" },
   { href: "/app/patient-view", label: "Patient view", icon: Smartphone, group: "Patients" },
   { href: "/app/loops", label: "Open loops", icon: RefreshCcw, group: "Patients" },
-  { href: "/app/intake", label: "Intake", icon: Inbox, group: "System" },
+  { href: "/app/intake", label: "Add records", icon: Inbox, group: "System" },
   { href: "/app/quality", label: "Quality", icon: ShieldCheck, group: "System" },
   { href: "/app/integrations", label: "Integrations", icon: Cable, group: "System" },
 ];
@@ -30,7 +30,7 @@ const SUBTITLE: Record<string, string> = {
   "/app/patients": "Everyone CareThread is watching",
   "/app/patient-view": "Exactly what the patient sees",
   "/app/loops": "Every order, and whether its result came back",
-  "/app/intake": "New records waiting for a person to confirm",
+  "/app/intake": "Upload your own records or start a new patient from one",
   "/app/quality": "How accurate CareThread is, measured",
   "/app/integrations": "MCP, FHIR and agent connections",
 };

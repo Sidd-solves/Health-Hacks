@@ -122,9 +122,10 @@ export function dueWords(task: Pick<Task, "due" | "outcome">, now: string): stri
   if (task.outcome === "evidence_found" || task.outcome === "awaiting_review") return "Proof arrived, check it";
   if (!w) return DUE[task.due.state].label;
   const late = relDays(w.end, now);
-  if (task.due.state === "overdue") return `${late} days overdue`;
-  if (task.due.state === "upcoming") return `Opens in ${relDays(now, w.start)} days`;
-  if (task.due.state === "due") return late > 0 ? `${late} days past target` : `${-late} days left`;
+  const n = (k: number, w: string) => `${k} ${w}${k === 1 ? "" : "s"}`;
+  if (task.due.state === "overdue") return `${n(late, "day")} overdue`;
+  if (task.due.state === "upcoming") return `Opens in ${n(relDays(now, w.start), "day")}`;
+  if (task.due.state === "due") return late > 0 ? `${late} day${late === 1 ? "" : "s"} past target` : `${-late} day${late === -1 ? "" : "s"} left`;
   return DUE[task.due.state].label;
 }
 
