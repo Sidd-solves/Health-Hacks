@@ -31,7 +31,7 @@ const HEDGE = [
 ];
 
 /** Language that genuinely documents an established condition. */
-const ESTABLISHED = [/\bdiagnosed with\b/i, /\bconfirmed\b/i, /\bknown\b/i, /\bhistory of\b|\bh\/o\b/i, /\bestablished\b/i, /\bdx:?\b/i, /\b(well[- ])?controlled\b/i, /\bchronic\b/i, /\bstable on\b/i, /^\s*(assessment|diagnos[ie]s|impression)\s*:/im];
+const ESTABLISHED = [/\bdiagnosed with\b/i, /\bconfirmed\b/i, /\bknown\b/i, /\bhistory of\b|\bh\/o\b/i, /\bestablished\b/i, /\bdx:?\b/i, /\b(well[- ])?controlled\b/i, /\bchronic\b/i, /\bstable on\b/i, /^[\s#\d.)-]*[A-Za-z][^.;:\n]{2,60}?[,\-–]\s*(improving|stable|worsening|resolving|unchanged)\b/i, /^\s*(assessment|diagnos[ie]s|impression)\s*:/im];
 
 const NEGATED = [/\bno longer\b/i, /\bnot pursu/i, /\bruled out\b/i, /\bresolved\b/i, /\bdiscontinue/i, /\bnegative for\b/i, /\bexcluded\b/i];
 const PRIOR = [/\bpreviously\b/i, /\bprior\b/i, /\bin the past\b/i, /\bhad considered\b/i];

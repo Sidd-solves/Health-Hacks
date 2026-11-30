@@ -6,7 +6,8 @@
  *   R2 not_pursued    ruled out / resolved / "negative for" / no longer pursued
  *   R3 investigating  "r/o", "rule out", "evaluate for", "work-up for" (wins over a hedge: "most likely X, r/o Y")
  *   R4 suspected      the clinician's hedged impression: "suspect", "possible", "likely", "c/w", "concerning for"
- *   R5 established    stated as fact with established words ("diagnosed", "known", "history of", "controlled")
+ *   R5 established    stated as fact with established words ("diagnosed", "known", "history of", "controlled"),
+                    or a diagnosis followed over time ("Acute bronchitis, improving")
  *   R6 investigating  a finding or symptom with a test or referral ordered to answer it
  * When signals conflict or none apply, the AI judge applies the same rulebook to the block, and its
  * answer still passes the wording guard (never upgraded beyond the words). Rules decide; AI only breaks ties.
@@ -24,6 +25,8 @@ const RULED_OUT = /\b(ruled out|resolved|no longer (suspected|pursued|a concern)
 const WORKUP = /\b(r\/o|rule out|ruling out|evaluat\w* (for|of)|work-?up (for|of)|to exclude)\b/i;
 const HEDGED_DX = /\b(suspect\w*|possible|possibly|likely|probable|probably|c\/w|consistent with|concerning for|concern for|suggestive of|favou?r\w*|presumed)\b/i;
 const ESTABLISHED = /\b(diagnosed with|known|history of|h\/o|dx:?|established|confirmed|(well[- ])?controlled|chronic|stable on)\b/i;
+/** A diagnosis followed over time: "Acute bronchitis, improving", "COPD - stable". */
+const COURSE = /^[\s#\d.)-]*[A-Za-z][^.;:\n]{2,60}?[,\-–]\s*(improving|stable|worsening|resolving|unchanged|clinically resolving)\b/i;
 
 export const RULE_TEXT: Record<string, string> = {
   R1: "Secondhand or unseen information: the record itself has not been seen, so the status is unclear.",
@@ -55,9 +58,18 @@ export function problemBlock(text: string, start: number, end: number): string {
 export type RuleVerdict = { status: ConcernStatus; rule: keyof typeof RULE_TEXT } | null;
 
 /** Deterministic rulebook. Returns null when the signals conflict or none apply (the AI judge decides those). */
-export function ruleStatus(block: string, hasLinkedOrder: boolean): RuleVerdict {
+const STOP = new Set("with without from that this left right mild acute chronic possible likely suspect evaluate rule pain new and the for not".split(" "));
+/** Does a ruled-out / resolved phrase sit in the same clause as THIS concern's own words (not another problem on the line)? */
+function ruledOutNear(block: string, label: string): boolean {
+  const keys = (label.toLowerCase().match(/[a-z]{3,}/g) ?? []).filter((w) => !STOP.has(w));
+  return block
+    .split(/[.;\n]+/)
+    .some((clause) => RULED_OUT.test(clause) && (!keys.length || keys.some((k) => clause.toLowerCase().includes(k.length > 6 ? k.slice(0, 6) : k))));
+}
+
+export function ruleStatus(block: string, hasLinkedOrder: boolean, label = ""): RuleVerdict {
   const hearsay = HEARSAY.test(block);
-  const ruledOut = RULED_OUT.test(block);
+  const ruledOut = label ? ruledOutNear(block, label) : RULED_OUT.test(block);
   const workup = WORKUP.test(block);
   const hedged = HEDGED_DX.test(block);
   const established = ESTABLISHED.test(block) && checkConcernStatus(block, "established").ok;
@@ -67,7 +79,7 @@ export function ruleStatus(block: string, hasLinkedOrder: boolean): RuleVerdict 
   // "most likely X, r/o Y": a workup under way wins over the hedge.
   if (workup && !ruledOut) return { status: "investigating", rule: "R3" };
   if (hedged && !ruledOut) return { status: "suspected", rule: "R4" };
-  if (established && !negatedDx && !hedged && !workup && !ruledOut && !/\?/.test(block)) return { status: "established", rule: "R5" };
+  if ((established || COURSE.test(block)) && !negatedDx && !hedged && !workup && !ruledOut && !/\?/.test(block)) return { status: "established", rule: "R5" };
   if (!hedged && !workup && !ruledOut && hasLinkedOrder) return { status: "investigating", rule: "R6" };
   return null;
 }
@@ -91,7 +103,7 @@ R1 unclear: the concern rests on secondhand or unseen information ("details unkn
 R2 not_pursued: the block says it was ruled out, resolved, negative for it, or no longer pursued.
 R3 investigating: workup words for this concern ("r/o", "rule out", "evaluate for", "work-up for"), even next to a hedged impression ("most likely X, r/o Y").
 R4 suspected: the clinician's own hedged impression ("suspect", "possible", "likely", "c/w", "consistent with", "concerning for"), even if a test is ordered.
-R5 established: stated as fact with established words ("diagnosed with", "known", "history of", "controlled"). Never established from hedged words.
+R5 established: stated as fact with established words ("diagnosed with", "known", "history of", "controlled"), or a named diagnosis described with its course ("X, improving", "X - stable"). Never established from hedged words.
 R6 investigating: a finding or symptom (no hedged diagnosis) with a test or referral ordered in the note to answer it.
 If the block mixes signals, apply the FIRST rule in this order that the block's own words support for THIS concern (not for a different problem in the same note).
 status_words must be copied verbatim from the block.`;

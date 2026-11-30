@@ -106,7 +106,7 @@ export async function runExtractConcerns(input: StepInput): Promise<StepOutcome>
     if (at < 0) continue;
     const block = problemBlock(doc.text, at, at + c.quote.trim().length);
     const linked = res.output.orders.filter((o) => o.concern_labels.some((l) => l.toLowerCase() === c.label.toLowerCase())).map((o) => o.label);
-    const r = ruleStatus(block, linked.length > 0);
+    const r = ruleStatus(block, linked.length > 0, c.label);
     if (r) verdicts.set(c.label, { status: r.status, reason: RULE_TEXT[r.rule], by: "rules" });
     else judge.push({ label: c.label, block, linkedOrders: linked });
   }
