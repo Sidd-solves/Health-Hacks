@@ -75,14 +75,13 @@
       "capability": "AI visibility toggle (raw records vs enriched)",
       "whereUserSeesIt": "Patient workspace",
       "origin": "reference-inspired (Tracer)",
-      "status": "partial",
+      "status": "working",
       "worksOnNewInput": {
         "value": true,
         "proof": "CaseState carries raw documents and enriched facts separately"
       },
       "externalDependency": "none",
-      "evidence": "Engine provides both; toggle is UI (Sidd).",
-      "limitation": "UI not in engine scope."
+      "evidence": "Every case page has a Raw records / CareThread view switch; the engine serves both views."
     },
     {
       "capability": "Individual patient view + cross-patient worklist",
