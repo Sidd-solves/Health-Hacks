@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
-import { ArrowUpRight, Ban, Inbox, Search, Sparkles } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, Ban, Inbox, Search, Sparkles } from "lucide-react";
 import type { CaseState, Citation, WorklistRow } from "@/shared/types";
 import { apiPost, useAction, useApi, useSession } from "@/ui/api";
 import { BARRIER, DOC_TYPE, DUE, OUTCOME, TONE_VAR, fmtDate, type Tone } from "@/ui/labels";
@@ -52,7 +52,8 @@ export function Worklist() {
     }).filter((g) => g.rows.length);
   })();
   const flat = grouped.flatMap((g) => g.rows);
-  const selected = flat.find((r) => r.taskId === sel) ?? flat[0] ?? null;
+  // A follow-up you just closed stays in the panel (with its new state) instead of jumping to another patient.
+  const selected = flat.find((r) => r.taskId === sel) ?? rows.find((r) => r.taskId === sel) ?? flat[0] ?? null;
 
   // j / k move through the list, like an inbox.
   useEffect(() => {
@@ -188,7 +189,7 @@ export function Worklist() {
                 </div>
               )}
             </div>
-            <div className="card sticky top-[60px] hidden overflow-hidden xl:block">{selected ? <Preview row={selected} state={cases?.get(selected.patientId)} /> : <Empty icon={<Inbox size={22} />} title="Select a follow-up" />}</div>
+            <div className="card sticky top-[60px] hidden overflow-hidden xl:block" onPointerDownCapture={() => selected && sel !== selected.taskId && setSel(selected.taskId)}>{selected ? <Preview row={selected} state={cases?.get(selected.patientId)} /> : <Empty icon={<Inbox size={22} />} title="Select a follow-up" />}</div>
           </div>
           <p className="mt-2 hidden text-[11px] text-ink-4 xl:block">Tip: press j / k to move through the list; double-click a row to open the full case.</p>
         </>
@@ -301,6 +302,11 @@ function Preview({ row, state }: { row: WorklistRow; state?: CaseState }) {
           </div>
         ) : (
           <div className="scroll-thin min-h-0 flex-1 overflow-auto px-4 pt-3 pb-4">
+            {task.outcome === "verified" && (
+              <div className="fade mb-3 flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-[12.5px] text-emerald-800">
+                <BadgeCheck size={15} className="shrink-0" /> Verified complete by a clinician, with the evidence attached. It has moved to Closed.
+              </div>
+            )}
             <TaskCard task={task} open flat />
           </div>
         )}

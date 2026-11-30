@@ -15,7 +15,7 @@ type CellState = "idle" | "clear" | "closed" | "waiting" | "open" | "late" | "lo
 const CELL: Record<CellState, { color: string; label: string }> = {
   idle: { color: "#e2e8f0", label: "Not read yet" },
   clear: { color: "#e2e8f0", label: "No follow-up needed" },
-  closed: { color: "#34d399", label: "Closed with proof" },
+  closed: { color: "#34d399", label: "Evidence it was done" },
   waiting: { color: "#cbd5e1", label: "Not due yet" },
   open: { color: "#fbbf24", label: "Open, due now" },
   late: { color: "#fb7185", label: "Overdue" },
@@ -193,9 +193,9 @@ export function Scan() {
 
 function Intro({ size }: { size: number }) {
   const steps = [
-    ["Find", "Every sentence that recommends a follow-up, and every one that says none is needed."],
+    ["Find", "Supported follow-up recommendations, and sentences that say none is needed."],
     ["Match", "Later records with the same test on the same body part count as proof. A visit for something else does not."],
-    ["Time", "The window comes from the report's own words. Nothing is guessed."],
+    ["Time", "The window comes from the report's own words; unclear timing is flagged for review."],
     ["Rank", "Most late first, raised by the report's urgent wording, a barrier, or a visit that only looks like follow-up."],
   ];
   const cols = size > 600 ? 42 : size > 300 ? 34 : size > 150 ? 26 : 18;
@@ -480,7 +480,7 @@ function Results({ result }: { result: Result }) {
 function Funnel({ s }: { s: ScanSummary }) {
   const steps = [
     { label: "Follow-ups recommended", n: s.recommendations, c: "var(--accent)" },
-    { label: "Closed with proof or a decision", n: s.closed, c: "#10b981" },
+    { label: "Evidence it was done, or a decision", n: s.closed, c: "#10b981" },
     { label: "Not due yet", n: s.notDue, c: "#94a3b8" },
     { label: "Still unfinished", n: s.open, c: "#f59e0b" },
     { label: "Past their window", n: s.overdue, c: "#fb7185" },

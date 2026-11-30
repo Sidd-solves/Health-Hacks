@@ -7,7 +7,7 @@ import { fmtDate } from "@/ui/labels";
 import { orderLoops, useAllCases, type OrderLoop } from "@/ui/data";
 import { Avatar, Chip, Segmented, Skeleton } from "./ui";
 
-type Status = "open" | "closed" | "all";
+type Status = "open" | "closed" | "all" | "review";
 type Kind = "all" | "test" | "imaging" | "referral";
 type SortKey = "days" | "ordered" | "patient";
 
@@ -30,7 +30,7 @@ export function LoopTracker() {
   const isOpen = (l: OrderLoop) => l.status === "waiting" || l.status === "not_ordered";
   const kindOf = (l: OrderLoop): Kind => (l.order.kind === "referral" || l.order.kind === "consult" ? "referral" : l.order.kind === "imaging" ? "imaging" : "test");
   const rows = loops
-    .filter((l) => (status === "open" ? isOpen(l) : status === "closed" ? !isOpen(l) : true))
+    .filter((l) => (status === "open" ? isOpen(l) : status === "review" ? l.status === "resulted" : status === "closed" ? l.status === "reviewed" || l.status === "canceled" : true))
     .filter((l) => kind === "all" || kindOf(l) === kind)
     .sort((a, b) => {
       const v = sort.key === "days" ? (a.daysOpen ?? -1) - (b.daysOpen ?? -1) : sort.key === "ordered" ? (a.order.orderedAt ?? "").localeCompare(b.order.orderedAt ?? "") : a.patient.name.localeCompare(b.patient.name);
@@ -78,6 +78,7 @@ export function LoopTracker() {
             onChange={setStatus}
             options={[
               { value: "open", label: `Open ${openLoops.length + neverOrdered.length}` },
+              { value: "review", label: `Review pending ${loops.filter((l) => l.status === "resulted").length}` },
               { value: "closed", label: "Reviewed or stopped" },
               { value: "all", label: "All" },
             ]}

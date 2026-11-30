@@ -1,7 +1,7 @@
 "use client";
 import { useState, type ReactNode } from "react";
 import { BadgeCheck, Ban, Bot, CalendarClock, Check, ChevronDown, CircleDashed, Cog, HelpCircle, Lock, Scale, Send, ShieldCheck, Undo2, UserCheck, X } from "lucide-react";
-import type { ProposedAction, Task } from "@/shared/types";
+import type { CaseState, ProposedAction, Task } from "@/shared/types";
 import { apiGet, apiPost, mcpCall, useAction, useSession, STAFF } from "@/ui/api";
 import { BARRIER, DUE, EVIDENCE, OUTCOME, PROVENANCE, STEP_LABEL, TASK_KIND, TONE_VAR, fmtDate, relDays, plainWhy } from "@/ui/labels";
 import { spokenOnly } from "@/ui/clinical";
@@ -401,14 +401,22 @@ function Who({ model, step }: { model?: string; step?: string }) {
 
 const ACTION_STEPS: ProposedAction["state"][] = ["proposed", "approved", "sent", "delivered", "acknowledged"];
 
+/** A pending proposal is obsolete once its follow-up has completion evidence or is closed: never offer to arrange care that already happened. */
+export function isObsolete(a: ProposedAction, state: CaseState) {
+  if (a.state !== "proposed" && a.state !== "edited") return false;
+  const t = a.taskId ? state.tasks.find((x) => x.id === a.taskId) : undefined;
+  return Boolean(t && (isClosed(t.outcome) || t.outcome === "evidence_found"));
+}
+
 function ActionCard({ a }: { a: ProposedAction }) {
-  const { patientId, readOnly } = useCase();
+  const { patientId, readOnly, state } = useCase();
   const { run, busy } = useAction();
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(a.draft ?? a.what);
   const step = Math.max(0, ACTION_STEPS.indexOf(a.state === "edited" ? "proposed" : a.state));
-  const live = a.state === "proposed" || a.state === "edited";
-  const stopped = a.state === "rejected" || a.state === "deferred";
+  const obsolete = isObsolete(a, state);
+  const live = (a.state === "proposed" || a.state === "edited") && !obsolete;
+  const stopped = a.state === "rejected" || a.state === "deferred" || obsolete;
   return (
     <div className="rounded-md border border-[var(--line)] p-2.5">
       <div className="mb-0.5 text-[12.5px] font-semibold">{a.what}</div>
@@ -425,7 +433,11 @@ function ActionCard({ a }: { a: ProposedAction }) {
         ))}
       </div>
       {a.delivery && <div className="mb-2 text-[11px] text-ink-3">Simulated send via {a.delivery.system}, {fmtDate(a.delivery.at)}. Nothing real was sent.</div>}
-      {stopped && <div className="mb-2 text-[11px] text-ink-3">{a.state === "rejected" ? "Rejected." : "Deferred."}</div>}
+      {stopped && (
+        <div className="mb-2 text-[11px] text-ink-3">
+          {obsolete ? "No longer needed: completion evidence for this follow-up arrived. Kept for the record; nothing will be sent." : a.state === "rejected" ? "Rejected." : "Deferred."}
+        </div>
+      )}
       {editing && <textarea value={draft} onChange={(e) => setDraft(e.target.value)} rows={4} className="field mb-2 h-auto py-2" />}
       <div className="flex flex-wrap items-center gap-1.5">
         <span className="mr-auto flex items-center gap-1.5 text-[11px] text-ink-3">

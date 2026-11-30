@@ -25,7 +25,7 @@ const NAV = [
 const SUBTITLE: Record<string, string> = {
   "/app/today": "Your five most important follow-ups for today",
   "/app": "Every unfinished follow-up, across every patient",
-  "/app/scan": "Find everyone whose follow-up nobody finished",
+  "/app/scan": "Find the follow-ups nobody finished",
   "/app/visit": "What was said in the visit vs. what was ordered",
   "/app/patients": "Everyone CareThread is watching",
   "/app/patient-view": "Exactly what the patient sees",

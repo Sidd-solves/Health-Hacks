@@ -43,7 +43,7 @@ const GROUPS: { title: string; ids: string[] }[] = [
 
 const SAFETY: [string, string][] = [
   ["Follows the report’s own words", "If the radiologist wrote “no follow-up needed”, nothing is flagged. CareThread never swaps in its own clinical threshold."],
-  ["Closes loops silently", "When later records show the follow-up happened, the loop closes with the evidence attached and nobody is alerted."],
+  ["Evidence first, then a clinician", "When a later record shows the follow-up happened, CareThread attaches it and asks a clinician to verify; nobody else is alerted. A signed note that documents the review counts as that verification. A result arriving closes only its own \"result not received\" item."],
   ["Completion needs evidence", "Scheduled is not attended, attended is not performed. An unrelated or canceled visit never closes a follow-up."],
   ["Notifies, never acts", "It proposes next steps for a person to approve. It does not order tests, place referrals or message anyone on its own; every send here is simulated."],
   ["Never contacts the patient directly", "The patient view shows only content a clinician approved. How and when to discuss a finding stays the clinician’s call."],

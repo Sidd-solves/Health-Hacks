@@ -42,7 +42,7 @@ export function Impact() {
   const m = impactOf(cases);
   const tiles: { icon: typeof Timer; n: number; label: string; hint: string; tone: Tone; wide?: boolean }[] = [
     { icon: FileSearch, n: m.buried, label: "Buried recommendations found", hint: "follow-ups written inside a report, not as an order", tone: "violet", wide: true },
-    { icon: ShieldCheck, n: m.closedWithProof, label: "Closed with proof", hint: "a later record shows it was done", tone: "emerald" },
+    { icon: ShieldCheck, n: m.closedWithProof, label: "Verified with proof", hint: "evidence found, then a clinician verified", tone: "emerald" },
     { icon: EyeOff, n: m.silent, label: "Closed with no alert", hint: "nobody was bothered", tone: "teal" },
     { icon: MessageSquareWarning, n: m.falseCaught, label: "False completions caught", hint: "a visit that wasn't the follow-up", tone: "orange" },
     { icon: Megaphone, n: m.spoken, label: "Said, never ordered", hint: m.spoken ? "promises caught from visit talk" : "play the sample in Visit mode to catch one", tone: "sky" },
