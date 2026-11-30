@@ -430,11 +430,11 @@ function EmptyDemo() {
       <Empty icon={<Inbox size={24} />} title="No cases loaded">
         Load the fictional demo records. Each one runs through the real pipeline.
         <span className="mt-3 flex justify-center gap-2">
-          <button className="btn btn-primary" disabled={!!busy} onClick={() => run("main", (a) => apiPost("/api/demo/reset", a, {}), "Main demo loaded")}>
+          <button className="btn btn-primary" disabled={!!busy} onClick={() => run("main", (a) => apiPost("/api/demo/reset", a, { cases: ["rosa-delgado", "daniel-okafor", "spoken-promise"] }), "Main demo loaded")}>
             Main demo
           </button>
-          <button className="btn" disabled={!!busy} onClick={() => run("all", (a) => apiPost("/api/demo/reset", a, { cases: "all" }), "All 24 cases loaded")}>
-            All 24 cases
+          <button className="btn" disabled={!!busy} onClick={() => run("all", (a) => apiPost("/api/demo/reset", a, { cases: "all" }), "All 25 cases loaded")}>
+            All 25 cases
           </button>
         </span>
       </Empty>

@@ -406,11 +406,11 @@ function DemoMenu() {
           </div>
           <div className="eyebrow mb-1.5">Reset</div>
           <div className="grid grid-cols-2 gap-1.5">
-            <button className="btn justify-center" disabled={!!busy} onClick={() => go("main", () => apiPost("/api/demo/reset", actor, {}), "Reset to the main demo (Rosa + Daniel)")}>
+            <button className="btn justify-center" disabled={!!busy} onClick={() => go("main", () => apiPost("/api/demo/reset", actor, { cases: ["rosa-delgado", "daniel-okafor", "spoken-promise"] }), "Reset to the main demo (Rosa, Daniel, Dennis)")}>
               <RotateCcw size={12} /> Main demo
             </button>
-            <button className="btn justify-center" disabled={!!busy} onClick={() => go("all", () => apiPost("/api/demo/reset", actor, { cases: "all" }), "Loaded all 24 fictional cases")}>
-              <RotateCcw size={12} /> All 24 cases
+            <button className="btn justify-center" disabled={!!busy} onClick={() => go("all", () => apiPost("/api/demo/reset", actor, { cases: "all" }), "Loaded all 25 fictional cases")}>
+              <RotateCcw size={12} /> All 25 cases
             </button>
           </div>
           <p className="mt-2.5 text-[11px] leading-snug text-ink-3">{busy ? "Running the real pipeline…" : "Simulation only. All patients and records are fictional."}</p>

@@ -61,7 +61,12 @@ export function Quality() {
       <Impact />
       <div className="card mb-3 flex items-start gap-2.5 border-amber-200 bg-amber-50/60 p-3 text-[12px] text-ink-2">
         <FlaskConical size={14} className="mt-0.5 shrink-0 text-amber" />
-        <span>Measured with scripted, correct AI answers, so these numbers test CareThread’s rules (linking, timing, completion), not a live model. {r.data.disclaimer}</span>
+        <span>
+          {(r.data as { mode?: string }).mode === "scripted"
+            ? "Measured with scripted, correct AI answers, so these numbers test CareThread’s rules (linking, timing, completion), not a live model."
+            : "Measured on real Claude Sonnet 5.5 answers, recorded during live runs and replayed here, so the AI reading and CareThread’s rules are both being tested."}{" "}
+          {r.data.disclaimer}
+        </span>
       </div>
       <div className="card mb-3">
         <div className="card-head">How CareThread stays safe</div>

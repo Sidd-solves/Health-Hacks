@@ -337,9 +337,13 @@ function analyze(s: CaseState) {
   const ids = new Set(convs.map((d) => d.id));
   const stampOf = (docId: string, start: number) => s.documents.find((d) => d.id === docId)?.text.slice(0, start).match(/\[(\d{1,2}:\d{2})\][^[]*$/)?.[1];
   const rows: { key: string; what: string; quote: string; time?: string; status: "missing" | "written" | "plan"; detail?: string }[] = [];
+  // A plan said for later that is already a tracked follow-up shows once, as that follow-up.
+  const planCites = s.findings.flatMap((f) => f.recommendation?.citations ?? []).filter((c) => ids.has(c.documentId));
   for (const o of s.orders) {
     const said = o.citations.find((c) => ids.has(c.documentId));
     if (!said) continue;
+    const isPlan = planCites.some((c) => c.documentId === said.documentId && c.start < said.end && said.start < c.end);
+    if (isPlan && !o.citations.some((c) => !ids.has(c.documentId))) continue;
     const written = o.citations.find((c) => !ids.has(c.documentId));
     const spoken = s.tasks.find((t) => t.orderId === o.id && /said in the visit/i.test(t.title) && !["verified"].includes(t.outcome));
     rows.push({
