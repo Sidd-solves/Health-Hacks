@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-29T23:45:56.900Z",
+ "output": {
+  "user_id": "usr_gregory_albrecht",
+  "team": "Harbor Point Primary Care",
+  "reason": "The report lists Gregory Albrecht, MD as the ordering clinician for the baseline low-dose CT that produced this recommendation. It also says findings were sent to the Lung Nodule Clinic, but it names no clinician there as responsible for arranging follow-up, so the ordering clinician is the documented owner.",
+  "quote": "ORDERING: Gregory Albrecht, MD (shared decision-making visit 01/20/2026)"
+ }
+}

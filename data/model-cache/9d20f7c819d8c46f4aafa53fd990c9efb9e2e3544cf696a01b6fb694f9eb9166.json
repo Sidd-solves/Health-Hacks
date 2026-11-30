@@ -1,0 +1,20 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-30T00:13:11.214Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "Copy to referring physician.",
+    "description": "Report is to be copied to the referring physician (Dr. O. Adeyemi, Southbank Community Health); no confirmation in the document that this was done."
+   },
+   {
+    "kind": "finding",
+    "quote": "Likely source of positive FIT; no mass or cancer seen.",
+    "description": "The adenomas are described as the likely source of the positive FIT; the wording is 'likely', not definitive. No mass or cancer was seen."
+   }
+  ]
+ }
+}

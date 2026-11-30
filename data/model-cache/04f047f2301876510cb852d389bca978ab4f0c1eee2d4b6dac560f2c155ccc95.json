@@ -1,0 +1,47 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-29T23:44:17.230Z",
+ "output": {
+  "findings": [
+   {
+    "description": "RUQ pain - r/o cholelithiasis",
+    "quote": "Impression: RUQ pain - r/o cholelithiasis.",
+    "location": "RUQ",
+    "laterality": "unknown",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Plan: RUQ ultrasound.",
+     "modality": "RUQ ultrasound",
+     "body_site": "RUQ",
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "unclear_timing",
+      "missing_source_info"
+     ],
+     "would_resolve": "Whether the ultrasound has been scheduled or completed, and its timing"
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

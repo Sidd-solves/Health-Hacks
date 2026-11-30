@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-29T23:43:34.544Z",
+ "output": {
+  "detected_type": "visit_note",
+  "patient_name": "Graham Pellerin",
+  "patient_name_quote": "Graham Pellerin  DOB 06/06/1958",
+  "patient_dob": "1958-06-06",
+  "patient_dob_quote": "DOB 06/06/1958",
+  "occurred": {
+   "date": null,
+   "quote": null
+  },
+  "documented": {
+   "date": "2026-03-24",
+   "quote": "03/24/2026  Rosalind Achebe, MD"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Rosalind Achebe, MD",
+  "author_quote": "Rosalind Achebe, MD",
+  "organization": "Fernwood Internal Medicine",
+  "organization_quote": "Fernwood Internal Medicine",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-30T00:10:29.832Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_4a4e074ccc523aef",
+    "relation": "partially_satisfies",
+    "quotes": [
+     "Referral to dermatology completed 6/2.",
+     "Awaiting consult note."
+    ],
+    "explanation": "Staff note says the dermatology referral was completed on 6/2 and the status was closed, but it also says the consult note is still awaited. The note also says the appointment was scheduled for 6/2 per the portal at booking, so it is not confirmed from a visit record. The consult note has not been received, so the missing-result task is not satisfied.",
+    "performed_date": "2026-06-02",
+    "review_date": null
+   },
+   {
+    "task_id": "task_312081a1d7df9da6",
+    "relation": "partially_satisfies",
+    "quotes": [
+     "Referral #BCC-RF-55192 - Dermatology (Summit Dermatology Group).",
+     "Awaiting consult note."
+    ],
+    "explanation": "This task is about the referral received from Brightwater Community Clinic. The note concerns the dermatology referral, says it was completed 6/2, and says the consult note is still awaited. No consult result has arrived.",
+    "performed_date": "2026-06-02",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

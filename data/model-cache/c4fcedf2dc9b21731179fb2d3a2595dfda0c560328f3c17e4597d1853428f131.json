@@ -1,0 +1,21 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-29T23:52:48.655Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_9142cdc09e5c3999",
+    "relation": "scheduled_only",
+    "quotes": [
+     "Per radiology: repeat HRCT + full PFTs w/ DLCO in 3 months; front desk to schedule both for late April"
+    ],
+    "explanation": "The rheumatology note plans the repeat HRCT and full PFTs with DLCO in 3 months and asks the front desk to schedule them for late April. Neither test is documented as performed. The HRCT of 1/20 is the original study that prompted the recommendation, so it does not count as the follow-up.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

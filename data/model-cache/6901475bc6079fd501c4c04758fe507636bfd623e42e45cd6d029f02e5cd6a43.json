@@ -1,0 +1,33 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-30T00:14:43.408Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_2c3b6d71276f9991",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "referral pending insurance prior authorization",
+     "they cannot book the stress echo until the auth number is on file"
+    ],
+    "explanation": "The note documents that the stress echo referral is pending prior authorization and has not been booked, so no exam was performed or scheduled. Westside also reports no new stress echo appointments until March.",
+    "performed_date": null,
+    "review_date": null
+   },
+   {
+    "task_id": "task_12cce565fd7bc682",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "Westside says they cannot book the stress echo until the auth number is on file",
+     "no appointments available at Westside Cardiology until March for new stress echo patients"
+    ],
+    "explanation": "The cardiology consult has not occurred and is not scheduled. The note only describes the referral as pending authorization and says a cancellation list was offered.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

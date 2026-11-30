@@ -1,0 +1,20 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-29T23:58:42.729Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "date",
+    "quote": "Surgery clinic post-op check 08/27/2026 at 10:15 (scheduled)",
+    "description": "Scheduled post-op surgery clinic visit on 08/27/2026 at 10:15 after laparoscopic cholecystectomy."
+   },
+   {
+    "kind": "decision",
+    "quote": "PCP to arrange.",
+    "description": "Responsibility for arranging GI follow-up and multiphase liver MRI is assigned to the PCP (Dr. Holloway); the discharge team did not schedule it."
+   }
+  ]
+ }
+}

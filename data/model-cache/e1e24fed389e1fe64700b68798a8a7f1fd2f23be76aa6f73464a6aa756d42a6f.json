@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-29T23:50:43.645Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "finding",
+    "quote": "Fecal immunochemical test (FIT)        POSITIVE  A   Negative",
+    "description": "Positive (abnormal) FIT result against a negative reference; the lab notes it is a screening test only and not diagnostic. No follow-up (e.g., diagnostic evaluation) is documented in this report."
+   }
+  ]
+ }
+}

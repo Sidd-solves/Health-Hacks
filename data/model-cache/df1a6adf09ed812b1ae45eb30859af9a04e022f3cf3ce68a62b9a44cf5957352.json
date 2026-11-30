@@ -1,0 +1,76 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-29T23:58:22.598Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_8f480a92780a6291",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "No. Nobody from physical therapy ever called me.",
+     "Have you been able to schedule it?"
+    ],
+    "explanation": "The patient says the physical therapy referral has not been scheduled and no one from PT contacted him. No PT visit happened, so the referral is still unfinished.",
+    "performed_date": null,
+    "review_date": null
+   },
+   {
+    "task_id": "task_633f8c0f78fce59a",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "Nobody from physical therapy ever called me.",
+     "I didn't even know where I was supposed to go."
+    ],
+    "explanation": "No consult or PT visit is documented; the patient reports PT never contacted him and the referral is not scheduled. The consult is still not received.",
+    "performed_date": null,
+    "review_date": null
+   },
+   {
+    "task_id": "task_1b9541b3db19d731",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "No. Nobody from physical therapy ever called me.",
+     "We'll let your care coordinator know so they can help you get it scheduled."
+    ],
+    "explanation": "The PT referral has not been scheduled or completed. The call only notes that the care coordinator will be told to help with scheduling.",
+    "performed_date": null,
+    "review_date": null
+   },
+   {
+    "task_id": "task_6238215cf2b84531",
+    "relation": "no_relation",
+    "quotes": [],
+    "explanation": "The call concerns only the PT referral and does not mention a right shoulder MRI.",
+    "performed_date": null,
+    "review_date": null
+   },
+   {
+    "task_id": "task_1d5a27cbecb981b5",
+    "relation": "no_relation",
+    "quotes": [],
+    "explanation": "The call does not mention the thyroid recheck.",
+    "performed_date": null,
+    "review_date": null
+   },
+   {
+    "task_id": "task_db4002ac398f2447",
+    "relation": "no_relation",
+    "quotes": [],
+    "explanation": "The call does not mention an MRI order.",
+    "performed_date": null,
+    "review_date": null
+   },
+   {
+    "task_id": "task_0e5c6e3cf9ac3c9b",
+    "relation": "no_relation",
+    "quotes": [],
+    "explanation": "The call does not mention the thyroid recheck.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

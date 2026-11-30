@@ -1,0 +1,30 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-30T00:10:18.312Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "Pt to call if not contacted by derm within 1 wk",
+    "description": "Patient is instructed to call the clinic if dermatology has not contacted him within 1 week of the referral."
+   },
+   {
+    "kind": "recommendation",
+    "quote": "Sun protection counseling",
+    "description": "Sun protection counseling is documented in the plan."
+   },
+   {
+    "kind": "date",
+    "quote": "urgent - seen within 2-4 wks",
+    "description": "Referral timeframe: the dermatology visit is expected within 2-4 weeks of the 05/11/2026 visit."
+   },
+   {
+    "kind": "order",
+    "quote": "for evaluation and biopsy",
+    "description": "The dermatology referral is for evaluation and biopsy of the lesion; the biopsy is a pending follow-up step."
+   }
+  ]
+ }
+}

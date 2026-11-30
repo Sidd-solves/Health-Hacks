@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-30T00:12:11.418Z",
+ "output": {
+  "user_id": "usr_samir_chaudhry",
+  "team": "Northfield Family Medicine",
+  "reason": "Dr. Chaudhry authored the clinic note that ordered the fasting lipid panel and documented that he will message the results via portal.",
+  "quote": "Labs: TSH, CMP, fasting lipid panel (pt will go Fri AM before shift)"
+ }
+}

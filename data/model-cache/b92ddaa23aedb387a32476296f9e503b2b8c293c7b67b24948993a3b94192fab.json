@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-29T23:33:47.991Z",
+ "output": {
+  "user_id": null,
+  "team": null,
+  "reason": "The ordering clinician on the report is Sofia Marquez, MD, who is not on the care team list. No document names Dr. Amara Chen or Jordan Pike as responsible for arranging the follow-up ultrasound, so ownership is unclear and should go to ownership review.",
+  "quote": "Ordering: Sofia Marquez, MD"
+ }
+}

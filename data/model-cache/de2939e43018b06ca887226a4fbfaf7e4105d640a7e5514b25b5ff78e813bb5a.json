@@ -1,0 +1,58 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-29T23:56:58.908Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "Tension-type headache with medication overuse component",
+    "status": "suspected",
+    "status_words": "most consistent with tension-type headache with medication overuse component",
+    "quote": "New daily-persistent pattern headache, most consistent with tension-type headache with medication overuse component.",
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language"
+     ],
+     "would_resolve": null
+    }
+   },
+   {
+    "label": "Reported \"small spot\" on outside brain MRI",
+    "status": "unclear",
+    "status_words": "significance unknown until the report is reviewed",
+    "quote": "Reported \"small spot\" on outside brain MRI - significance unknown until the report is reviewed.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [
+      "missing_source_info"
+     ],
+     "would_resolve": "Review of the outside MRI report and images from Summit Ridge Imaging"
+    }
+   }
+  ],
+  "orders": [],
+  "appointments": [
+   {
+    "quote": "RTC 8 weeks, sooner if worse",
+    "date": null,
+    "status": "scheduled",
+    "status_quote": "RTC 8 weeks, sooner if worse",
+    "purpose": null,
+    "purpose_quote": null,
+    "department": "Northbridge Neurology",
+    "procedure_performed": null
+   }
+  ],
+  "suggested_reasons": [],
+  "awaited_records": [
+   {
+    "description": "outside MRI report (and images) from Summit Ridge Imaging (brain MRI 08/20)",
+    "quote": "Will obtain and review outside MRI report (and images) from Summit Ridge Imaging before deciding on further workup.",
+    "source": "Summit Ridge Imaging"
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

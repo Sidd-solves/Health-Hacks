@@ -1,0 +1,22 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-30T00:12:14.987Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_6e51814930bc3361",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "But I don't see the cholesterol one anywhere?",
+     "Do I need to go back in?"
+    ],
+    "explanation": "The patient says the cholesterol result is not visible to her and asks whether she must return. The message does not include a lipid panel result and does not confirm the test was performed or resulted. She only says she fasted for it. The result is still not received, so the task remains open.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

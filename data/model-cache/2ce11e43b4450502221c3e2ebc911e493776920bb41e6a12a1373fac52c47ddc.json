@@ -1,0 +1,44 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@5",
+ "recordedAt": "2026-11-30T00:11:59.369Z",
+ "output": {
+  "findings": [
+   {
+    "description": "9 x 5 x 7 mm oval, circumscribed, parallel, hypoechoic mass without internal vascularity, left breast 10 o'clock, 4 cm from the nipple; BI-RADS 3 - Probably benign, likely fibroadenoma",
+    "quote": "ASSESSMENT: BI-RADS 3 - Probably benign. Left breast 10 o'clock mass, likely fibroadenoma.",
+    "location": "left breast, 10 o'clock, 4 cm from the nipple",
+    "laterality": "left",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend follow-up left breast ultrasound in 6 months.",
+     "modality": "left breast ultrasound",
+     "body_site": "left breast",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 6 months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 6,
+      "max_value": null,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-30T00:13:15.181Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "if TSH suppressed will add uptake scan, otherwise next steps per US",
+    "description": "Conditional plan: thyroid uptake scan if TSH is suppressed; otherwise next steps depend on ultrasound result. Not captured as a follow-up item.)"
+   },
+   {
+    "kind": "decision",
+    "quote": "Will call pt w/ results.",
+    "description": "Clinician plans to call the patient with results of the ultrasound and TSH; this is a documented follow-up commitment with no date given."
+   },
+   {
+    "kind": "recommendation",
+    "quote": "Advised cutting back. Recheck prn.",
+    "description": "Palpitations attributed to caffeine, with advice to cut back and recheck as needed."
+   }
+  ]
+ }
+}

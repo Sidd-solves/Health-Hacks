@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-30T00:14:34.801Z",
+ "output": {
+  "user_id": "usr_fatima_rahimi",
+  "team": "Eastgate Primary Care",
+  "reason": "Dr. Fatima Rahimi is documented as the referring provider who placed the cardiology referral and ordered the stress echocardiogram, so she is the clear owner of the outstanding consult.",
+  "quote": "Referring provider: Fatima Rahimi, MD"
+ }
+}

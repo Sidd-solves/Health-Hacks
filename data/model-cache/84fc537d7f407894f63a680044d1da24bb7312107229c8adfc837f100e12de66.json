@@ -1,0 +1,25 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-30T00:11:23.400Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "finding",
+    "quote": "Moderate coronary artery calcification.",
+    "description": "Incidental moderate coronary artery calcification (LAD, RCA) is listed in the impression; the report gives no follow-up recommendation, so it may need clinical review."
+   },
+   {
+    "kind": "order",
+    "quote": "Findings sent to the Lung Nodule Clinic per program protocol.",
+    "description": "The findings were referred to the Lung Nodule Clinic. No appointment or date is documented, so the referral needs follow-through."
+   },
+   {
+    "kind": "finding",
+    "quote": "Moderate centrilobular emphysema, upper lobe predominant.",
+    "description": "Emphysema is a finding in a current smoker with 40 pack-years. No follow-up is specified in the report."
+   }
+  ]
+ }
+}

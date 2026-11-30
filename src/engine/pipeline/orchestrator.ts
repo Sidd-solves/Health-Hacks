@@ -531,14 +531,37 @@ async function rulesPassInner(patientId: string, trigger: string, ctx: RulesCont
       .join(" ");
     // An order documented as a change of plan ("PET-CT instead of the interval CT") is new work that
     // takes over from the replaced follow-up, so it is tracked right away and never folded into it.
-    const replacesPlan = DECISION_WORDS.replaced.test(`${o.reason ?? ""} ${orderSentence}`);
+    // The lines just before the order ("will proceed directly to PET-CT instead of interval CT.\n - PET-CT, ordered today").
+    const orderContext = o.citations
+      .map((c) => (docTextById.get(c.documentId) ?? "").slice(Math.max(0, c.start - 300), c.start))
+      .join(" ");
+    // Only a change of plan when there IS an earlier follow-up plan to take over from: "imaging rather
+    // than empiric treatment" on a first visit is just the reason for the order.
+    const replacesPlan =
+      DECISION_WORDS.replaced.test(`${o.reason ?? ""} ${orderSentence} ${orderContext}`) && state.tasks.some((x) => x.kind === "follow_up_recommendation" && x.orderId !== o.id);
     if (!replacesPlan && orderFulfilsRecommendation(o, state)) continue;
+    // Not a placed order to wait on: a plan the patient chose to put off ("prefers to wait ... will revisit"),
+    // a recommendation for later ("Recommend outpatient GI follow-up"), a plan seen only in an appointment
+    // record or letter, or a consult that is part of another order's request ("stress echo + cardiology consult").
+    const ORDER_DOC_TYPES = new Set(["visit_note", "consult_note", "discharge", "order", "referral", "outside_record", "fhir_resource"]);
+    const docTypeOf = (id: string) => state.documents.find((d) => d.id === id)?.type ?? "";
+    if (DECISION_WORDS.deferred.test(orderSentence) && !negatedMatch(DECISION_WORDS.deferred, orderSentence)) continue;
+    if (/^\W*recommend/i.test(o.citations[0]?.quote ?? "")) continue;
+    if (!o.citations.some((c) => ORDER_DOC_TYPES.has(docTypeOf(c.documentId)))) continue;
+    if (isReferral && state.orders.some((x) => x.id !== o.id && x.kind !== o.kind && x.citations.some((c) => o.citations.some((q) => q.documentId === c.documentId && c.start < q.end && q.start < c.end)))) continue;
     const documentedWindow = parseTimingWords(orderSentence.match(/\b(within|in the next|next|by|in)\b[^.;\n]{0,40}/i)?.[0] ?? "");
     // Tests drawn together come back together; an imaging study is scheduled on its own, so a lab
     // result arriving says nothing about when the scan will.
     const sameKind = (x: Order) => (x.kind ?? "test") === (o.kind ?? "test") && (examTraits(x.label).modality === "lab") === (examTraits(o.label).modality === "lab");
     const siblingResulted = state.orders.some((x) => x.id !== o.id && x.citations[0]?.documentId === orderDoc && sameKind(x) && isResulted(x.id));
-    const policyDays = isReferral ? CONFIG.referralResultDays : o.kind === "imaging" ? CONFIG.imagingResultDays : CONFIG.missingResultDays;
+    const drawnAtVisit = !isReferral && o.kind !== "imaging" && /\b(drawn|collected)\b[^.;\n]{0,20}\b(in (the )?(clinic|office)|today|at (the )?visit)\b/i.test(orderSentence);
+    const policyDays = isReferral
+      ? CONFIG.referralResultDays
+      : o.kind === "imaging"
+        ? CONFIG.imagingResultDays
+        : drawnAtVisit
+          ? CONFIG.inClinicDrawResultDays
+          : CONFIG.missingResultDays;
     const ageDays = (Date.parse(t) - Date.parse(o.orderedAt)) / 86_400_000;
     if (!isReferral && !replacesPlan && !documentedWindow && !siblingResulted && ageDays < policyDays) continue;
     // Booked for a date that has not passed (plus the usual result turnaround): waiting, not missing.
@@ -559,7 +582,9 @@ async function rulesPassInner(patientId: string, trigger: string, ctx: RulesCont
         ? `Ordered ${start} as a change of plan, so it is tracked from the start. Results expected within ${policyDays} days (CareThread policy, administrative).`
         : siblingResulted && ageDays < policyDays
         ? `Ordered ${start} with other tests whose results have arrived; this result is not among them.`
-        : `CareThread policy: ${isReferral ? "a consult note" : o.kind === "imaging" ? "imaging results" : "results"} expected within ${policyDays} days of the order (${start}). Administrative, not clinical urgency.`;
+        : drawnAtVisit
+          ? `Drawn at the visit on ${start} ("${clipWords(orderSentence.trim(), 80)}"), so the result is expected within ${policyDays} days (CareThread policy, administrative).`
+          : `CareThread policy: ${isReferral ? "a consult note" : o.kind === "imaging" ? "imaging results" : "results"} expected within ${policyDays} days of the order (${start}). Administrative, not clinical urgency.`;
     const task: Task = {
       id: stableId("task", patientId, o.id, "missing"),
       patientId,
@@ -727,6 +752,7 @@ async function rulesPassInner(patientId: string, trigger: string, ctx: RulesCont
         appointment: appt,
         recommendationText: finding?.recommendation?.text ?? (task.orderId ? state.orders.find((o) => o.id === task.orderId)?.label : undefined),
         recommendationDate: recDoc?.occurredAt ?? null,
+        evidenceDocText: evDoc.type === "lab_report" ? `${evDoc.title} ${evDoc.text}` : undefined,
       });
       if (g.downgraded) {
         downgrades.push(g.reasons.join("; "));
@@ -815,6 +841,11 @@ async function rulesPassInner(patientId: string, trigger: string, ctx: RulesCont
       const by: Actor = { kind: "external", system: `${doc.organization ?? doc.source.name}${doc.author ? ` (${doc.author})` : ""}` };
       const decision = { by, at: doc.documentedAt ?? doc.occurredAt ?? t, note: a.explanation, citations: cites };
       const words = cites.map((c) => sentenceAround(doc.text, c.start, c.end).text).join(" ");
+      // The order a document places can't be "replaced" by that same document: it IS the new plan.
+      if (a.relation === "replaced" && task.orderId && state.orders.find((o) => o.id === task.orderId)?.citations.some((c) => c.documentId === doc.id)) {
+        reviewOnly.push({ targetId: task.id, documentId: doc.id, reason: "This document placed the order, so it cannot also replace it; not applied", sources: ["ambiguous_language"] });
+        continue;
+      }
       if ((a.relation === "declined" || a.relation === "replaced" || a.relation === "deferred") && clinicianAuthored) {
         if (!DECISION_WORDS[a.relation].test(words) || negatedMatch(DECISION_WORDS[a.relation], words)) {
           reviewOnly.push({ targetId: task.id, documentId: doc.id, reason: `Possible "${a.relation}" decision, but the cited words do not state it; not applied`, sources: ["ambiguous_language"] });

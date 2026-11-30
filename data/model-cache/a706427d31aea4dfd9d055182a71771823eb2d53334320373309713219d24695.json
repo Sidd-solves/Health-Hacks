@@ -1,0 +1,19 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-30T00:13:51.818Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_327c02fc7c9d7216",
+    "relation": "no_relation",
+    "quotes": [],
+    "explanation": "The document is a transthoracic echocardiogram report. It contains no basic metabolic panel (BMP) result and does not mention one, so it neither provides the missing BMP result nor relates to it.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

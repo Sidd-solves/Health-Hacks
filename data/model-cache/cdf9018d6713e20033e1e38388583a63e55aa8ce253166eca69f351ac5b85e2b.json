@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-29T23:47:29.053Z",
+ "output": {
+  "detected_type": "visit_note",
+  "patient_name": "ABERNATHY, WENDELL",
+  "patient_name_quote": "ABERNATHY, WENDELL",
+  "patient_dob": "1960-08-03",
+  "patient_dob_quote": "DOB 08/03/1960",
+  "occurred": {
+   "date": "2026-04-02",
+   "quote": "04/02/2026     Cornelia Vasquez, MD"
+  },
+  "documented": {
+   "date": "2026-04-02",
+   "quote": "04/02/2026     Cornelia Vasquez, MD"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Cornelia Vasquez, MD",
+  "author_quote": "Cornelia Vasquez, MD",
+  "organization": "Pinehurst Primary Care",
+  "organization_quote": "Pinehurst Primary Care",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

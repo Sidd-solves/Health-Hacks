@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-29T23:48:28.493Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "Aspiration can be performed if it remains symptomatic.",
+    "description": "Conditional recommendation: cyst aspiration is an option if the right breast cyst stays symptomatic. No specific follow-up is otherwise needed."
+   }
+  ]
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-29T23:46:39.151Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_d171c925603f789a",
+    "relation": "patient_reports_done",
+    "quotes": [
+     "I got my follow up mammogram done at St. Brigid's Hospital in Tucson while I was out there visiting my sister in July. They did the ultrasound too."
+    ],
+    "explanation": "The patient says she had the follow-up mammogram and ultrasound at another facility in July. This is a patient report only. No report is attached, and the patient says she has no copy. Laterality is not stated, so it cannot count as a performed exam.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-29T23:55:43.493Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_1a767cc8971e2fba",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "Reason for visit: Right knee pain, 2 months, worse on stairs",
+     "X-ray right knee obtained in clinic."
+    ],
+    "explanation": "Visit was orthopedics for right knee pain with a knee X-ray; the task requires a CT chest without contrast result, which is a different modality and body site.",
+    "performed_date": "2026-05-20",
+    "review_date": null
+   },
+   {
+    "task_id": "task_7a4d41366b39c151",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "Department: Orthopedics",
+     "X-ray right knee obtained in clinic."
+    ],
+    "explanation": "Orthopedics visit with a right knee X-ray; the task requires a follow-up chest CT for a right upper lobe nodule. Different modality and body part.",
+    "performed_date": "2026-05-20",
+    "review_date": null
+   },
+   {
+    "task_id": "task_12337c41c46a2f5a",
+    "relation": "no_relation",
+    "quotes": [],
+    "explanation": "The orthopedics knee pain visit has nothing to do with the bronchitis/cough supportive care plan.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

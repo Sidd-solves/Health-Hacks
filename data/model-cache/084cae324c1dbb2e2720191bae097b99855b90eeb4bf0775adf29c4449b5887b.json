@@ -1,0 +1,48 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-30T00:00:28.687Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Heavy menstrual bleeding with fatigue - r/o iron deficiency anemia",
+    "quote": "Heavy menstrual bleeding with fatigue - r/o iron deficiency anemia.",
+    "location": null,
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "if anemic -> add ferritin/iron studies, start iron, pelvic US",
+     "modality": "ferritin/iron studies, start iron, pelvic US",
+     "body_site": "pelvis",
+     "timing": {
+      "kind": "conditional",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": "if anemic"
+     },
+     "conditions": [
+      "if anemic"
+     ]
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "unclear_timing"
+     ],
+     "would_resolve": "CBC result from 05/04/2026 and whether the clinician orders the pelvic US"
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

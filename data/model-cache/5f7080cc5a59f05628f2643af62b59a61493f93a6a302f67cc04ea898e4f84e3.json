@@ -1,0 +1,23 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-29T23:46:15.744Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_85c67f1e8d310842",
+    "relation": "replaced",
+    "quotes": [
+     "I do not think a 3-month interval CT is the right next step.",
+     "will proceed directly to PET-CT instead of interval CT.",
+     "PET-CT skull base to mid-thigh, ordered today"
+    ],
+    "explanation": "The pulmonologist documented a discussion with the patient and wife and chose to go directly to PET-CT instead of the 3-month interval low-dose CT. PET-CT is only ordered, not yet performed, so the original follow-up CT is replaced by a different plan.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

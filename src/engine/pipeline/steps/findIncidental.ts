@@ -18,7 +18,7 @@ import { EmbeddedInstructions, ModelConfidence, PostCheck, toConfidence, type St
 /** Words too generic to tie a "no follow-up" sentence to one finding. */
 const GENERIC_WORDS = new Set(["right", "left", "with", "without", "this", "that", "small", "mild", "large", "seen", "previously", "noted", "finding", "findings", "lobe", "upper", "lower", "clock", "o'clock", "completely", "measuring", "appearance", "benign"]);
 
-export const PROMPT_VERSION = "find_incidental@4";
+export const PROMPT_VERSION = "find_incidental@5";
 
 const ModelTiming = z.object({
   kind: z.enum(["date", "interval", "range", "conditional", "unspecified"]),
@@ -68,12 +68,24 @@ Task: find every finding in this report that carries a follow-up recommendation 
 - If the report explicitly says no further follow-up is needed for a finding, set no_follow_up_needed=true and quote it; do not attach a recommendation.
 - Do not report normal findings that need nothing, and do not create recommendations the report does not make.`;
 
+/** Clinician notes are not reports: only deferred, finding-specific rechecks count, never the day's plan. */
+const NOTE_RULES = `This document is a clinician's NOTE, not a result report. Report ONLY a deferred recheck or repeat of a specific test/exam tied to a specific finding, to be done at a later time and NOT ordered at this visit (e.g. "We'll recheck your thyroid level in about three months").
+Do NOT report (return an empty list when that is all there is):
+- tests, imaging, referrals or consults ordered, requested, placed or sent at this visit ("Plan: RUQ ultrasound", "Referral to PT placed today", "BMP in 2 wks (ordered)", "Labs: TSH, CMP");
+- return-visit or follow-up-visit instructions ("RTC 8 weeks", "follow up in 10 days", "recheck at f/u", "recheck at next visit");
+- as-needed, return-precaution or "if not improving / if worse / if persists" instructions;
+- medication changes, counseling, lifestyle advice, supportive care, vaccines, home logs;
+- status lines about something already ordered or awaited ("awaiting TTE 4/14", "will obtain outside report");
+- recommendations copied forward from an earlier report (e.g. "per radiology: repeat CT in 6 months", "Lung nodule ... recommend follow-up CT"): the report itself already carries them.`;
+
 export interface FindingSignal {
   findingId: string;
   modality: string | null;
   bodySite: string | null;
   laterality: string;
 }
+
+const NOTE_TYPES = new Set<Document["type"]>(["visit_note", "consult_note"]);
 
 export async function runFindIncidental(input: StepInput): Promise<StepOutcome> {
   const doc = input.documents[0];
@@ -83,7 +95,7 @@ export async function runFindIncidental(input: StepInput): Promise<StepOutcome> 
       model: MODELS.extraction,
       promptVersion: PROMPT_VERSION,
       effort: "high",
-      system: SYSTEM,
+      system: NOTE_TYPES.has(doc.type) ? `${SYSTEM}\n\n${NOTE_RULES}` : SYSTEM,
       prompt: `Reason the exam was ordered (if known): ${
         input.state.orders.map((o) => `${o.label}: ${o.reason ?? "reason not documented"}`).join("; ") || "unknown"
       }\n\n${wrapDocument(doc)}`,
@@ -91,7 +103,12 @@ export async function runFindIncidental(input: StepInput): Promise<StepOutcome> 
     },
     { patientId: input.patientId, trigger: input.trigger, inputDocumentIds: [doc.id] },
   );
-  return postCheck(res.output, input, res.runId, res.model);
+  // Belt and braces for notes: drop visit-plan lines the model still returns (rules decide, not the model).
+  const PLAN_LINE = /\b(at|next|until) (the )?(next )?(f\/u|follow[- ]?up|visit|appointment)\b|\bnext visit\b|\bprn\b|\bas needed\b|if (not improving|worse|persists)|\breturn if\b|\bcounsel/i;
+  const out = NOTE_TYPES.has(doc.type) || /counsel/i.test(doc.text)
+    ? { ...res.output, findings: res.output.findings.filter((f) => !f.recommendation || !(PLAN_LINE.test(f.recommendation.text) && (NOTE_TYPES.has(doc.type) || /counsel/i.test(f.recommendation.text)))) }
+    : res.output;
+  return postCheck(out, input, res.runId, res.model);
 }
 
 const MAX_VALUE: Record<string, number> = { days: 3650, weeks: 520, months: 120, years: 10 };

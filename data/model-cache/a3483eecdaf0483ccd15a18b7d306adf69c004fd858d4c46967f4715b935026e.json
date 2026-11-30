@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-29T23:52:01.472Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "Natarajan, Priya",
+  "patient_name_quote": "Pt: Natarajan, Priya",
+  "patient_dob": "1974-08-22",
+  "patient_dob_quote": "DOB: 08/22/1974",
+  "occurred": {
+   "date": "2026-02-18T10:05",
+   "quote": "Exam date: 02/18/2026 10:05"
+  },
+  "documented": {
+   "date": "2026-02-18T13:51",
+   "quote": "Electronically signed: Ellen Marchetti, MD  02/18/2026 13:51"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Ellen Marchetti, MD",
+  "author_quote": "Reading radiologist: Ellen Marchetti, MD",
+  "organization": "Bayside Diagnostic Imaging",
+  "organization_quote": "BAYSIDE DIAGNOSTIC IMAGING",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

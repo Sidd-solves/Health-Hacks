@@ -1,0 +1,112 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-29T23:57:59.547Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Rotator cuff irritation, maybe a partial tear (right shoulder per MRI plan); shoulder pain for about six weeks",
+    "quote": "The exam looks like the rotator cuff is irritated, maybe a partial tear.",
+    "location": "shoulder",
+    "laterality": "unknown",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "I'm sending a referral to physical therapy.",
+     "modality": "physical therapy referral",
+     "body_site": "shoulder",
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   },
+   {
+    "description": "MRI of right shoulder to make sure there's no tear needing a surgeon",
+    "quote": "I also want to get an MRI of your right shoulder to make sure there's no tear we need a surgeon for.",
+    "location": "right shoulder",
+    "laterality": "right",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "I also want to get an MRI of your right shoulder to make sure there's no tear we need a surgeon for.",
+     "modality": "MRI right shoulder",
+     "body_site": "right shoulder",
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   },
+   {
+    "description": "Thyroid number a little high today, 4.9, borderline",
+    "quote": "Your thyroid number came back a little high today, 4.9.",
+    "location": null,
+    "laterality": "none",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "We'll recheck your thyroid level in about three months, and if it's still up we'll talk about treatment.",
+     "modality": "thyroid level recheck",
+     "body_site": null,
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in about three months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 3,
+      "max_value": null,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": [
+      "if it's still up we'll talk about treatment"
+     ]
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-29T23:57:36.018Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "Right shoulder pain - rotator cuff tendinopathy",
+    "status": "suspected",
+    "status_words": "suspect rotator cuff tendinopathy",
+    "quote": "Right shoulder pain - suspect rotator cuff tendinopathy.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   },
+   {
+    "label": "Fatigue - TSH mildly elevated",
+    "status": "unclear",
+    "status_words": "TSH mildly elevated; discussed with patient",
+    "quote": "Fatigue - TSH mildly elevated; discussed with patient.",
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language"
+     ],
+     "would_resolve": "Clinician statement of the diagnostic impression and plan for the fatigue and elevated TSH"
+    }
+   },
+   {
+    "label": "HTN",
+    "status": "established",
+    "status_words": "HTN - controlled, continue lisinopril 10 mg",
+    "quote": "HTN - controlled, continue lisinopril 10 mg.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "Referral to physical therapy (Lakeside Physical Therapy)",
+    "kind": "referral",
+    "quote": "Referral to physical therapy (Lakeside Physical Therapy) placed today.",
+    "reason_quote": null,
+    "reason": null,
+    "concern_labels": [
+     "Right shoulder pain - rotator cuff tendinopathy"
+    ],
+    "ordered_date": "2026-10-14",
+    "status_words": "placed today",
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [],
+  "suggested_reasons": [
+   {
+    "order_label": "Referral to physical therapy (Lakeside Physical Therapy)",
+    "text": "Likely for management of the right shoulder pain with suspected rotator cuff tendinopathy, as it is listed under that problem in the plan."
+   }
+  ],
+  "awaited_records": [],
+  "embedded_instructions": []
+ }
+}

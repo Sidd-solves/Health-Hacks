@@ -1,0 +1,47 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-29T23:39:23.583Z",
+ "output": {
+  "descriptor": {
+   "modality": "CT with IV contrast",
+   "body_site": "abdomen",
+   "laterality": "none",
+   "exam_date": "2025-10-30",
+   "exam_date_quote": "Exam date/time: 10/30/2025 11:05",
+   "order_reference": "CT ABDOMEN WITH IV CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "CT abdomen with IV contrast for epigastric pain reports no acute abnormality to explain the presenting symptoms and a 0.8 cm indeterminate left adrenal nodule, with a recommendation for dedicated adrenal protocol CT in 12 months.",
+  "summary_quotes": [
+   "No acute abnormality to explain the presenting symptoms.",
+   "0.8 cm indeterminate left adrenal nodule. Recommend dedicated adrenal protocol CT in 12 months."
+  ],
+  "values": [
+   {
+    "name": "Left adrenal nodule size",
+    "value": "0.8",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Adrenals: 0.8 cm indeterminate nodule of the left adrenal gland."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "No acute abnormality to explain the presenting symptoms. 0.8 cm indeterminate left adrenal nodule. Recommend dedicated adrenal protocol CT in 12 months.",
+   "author": "Naveen Rao, MD",
+   "quote": "0.8 cm indeterminate left adrenal nodule. Recommend dedicated adrenal protocol CT in 12 months."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

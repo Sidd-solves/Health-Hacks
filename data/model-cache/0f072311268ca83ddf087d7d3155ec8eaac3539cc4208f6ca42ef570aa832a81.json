@@ -1,0 +1,117 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-29T23:51:41.680Z",
+ "output": {
+  "findings": [
+   {
+    "description": "~2 cm firm nodule, right thyroid lobe, palpable, new",
+    "quote": "Neck: ~2 cm firm nodule R thyroid lobe, moves w/ swallowing, nontender.",
+    "location": "right thyroid lobe",
+    "laterality": "right",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "US thyroid / soft tissue neck",
+     "modality": "US thyroid / soft tissue neck",
+     "body_site": "thyroid / neck",
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   },
+   {
+    "description": "Thyroid nodule, R lobe, palpable - new (conditional uptake scan depending on TSH)",
+    "quote": "# Thyroid nodule, R lobe, palpable - new",
+    "location": "right thyroid lobe",
+    "laterality": "right",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "if TSH suppressed will add uptake scan, otherwise next steps per US",
+     "modality": "uptake scan",
+     "body_site": "thyroid",
+     "timing": {
+      "kind": "conditional",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": "if TSH suppressed"
+     },
+     "conditions": [
+      "if TSH suppressed"
+     ]
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language"
+     ],
+     "would_resolve": "TSH result"
+    }
+   },
+   {
+    "description": "Palpitations, likely caffeine; advised cutting back",
+    "quote": "# Palpitations - likely caffeine. Advised cutting back. Recheck prn.",
+    "location": null,
+    "laterality": "none",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recheck prn.",
+     "modality": "recheck",
+     "body_site": null,
+     "timing": {
+      "kind": "conditional",
+      "timing_words": "prn",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": "prn"
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language",
+      "unclear_timing"
+     ],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

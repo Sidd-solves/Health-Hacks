@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-29T23:39:52.634Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "Recommend ultrasound-guided FNA biopsy in 4-6 weeks.",
+    "description": "The FNA biopsy recommendation with a 4-6 week timeframe was only attached to the finding. It is a separate follow-up action that needs ordering and scheduling. The ordering clinician is Victor Lindgren, MD."
+   }
+  ]
+ }
+}

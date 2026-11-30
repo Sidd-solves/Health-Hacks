@@ -1,0 +1,25 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-30T00:14:04.837Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "return if cough persists beyond 8 more weeks or new fever",
+    "description": "Return precautions: patient to return if cough persists beyond 8 more weeks or if new fever develops."
+   },
+   {
+    "kind": "date",
+    "quote": "annual physical in Oct",
+    "description": "Annual physical planned for October; RTC prn otherwise."
+   },
+   {
+    "kind": "decision",
+    "quote": "No repeat needed unless symptoms recur.",
+    "description": "Decision not to repeat the CBC for mild leukocytosis unless symptoms recur."
+   }
+  ]
+ }
+}

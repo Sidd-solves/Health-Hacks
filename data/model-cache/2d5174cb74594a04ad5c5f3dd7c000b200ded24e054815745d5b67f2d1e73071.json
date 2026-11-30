@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-29T23:58:09.658Z",
+ "output": {
+  "user_id": "usr_amara_chen",
+  "team": "Primary Care - Maple Street",
+  "reason": "Dr. Chen stated in the visit conversation that she wants the MRI and that her office will place the order. She is the documented clinician responsible for the plan.",
+  "quote": "I also want to get an MRI of your right shoulder to make sure there's no tear we need a surgeon for."
+ }
+}

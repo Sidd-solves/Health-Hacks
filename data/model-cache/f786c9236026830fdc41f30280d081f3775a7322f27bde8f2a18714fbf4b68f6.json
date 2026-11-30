@@ -1,0 +1,25 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-29T23:57:11.146Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "Limit NSAIDs to <= 2 days/wk; start amitriptyline 10 mg qhs",
+    "description": "Medication plan: limit NSAID use to no more than 2 days per week and start amitriptyline 10 mg at bedtime."
+   },
+   {
+    "kind": "recommendation",
+    "quote": "Headache diary",
+    "description": "Patient is to keep a headache diary."
+   },
+   {
+    "kind": "order",
+    "quote": "Release signed today.",
+    "description": "A records release was signed on 09/01/2026 to obtain the outside MRI from Summit Ridge Imaging."
+   }
+  ]
+ }
+}

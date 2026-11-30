@@ -1,0 +1,20 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-29T23:49:49.803Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "date",
+    "quote": "Next routine visit in Nov.",
+    "description": "Routine follow-up visit planned for November; no specific date given."
+   },
+   {
+    "kind": "recommendation",
+    "quote": "Cont HEP, cane.",
+    "description": "Continue home exercise program and cane use for fall risk management."
+   }
+  ]
+ }
+}

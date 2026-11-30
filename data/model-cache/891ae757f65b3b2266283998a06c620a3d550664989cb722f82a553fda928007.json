@@ -1,0 +1,23 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-29T23:49:09.465Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_15d3f5204e03892b",
+    "relation": "partially_satisfies",
+    "quotes": [
+     "TSH ............................ 2.08  uIU/mL     (0.40-4.20)",
+     "COMPREHENSIVE METABOLIC PANEL",
+     "Collected 06/05/2026 07:12"
+    ],
+    "explanation": "The report shows TSH and CMP were performed (collected 06/05/2026). The task also requires a fasting lipid panel, which is not in this report. No clinician review is documented.",
+    "performed_date": "2026-06-05",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

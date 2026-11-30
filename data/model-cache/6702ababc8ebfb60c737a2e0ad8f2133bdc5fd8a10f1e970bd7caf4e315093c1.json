@@ -1,0 +1,35 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-30T00:12:22.162Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "Ice, tylenol prn (avoid NSAIDs)",
+    "description": "Discharge medication/self-care instructions: ice and acetaminophen as needed, avoid NSAIDs."
+   },
+   {
+    "kind": "recommendation",
+    "quote": "Head injury precautions given in writing.",
+    "description": "Written head injury precautions provided to patient at discharge."
+   },
+   {
+    "kind": "recommendation",
+    "quote": "Home safety reviewed (rug in kitchen, nightlights).",
+    "description": "Home safety fall-prevention counseling; rug in kitchen identified as a hazard, nightlights suggested."
+   },
+   {
+    "kind": "decision",
+    "quote": "no follow-up imaging needed - discussed w/ pt and daughter",
+    "description": "Documented decision that the incidental arachnoid cyst needs no follow-up imaging, discussed with patient and daughter."
+   },
+   {
+    "kind": "decision",
+    "quote": "Dispo: home with daughter.",
+    "description": "Discharge disposition: home with daughter."
+   }
+  ]
+ }
+}

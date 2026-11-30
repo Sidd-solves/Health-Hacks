@@ -1,0 +1,50 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-29T23:59:11.798Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Possible incidental pancreatic finding on outside imaging (details unknown); patient recalls being told 'a little something on the pancreas to keep an eye on'",
+    "quote": "Possible incidental pancreatic finding on outside imaging (details unknown) - signed release today; records request faxed to Desert Vista Imaging for the March 2026 report and images.",
+    "location": "pancreas",
+    "laterality": "none",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "She recalls being told there was \"a little something on the pancreas to keep an eye on\" and to have her doctor at home follow up.",
+     "modality": null,
+     "body_site": "pancreas",
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": [
+      "Will decide on f/u once report reviewed."
+     ]
+    },
+    "confidence": {
+     "level": "low",
+     "uncertainty": [
+      "missing_source_info",
+      "ambiguous_language",
+      "unclear_timing"
+     ],
+     "would_resolve": "The Desert Vista Imaging report from March 2026 showing the actual finding and any stated follow-up recommendation"
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

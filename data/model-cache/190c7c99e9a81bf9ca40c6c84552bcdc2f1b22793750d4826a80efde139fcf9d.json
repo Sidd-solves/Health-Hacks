@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-29T23:45:42.293Z",
+ "output": {
+  "user_id": "usr_jiwoo_park",
+  "team": "Sycamore Grove Family Medicine",
+  "reason": "Dr. Ji-woo Park is the documented PCP and authored the visit note in which the mt-sDNA (stool DNA-FIT) kit was ordered.",
+  "quote": "mt-sDNA (stool DNA-FIT) kit ordered, to be mailed to home"
+ }
+}

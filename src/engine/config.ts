@@ -39,6 +39,8 @@ export const CONFIG = {
 
   /** A result counts as "new" on the worklist for this many days after it was recorded. */
   newResultDays: 14,
+  /** A lab drawn in clinic at the visit ("drawn in clinic today"): the result is expected within this many days. */
+  inClinicDrawResultDays: 2,
 
   /** Matching: scores at/above this become accepted edges; below -> proposed for human review. */
   matchAcceptThreshold: 0.8,

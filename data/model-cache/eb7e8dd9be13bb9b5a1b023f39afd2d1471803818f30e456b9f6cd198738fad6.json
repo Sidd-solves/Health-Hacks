@@ -1,0 +1,50 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-29T23:41:20.500Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "perimenopausal changes",
+    "status": "suspected",
+    "status_words": "perimenopausal changes most likely",
+    "quote": "Pelvic pressure, adnexal fullness, IMB - perimenopausal changes most likely, r/o ovarian cyst / structural cause.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   },
+   {
+    "label": "ovarian cyst / structural cause",
+    "status": "investigating",
+    "status_words": "r/o ovarian cyst / structural cause",
+    "quote": "Pelvic pressure, adnexal fullness, IMB - perimenopausal changes most likely, r/o ovarian cyst / structural cause.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "Pelvic US, transabdominal + transvaginal",
+    "kind": "imaging",
+    "quote": "Pelvic US, transabdominal + transvaginal",
+    "reason_quote": "r/o ovarian cyst / structural cause",
+    "reason": "rule out ovarian cyst / structural cause",
+    "concern_labels": [
+     "ovarian cyst / structural cause"
+    ],
+    "ordered_date": "2026-04-28",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "step": "find_barriers",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_barriers@4",
+ "recordedAt": "2026-11-30T00:15:09.378Z",
+ "output": {
+  "barriers": [
+   {
+    "kind": "referral_not_received",
+    "quote": "Nobody from physical therapy ever called me.",
+    "speaker": "patient",
+    "task_id": "task_633f8c0f78fce59a",
+    "next_action": "Confirm Lakeside Physical Therapy received the referral and arrange for them to contact the patient to schedule"
+   },
+   {
+    "kind": "unclear_owner",
+    "quote": "I didn't even know where I was supposed to go.",
+    "speaker": "patient",
+    "task_id": "task_633f8c0f78fce59a",
+    "next_action": "Tell the patient which physical therapy location to go to and who will schedule it"
+   }
+  ],
+  "patient_says_already_done": [],
+  "patient_questions": [],
+  "embedded_instructions": []
+ }
+}

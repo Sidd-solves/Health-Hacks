@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-29T23:46:32.201Z",
+ "output": {
+  "user_id": "usr_nadia_kowalczyk",
+  "team": "Elm Park Women's Health",
+  "reason": "The imaging report lists Nadia Kowalczyk, MD as the referring physician who ordered the study. No other document assigns responsibility for arranging the follow-up.",
+  "quote": "Referring Physician: Nadia Kowalczyk, MD"
+ }
+}

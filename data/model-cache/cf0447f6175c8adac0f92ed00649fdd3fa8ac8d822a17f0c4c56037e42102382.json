@@ -1,0 +1,21 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-29T23:59:53.801Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_e8d4daf583c2d206",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "order US thyroid (neck soft tissue)"
+    ],
+    "explanation": "Visit was a family practice visit for neck fullness and a med check. The only imaging ordered is a thyroid/neck ultrasound, not the renal ultrasound needed to follow the left renal cyst. The note does not mention the kidney or the cyst.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-29T23:40:33.377Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "decision",
+    "quote": "No further follow-up is needed.",
+    "description": "Radiologist documents that no further follow-up is needed for the stable 3.1 cm right renal cyst, so no follow-up imaging should be pursued."
+   }
+  ]
+ }
+}

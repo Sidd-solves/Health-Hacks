@@ -1,0 +1,62 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-29T23:55:17.092Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "Evaluate for community-acquired pneumonia",
+    "status": "not_pursued",
+    "status_words": "CT negative for pneumonia",
+    "quote": "CT negative for pneumonia, cough improving.",
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language"
+     ],
+     "would_resolve": null
+    }
+   },
+   {
+    "label": "Acute bronchitis",
+    "status": "established",
+    "status_words": "Acute bronchitis, improving",
+    "quote": "Acute bronchitis, improving.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   },
+   {
+    "label": "Leukocytosis",
+    "status": "suspected",
+    "status_words": "likely reactive",
+    "quote": "Leukocytosis - mild, likely reactive.",
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language"
+     ],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [],
+  "appointments": [
+   {
+    "quote": "RTC prn / annual physical in Oct.",
+    "date": null,
+    "status": "scheduled",
+    "status_quote": "annual physical in Oct",
+    "purpose": "annual physical",
+    "purpose_quote": "annual physical in Oct",
+    "department": null,
+    "procedure_performed": null
+   }
+  ],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ }
+}

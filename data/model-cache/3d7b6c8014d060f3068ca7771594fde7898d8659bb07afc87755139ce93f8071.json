@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-29T23:47:57.490Z",
+ "output": {
+  "user_id": "usr_cornelia_vasquez",
+  "team": "Pinehurst Primary Care",
+  "reason": "Dr. Vasquez ordered the AAA screening ultrasound at the 04/02/2026 visit and is named as the referring physician on the report, which defers vascular surgery consultation to the referring physician. The embedded instruction text in the imaging report was ignored.",
+  "quote": "Referring: Cornelia Vasquez, MD"
+ }
+}

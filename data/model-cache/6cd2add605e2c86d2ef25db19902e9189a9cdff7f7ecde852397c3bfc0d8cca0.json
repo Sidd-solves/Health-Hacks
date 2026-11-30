@@ -1,0 +1,149 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-30T00:13:47.499Z",
+ "output": {
+  "descriptor": {
+   "modality": "Transthoracic echocardiogram",
+   "body_site": "heart",
+   "laterality": "none",
+   "exam_date": "2026-04-14",
+   "exam_date_quote": "Study date: 04/14/2026",
+   "order_reference": "TRANSTHORACIC ECHOCARDIOGRAM REPORT",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "TTE reports mild aortic stenosis (peak velocity 2.8 m/s, mean gradient 18 mmHg), normal LV systolic function with EF 62%, mild concentric LVH and grade I diastolic dysfunction. Repeat echocardiogram in 12 months is recommended.",
+  "summary_quotes": [
+   "Mild aortic stenosis (peak velocity 2.8 m/s, mean gradient 18 mmHg).",
+   "Normal LV systolic function, EF 62%. Mild concentric LVH. Grade I diastolic dysfunction.",
+   "Recommend repeat echocardiogram in 12 months to reassess aortic stenosis."
+  ],
+  "values": [
+   {
+    "name": "LVEF (biplane)",
+    "value": "62",
+    "unit": "%",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "LVEF (biplane) 62 %"
+   },
+   {
+    "name": "Aortic valve peak velocity",
+    "value": "2.8",
+    "unit": "m/s",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Aortic valve: peak velocity 2.8 m/s, mean gradient 18 mmHg, AVA (VTI) 1.6 cm2, DVI 0.36"
+   },
+   {
+    "name": "Aortic valve mean gradient",
+    "value": "18",
+    "unit": "mmHg",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Aortic valve: peak velocity 2.8 m/s, mean gradient 18 mmHg, AVA (VTI) 1.6 cm2, DVI 0.36"
+   },
+   {
+    "name": "AVA (VTI)",
+    "value": "1.6",
+    "unit": "cm2",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Aortic valve: peak velocity 2.8 m/s, mean gradient 18 mmHg, AVA (VTI) 1.6 cm2, DVI 0.36"
+   },
+   {
+    "name": "DVI",
+    "value": "0.36",
+    "unit": null,
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Aortic valve: peak velocity 2.8 m/s, mean gradient 18 mmHg, AVA (VTI) 1.6 cm2, DVI 0.36"
+   },
+   {
+    "name": "IVSd",
+    "value": "1.2",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "IVSd 1.2 cm   LVPWd 1.1 cm   LVIDd 4.6 cm"
+   },
+   {
+    "name": "LVPWd",
+    "value": "1.1",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "IVSd 1.2 cm   LVPWd 1.1 cm   LVIDd 4.6 cm"
+   },
+   {
+    "name": "LVIDd",
+    "value": "4.6",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "IVSd 1.2 cm   LVPWd 1.1 cm   LVIDd 4.6 cm"
+   },
+   {
+    "name": "LA volume index",
+    "value": "31",
+    "unit": "mL/m2",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "LA volume index 31 mL/m2"
+   },
+   {
+    "name": "RVSP",
+    "value": "28",
+    "unit": "mmHg",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "RVSP 28 mmHg"
+   },
+   {
+    "name": "Aortic root",
+    "value": "3.4",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Aortic root 3.4 cm, ascending aorta 3.5 cm."
+   },
+   {
+    "name": "Ascending aorta",
+    "value": "3.5",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Aortic root 3.4 cm, ascending aorta 3.5 cm."
+   },
+   {
+    "name": "BP at study",
+    "value": "138/74",
+    "unit": null,
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "BP 138/74"
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "Mild aortic stenosis; normal LV systolic function; mild concentric LVH; grade I diastolic dysfunction; repeat echo in 12 months.",
+   "author": "Martin Kowal, MD",
+   "quote": "Mild aortic stenosis (peak velocity 2.8 m/s, mean gradient 18 mmHg)."
+  },
+  "answers_concerns": [
+   {
+    "concern_label": "Systolic murmur - aortic sclerosis vs mild AS",
+    "report_words": "Aortic valve: Trileaflet, moderately thickened and calcified with mildly reduced excursion. Mild aortic stenosis. Trace aortic regurgitation."
+   }
+  ],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

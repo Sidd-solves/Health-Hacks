@@ -1,0 +1,22 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-30T00:10:48.283Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_ef6688b90650bec8",
+    "relation": "clinician_reviewed_complete",
+    "quotes": [
+     "F/u CT chest 3/16 reviewed. RML nodule completely resolved - was inflammatory. Radiology recommends no further imaging.",
+     "Nodule f/u complete - no further action needed."
+    ],
+    "explanation": "The clinician documents having reviewed the follow-up CT chest dated 3/16, which showed the RML nodule completely resolved, and states that follow-up is complete with no further action needed.",
+    "performed_date": "2026-03-16",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

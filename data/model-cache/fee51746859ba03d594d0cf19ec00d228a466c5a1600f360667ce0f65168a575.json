@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-29T23:46:21.740Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "FERREIRA, LUCIA M",
+  "patient_name_quote": "Patient Name: FERREIRA, LUCIA M",
+  "patient_dob": "1971-06-03",
+  "patient_dob_quote": "DOB: 06/03/1971",
+  "occurred": {
+   "date": "2026-01-20",
+   "quote": "Exam Date: 01/20/2026"
+  },
+  "documented": {
+   "date": "2026-01-20T15:12",
+   "quote": "Electronically signed by Beatriz Solano, MD on 01/20/2026 at 15:12"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Beatriz Solano, MD",
+  "author_quote": "Interpreting Physician: Beatriz Solano, MD",
+  "organization": "HARMON WOMEN'S IMAGING",
+  "organization_quote": "HARMON WOMEN'S IMAGING",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

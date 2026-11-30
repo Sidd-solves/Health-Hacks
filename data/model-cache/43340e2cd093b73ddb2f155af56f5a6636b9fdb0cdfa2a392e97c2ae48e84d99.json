@@ -1,0 +1,43 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-29T23:42:53.956Z",
+ "output": {
+  "concerns": [],
+  "orders": [
+   {
+    "label": "Referral to dermatology (Summit Dermatology Group)",
+    "kind": "referral",
+    "quote": "Referral #BCC-RF-55192 - Dermatology (Summit Dermatology Group).",
+    "reason_quote": null,
+    "reason": null,
+    "concern_labels": [],
+    "ordered_date": null,
+    "status_words": "Status changed to CLOSED - COMPLETED",
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [
+   {
+    "quote": "Appt was scheduled for 6/2 per Summit portal at time of booking.",
+    "date": null,
+    "status": "scheduled",
+    "status_quote": "Appt was scheduled for 6/2 per Summit portal at time of booking.",
+    "purpose": null,
+    "purpose_quote": null,
+    "department": "Dermatology (Summit Dermatology Group)",
+    "procedure_performed": null
+   }
+  ],
+  "suggested_reasons": [],
+  "awaited_records": [
+   {
+    "description": "dermatology consult note (Summit Dermatology Group)",
+    "quote": "Awaiting consult note.",
+    "source": "Summit Dermatology Group"
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

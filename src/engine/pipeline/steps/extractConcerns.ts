@@ -116,7 +116,10 @@ export function postCheck(out: Output, input: StepInput, runId: string, model: s
     const anchor = wordsCite ?? cite;
     const ctx = sentenceAround(doc.text, anchor.start, anchor.end);
     const wording = checkConcernStatus(ctx.text, c.status);
-    let status: Concern["status"] = wording.ok ? c.status : wording.allowed.includes("investigating") ? "investigating" : "unclear";
+    // A concern already in the case (the model reused its label) keeps its grounded label, and keeps its
+    // status when this document's words don't support a new one: a later mention must not degrade it.
+    const reused = input.state.concerns.find((x) => x.label.toLowerCase() === c.label.toLowerCase());
+    let status: Concern["status"] = wording.ok ? c.status : reused ? reused.status : wording.allowed.includes("investigating") ? "investigating" : "unclear";
     const quoteSentence = sentenceAround(doc.text, cite.start, cite.end).text;
     if (status === "established" && negatedInContext(cite.quote, quoteSentence)) status = "unclear";
     const downgraded = status !== c.status;
@@ -124,7 +127,7 @@ export function postCheck(out: Output, input: StepInput, runId: string, model: s
       pc.review({ documentId: doc.id, reason: `Wording guard: "${c.status}" is not supported by "${ctx.text.trim().slice(0, 120)}"; kept as "${status}"`, sources: ["ambiguous_language"] });
     // The label shown must be made of the document's words, and never upgrade them.
     const g = groundLabel(c.label, quoteSentence, cite.quote);
-    const label = isUpgrade(ctx.text, g.text) ? cite.quote : g.text;
+    const label = reused && !g.grounded ? reused.label : isUpgrade(ctx.text, g.text) ? cite.quote : g.text;
     const existing = concernIdByLabel.get(label.toLowerCase()) ?? concernIdByLabel.get(c.label.toLowerCase());
     const id = existing ?? stableId("concern", input.patientId, label.toLowerCase());
     concernIdByLabel.set(label.toLowerCase(), id);

@@ -1,0 +1,31 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-29T23:52:13.636Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_05fb77d4049e1c98",
+    "relation": "satisfies",
+    "quotes": [
+     "ULTRASOUND THYROID",
+     "Exam date: 02/18/2026 10:05",
+     "INDICATION: Palpable right thyroid nodule."
+    ],
+    "explanation": "A thyroid ultrasound was performed on 02/18/2026 for the palpable right thyroid nodule, matching the requested US thyroid / soft tissue neck. The report also recommends an ultrasound-guided FNA, which is a new follow-up and is not part of this task.",
+    "performed_date": "2026-02-18",
+    "review_date": null
+   },
+   {
+    "task_id": "task_3a1e625dd758b480",
+    "relation": "no_relation",
+    "quotes": [],
+    "explanation": "The thyroid ultrasound report does not mention palpitations or a recheck.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

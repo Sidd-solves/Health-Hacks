@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-29T23:55:13.711Z",
+ "output": {
+  "detected_type": "visit_note",
+  "patient_name": "Rosa Delgado",
+  "patient_name_quote": "Patient: Rosa Delgado",
+  "patient_dob": "1968-04-17",
+  "patient_dob_quote": "DOB: 04/17/1968",
+  "occurred": {
+   "date": "2026-03-12",
+   "quote": "Date of service: 03/12/2026"
+  },
+  "documented": {
+   "date": "2026-03-12",
+   "quote": "Amara Chen, MD  03/12/2026"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Amara Chen, MD",
+  "author_quote": "Provider: Amara Chen, MD",
+  "organization": "Maple Street Family Medicine",
+  "organization_quote": "Maple Street Family Medicine",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-29T23:51:21.913Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "Copy to referring physician.",
+    "description": "Report is to be copied to the referring physician (Dr. O. Adeyemi, Southbank Community Health); no confirmation that the copy was sent or received."
+   }
+  ]
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-29T23:41:34.583Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "SOLBERG, INGRID",
+  "patient_name_quote": "PATIENT: SOLBERG, INGRID",
+  "patient_dob": "1979-02-05",
+  "patient_dob_quote": "DOB: 02/05/1979",
+  "occurred": {
+   "date": "2026-05-04",
+   "quote": "EXAM DATE: 05/04/2026"
+  },
+  "documented": {
+   "date": "2026-05-04T16:02",
+   "quote": "Signed: Owen Castellano, MD  05/04/2026 16:02"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Owen Castellano, MD",
+  "author_quote": "Signed: Owen Castellano, MD",
+  "organization": "LAKESHORE RADIOLOGY PARTNERS",
+  "organization_quote": "LAKESHORE RADIOLOGY PARTNERS",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

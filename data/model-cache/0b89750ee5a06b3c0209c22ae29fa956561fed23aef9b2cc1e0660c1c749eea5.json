@@ -1,0 +1,47 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-29T23:35:13.533Z",
+ "output": {
+  "descriptor": {
+   "modality": "Ultrasound",
+   "body_site": "thyroid",
+   "laterality": "right",
+   "exam_date": "2026-02-04",
+   "exam_date_quote": "Exam date/time: 02/04/2026 09:05",
+   "order_reference": "ULTRASOUND THYROID",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Thyroid ultrasound for a palpable neck lump shows a 0.8 cm solid hypoechoic nodule in the right lobe (TI-RADS 4); the impression states no acute abnormality to explain the presenting symptoms and that no follow-up imaging is needed for this finding. No comparison exam.",
+  "summary_quotes": [
+   "No acute abnormality to explain the presenting symptoms.",
+   "0.8 cm TI-RADS 4 nodule, right thyroid lobe. No follow-up imaging is needed for this finding."
+  ],
+  "values": [
+   {
+    "name": "Thyroid nodule size, right lobe",
+    "value": "0.8",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Thyroid: 0.8 cm solid hypoechoic nodule in the right lobe (TI-RADS 4)."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "No acute abnormality to explain the presenting symptoms; 0.8 cm TI-RADS 4 nodule in the right thyroid lobe; no follow-up imaging needed for this finding.",
+   "author": "Marcus Webb, MD",
+   "quote": "0.8 cm TI-RADS 4 nodule, right thyroid lobe. No follow-up imaging is needed for this finding."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

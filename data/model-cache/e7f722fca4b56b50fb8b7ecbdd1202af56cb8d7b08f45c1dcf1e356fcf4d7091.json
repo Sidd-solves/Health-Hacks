@@ -1,0 +1,25 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-30T00:14:55.980Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "NSAIDs prn.",
+    "description": "NSAIDs as needed advised for right shoulder pain; not captured in the extracted items."
+   },
+   {
+    "kind": "finding",
+    "quote": "TSH 4.9 mIU/L (ref 0.4-4.5)",
+    "description": "TSH is above the reference range, and the note documents no repeat TSH, free T4, or follow-up plan. This is a finding that may need follow-up."
+   },
+   {
+    "kind": "decision",
+    "quote": "continue lisinopril 10 mg",
+    "description": "Decision to continue the current HTN medication, lisinopril 10 mg."
+   }
+  ]
+ }
+}

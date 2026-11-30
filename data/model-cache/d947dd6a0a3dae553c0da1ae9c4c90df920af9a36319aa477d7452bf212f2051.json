@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-29T23:54:03.923Z",
+ "output": {
+  "user_id": "usr_evelyn_osei",
+  "team": "Brookside Heart & Vascular",
+  "reason": "The BMP was ordered in the visit note authored by Dr. Evelyn Osei, who documented the plan for HTN including chlorthalidone and the BMP in 2 weeks.",
+  "quote": "BMP in 2 wks (ordered)."
+ }
+}

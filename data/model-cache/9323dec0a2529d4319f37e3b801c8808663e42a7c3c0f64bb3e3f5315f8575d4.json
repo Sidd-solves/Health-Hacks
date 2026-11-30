@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-29T23:59:57.495Z",
+ "output": {
+  "user_id": "usr_colleen_beaumont",
+  "team": "Ridgeline Family Practice",
+  "reason": "The visit note was authored by Dr. Colleen Beaumont, who documented the plan to order the thyroid ultrasound under her assessment and plan.",
+  "quote": "order US thyroid (neck soft tissue)"
+ }
+}

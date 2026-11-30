@@ -1,0 +1,36 @@
+{
+ "step": "find_barriers",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_barriers@4",
+ "recordedAt": "2026-11-29T23:46:37.050Z",
+ "output": {
+  "barriers": [
+   {
+    "kind": "outside_record_missing",
+    "quote": "I don't have a copy of the report, they said they would send it to you.",
+    "speaker": "patient",
+    "task_id": "task_d171c925603f789a",
+    "next_action": "Confirm whether the St. Brigid's Hospital mammogram and ultrasound report was received; request it if not"
+   }
+  ],
+  "patient_says_already_done": [
+   {
+    "quote": "I got my follow up mammogram done at St. Brigid's Hospital in Tucson while I was out there visiting my sister in July.",
+    "task_id": "task_d171c925603f789a"
+   },
+   {
+    "quote": "They did the ultrasound too.",
+    "task_id": "task_d171c925603f789a"
+   }
+  ],
+  "patient_questions": [
+   {
+    "quote": "The lady said it looked the same as before so I think it's fine??"
+   },
+   {
+    "quote": "Can you let me know if you got it."
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

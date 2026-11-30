@@ -1,0 +1,47 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-29T23:50:09.177Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Patchy airspace opacity in the right lower lobe with air bronchograms, consistent with pneumonia in the appropriate clinical setting",
+    "quote": "Right lower lobe airspace opacity, consistent with pneumonia in the appropriate clinical setting.",
+    "location": "right lower lobe",
+    "laterality": "right",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend follow-up imaging to ensure resolution.",
+     "modality": "follow-up imaging",
+     "body_site": null,
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "missing_source_info",
+      "unclear_timing"
+     ],
+     "would_resolve": "The report does not state which finding the follow-up imaging applies to (the opacity vs. the possible effusion), the imaging modality, or the timing."
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

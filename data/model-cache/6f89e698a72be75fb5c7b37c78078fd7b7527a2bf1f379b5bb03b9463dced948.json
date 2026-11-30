@@ -1,0 +1,20 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-30T00:10:03.458Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "Continue menstrual calendar; RTC if bleeding pattern worsens or at annual in Oct.",
+    "description": "Patient is to continue the menstrual calendar and return to clinic if the bleeding pattern worsens, or at the annual visit in October."
+   },
+   {
+    "kind": "decision",
+    "quote": "no f/u imaging needed",
+    "description": "Documented decision that no follow-up imaging is needed for the simple right ovarian cyst."
+   }
+  ]
+ }
+}

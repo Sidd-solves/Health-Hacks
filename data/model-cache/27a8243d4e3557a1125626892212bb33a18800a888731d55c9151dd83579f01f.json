@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-29T23:56:29.519Z",
+ "output": {
+  "user_id": "usr_fatima_rahimi",
+  "team": "Eastgate Primary Care",
+  "reason": "The visit note was authored by Dr. Fatima Rahimi of Eastgate Primary Care, who documented the HTN plan (recheck at follow-up) and scheduled the return visit herself.",
+  "quote": "HTN - above goal, recheck at f/u."
+ }
+}

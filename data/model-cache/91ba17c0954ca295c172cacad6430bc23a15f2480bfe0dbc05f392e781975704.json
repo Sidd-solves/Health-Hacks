@@ -1,0 +1,44 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-29T23:40:51.255Z",
+ "output": {
+  "descriptor": {
+   "modality": "Mammogram, diagnostic",
+   "body_site": "left breast",
+   "laterality": "left",
+   "exam_date": "2026-08-04",
+   "exam_date_quote": "Exam date/time: 08/04/2026 11:00",
+   "order_reference": "MAMMOGRAM, DIAGNOSTIC",
+   "comparison_dates": [
+    "2026-02-04"
+   ],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Follow-up diagnostic mammogram states the left breast focal asymmetry is stable, BI-RADS 2, and that no further follow-up is needed.",
+  "summary_quotes": [
+   "The left breast focal asymmetry is stable. BI-RADS 2. No further follow-up is needed."
+  ],
+  "values": [
+   {
+    "name": "BI-RADS",
+    "value": "2",
+    "unit": null,
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "The left breast focal asymmetry is stable. BI-RADS 2."
+   }
+  ],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

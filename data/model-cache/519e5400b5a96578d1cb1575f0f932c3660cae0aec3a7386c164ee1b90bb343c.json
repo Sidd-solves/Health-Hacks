@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-29T23:59:24.066Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "MERRIWEATHER, CONSTANCE",
+  "patient_name_quote": "MERRIWEATHER, CONSTANCE",
+  "patient_dob": "1946-12-21",
+  "patient_dob_quote": "DOB 12/21/1946",
+  "occurred": {
+   "date": null,
+   "quote": null
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": null,
+  "author_quote": null,
+  "organization": null,
+  "organization_quote": null,
+  "readability": "partly_unreadable",
+  "unreadable_reason": "OCR noise throughout; exam day, lesion size, and parts of the findings and impression are illegible; page 3 too dark with no text recognized",
+  "incomplete": true,
+  "incomplete_reason": "Page 3 of 3 is too dark and no text was recognized; the impression is partly illegible",
+  "embedded_instructions": []
+ }
+}

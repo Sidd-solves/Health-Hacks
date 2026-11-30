@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-29T23:39:32.097Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "CASTILLO, ARJUN",
+  "patient_name_quote": "Patient: CASTILLO, ARJUN",
+  "patient_dob": "1968-04-02",
+  "patient_dob_quote": "DOB: 04/02/1968",
+  "occurred": {
+   "date": "2026-10-31T11:00",
+   "quote": "Exam date/time: 10/31/2026 11:00"
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": null,
+  "author_quote": null,
+  "organization": "PINECREST REGIONAL MEDICAL CENTER - DEPARTMENT OF RADIOLOGY",
+  "organization_quote": "PINECREST REGIONAL MEDICAL CENTER - DEPARTMENT OF RADIOLOGY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-29T23:58:03.634Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_8f480a92780a6291",
+    "relation": "scheduled_only",
+    "quotes": [
+     "I'm sending a referral to physical therapy."
+    ],
+    "explanation": "The visit note documents the clinician sending a physical therapy referral for the shoulder, but no PT visit or evaluation is documented as performed. It does not name Lakeside Physical Therapy. The referral is placed, not completed.",
+    "performed_date": null,
+    "review_date": null
+   },
+   {
+    "task_id": "task_633f8c0f78fce59a",
+    "relation": "no_relation",
+    "quotes": [
+     "I'm sending a referral to physical therapy."
+    ],
+    "explanation": "The document only mentions the referral being sent; no consult note or result from physical therapy has been received or documented.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

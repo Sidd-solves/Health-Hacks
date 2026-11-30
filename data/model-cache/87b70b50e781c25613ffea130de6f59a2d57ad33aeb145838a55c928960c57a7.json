@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-29T23:57:44.899Z",
+ "output": {
+  "user_id": "usr_amara_chen",
+  "team": "Primary Care - Maple Street",
+  "reason": "Dr. Amara Chen authored the visit note and documented placing the physical therapy referral herself, so she is the clinician responsible for this follow-up.",
+  "quote": "Referral to physical therapy (Lakeside Physical Therapy) placed today."
+ }
+}

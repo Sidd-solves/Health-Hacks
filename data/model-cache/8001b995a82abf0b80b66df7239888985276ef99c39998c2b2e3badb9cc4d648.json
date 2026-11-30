@@ -1,0 +1,27 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-29T23:36:42.173Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Segment 6 liver lesion, typical benign hemangioma",
+    "quote": "The segment 6 lesion is a typical benign hemangioma. No further follow-up is needed.",
+    "location": "liver, segment 6",
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "No further follow-up is needed.",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

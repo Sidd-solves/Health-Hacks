@@ -1,0 +1,27 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-29T23:44:57.432Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Benign hemangioma of the liver (liver lesion) confirmed on MRI liver 7/8",
+    "quote": "Benign hemangioma confirmed; radiology recommends no further imaging.",
+    "location": "liver",
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "No further follow-up needed for the liver lesion.",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

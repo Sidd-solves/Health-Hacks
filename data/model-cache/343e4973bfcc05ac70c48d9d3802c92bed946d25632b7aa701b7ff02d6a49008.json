@@ -1,0 +1,36 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-29T23:49:43.380Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "Closed head injury, minor",
+    "status": "established",
+    "status_words": "ED visit 5/2 for fall at home, minor head injury",
+    "quote": "ED visit 5/2 for fall at home, minor head injury.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   },
+   {
+    "label": "Small arachnoid cyst",
+    "status": "established",
+    "status_words": "incidental, benign, no action needed",
+    "quote": "Arachnoid cyst - incidental, benign, no action needed (reviewed with pt/daughter)",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [],
+  "appointments": [],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ }
+}

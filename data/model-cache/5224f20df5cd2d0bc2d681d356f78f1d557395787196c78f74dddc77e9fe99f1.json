@@ -1,0 +1,27 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-29T23:49:26.280Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Small arachnoid cyst, 1.4 cm CSF-density extra-axial collection, anterior left middle cranial fossa, without mass effect",
+    "quote": "Incidental small arachnoid cyst, left middle cranial fossa. This is a benign finding; no follow-up imaging is needed.",
+    "location": "left middle cranial fossa",
+    "laterality": "left",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "no follow-up imaging is needed",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-30T00:14:07.832Z",
+ "output": {
+  "concerns": [],
+  "orders": [
+   {
+    "label": "PT referral",
+    "kind": "referral",
+    "quote": "Plan: PT referral, NSAIDs as needed, f/u 8 weeks.",
+    "reason_quote": null,
+    "reason": null,
+    "concern_labels": [],
+    "ordered_date": null,
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [
+   {
+    "quote": "Appointment ID: APT-55102\nDate/time: 05/20/2026 10:30",
+    "date": "2026-05-20T10:30:00",
+    "status": "attended",
+    "status_quote": "Status: Attended (checked in 10:22, checked out 11:15)",
+    "purpose": "Right knee pain, 2 months, worse on stairs",
+    "purpose_quote": "Reason for visit: Right knee pain, 2 months, worse on stairs",
+    "department": "Orthopedics",
+    "procedure_performed": "X-ray right knee obtained in clinic"
+   }
+  ],
+  "suggested_reasons": [
+   {
+    "order_label": "PT referral",
+    "text": "Possibly for right knee pain with mild medial joint space narrowing; the document does not state the reason."
+   }
+  ],
+  "awaited_records": [],
+  "embedded_instructions": []
+ }
+}

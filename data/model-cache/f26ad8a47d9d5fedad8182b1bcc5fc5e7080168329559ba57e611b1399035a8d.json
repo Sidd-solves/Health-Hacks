@@ -1,0 +1,82 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-29T23:48:50.577Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Fatigue - most likely shift-work sleep disruption; rule out thyroid/metabolic cause",
+    "quote": "Fatigue - most likely shift-work sleep disruption; rule out thyroid/metabolic cause.",
+    "location": null,
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Labs: TSH, CMP, fasting lipid panel (pt will go Fri AM before shift)",
+     "modality": "labs: TSH, CMP",
+     "body_site": null,
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": "Fri AM before shift",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "unclear_timing"
+     ],
+     "would_resolve": "Confirmation that the labs were drawn and the date of the 'Fri AM' draw"
+    }
+   },
+   {
+    "description": "Family hx of premature CAD - never screened",
+    "quote": "Family hx of premature CAD - never screened.",
+    "location": null,
+    "laterality": "none",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Labs: TSH, CMP, fasting lipid panel (pt will go Fri AM before shift)",
+     "modality": "fasting lipid panel",
+     "body_site": null,
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": "Fri AM before shift",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "unclear_timing",
+      "ambiguous_language"
+     ],
+     "would_resolve": "Confirmation that the fasting lipid panel was drawn and the date of the 'Fri AM' draw"
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

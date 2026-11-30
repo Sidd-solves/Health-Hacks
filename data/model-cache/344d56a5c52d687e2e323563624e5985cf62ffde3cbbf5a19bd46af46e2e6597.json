@@ -1,0 +1,20 @@
+{
+ "step": "find_barriers",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_barriers@4",
+ "recordedAt": "2026-11-29T23:50:27.339Z",
+ "output": {
+  "barriers": [
+   {
+    "kind": "prerequisite",
+    "quote": "due for pneumococcal vaccine, will give at next visit once fully recovered.",
+    "speaker": "clinician",
+    "task_id": null,
+    "next_action": null
+   }
+  ],
+  "patient_says_already_done": [],
+  "patient_questions": [],
+  "embedded_instructions": []
+ }
+}

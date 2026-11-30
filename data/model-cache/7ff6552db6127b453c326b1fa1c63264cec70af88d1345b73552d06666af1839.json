@@ -1,0 +1,25 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-30T00:15:42.301Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "finding",
+    "quote": "thyroid feels diffusely enlarged, maybe slightly nodular on L, nontender",
+    "description": "Exam finding of a possibly nodular left thyroid, which the ultrasound is meant to evaluate. The status wording is 'maybe slightly nodular', not a confirmed nodule."
+   },
+   {
+    "kind": "date",
+    "quote": "RTC 6 mo or prn.",
+    "description": "Follow-up visit planned in 6 months or as needed. No visit is tied to the pending thyroid ultrasound and TSH results."
+   },
+   {
+    "kind": "decision",
+    "quote": "HTN - stable, cont lisinopril 20 mg daily",
+    "description": "Documented decision to continue lisinopril 20 mg daily with no change."
+   }
+  ]
+ }
+}

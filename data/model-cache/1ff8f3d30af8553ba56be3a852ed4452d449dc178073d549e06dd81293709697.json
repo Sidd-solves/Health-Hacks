@@ -1,0 +1,64 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-29T23:44:28.076Z",
+ "output": {
+  "descriptor": {
+   "modality": "Ultrasound",
+   "body_site": "abdomen, right upper quadrant",
+   "laterality": "none",
+   "exam_date": "2026-04-06",
+   "exam_date_quote": "Exam date: 04/06/2026",
+   "order_reference": "ULTRASOUND ABDOMEN, RIGHT UPPER QUADRANT",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "The report states no cholelithiasis or cholecystitis. It describes a 1.6 cm hyperechoic segment 6 liver lesion, \"likely hemangioma\", with MRI liver in 3 months recommended for confirmation.",
+  "summary_quotes": [
+   "1. No cholelithiasis or cholecystitis.",
+   "2. 1.6 cm hyperechoic segment 6 liver lesion, likely hemangioma. MRI liver in 3 months recommended for confirmation."
+  ],
+  "values": [
+   {
+    "name": "Common bile duct",
+    "value": "4",
+    "unit": "mm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Common bile duct: 4 mm, normal."
+   },
+   {
+    "name": "Liver lesion size, hepatic segment 6",
+    "value": "1.6",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "There is a 1.6 cm well-circumscribed hyperechoic lesion in hepatic segment 6, most likely a hemangioma."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "1. No cholelithiasis or cholecystitis. 2. 1.6 cm hyperechoic segment 6 liver lesion, likely hemangioma. MRI liver in 3 months recommended for confirmation.",
+   "author": "Helen Brandt, MD",
+   "quote": "2. 1.6 cm hyperechoic segment 6 liver lesion, likely hemangioma. MRI liver in 3 months recommended for confirmation."
+  },
+  "answers_concerns": [
+   {
+    "concern_label": "RUQ pain - r/o cholelithiasis",
+    "report_words": "No gallstones or sludge."
+   },
+   {
+    "concern_label": "RUQ pain - r/o cholelithiasis",
+    "report_words": "1. No cholelithiasis or cholecystitis."
+   }
+  ],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

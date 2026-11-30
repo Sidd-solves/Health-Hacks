@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-29T23:44:52.829Z",
+ "output": {
+  "detected_type": "visit_note",
+  "patient_name": "Okafor, Daniel",
+  "patient_name_quote": "Pt: Okafor, Daniel",
+  "patient_dob": "1979-11-02",
+  "patient_dob_quote": "DOB 11/02/1979",
+  "occurred": {
+   "date": "2026-07-15",
+   "quote": "Reviewed MRI liver 7/8 with patient by phone."
+  },
+  "documented": {
+   "date": "2026-07-15",
+   "quote": "Date: 07/15/2026"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "M. Alvarez, NP",
+  "author_quote": "Clinician: M. Alvarez, NP",
+  "organization": "Northgate Internal Medicine",
+  "organization_quote": "Northgate Internal Medicine",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

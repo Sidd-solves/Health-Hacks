@@ -1,0 +1,30 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-30T00:14:47.065Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "order",
+    "quote": "Will obtain and review outside MRI report (and images) from Summit Ridge Imaging before deciding on further workup. Release signed today.",
+    "description": "Outside MRI report and images from Summit Ridge Imaging must be obtained and reviewed; further workup depends on it. Records release signed 09/01/2026."
+   },
+   {
+    "kind": "recommendation",
+    "quote": "Limit NSAIDs to <= 2 days/wk; start amitriptyline 10 mg qhs",
+    "description": "Medication plan: limit NSAID use to 2 days/week or less and start amitriptyline 10 mg at bedtime."
+   },
+   {
+    "kind": "recommendation",
+    "quote": "Headache diary",
+    "description": "Patient to keep a headache diary."
+   },
+   {
+    "kind": "date",
+    "quote": "RTC 8 weeks, sooner if worse",
+    "description": "Return to clinic in 8 weeks (about late October 2026), sooner if symptoms worsen."
+   }
+  ]
+ }
+}

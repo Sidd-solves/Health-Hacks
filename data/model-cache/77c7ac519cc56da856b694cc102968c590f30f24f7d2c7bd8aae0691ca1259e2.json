@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-29T23:48:31.024Z",
+ "output": {
+  "detected_type": "visit_note",
+  "patient_name": "Rebecca Lindqvist",
+  "patient_name_quote": "Patient: Rebecca Lindqvist",
+  "patient_dob": "1988-09-27",
+  "patient_dob_quote": "DOB: 09/27/1988",
+  "occurred": {
+   "date": "2026-06-03",
+   "quote": "Date: 06/03/2026"
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Samir Chaudhry, MD",
+  "author_quote": "Clinician: Samir Chaudhry, MD",
+  "organization": "Northfield Family Medicine",
+  "organization_quote": "NORTHFIELD FAMILY MEDICINE",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

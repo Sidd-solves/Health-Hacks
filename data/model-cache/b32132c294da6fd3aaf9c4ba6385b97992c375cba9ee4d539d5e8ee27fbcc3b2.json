@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-29T23:50:46.196Z",
+ "output": {
+  "detected_type": "visit_note",
+  "patient_name": "Marisol Quintero-Vega",
+  "patient_name_quote": "Patient: Marisol Quintero-Vega",
+  "patient_dob": "1966-10-09",
+  "patient_dob_quote": "DOB 10/09/1966",
+  "occurred": {
+   "date": "2026-02-06",
+   "quote": "Called pt re: FIT result (positive, resulted 2/3)."
+  },
+  "documented": {
+   "date": "2026-02-06",
+   "quote": "Date: 02/06/2026"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Oluwaseun Adeyemi, MD",
+  "author_quote": "Author: Oluwaseun Adeyemi, MD",
+  "organization": "Southbank Community Health",
+  "organization_quote": "Southbank Community Health",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

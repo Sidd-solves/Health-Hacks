@@ -1,0 +1,23 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-29T23:41:44.714Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_7b77f79f2821a230",
+    "relation": "satisfies",
+    "quotes": [
+     "EXAM: US PELVIS TRANSABDOMINAL AND TRANSVAGINAL",
+     "EXAM DATE: 05/04/2026",
+     "Left ovary: 2.6 x 1.8 x 1.9 cm, normal, with small follicles."
+    ],
+    "explanation": "A transabdominal and transvaginal pelvic ultrasound was performed on 2026-05-04, the same exam requested. It showed a normal left ovary and no left adnexal abnormality. The radiologist's statement that no follow-up imaging is needed is not a separate clinician review, so this is satisfies rather than clinician_reviewed_complete.",
+    "performed_date": "2026-05-04",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "step": "find_barriers",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_barriers@4",
+ "recordedAt": "2026-11-29T23:52:46.416Z",
+ "output": {
+  "barriers": [
+   {
+    "kind": "patient_preference",
+    "quote": "Pulm referral for co-management (Dr. Fenwick) - pt prefers to wait until after repeat testing, will revisit",
+    "speaker": "clinician",
+    "task_id": null,
+    "next_action": "Revisit pulmonology referral with the patient after repeat HRCT and PFTs"
+   },
+   {
+    "kind": "insurance",
+    "quote": "Taper off MTX over 4 wks -> transition to abatacept (prior auth submitted)",
+    "speaker": "clinician",
+    "task_id": null,
+    "next_action": "Track the prior authorization decision for abatacept"
+   }
+  ],
+  "patient_says_already_done": [],
+  "patient_questions": [],
+  "embedded_instructions": []
+ }
+}

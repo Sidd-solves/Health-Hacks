@@ -1,0 +1,52 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-29T23:56:14.659Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "Exertional chest tightness",
+    "status": "suspected",
+    "status_words": "c/w stable angina",
+    "quote": "Exertional chest tightness - c/w stable angina, intermediate-high pretest probability.",
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language"
+     ],
+     "would_resolve": "Stress echocardiogram result or explicit diagnosis by the clinician"
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "Exercise stress echocardiogram via referral to Westside Cardiology",
+    "kind": "referral",
+    "quote": "Exercise stress echocardiogram via referral to Westside Cardiology, ideally in the next 2-4 weeks",
+    "reason_quote": "Exertional chest tightness - c/w stable angina, intermediate-high pretest probability.",
+    "reason": "exertional chest tightness, c/w stable angina",
+    "concern_labels": [
+     "Exertional chest tightness"
+    ],
+    "ordered_date": "2026-10-05",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [
+   {
+    "quote": "RTC 4 wks.",
+    "date": null,
+    "status": "scheduled",
+    "status_quote": "RTC 4 wks.",
+    "purpose": "follow-up; recheck HTN",
+    "purpose_quote": "HTN - above goal, recheck at f/u.",
+    "department": "Eastgate Primary Care",
+    "procedure_performed": null
+   }
+  ],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ }
+}

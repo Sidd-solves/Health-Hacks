@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-29T23:54:05.624Z",
+ "output": {
+  "user_id": "usr_evelyn_osei",
+  "team": "Brookside Heart & Vascular",
+  "reason": "Dr. Osei authored the visit note and documented that she ordered the BMP in 2 weeks, so she is the ordering clinician responsible for the result.",
+  "quote": "BMP in 2 wks (ordered)."
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-29T23:36:32.431Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "Recommend MRI of the liver in 1-3 months for characterization.",
+    "description": "Follow-up MRI of the liver recommended within 1-3 months to characterize the indeterminate segment 6 lesion; the recommendation is a separate actionable item from the finding."
+   }
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-29T23:59:59.166Z",
+ "output": {
+  "user_id": "usr_colleen_beaumont",
+  "team": "Ridgeline Family Practice",
+  "reason": "Dr. Colleen Beaumont saw the patient and wrote the plan that included the TSH order (\"TSH today\"), so she is the ordering clinician for the missing result.",
+  "quote": "TSH today"
+ }
+}

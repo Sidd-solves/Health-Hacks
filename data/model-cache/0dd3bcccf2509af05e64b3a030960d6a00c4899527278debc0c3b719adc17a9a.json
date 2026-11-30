@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-29T23:38:54.378Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "OBRIEN, LINH",
+  "patient_name_quote": "Patient: OBRIEN, LINH",
+  "patient_dob": "1947-03-05",
+  "patient_dob_quote": "DOB: 03/05/1947",
+  "occurred": {
+   "date": "2025-11-11T11:20",
+   "quote": "Exam date/time: 11/11/2025 11:20"
+  },
+  "documented": {
+   "date": "2025-11-11T11:20",
+   "quote": "Dictated/signed: Samuel Okoro, MD   11/11/2025 11:20"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Samuel Okoro, MD",
+  "author_quote": "Interpreting: Samuel Okoro, MD",
+  "organization": "LAKEVIEW IMAGING CENTER - DEPARTMENT OF RADIOLOGY",
+  "organization_quote": "LAKEVIEW IMAGING CENTER - DEPARTMENT OF RADIOLOGY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

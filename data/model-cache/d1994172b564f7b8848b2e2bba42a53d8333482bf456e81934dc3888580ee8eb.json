@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-29T23:44:35.193Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "MRI liver in 3 months recommended for confirmation.",
+    "description": "Impression restates the recommendation for follow-up MRI liver in 3 months to confirm the likely hemangioma. The extracted finding folded this in, but there is no separate recommendation/order item for the MRI, and no ordering owner is stated."
+   }
+  ]
+ }
+}

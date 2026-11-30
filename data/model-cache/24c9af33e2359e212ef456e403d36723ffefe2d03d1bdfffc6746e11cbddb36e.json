@@ -1,0 +1,96 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-29T23:59:44.487Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "Thyroid enlargement / ? goiter",
+    "status": "suspected",
+    "status_words": "? goiter",
+    "quote": "Thyroid enlargement / ? goiter",
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language"
+     ],
+     "would_resolve": "Thyroid ultrasound and TSH results"
+    }
+   },
+   {
+    "label": "HTN",
+    "status": "established",
+    "status_words": "HTN - stable, cont lisinopril 20 mg daily",
+    "quote": "HTN - stable, cont lisinopril 20 mg daily",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   },
+   {
+    "label": "Hx diverticulitis",
+    "status": "previously_considered",
+    "status_words": "Hx diverticulitis - resolved",
+    "quote": "Hx diverticulitis - resolved.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "US thyroid (neck soft tissue)",
+    "kind": "imaging",
+    "quote": "order US thyroid (neck soft tissue)",
+    "reason_quote": null,
+    "reason": null,
+    "concern_labels": [
+     "Thyroid enlargement / ? goiter"
+    ],
+    "ordered_date": "2026-06-30",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   },
+   {
+    "label": "TSH",
+    "kind": "test",
+    "quote": "TSH today",
+    "reason_quote": null,
+    "reason": null,
+    "concern_labels": [
+     "Thyroid enlargement / ? goiter"
+    ],
+    "ordered_date": "2026-06-30",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [
+   {
+    "quote": "RTC 6 mo or prn.",
+    "date": null,
+    "status": "scheduled",
+    "status_quote": "RTC 6 mo or prn.",
+    "purpose": null,
+    "purpose_quote": null,
+    "department": "Ridgeline Family Practice",
+    "procedure_performed": null
+   }
+  ],
+  "suggested_reasons": [
+   {
+    "order_label": "US thyroid (neck soft tissue)",
+    "text": "Possibly to evaluate the diffusely enlarged, possibly nodular thyroid noted on exam."
+   },
+   {
+    "order_label": "TSH",
+    "text": "Possibly to assess thyroid function given the enlarged thyroid."
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

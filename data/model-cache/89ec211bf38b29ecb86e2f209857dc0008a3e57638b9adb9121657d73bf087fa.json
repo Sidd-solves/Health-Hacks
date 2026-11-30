@@ -1,0 +1,83 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-29T23:50:25.858Z",
+ "output": {
+  "findings": [
+   {
+    "description": "T2DM - recheck A1c at next visit",
+    "quote": "T2DM - recheck A1c at next visit in July.",
+    "location": null,
+    "laterality": "none",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "T2DM - recheck A1c at next visit in July.",
+     "modality": "A1c recheck",
+     "body_site": null,
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": "at next visit in July",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "unclear_timing"
+     ],
+     "would_resolve": "Exact date of the July visit"
+    }
+   },
+   {
+    "description": "Due for pneumococcal vaccine",
+    "quote": "Health maintenance - due for pneumococcal vaccine, will give at next visit once fully recovered.",
+    "location": null,
+    "laterality": "none",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Health maintenance - due for pneumococcal vaccine, will give at next visit once fully recovered.",
+     "modality": "pneumococcal vaccine",
+     "body_site": null,
+     "timing": {
+      "kind": "conditional",
+      "timing_words": "at next visit once fully recovered",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": "once fully recovered"
+     },
+     "conditions": [
+      "once fully recovered"
+     ]
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "unclear_timing"
+     ],
+     "would_resolve": "Date of next visit and confirmation of full recovery"
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

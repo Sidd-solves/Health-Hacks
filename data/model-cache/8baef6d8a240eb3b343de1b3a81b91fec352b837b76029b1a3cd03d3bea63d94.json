@@ -1,0 +1,36 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-29T23:37:05.832Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "Contact dermatitis",
+    "status": "established",
+    "status_words": "Assessment: contact dermatitis.",
+    "quote": "Assessment: contact dermatitis.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [],
+  "appointments": [
+   {
+    "quote": "Date of visit: 10/31/2025",
+    "date": "2025-10-31",
+    "status": "attended",
+    "status_quote": "Date of visit: 10/31/2025",
+    "purpose": "itchy rash on both forearms",
+    "purpose_quote": "Reason for visit: itchy rash on both forearms.",
+    "department": null,
+    "procedure_performed": null
+   }
+  ],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ }
+}

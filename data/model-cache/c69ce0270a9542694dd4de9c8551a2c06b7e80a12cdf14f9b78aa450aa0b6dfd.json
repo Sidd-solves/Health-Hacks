@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-29T23:53:32.193Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "finding",
+    "quote": "ECG today: NSR 64, LVH by voltage, no ischemic changes.",
+    "description": "ECG shows LVH by voltage, which is not listed in the impression or plan. It may be relevant to the HTN and murmur workup, and no follow-up is stated."
+   }
+  ]
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-29T23:53:39.424Z",
+ "output": {
+  "detected_type": "visit_note",
+  "patient_name": "Nakamura, Harold",
+  "patient_name_quote": "Nakamura, Harold | DOB 07/19/1950 | MRN FIC-266094",
+  "patient_dob": "1950-07-19",
+  "patient_dob_quote": "DOB 07/19/1950",
+  "occurred": {
+   "date": "2026-04-10",
+   "quote": "Visit 04/10/2026"
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "E. Osei, MD",
+  "author_quote": "Visit 04/10/2026 | E. Osei, MD",
+  "organization": "Brookside Heart & Vascular",
+  "organization_quote": "Brookside Heart & Vascular",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

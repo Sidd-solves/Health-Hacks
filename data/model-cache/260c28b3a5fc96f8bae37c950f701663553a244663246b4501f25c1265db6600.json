@@ -1,0 +1,24 @@
+{
+ "step": "find_barriers",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_barriers@4",
+ "recordedAt": "2026-11-29T23:34:22.115Z",
+ "output": {
+  "barriers": [
+   {
+    "kind": "language",
+    "quote": "The letter about the scan was in English and I could not read it.",
+    "speaker": "patient",
+    "task_id": "task_0aea4d0f3784fa5f",
+    "next_action": "Provide the scan letter in a language the patient can read or arrange an interpreter to explain the follow-up ultrasound"
+   }
+  ],
+  "patient_says_already_done": [],
+  "patient_questions": [
+   {
+    "quote": "What should I do?"
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

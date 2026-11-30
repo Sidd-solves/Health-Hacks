@@ -1,0 +1,29 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-29T23:37:33.126Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Interval resolution of the left lower lobe opacity",
+    "quote": "Interval resolution of the left lower lobe opacity. No further follow-up is needed.",
+    "location": "left lower lobe",
+    "laterality": "left",
+    "incidental": false,
+    "previously_documented": true,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "No further follow-up is needed.",
+    "recommendation": null,
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "missing_source_info"
+     ],
+     "would_resolve": "The reason the exam was ordered is unknown, so it is unclear whether the finding was incidental. The prior 03/01/2026 report would confirm the opacity was documented earlier."
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

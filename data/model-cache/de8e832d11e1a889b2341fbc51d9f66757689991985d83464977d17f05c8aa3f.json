@@ -1,0 +1,23 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-29T23:36:19.456Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_4d64d1414c176289",
+    "relation": "satisfies",
+    "quotes": [
+     "MAMMOGRAM, DIAGNOSTIC",
+     "Exam date/time: 06/03/2026 11:00",
+     "The left breast focal asymmetry is stable. BI-RADS 2."
+    ],
+    "explanation": "A diagnostic mammogram covering the left breast focal asymmetry was performed on 06/03/2026, about 6 months after the 12/02/2025 comparison exam. This is the same modality, body site and side as the requested follow-up. The radiologist's report states the asymmetry is stable (BI-RADS 2) and no further follow-up is needed. The author is a radiologist and the report is not a separate clinician review, so this is rated satisfies rather than clinician_reviewed_complete.",
+    "performed_date": "2026-06-03",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

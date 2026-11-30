@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-30T00:00:35.016Z",
+ "output": {
+  "detected_type": "lab_report",
+  "patient_name": "FELDMAN, NAOMI R",
+  "patient_name_quote": "PATIENT: FELDMAN, NAOMI R",
+  "patient_dob": "1958-05-19",
+  "patient_dob_quote": "DOB: 05/19/1958",
+  "occurred": {
+   "date": "2026-05-04T11:47",
+   "quote": "COLLECTED: 05/04/2026 11:47"
+  },
+  "documented": {
+   "date": "2026-05-05T07:22",
+   "quote": "REPORTED: 05/05/2026 07:22"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "ENGEL, TOBIAS MD",
+  "author_quote": "ORDERING: ENGEL, TOBIAS MD",
+  "organization": "COASTLINE DIAGNOSTICS - CLINICAL LABORATORY",
+  "organization_quote": "COASTLINE DIAGNOSTICS - CLINICAL LABORATORY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-29T23:47:31.931Z",
+ "output": {
+  "concerns": [],
+  "orders": [
+   {
+    "label": "US abdominal aorta (AAA screening)",
+    "kind": "imaging",
+    "quote": "Ordered: US abdominal aorta (AAA screening).",
+    "reason_quote": "AAA screening: eligible (male 65-75, ever smoker).",
+    "reason": "AAA screening; eligible male 65-75, ever smoker",
+    "concern_labels": [],
+    "ordered_date": "2026-04-02",
+    "status_words": "Ordered",
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [
+   {
+    "quote": "Pinehurst Primary Care\nMedicare Annual Wellness Visit",
+    "date": "2026-04-02",
+    "status": "attended",
+    "status_quote": "65 yo M, here for AWV.",
+    "purpose": "Medicare annual wellness visit",
+    "purpose_quote": "65 yo M, here for AWV.",
+    "department": "Pinehurst Primary Care",
+    "procedure_performed": "RSV vaccine given"
+   }
+  ],
+  "suggested_reasons": [],
+  "awaited_records": [],
+  "embedded_instructions": []
+ }
+}

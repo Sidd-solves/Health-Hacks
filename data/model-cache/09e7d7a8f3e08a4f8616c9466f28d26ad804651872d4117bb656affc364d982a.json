@@ -1,0 +1,24 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-30T00:13:09.031Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_8bd80279f09f08db",
+    "relation": "satisfies",
+    "quotes": [
+     "DATE OF PROCEDURE: 03/27/2026",
+     "PROCEDURE: Colonoscopy with cold snare polypectomy",
+     "INDICATION: Positive fecal immunochemical test.",
+     "REFERRING: Dr. O. Adeyemi, Southbank Community Health"
+    ],
+    "explanation": "The outside GI report shows a colonoscopy was performed on 03/27/2026 by a gastroenterologist after referral from the referring physician, which completes the referral for diagnostic colonoscopy. The report was received 04/01/2026. No clinician review sign-off is documented in this document.",
+    "performed_date": "2026-03-27",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

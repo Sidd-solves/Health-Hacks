@@ -1,0 +1,27 @@
+{
+ "step": "find_barriers",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_barriers@4",
+ "recordedAt": "2026-11-29T23:42:46.176Z",
+ "output": {
+  "barriers": [
+   {
+    "kind": "no_appointment",
+    "quote": "Not rescheduled - next new-patient opening with Dr. Raines not yet released.",
+    "speaker": "staff",
+    "task_id": "task_75c173473cf7edf9",
+    "next_action": "Contact Summit Dermatology Group to obtain a new urgent appointment, or ask about another provider with earlier availability"
+   },
+   {
+    "kind": "cant_contact_clinic",
+    "quote": "Patient left voicemail 06/02 08:10 asking him to call back to reschedule. No call back as of end of day.",
+    "speaker": "staff",
+    "task_id": "task_75c173473cf7edf9",
+    "next_action": "Call Summit Dermatology Group to confirm the voicemail was received and arrange rescheduling"
+   }
+  ],
+  "patient_says_already_done": [],
+  "patient_questions": [],
+  "embedded_instructions": []
+ }
+}

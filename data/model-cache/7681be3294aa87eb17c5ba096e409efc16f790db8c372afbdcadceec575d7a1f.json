@@ -1,0 +1,40 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-29T23:57:27.246Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_44d7438616bef870",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "Unable to retrieve outside MRI report, portal down (Summit Ridge Imaging). No fax received."
+    ],
+    "explanation": "The log documents a failed attempt to obtain the outside MRI report and images; the report has not been obtained or reviewed, so the task remains open.",
+    "performed_date": null,
+    "review_date": null
+   },
+   {
+    "task_id": "task_c315fb1d3179a786",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "Unable to retrieve outside MRI report, portal down (Summit Ridge Imaging).",
+     "Patient does not have a copy (only verbal results by phone)."
+    ],
+    "explanation": "Retrieval failed, so there is no outside report to review. A retry is planned but nothing has been reviewed.",
+    "performed_date": null,
+    "review_date": null
+   },
+   {
+    "task_id": "task_a1fe642f837dc67d",
+    "relation": "no_relation",
+    "quotes": [],
+    "explanation": "The document is a records retrieval log and says nothing about the 8-week return visit.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

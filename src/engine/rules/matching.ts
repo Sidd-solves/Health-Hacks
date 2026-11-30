@@ -263,6 +263,8 @@ export function gateEvidence(args: {
   appointment?: Appointment;
   recommendationText?: string;
   recommendationDate?: string | null;
+  /** Full text of a result report, so a lab panel can be checked for the requested test. */
+  evidenceDocText?: string;
 }): EvidenceGate {
   const reasons: string[] = [];
   if (args.claimed !== "completion" && args.claimed !== "partial") return { supports: args.claimed, reasons, downgraded: false };
@@ -281,6 +283,11 @@ export function gateEvidence(args: {
     }
     if (want.modality && got.modality && want.modality !== got.modality && !(want.modality === "biopsy" && got.modality === "ultrasound")) {
       reasons.push(`Different exam type (${got.modality}, requested ${want.modality})`);
+      return { supports: "against", reasons, downgraded: true };
+    }
+    // A lab report proves only the tests it contains: a TSH + CMP report is not a lipid panel.
+    if (want.modality === "lab" && got.modality === "lab" && TEST_ALIASES.some(([re]) => re.test(args.recommendationText!)) && !testNamedIn(args.recommendationText, args.evidenceDocText ?? args.evidenceText)) {
+      reasons.push("The lab report does not contain the requested test");
       return { supports: "against", reasons, downgraded: true };
     }
     if (sitesOverlap(want.sites, got.sites) === false) {

@@ -1,0 +1,48 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-30T00:14:38.096Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "Exertional chest tightness",
+    "status": "unclear",
+    "status_words": "He reports sx unchanged, using nitro about once a week.",
+    "quote": "He reports sx unchanged, using nitro about once a week.",
+    "confidence": {
+     "level": "low",
+     "uncertainty": [
+      "ambiguous_language",
+      "incomplete_extraction"
+     ],
+     "would_resolve": "The note does not name the underlying concern; the clinical note that placed the referral would state it."
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "Exercise stress echocardiogram + cardiology consult",
+    "kind": "referral",
+    "quote": "Re: Referral EPC-R-2026-10417 (stress echo, Westside Cardiology)",
+    "reason_quote": null,
+    "reason": null,
+    "concern_labels": [
+     "Exertional chest tightness"
+    ],
+    "ordered_date": null,
+    "status_words": "referral pending insurance prior authorization",
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [],
+  "suggested_reasons": [
+   {
+    "order_label": "Exercise stress echocardiogram + cardiology consult",
+    "text": "Possibly to evaluate the patient's ongoing chest symptoms for which he uses nitro; the note itself does not state a reason."
+   }
+  ],
+  "awaited_records": [],
+  "embedded_instructions": []
+ }
+}

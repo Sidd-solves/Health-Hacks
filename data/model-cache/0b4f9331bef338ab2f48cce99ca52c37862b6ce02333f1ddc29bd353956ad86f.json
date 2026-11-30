@@ -1,0 +1,44 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-29T23:35:27.391Z",
+ "output": {
+  "findings": [
+   {
+    "description": "3.1 cm indeterminate hypodense liver lesion, segment 7",
+    "quote": "3.1 cm indeterminate hypodense liver lesion, segment 7.",
+    "location": "liver, hepatic segment 7",
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend MRI of the liver in 1-3 months for characterization.",
+     "modality": "MRI of the liver",
+     "body_site": "liver",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 1-3 months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 1,
+      "max_value": 3,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

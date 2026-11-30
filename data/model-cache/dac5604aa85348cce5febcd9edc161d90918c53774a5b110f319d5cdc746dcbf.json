@@ -1,0 +1,81 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-29T23:43:58.681Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Lung nodule, RML 6 mm (09/2025)",
+    "quote": "Lung nodule, RML 6 mm (09/2025) - recommend follow-up CT in 6 months",
+    "location": "right middle lobe",
+    "laterality": "right",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Lung nodule, RML 6 mm (09/2025) - recommend follow-up CT in 6 months",
+     "modality": "follow-up CT",
+     "body_site": "RML",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 6 months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 6,
+      "max_value": null,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "unclear_timing"
+     ],
+     "would_resolve": "Whether the 6 months is counted from the 09/2025 exam or from this visit, and whether the follow-up CT was already done."
+    }
+   },
+   {
+    "description": "R knee osteoarthritis, likely medial compartment",
+    "quote": "R knee OA, likely medial compartment: home quad-strengthening handout; topical diclofenac; limit oral NSAIDs given BP.",
+    "location": "right knee",
+    "laterality": "right",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "X-ray if not improving.",
+     "modality": "X-ray",
+     "body_site": "R knee",
+     "timing": {
+      "kind": "conditional",
+      "timing_words": "if not improving",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": "if not improving"
+     },
+     "conditions": [
+      "if not improving"
+     ]
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

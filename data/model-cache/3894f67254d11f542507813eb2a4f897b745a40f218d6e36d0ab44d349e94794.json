@@ -1,0 +1,25 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-29T23:41:30.315Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "menstrual calendar",
+    "description": "Patient is to keep a menstrual calendar as part of the plan for the intermenstrual spotting and pelvic pressure; this was not extracted."
+   },
+   {
+    "kind": "decision",
+    "quote": "Will review US results with pt.",
+    "description": "Provider plans to review the ultrasound results with the patient. This is a follow-up commitment with no date or timeframe stated."
+   },
+   {
+    "kind": "finding",
+    "quote": "Intermenstrual spotting x2 episodes.",
+    "description": "Intermenstrual spotting is a symptom that is part of the workup and was not extracted as a finding."
+   }
+  ]
+ }
+}
