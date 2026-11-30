@@ -422,7 +422,7 @@ const JOBS: { job: string; verb: string; c: string; items: F[] }[] = [
     items: [
       { id: "today", name: "Morning briefing", line: "Each person's five things for today, and why each one is first.", href: "/app/today", Demo: TodayDemo },
       { id: "explain", name: "Explain to patient", line: "A plain message in the patient's language. A clinician approves it first.", href: "/app/cases/pat_dennis_kowalski", Demo: ExplainDemo },
-      { id: "call", name: "Call patient", line: "Calls the patient and turns what they say into the next fix.", href: "/app/cases/pat_dennis_kowalski", Demo: CallDemo },
+      { id: "call", name: "Call patient", line: "A simulated call: what the patient says becomes the next fix.", href: "/app/cases/pat_dennis_kowalski", Demo: CallDemo },
       { id: "reply", name: "Patient replies", line: "One tap on “I need a ride” lands on the staff worklist.", href: "/app/patient-view", Demo: ReplyDemo },
     ],
   },
@@ -434,7 +434,7 @@ const JOBS: { job: string; verb: string; c: string; items: F[] }[] = [
       { id: "close", name: "Closed with evidence", line: "Closes only when a new record shows it happened, and a clinician signs.", href: "/app/cases/pat_rosa_delgado", Demo: CloseDemo },
       { id: "loops", name: "Open loops", line: "Every test ordered, and whether its result came back and was read.", href: "/app/loops", Demo: LoopsDemo },
       { id: "quality", name: "Measured quality", line: "Scored against hand-labeled answers. Every score shows its sample size.", href: "/app/quality", Demo: QualityDemo },
-      { id: "connect", name: "Plugs into everything", line: "MCP tools for AI agents, FHIR task export, an A2A agent card.", href: "/app/integrations", Demo: ConnectDemo },
+      { id: "connect", name: "Connects to your tools", line: "MCP tools for AI agents, FHIR R4 task export, an A2A agent card.", href: "/app/integrations", Demo: ConnectDemo },
     ],
   },
 ];

@@ -36,7 +36,7 @@ export function Cite({ c, tone = "sky", full = false }: { c: Citation; tone?: To
     >
       <Quote size={10} className="mt-[3px] shrink-0 text-ink-4" />
       <span className={`min-w-0 flex-1 ${full ? "" : "line-clamp-2"}`}>{c.quote}</span>
-      {doc && <span className="hidden shrink-0 pl-1 text-[10.5px] text-ink-4 group-hover:inline">{doc.title.slice(0, 28)}</span>}
+      {doc && <span className="hidden shrink-0 pl-1 text-[11px] text-ink-4 group-hover:inline">{doc.title.slice(0, 28)}</span>}
     </button>
   );
 }

@@ -103,27 +103,29 @@ export const QUEUES: Record<RoleKey, { title: string; rule: string; match: (r: W
   },
 };
 
-/** "live" when AI runs record a real model; "demo" when they record the labeled test double. */
-export function useModelMode(): "live" | "demo" | null {
-  const { actor } = useSession();
-  const [mode, setMode] = useState<"live" | "demo" | null>(null);
-  const key = JSON.stringify(actor);
+/**
+ * What the AI can do in this deployment, straight from the server:
+ * "live" reads new documents; "recorded" replays saved real-model answers (new documents wait);
+ * "demo" is the scripted test double.
+ */
+export function useModelMode(): "live" | "recorded" | "demo" | null {
+  const [mode, setMode] = useState<"live" | "recorded" | "demo" | null>(null);
   useEffect(() => {
     let live = true;
-    (async () => {
-      try {
-        const a = JSON.parse(key) as Actor;
-        const patients = await apiGet<Patient[]>("/api/patients", a);
-        const s = patients[0] ? await apiGet<CaseState>(`/api/cases/${patients[0].id}`, a) : null;
-        const model = s?.aiRuns[0]?.model ?? "";
-        if (live) setMode(!model || /scripted|test double|not a model/i.test(model) ? "demo" : "live");
-      } catch {
-        if (live) setMode(null);
-      }
-    })();
+    fetch("/api/demo/clock")
+      .then((r) => r.json())
+      .then((c: { ai?: string }) => live && setMode(c.ai === "live" ? "live" : c.ai === "scripted" ? "demo" : "recorded"))
+      .catch(() => live && setMode(null));
     return () => {
       live = false;
     };
-  }, [key]);
+  }, []);
   return mode;
 }
+
+/** One sentence used everywhere the app explains what its AI can do right now. */
+export const AI_MODE_TEXT: Record<"live" | "recorded" | "demo", string> = {
+  live: "Live: Claude Sonnet 5.5 reads new documents as they arrive.",
+  recorded: "Preview: existing cases use recorded Claude Sonnet 5.5 answers. Live analysis of new documents is off here, and patient explanations use reviewed templates.",
+  demo: "Demo: the sample records are read with scripted test answers, not a live model.",
+};

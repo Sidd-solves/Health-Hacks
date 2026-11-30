@@ -64,7 +64,7 @@ export function Assistant() {
                   </li>
                 ))}
               </ul>
-              <div className="mt-2 border-t border-[var(--line)] pt-1.5 text-[10.5px] text-ink-4">From: {t.a.basis} · answered by rules, no AI model</div>
+              <div className="mt-2 border-t border-[var(--line)] pt-1.5 text-[11px] text-ink-4">From: {t.a.basis} · answered by rules, no AI model</div>
             </div>
           </div>
         ))}

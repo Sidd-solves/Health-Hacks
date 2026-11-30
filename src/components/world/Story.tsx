@@ -47,7 +47,7 @@ function Hook() {
           <span className="text-[#ff5c7a]">Nobody told her.</span>
         </h1>
         <p className="mt-5 max-w-[520px] text-[15px] leading-relaxed text-[#9aa6c8]">
-          Rosa went home relieved. The one sentence asking for a second scan sat in her chart for seven months. CareThread reads every record, catches what was missed, and works with her care team until she gets the care she was promised.
+          Rosa went home relieved. The one sentence asking for a second scan sat in her chart for seven months. CareThread reads every record in her case, catches the sentence that was missed, and works with her care team until she gets the care she was promised.
         </p>
       </Beat>
 
@@ -209,7 +209,7 @@ function Reveal() {
         </div>
       </Beat>
       {[
-        { t: "It reads every record.", at: [0.32, 0.38, 0.47, 0.55], c: COLOR.concern },
+        { t: "It reads the whole case.", at: [0.32, 0.38, 0.47, 0.55], c: COLOR.concern },
         { t: "It finds what slipped.", at: [0.53, 0.59, 0.68, 0.76], c: COLOR.followup },
         { t: "It moves care forward, with proof.", at: [0.74, 0.8, 0.9, 0.99], c: COLOR.verified },
       ].map((b, i) => (
@@ -448,7 +448,7 @@ function Features() {
           <Tile k="FALSE COMPLETION" title="Progress that isn't, caught." c={COLOR.missed} w={360}>
             <FalseCompletion />
           </Tile>
-          <Tile k="CONTRADICTIONS" title="When records disagree, you see both." c={COLOR.missed} w={420}>
+          <Tile k="CONTRADICTIONS" title="When it spots records that disagree, you see both." c={COLOR.missed} w={420}>
             <Contradiction />
           </Tile>
           <Tile k="CHANGED RECORDS" title="Amended report? It reopens itself." c={COLOR.followup} w={360}>
@@ -570,7 +570,7 @@ function Cta() {
   return (
     <Cinema id="cta" vh={240}>
       <Beat ch="cta" at={[0.45, 0.55, 9, 9]} className="absolute inset-x-0 bottom-[11%] px-5 text-center">
-        <p className="mx-auto max-w-[620px] text-[16px] leading-relaxed text-[#c7d0ea]">Reads every record. Finds what slipped. Does the next step with your team. Closes it with proof.</p>
+        <p className="mx-auto max-w-[620px] text-[16px] leading-relaxed text-[#c7d0ea]">Reads the whole case. Finds what slipped. Does the next step with your team. Closes it with proof.</p>
         <div className="pointer-events-auto mt-6 flex flex-wrap justify-center gap-2.5">
           <a href="/app" className="group flex h-11 items-center gap-2 rounded-full px-5 text-[14px] font-semibold text-[#04121a] shadow-[0_10px_34px_-10px_rgba(76,201,255,.9)] transition-transform duration-300 hover:scale-[1.04]" style={{ background: "linear-gradient(100deg,#2de2c3,#4cc9ff 45%,#a08cff)" }}>
             Open the workspace <ArrowUp size={15} className="rotate-45 transition-transform group-hover:translate-x-0.5" />

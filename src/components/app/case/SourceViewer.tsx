@@ -72,7 +72,7 @@ export function SourceViewer({ doc, plain = false, onClose }: { doc: Document | 
           <div className="mb-1 flex flex-wrap items-center gap-1.5">
             <Chip tone={t.tone}>{t.label}</Chip>
             <span className="text-[11px] text-ink-3">{fmtDate(doc.occurredAt ?? doc.documentedAt)}</span>
-            {doc.fictional && <span className="text-[10.5px] text-ink-4">fictional record</span>}
+            {doc.fictional && <span className="text-[11px] text-ink-4">fictional record</span>}
           </div>
           <div className="truncate text-[13px] font-semibold">{doc.title}</div>
           <div className="truncate text-[11px] text-ink-3">{[doc.author, doc.organization ?? doc.source.name].filter(Boolean).join(" · ")}</div>

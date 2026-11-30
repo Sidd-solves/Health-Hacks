@@ -27,7 +27,7 @@ export function AgentRuns() {
         <span className="text-[12.5px] font-semibold">AI runs</span>
         <span className="text-[11px] text-ink-3">{runs.length} recorded</span>
         {running > 0 && <span className="live-dot ml-1" />}
-        <span className="ml-auto truncate text-[10px] text-ink-3" title="The exact model recorded on every run">
+        <span className="ml-auto truncate text-[11px] text-ink-3" title="The exact model recorded on every run">
           {models.join(", ")}
         </span>
       </div>

@@ -87,12 +87,12 @@ export function ExplainPanel({ task, onDone }: { task: Task; onDone: () => void 
         <button className="btn btn-primary" disabled={!lang || !!busy} onClick={write}>
           <Bot size={12} /> {draft ? "Write again" : "Write draft"}
         </button>
-        {L && !L.template && <span className="text-[11px] text-ink-3">Works once the API key is added.</span>}
+        {L && !L.template && <span className="text-[11px] text-ink-3">Needs live AI (off in this preview).</span>}
       </div>
       {draft && (
         <div className="fade">
           <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
-            {draft.source === "model" ? <Chip tone="teal">AI draft · {draft.model}</Chip> : <Chip tone="amber">Template (no AI model configured)</Chip>}
+            {draft.source === "model" ? <Chip tone="teal">AI draft · {draft.model}</Chip> : <Chip tone="amber">Reviewed template</Chip>}
             <Chip tone="violet">Needs clinician approval</Chip>
             <button className="btn btn-ghost h-6 text-[11.5px]" onClick={() => say(`${draft.title}. ${draft.text}`, L?.speech ?? guessSpeech(draft.text))}>
               <Volume2 size={12} /> Listen
@@ -176,7 +176,7 @@ export function CallPanel({ task, onDone }: { task: Task; onDone: () => void }) 
           sourceName: "CareThread call (simulated)",
         });
         await apiPost(`/api/documents/${doc.id}/confirm`, actor, { patientId, type: "patient_message" });
-        toast({ tone: "info", text: "Reply saved to the case. Understanding a new reply needs the AI model (API key); the sample replies work now." });
+        toast({ tone: "info", text: "Reply saved to the case. Reading a new reply needs live AI, which is off in this preview; the sample replies work now." });
       }
       await new Promise((r) => setTimeout(r, 1200));
       bump();
@@ -230,7 +230,7 @@ export function CallPanel({ task, onDone }: { task: Task; onDone: () => void }) 
             <div className="mb-2 flex flex-col gap-1">
               {replies.map((f) => (
                 <button key={f.fixtureId} disabled={phase === "sending"} className="btn h-auto justify-start py-1.5 text-left font-normal" onClick={() => send(f.title, f.fixtureId)}>
-                  “{f.title.replace(/^Phone call \(simulated\):\s*/i, "")}” <span className="ml-auto text-[10.5px] text-ink-3">sample reply</span>
+                  “{f.title.replace(/^Phone call \(simulated\):\s*/i, "")}” <span className="ml-auto text-[11px] text-ink-3">sample reply</span>
                 </button>
               ))}
             </div>

@@ -160,7 +160,7 @@ export function Scan() {
           <input type="checkbox" checked={withDemo} disabled={running} onChange={(e) => setWithDemo(e.target.checked)} className="accent-[var(--accent)]" />
           Include the {demoCases?.size ?? 25} demo cases
         </label>
-        <span className="hidden text-[11.5px] text-ink-4 lg:inline">All patients are fictional. Generated records are realistic report text the scanner has to read.</span>
+        <span className="text-[11.5px] text-ink-4">Quick scan: plain rules in your browser, no AI. Opening a case runs the full engine. All patients are fictional.</span>
         <div className="ml-auto flex items-center gap-2">
           {running && (
             <button className="btn" onClick={skip}>

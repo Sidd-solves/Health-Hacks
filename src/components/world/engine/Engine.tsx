@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
@@ -23,15 +23,36 @@ const ICE = col(COLOR.ice);
 
 export default function Engine() {
   const host = useRef<HTMLDivElement>(null);
+  // No WebGL (disabled, blocked, old GPU): the story still renders over a static backdrop.
+  const [fallback, setFallback] = useState(false);
 
   useEffect(() => {
     const el = host.current!;
+    const giveUp = () => {
+      W.ready = true;
+      setFallback(true);
+    };
+    const hasGL = (() => {
+      if (/[?&]nogl=1\b/.test(window.location.search)) return false; // test switch: behave as if WebGL is missing
+      try {
+        const c = document.createElement("canvas");
+        return Boolean(c.getContext("webgl2") || c.getContext("webgl"));
+      } catch {
+        return false;
+      }
+    })();
+    if (!hasGL) return giveUp();
     const mobile = window.innerWidth < 768;
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const motion = calm ? 0.35 : 1;
 
     // ---------------- renderer + composer ----------------
-    const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "high-performance" });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "high-performance" });
+    } catch {
+      return giveUp();
+    }
     const dpr = Math.min(window.devicePixelRatio, mobile ? 1.5 : 1.75);
     renderer.setPixelRatio(dpr);
     renderer.setSize(el.clientWidth, el.clientHeight);
@@ -666,5 +687,12 @@ export default function Engine() {
     };
   }, []);
 
-  return <div ref={host} className="fixed inset-0 -z-0" aria-hidden />;
+  return (
+    <div
+      ref={host}
+      className="fixed inset-0 -z-0"
+      aria-hidden
+      style={fallback ? { background: "radial-gradient(1200px 700px at 70% 20%, #12305a 0%, #071427 55%, #030a16 100%)" } : undefined}
+    />
+  );
 }

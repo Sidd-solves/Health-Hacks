@@ -128,7 +128,7 @@ export function Thread() {
           <span className="pt-0.5 text-[11.5px] text-ink-3 tabular-nums">{n.date ? fmtDate(n.date) : "No date"}</span>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[10.5px] font-semibold tracking-wide uppercase" style={{ color: TONE_VAR[n.tone] }}>
+              <span className="text-[11px] font-semibold tracking-wide uppercase" style={{ color: TONE_VAR[n.tone] }}>
                 {n.kind}
               </span>
               {n.flag}

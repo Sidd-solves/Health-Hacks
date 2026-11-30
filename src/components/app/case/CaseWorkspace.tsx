@@ -307,7 +307,7 @@ function OrdersTable() {
                     <div className="text-[11px] text-ink-3">{o.reason ? `Reason: ${o.reason}` : "Reason not documented"}</div>
                   </td>
                   <td className="text-ink-2 tabular-nums">{spokenOnly(state, o.id) ? <Chip tone="orange">Said, not ordered</Chip> : fmtDate(o.orderedAt)}</td>
-                  <td>{spokenOnly(state, o.id) ? <Chip tone="orange">Never ordered</Chip> : canceled ? <Chip tone="slate">{o.state === "replaced" ? "Replaced" : "Canceled"}</Chip> : r ? <Chip tone="emerald">Closed</Chip> : <Chip tone="rose">Open</Chip>}</td>
+                  <td>{spokenOnly(state, o.id) ? <Chip tone="orange">Never ordered</Chip> : canceled ? <Chip tone="slate">{o.state === "replaced" ? "Replaced" : "Canceled"}</Chip> : r ? (r.reviewedBy ? <Chip tone="emerald">Reviewed</Chip> : <Chip tone="amber">Result in, review pending</Chip>) : <Chip tone="rose">Waiting</Chip>}</td>
                   <td className="tabular-nums" style={{ color: !r && !canceled && (days ?? 0) > 21 ? "var(--rose)" : undefined }}>
                     {days !== null ? `${days} d` : "—"}
                   </td>

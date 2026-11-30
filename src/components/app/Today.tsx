@@ -134,7 +134,7 @@ export function Today() {
           const d = done.has(it.row.taskId);
           return (
             <li key={it.row.taskId} className={`card fade-up flex items-start gap-3 p-3.5 transition-opacity ${d ? "opacity-55" : ""}`} style={{ animationDelay: `${i * 70}ms` }}>
-              <button onClick={() => toggle(it.row.taskId)} aria-pressed={d} aria-label={d ? "Mark not done" : "Mark done"} className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border-2 transition-colors ${d ? "border-emerald-500 bg-emerald-500 text-white" : "border-[var(--line-2)] hover:border-[var(--accent)]"}`}>
+              <button onClick={() => toggle(it.row.taskId)} aria-pressed={d} aria-label={d ? "Uncheck for today" : "Checked for today"} className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border-2 transition-colors ${d ? "border-emerald-500 bg-emerald-500 text-white" : "border-[var(--line-2)] hover:border-[var(--accent)]"}`}>
                 {d ? <Check size={13} strokeWidth={3} /> : <span className="text-[11px] font-semibold text-ink-3">{i + 1}</span>}
               </button>
               <Avatar id={it.row.patientId} name={it.row.patientName} size={30} />

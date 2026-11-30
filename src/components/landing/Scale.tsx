@@ -56,9 +56,9 @@ export function Scale() {
   return (
     <section className="relative px-5 py-[16vh] sm:px-12" style={{ background: "linear-gradient(to bottom, transparent, rgba(5,8,18,0.94) 12%, rgba(5,8,18,0.94) 88%, transparent)" }}>
       <div className="mx-auto max-w-[1240px]">
-        <div className="font-mono text-[10.5px] tracking-[0.16em] text-[#ff5c7a]">AT SCALE · FIND EVERY MISSED FOLLOW-UP</div>
+        <div className="font-mono text-[10.5px] tracking-[0.16em] text-[#ff5c7a]">AT SCALE · FIND THE FOLLOW-UPS THAT SLIPPED</div>
         <h2 className="mt-4 max-w-[860px] text-[clamp(34px,4.6vw,64px)] leading-[0.98] font-semibold tracking-[-0.04em] text-[#eef2ff]">Rosa wasn&apos;t the only one.</h2>
-        <p className="mt-4 max-w-[640px] text-[16px] leading-relaxed text-[#9aa6c8]">Point CareThread at a whole population. It reads every record and lists everyone whose follow-up nobody finished, each with the sentence that proves it.</p>
+        <p className="mt-4 max-w-[640px] text-[16px] leading-relaxed text-[#9aa6c8]">Point CareThread at a whole population. It reads each patient's records and lists everyone whose follow-up nobody finished, each with the sentence that proves it.</p>
 
         <div className="mt-10 grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
           <div ref={box} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 backdrop-blur-sm">

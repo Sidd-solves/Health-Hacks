@@ -98,6 +98,45 @@ const DOC_WORDS: Record<string, { en: string; es: string }> = {
   outside_record: { en: "records from another clinic", es: "expediente de otra clínica" },
 };
 
+/** The next step in plain Spanish, built from the exam and body part (no machine translation). */
+function stepEs(what: string): string | null {
+  const w = what.toLowerCase();
+  const exams: [RegExp, string][] = [
+    [/\bpet[- /]?ct\b/, "una tomografía PET-CT"],
+    [/\bct\b|cat scan|computed tomograph/, "una tomografía computarizada (CT)"],
+    [/\bmri\b|magnetic resonance/, "una resonancia magnética (MRI)"],
+    [/ultrasound|\bus\b|sonogra/, "una ecografía (ultrasonido)"],
+    [/echocardiogra|\btte\b|\becho\b/, "un ecocardiograma"],
+    [/mammogra/, "una mamografía"],
+    [/colonoscop/, "una colonoscopia"],
+    [/endoscop|\begd\b/, "una endoscopia"],
+    [/x-?ray|radiograph/, "una radiografía"],
+    [/biops|\bfna\b/, "una biopsia"],
+    [/physical therapy|\bpt\b/, "fisioterapia"],
+    [/thyroid (level|test)|\btsh\b/, "un análisis de sangre de la tiroides"],
+    [/\ba1c\b|lipid|cbc|blood (test|work)|\blabs?\b|panel/, "un análisis de sangre"],
+  ];
+  const sites: [RegExp, string][] = [
+    [/chest|lung|pulmonary|thora/, "del tórax"],
+    [/liver|hepat/, "del hígado"],
+    [/kidney|renal/, "del riñón"],
+    [/adrenal/, "de la glándula suprarrenal"],
+    [/thyroid|neck/, "de la tiroides"],
+    [/breast/, "de la mama"],
+    [/pelvi|ovar|adnex/, "de la pelvis"],
+    [/abdom/, "del abdomen"],
+    [/shoulder/, "del hombro"],
+    [/knee/, "de la rodilla"],
+    [/brain|head/, "de la cabeza"],
+    [/heart|aort|cardiac/, "del corazón"],
+  ];
+  const exam = exams.find(([re]) => re.test(w))?.[1];
+  if (!exam) return null;
+  const site = /análisis|fisioterapia|colonoscopia|endoscopia|ecocardiograma|mamografía/.test(exam) ? "" : sites.find(([re]) => re.test(w))?.[1] ?? "";
+  const repeat = /follow-?up|repeat|recheck|surveillance|again/.test(w) ? " de control" : "";
+  return `${exam}${repeat}${site ? ` ${site}` : ""}`;
+}
+
 function template(f: Facts, lang: "en" | "es"): { title: string; text: string } {
   const kind = f.docType ? DOC_WORDS[f.docType] : undefined;
   if (lang === "es") {
@@ -108,9 +147,11 @@ function template(f: Facts, lang: "en" | "es"): { title: string; text: string } 
       text: [
         `Hola, ${f.patientFirst}.`,
         `${kind ? `En su ${kind.es}${f.docDate ? ` del ${dateIn(f.docDate, "es")}` : ""}, s` : "S"}u equipo de atención anotó un paso de seguimiento que todavía está pendiente.`,
-        `En su expediente (en inglés) dice: “${f.recommendation ?? f.what}”.`,
-        when ? `Debe hacerse${when}.` : "",
+        stepEs(`${f.what} ${f.recommendation ?? ""}`)
+          ? `El próximo paso es ${stepEs(`${f.what} ${f.recommendation ?? ""}`)}${when}.`
+          : `El próximo paso es un estudio de seguimiento${when}. Su equipo le explicará exactamente cuál es.`,
         `Su equipo le ayudará a programarlo. Si algo le dificulta hacerlo (transporte, costo u horario), responda a este mensaje o comuníquese ${contact}.`,
+        `(Texto original del expediente, en inglés: “${f.recommendation ?? f.what}”.)`,
       ]
         .filter(Boolean)
         .join(" "),
@@ -157,6 +198,6 @@ export async function explainForPatient(task: Task, s: CaseState, lang: Lang): P
     if (!out.title || !out.text) throw new Error("The model returned an incomplete explanation");
     return { title: out.title.slice(0, 120), text: out.text.slice(0, 1500), language: lang, source: "model", model, needsReview: true };
   }
-  if (!LANGUAGES[lang].template) throw new Error(`${LANGUAGES[lang].name} needs a configured AI model (no API key yet). English and Spanish work from a template.`);
+  if (!LANGUAGES[lang].template) throw new Error(`${LANGUAGES[lang].name} needs live AI, which is off in this preview. English and Spanish use reviewed templates.`);
   return { ...template(f, lang as "en" | "es"), language: lang, source: "template", needsReview: true };
 }

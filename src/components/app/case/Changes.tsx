@@ -95,7 +95,7 @@ export function Changes() {
               <div className="min-w-0">
                 <div className="text-[12px] leading-snug">{d!.text}</div>
                 {d!.detail && <div className="mt-0.5 line-clamp-2 text-[11px] text-ink-3">{d!.detail}</div>}
-                <div className="mt-0.5 flex items-center gap-1.5 text-[10.5px] text-ink-3">
+                <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-ink-3">
                   <span className="flex items-center gap-1" style={{ color: w.c }}>
                     {w.icon}
                     {w.label}

@@ -43,8 +43,8 @@ export function LoopTracker() {
     { label: "Waiting for a result", value: String(openLoops.length), hint: "ordered, nothing back yet", c: "var(--rose)" },
     { label: "Longest open", value: openLoops.length ? `${Math.max(...openLoops.map((l) => l.daysOpen ?? 0))} days` : "—", hint: openLoops.sort((a, b) => (b.daysOpen ?? 0) - (a.daysOpen ?? 0))[0]?.order.label ?? "", c: "var(--rose)" },
     { label: "Said, never ordered", value: String(neverOrdered.length), hint: "promised in a visit, no order exists", c: "var(--orange)" },
-    { label: "Closed loops", value: String(loops.filter((l) => l.status === "reviewed" || l.status === "canceled").length), hint: "result reviewed, or order stopped", c: "var(--emerald)" },
-    { label: "Median days to result", value: median(closedDays) !== null ? `${median(closedDays)} days` : "—", hint: "for loops that closed", c: "var(--ink)" },
+    { label: "Reviewed or stopped", value: String(loops.filter((l) => l.status === "reviewed" || l.status === "canceled").length), hint: "result reviewed, or order stopped", c: "var(--emerald)" },
+    { label: "Median days to result", value: median(closedDays) !== null ? `${median(closedDays)} days` : "—", hint: "orders whose result came back", c: "var(--ink)" },
     { label: "Results not reviewed", value: String(loops.filter((l) => l.status === "resulted").length), hint: "a result came back, nobody has signed it yet", c: "var(--amber)" },
   ];
   const head = (key: SortKey, label: string, cls = "") => (
@@ -78,7 +78,7 @@ export function LoopTracker() {
             onChange={setStatus}
             options={[
               { value: "open", label: `Open ${openLoops.length + neverOrdered.length}` },
-              { value: "closed", label: "Closed" },
+              { value: "closed", label: "Reviewed or stopped" },
               { value: "all", label: "All" },
             ]}
           />
@@ -130,7 +130,7 @@ export function LoopTracker() {
                       {l.daysOpen !== null && <span className="font-normal text-ink-3"> d</span>}
                     </td>
                     <td>
-                      {l.status === "not_ordered" ? <Chip tone="orange">Never ordered</Chip> : l.status === "waiting" ? <Chip tone="rose">Waiting</Chip> : l.status === "resulted" ? <Chip tone="amber">Result, not reviewed</Chip> : l.status === "reviewed" ? <Chip tone="emerald">Closed</Chip> : <Chip tone="slate">{l.order.state === "replaced" ? "Replaced" : "Canceled"}</Chip>}
+                      {l.status === "not_ordered" ? <Chip tone="orange">Never ordered</Chip> : l.status === "waiting" ? <Chip tone="rose">Waiting</Chip> : l.status === "resulted" ? <Chip tone="amber">Result in, review pending</Chip> : l.status === "reviewed" ? <Chip tone="emerald">Reviewed</Chip> : <Chip tone="slate">{l.order.state === "replaced" ? "Replaced" : "Canceled"}</Chip>}
                     </td>
                     <td className="max-w-0">
                       {l.status === "waiting" || l.status === "not_ordered" ? (

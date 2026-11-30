@@ -145,7 +145,7 @@ export function VisitMode() {
       await load();
       bump();
       setPhase("done");
-      toast({ tone: "info", text: "Sent to CareThread. Reading a new conversation needs the AI model (API key); the sample visit works now." });
+      toast({ tone: "info", text: "Sent to CareThread. Reading a new conversation needs live AI, which is off in this preview; the sample visit works now." });
     } catch (e) {
       setPhase("idle");
       toast({ tone: "error", text: e instanceof Error ? e.message : String(e) });

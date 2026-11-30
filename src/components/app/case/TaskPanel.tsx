@@ -14,14 +14,27 @@ import { CallPanel, ExplainPanel } from "./PatientComms";
 export function TaskList({ selected, onSelect }: { selected: string | null; onSelect: (id: string) => void }) {
   const { state } = useCase();
   const tasks = [...state.tasks].sort((a, b) => Number(isClosed(a.outcome)) - Number(isClosed(b.outcome)));
-  if (!tasks.length)
+  if (!tasks.length) {
+    // Never claim "completed" when nothing was ever opened: say exactly which empty state this is.
+    const failed = state.aiRuns.filter((r) => r.status === "failed").length;
+    const noneNeeded = state.findings.filter((f) => f.noFollowUpNeeded).length;
+    const waiting = state.orders.filter((o) => o.state === "requested").length;
+    const asOf = fmtDate(state.asOf);
+    const [title, body] = failed
+      ? ["Analysis incomplete", `${failed} reading step${failed === 1 ? "" : "s"} did not finish, so a follow-up could be missing. Check the AI runs tab before relying on this.`]
+      : noneNeeded
+        ? ["No follow-up needed", `The record says no follow-up is needed for ${noneNeeded === 1 ? "its finding" : `${noneNeeded} findings`}, so nothing was opened and nobody was alerted.`]
+        : waiting
+          ? ["No follow-up recommended yet", `As of ${asOf}, no record recommends a follow-up. ${waiting} order${waiting === 1 ? " is" : "s are"} still waiting for results.`]
+          : ["No follow-up recommended", `As of ${asOf}, no record in this case recommends a follow-up.`];
     return (
       <div className="card">
-        <Empty icon={<BadgeCheck size={24} className="text-emerald" />} title="Nothing unfinished">
-          Every recommendation in these records was completed or needs no follow-up. CareThread closed the loop silently and raised no alert.
+        <Empty icon={<BadgeCheck size={24} className={failed ? "text-amber" : "text-ink-3"} />} title={title}>
+          {body}
         </Empty>
       </div>
     );
+  }
   return (
     <div className="flex flex-col gap-2.5">
       {state.conflicts.filter((c) => c.status !== "resolved").map((c) => (
@@ -85,16 +98,16 @@ export function DueBar({ task, now }: { task: Task; now: string }) {
       <div className="relative h-1.5 rounded-full bg-[var(--surface-3)]">
         <div className="absolute top-0 h-1.5 rounded-full" style={{ left: `${pct(w.start)}%`, width: `${Math.max(1.2, pct(w.end) - pct(w.start))}%`, background: closed ? "#10b981" : "#93c5fd" }} />
         {late && <div className="absolute top-0 h-1.5 rounded-r-full bg-rose-300" style={{ left: `${pct(w.end)}%`, width: `${Math.max(0, pct(now) - pct(w.end))}%` }} />}
-        <span className="absolute -top-4 -translate-x-1/2 text-[10.5px] text-ink-3" style={{ left: `${pct(w.start)}%` }}>
+        <span className="absolute -top-4 -translate-x-1/2 text-[11px] text-ink-3" style={{ left: `${pct(w.start)}%` }}>
           {fmtDate(w.start, false)}
         </span>
         {w.end !== w.start && (
-          <span className="absolute -top-4 -translate-x-1/2 text-[10.5px] text-ink-3" style={{ left: `${pct(w.end)}%` }}>
+          <span className="absolute -top-4 -translate-x-1/2 text-[11px] text-ink-3" style={{ left: `${pct(w.end)}%` }}>
             {fmtDate(w.end, false)}
           </span>
         )}
         <span className="absolute top-1/2 h-3.5 w-[2px] -translate-x-1/2 -translate-y-1/2 rounded bg-ink" style={{ left: `${pct(now)}%` }} />
-        <span className="absolute top-2.5 -translate-x-1/2 text-[10.5px] font-semibold" style={{ left: `${pct(now)}%` }}>
+        <span className="absolute top-2.5 -translate-x-1/2 text-[11px] font-semibold" style={{ left: `${pct(now)}%` }}>
           Today
         </span>
       </div>
@@ -150,7 +163,13 @@ export function TaskCard({ task, open, onToggle, flat = false }: { task: Task; o
             <p className="text-[12.5px] leading-relaxed text-ink-2">{plainWhy(task.due.why)}</p>
           </div>
 
-          <AgentTrail task={task} />
+          {actions.length > 0 && (
+            <Block title="Proposed next steps" icon={<Send size={12} />}>
+              {actions.map((a) => (
+                <ActionCard key={a.id} a={a} />
+              ))}
+            </Block>
+          )}
 
           {task.evidence.length > 0 && (
             <Block title="Evidence checked" icon={<ShieldCheck size={12} />}>
@@ -194,13 +213,6 @@ export function TaskCard({ task, open, onToggle, flat = false }: { task: Task; o
             </Block>
           )}
 
-          {actions.length > 0 && (
-            <Block title="Proposed next steps" icon={<Send size={12} />}>
-              {actions.map((a) => (
-                <ActionCard key={a.id} a={a} />
-              ))}
-            </Block>
-          )}
 
           {questions.map((q) => (
             <QuestionBox key={q.id} id={q.id} />
@@ -218,6 +230,15 @@ export function TaskCard({ task, open, onToggle, flat = false }: { task: Task; o
               ))}
             </div>
           )}
+
+          <details className="group">
+            <summary className="flex cursor-pointer list-none items-center gap-1.5 text-[12px] font-medium text-ink-2 hover:text-ink">
+              <ChevronDown size={13} className="transition-transform group-open:rotate-180" /> How CareThread got here (agent trail and escalation)
+            </summary>
+            <div className="mt-2">
+              <AgentTrail task={task} />
+            </div>
+          </details>
 
           {!readOnly && <Decisions task={task} />}
         </div>
@@ -351,11 +372,11 @@ function AgentTrail({ task }: { task: Task }) {
       </ol>
       {!closed && (
         <div className="flex flex-wrap items-center gap-1 border-t border-[var(--line)] px-2.5 py-2">
-          <span className="mr-1 text-[10.5px] font-semibold tracking-wide text-ink-3 uppercase">Escalation ladder</span>
+          <span className="mr-1 text-[11px] font-semibold tracking-wide text-ink-3 uppercase">Escalation ladder</span>
           {ladder.map((l, i) => (
             <span key={l.key} className="flex items-center gap-1">
-              <span className={`rounded px-1.5 py-0.5 text-[10.5px] ${escKey === l.key ? "bg-[var(--accent)] font-semibold text-white" : "bg-[var(--surface-3)] text-ink-3"}`}>{l.label}</span>
-              {i < ladder.length - 1 && <span className="text-[10px] text-ink-4">›</span>}
+              <span className={`rounded px-1.5 py-0.5 text-[11px] ${escKey === l.key ? "bg-[var(--accent)] font-semibold text-white" : "bg-[var(--surface-3)] text-ink-3"}`}>{l.label}</span>
+              {i < ladder.length - 1 && <span className="text-[11px] text-ink-4">›</span>}
             </span>
           ))}
         </div>
@@ -367,12 +388,12 @@ function AgentTrail({ task }: { task: Task }) {
 function Who({ model, step }: { model?: string; step?: string }) {
   if (!step)
     return (
-      <span className="flex items-center gap-1 text-[10.5px] text-ink-3">
+      <span className="flex items-center gap-1 text-[11px] text-ink-3">
         <Cog size={10} /> Rules
       </span>
     );
   return (
-    <span className="flex items-center gap-1 text-[10.5px] text-teal" title={`${STEP_LABEL[step] ?? step} · ${model ?? ""}`}>
+    <span className="flex items-center gap-1 text-[11px] text-teal" title={`${STEP_LABEL[step] ?? step} · ${model ?? ""}`}>
       <Bot size={10} /> AI step
     </span>
   );
@@ -399,7 +420,7 @@ function ActionCard({ a }: { a: ProposedAction }) {
         {["Draft", "Approved", "Sent", "Delivered", "Read"].map((s, k) => (
           <div key={s}>
             <div className="h-1 rounded-full" style={{ background: !stopped && k <= step ? "var(--accent)" : "var(--surface-3)" }} />
-            <span className={`text-[10px] ${!stopped && k <= step ? "text-ink-2" : "text-ink-4"}`}>{s}</span>
+            <span className={`text-[11px] ${!stopped && k <= step ? "text-ink-2" : "text-ink-4"}`}>{s}</span>
           </div>
         ))}
       </div>

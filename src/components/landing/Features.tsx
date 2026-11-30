@@ -437,7 +437,7 @@ export default function Features() {
           <Tile c="var(--teal)" icon={Quote} k="Every claim cited" title="Click a sentence, see the source." className="md:col-span-2">
             <Cited />
           </Tile>
-          <Tile c="var(--rose)" icon={GitCompareArrows} k="Contradictions" title="When records disagree, you see both." className="md:col-span-2">
+          <Tile c="var(--rose)" icon={GitCompareArrows} k="Contradictions" title="When it spots records that disagree, you see both." className="md:col-span-2">
             <Contradiction />
           </Tile>
           <Tile c="var(--rose)" icon={CalendarX2} k="False completion" title="Progress that isn't, caught." className="md:col-span-2">

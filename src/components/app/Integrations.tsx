@@ -216,7 +216,6 @@ export function Integrations() {
                 <tr key={c.capability} className="!cursor-default">
                   <td className="font-medium">
                     {c.capability}
-                    {c.origin && !/original/i.test(c.origin) && <div className="text-[11px] font-normal text-ink-3">{c.origin}</div>}
                   </td>
                   <td>
                     <Chip tone={STATUS[c.status]?.tone ?? "slate"}>{STATUS[c.status]?.label ?? c.status}</Chip>

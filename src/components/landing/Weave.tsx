@@ -47,7 +47,7 @@ const PROOF = { x: 690, y: 520 };
 const LOOP = `M ${PROOF.x + 75} ${PROOF.y - 34} C ${PROOF.x + 200} ${PROOF.y - 34}, ${PROOF.x + 200} ${PROOF.y + 110}, ${PROOF.x + 75} ${PROOF.y + 110} C ${PROOF.x - 50} ${PROOF.y + 110}, ${PROOF.x - 50} ${PROOF.y - 34}, ${PROOF.x + 75} ${PROOF.y - 34}`;
 
 const STAGES = [
-  { k: "READS", c: "#4cc9ff", title: "It reads every record.", items: ["Notes, reports, referrals, portal messages", "Even the conversation in the exam room", "One thread through all of it, so nothing sits alone"] },
+  { k: "READS", c: "#4cc9ff", title: "It reads the whole case.", items: ["Notes, reports, referrals, portal messages", "Even the conversation in the exam room", "One thread through all of it, so nothing sits alone"] },
   { k: "FINDS", c: "#ffb547", title: "It finds where care slipped.", items: ["The follow-up buried in paragraph three", "The MRI promised out loud, never ordered", "The “no ride” nobody read", "Across one patient, or a thousand"] },
   { k: "ACTS", c: "#a08cff", title: "It does the next step with the team.", items: ["Drafts the patient's explanation, in their language", "Calls them and hears what's in the way", "Hands the coordinator the fix, the clinician the decision", "Gives each person their five things for today"] },
   { k: "PROVES", c: "#3be48b", title: "It closes the loop, with proof.", items: ["Only a new record that shows it happened can close it", "A clinician signs off", "Amend the report and it reopens itself"] },

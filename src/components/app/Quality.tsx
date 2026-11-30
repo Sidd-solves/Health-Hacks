@@ -5,6 +5,18 @@ import { fmtDate } from "@/ui/labels";
 import { LoadError, Skeleton } from "./ui";
 import { Impact } from "./Impact";
 
+/** Plain explanations for metrics below target: what fails, and why it doesn't close follow-ups wrongly. */
+const GAP_NOTE: Record<string, string> = {
+  concernStatus:
+    "The label for the original clinical question (for example \"suspected\" vs \"being investigated\") often differs from the human label on borderline wording. When the words don't support a stronger status, the engine shows the weaker one and flags it for review. It never affects whether a follow-up is closed.",
+  conflicts: "Only one labeled case has records that disagree, too few to measure. Missed in that case; treat contradiction detection as unproven.",
+  noFollowUpPreserved: "One report's \"no follow-up needed\" sentence was not tied to its finding; no task was created from it.",
+  evidence: "A few evidence classifications differ from the labels; completion still requires the rules gate and a clinician.",
+  barriers: "One barrier was not detected in replay; barriers never close a follow-up on their own.",
+  citationAccuracy: "A few citations point to a different passage than the label expects.",
+  falseTasks: "A few extra tasks were opened that the labels don't list; they stay visible for a person to dismiss.",
+};
+
 interface Metric {
   id: string;
   name: string;
@@ -68,6 +80,26 @@ export function Quality() {
           {r.data.disclaimer}
         </span>
       </div>
+      {(() => {
+        const gaps = all.filter((m) => m.value !== null && !good(m));
+        if (!gaps.length) return null;
+        return (
+          <div className="card mb-3">
+            <div className="card-head">Known gaps, shown as measured</div>
+            <ul className="flex flex-col gap-2 px-4 py-3 text-[12.5px]">
+              {gaps.map((m) => (
+                <li key={m.id} className="flex flex-wrap items-baseline gap-x-2">
+                  <b className="font-semibold">{m.name}</b>
+                  <span className="tabular-nums text-ink-2">
+                    {m.numerator}/{m.denominator} ({Math.round((m.value ?? 0) * 100)}%)
+                  </span>
+                  <span className="text-ink-3">{GAP_NOTE[m.id] ?? "Below target; under investigation."}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      })()}
       <div className="card mb-3">
         <div className="card-head">How CareThread stays safe</div>
         <ul className="grid gap-x-6 gap-y-2 px-4 py-3 text-[12.5px] md:grid-cols-2">
