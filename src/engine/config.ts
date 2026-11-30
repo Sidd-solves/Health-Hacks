@@ -79,6 +79,8 @@ export const CONFIG = {
   upload: {
     maxBytes: 8 * 1024 * 1024,
     maxTextChars: 400_000,
+    /** Scanned PDFs longer than this are flagged to split instead of being sent to vision whole. */
+    maxVisionPages: 15,
     allowedMimeTypes: [
       "text/plain",
       "application/pdf",

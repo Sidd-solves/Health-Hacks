@@ -60,7 +60,10 @@ export async function extractText(bytes: Uint8Array, mimeType: string, filename 
     const parts: string[] = [];
     const scanned = pages.map((p) => p.trim().replace(/\s/g, "").length < 20);
     // Scanned PDF (no text layer on some page): Claude vision transcribes the whole file word for word.
-    if (scanned.some(Boolean)) {
+    // Vision reads short scanned files whole; a long one is flagged to split, never silently half-read.
+    if (scanned.some(Boolean) && pages.length > CONFIG.upload.maxVisionPages)
+      issues.push({ kind: "incomplete", message: `This scanned PDF has ${pages.length} pages; AI scan reading handles up to ${CONFIG.upload.maxVisionPages}. Split it into smaller files so every page is read.` });
+    if (scanned.some(Boolean) && pages.length <= CONFIG.upload.maxVisionPages) {
       const t = await transcribeScan(bytes, type).catch(() => null);
       if (t) return { text: t.text ? `${VISION_NOTE}\n\n${t.text}` : "", issues: visionIssues(t), mimeType: type };
     }
