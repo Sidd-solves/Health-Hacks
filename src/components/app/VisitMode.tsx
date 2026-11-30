@@ -39,11 +39,15 @@ export function VisitMode() {
   const [lines, setLines] = useState<{ t: string; who: string; text: string }[]>([]);
   const [playing, setPlaying] = useState(false);
   const [voice, setVoice] = useState(true);
-  const [phase, setPhase] = useState<"idle" | "listening" | "reading" | "done">("idle");
+  const [phase, setPhase] = useState<"idle" | "listening" | "labeling" | "review" | "reading" | "done">("idle");
   const [state, setState] = useState<CaseState | null>(null);
   const [recording, setRecording] = useState(false);
+  const [interim, setInterim] = useState("");
+  const [labeled, setLabeled] = useState<null | { checked: number; kept: number; other: number }>(null);
   const started = useRef(0);
   const rec = useRef<SR | null>(null);
+  const keepListening = useRef(false);
+  const linesRef = useRef<{ t: string; who: string; text: string }[]>([]);
   const stop = useRef(false);
   const box = useRef<HTMLDivElement>(null);
 
@@ -57,8 +61,9 @@ export function VisitMode() {
     };
   }, [chosen, actor]);
   useEffect(() => {
+    linesRef.current = lines;
     box.current?.scrollTo({ top: box.current.scrollHeight, behavior: "smooth" });
-  }, [lines]);
+  }, [lines, interim]);
 
   const speak = (text: string, who: string) =>
     new Promise<void>((res) => {
@@ -109,45 +114,100 @@ export function VisitMode() {
   const startRecording = () => {
     const W = window as unknown as { SpeechRecognition?: new () => SR; webkitSpeechRecognition?: new () => SR };
     const Ctor = W.SpeechRecognition ?? W.webkitSpeechRecognition;
-    if (!Ctor) return toast({ tone: "error", text: "This browser has no speech recognition. Use Chrome, or paste a transcript." });
+    if (!Ctor) return toast({ tone: "error", text: "This browser has no speech recognition. Use Chrome." });
     const r = new Ctor();
     r.continuous = true;
-    r.interimResults = false;
+    r.interimResults = true;
     r.lang = "en-US";
     started.current = Date.now();
     r.onresult = (e) => {
+      let live = "";
       for (let i = e.resultIndex; i < e.results.length; i++) {
         const res = e.results[i];
-        if (!res.isFinal) continue;
+        if (!res.isFinal) {
+          live += res[0].transcript;
+          continue;
+        }
         const s = Math.floor((Date.now() - started.current) / 1000);
         setLines((x) => [...x, { t: `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`, who: "Speaker", text: res[0].transcript.trim() }]);
       }
+      setInterim(live.trim());
     };
-    r.onend = () => setRecording(false);
+    // Chrome stops listening after a pause; keep going until the person presses Stop.
+    r.onend = () => {
+      if (rec.current === r && keepListening.current) {
+        try {
+          r.start();
+          return;
+        } catch {
+          /* fall through */
+        }
+      }
+      setRecording(false);
+    };
+    keepListening.current = true;
     r.start();
     rec.current = r;
     setLines([]);
+    setInterim("");
+    setLabeled(null);
     setRecording(true);
     setPhase("listening");
   };
 
-  const sendRecording = async () => {
+  /** Stop listening, then let Claude sort who said what (code checks the words are unchanged). */
+  const stopRecording = async () => {
+    keepListening.current = false;
     rec.current?.stop();
+    setRecording(false);
+    setInterim("");
+    await new Promise((r) => setTimeout(r, 600)); // the last words arrive just after stop
+    const heard = linesRef.current.filter((l) => l.text.trim());
+    if (!heard.length) return setPhase("idle");
+    setPhase("labeling");
+    try {
+      const r = await apiPost<{ source: string; turns?: { speaker: string; text: string; line: number }[]; checked?: number; kept?: number }>("/api/visit/speakers", actor, { lines: heard.map((l) => l.text) });
+      if (r.source === "model" && r.turns) {
+        const first = patients.data?.find((x) => x.id === chosen)?.name.split(" ")[0] ?? "Patient";
+        const who = (s: string) => (s === "doctor" ? "Doctor" : s === "patient" ? first : s === "other" ? "Side conversation" : "Speaker");
+        setLines(r.turns.map((t) => ({ t: heard[t.line - 1]?.t ?? "", who: who(t.speaker), text: t.text })));
+        setLabeled({ checked: r.checked ?? 0, kept: r.kept ?? 0, other: r.turns.filter((t) => t.speaker === "other").length });
+      } else toast({ tone: "info", text: "Speaker labels need live AI. The lines are kept as heard." });
+    } catch {
+      toast({ tone: "info", text: "Could not label speakers. The lines are kept as heard." });
+    }
+    setPhase("review");
+  };
+
+  const sendRecording = async () => {
     if (!chosen || !lines.length) return;
     const p = patients.data?.find((x) => x.id === chosen);
-    const today = new Date().toISOString().slice(0, 10);
-    const text = `Visit conversation (live transcript, consented)\nPatient: ${p?.name}\nDate: ${today}\n\n${lines.map((l) => `[${l.t}] ${l.who}: ${l.text}`).join("\n")}`;
+    const today = (state?.asOf ?? new Date().toISOString()).slice(0, 10);
+    const kept = lines.filter((l) => l.who !== "Side conversation");
+    const text = `Visit conversation (live transcript, consented)\nPatient: ${p?.name}\nDate: ${today}\n\n${kept.map((l) => `[${l.t}] ${l.who}: ${l.text}`).join("\n")}`;
     setPhase("reading");
     try {
       const doc = await apiPost<Document>("/api/documents", actor, { text, patientId: chosen, type: "visit_note", title: "Visit conversation (live transcript)", sourceName: "Visit conversation (live transcript)", occurredAt: today });
+      // Wait for the safety checks to finish before confirming (confirming earlier is refused).
+      for (let i = 0; i < 40; i++) {
+        const d = await apiGet<Document>(`/api/documents/${doc.id}`, actor);
+        if (d.status === "awaiting_confirmation" || d.status === "needs_attention") break;
+        await new Promise((r) => setTimeout(r, 500));
+      }
       await apiPost(`/api/documents/${doc.id}/confirm`, actor, { patientId: chosen, type: "visit_note" });
-      await new Promise((r) => setTimeout(r, 2500));
-      await load();
+      // Read the case again until CareThread has finished reading the conversation.
+      for (let i = 0; i < 90; i++) {
+        const s = await apiGet<CaseState>(`/api/cases/${chosen}`, actor);
+        setState(s);
+        const d = s.documents.find((x) => x.id === doc.id);
+        if (d && (d.status === "ready" || d.status === "needs_attention" || d.status === "failed")) break;
+        await new Promise((r) => setTimeout(r, 1000));
+      }
       bump();
       setPhase("done");
-      toast({ tone: "info", text: "Sent to CareThread. Reading a new conversation needs live AI, which is off in this preview; the sample visit works now." });
+      toast({ tone: "ok", text: "Conversation read. CareThread compared what was said with what was ordered." });
     } catch (e) {
-      setPhase("idle");
+      setPhase("review");
       toast({ tone: "error", text: e instanceof Error ? e.message : String(e) });
     }
   };
@@ -175,7 +235,7 @@ export function VisitMode() {
             Exam room
             {(playing || recording) && (
               <span className="flex items-center gap-1.5 font-normal text-ink-3">
-                <span className="live-dot" style={{ "--c": "#dc2626" } as React.CSSProperties} /> {recording ? "Recording" : "Visit in progress"}
+                <span className="live-dot" style={{ "--c": "var(--rose)" } as React.CSSProperties} /> {recording ? "Recording" : "Visit in progress"}
               </span>
             )}
             <span className="ml-auto flex items-center gap-1.5 font-normal">
@@ -187,7 +247,7 @@ export function VisitMode() {
           <div ref={box} className="scroll-thin min-h-0 flex-1 overflow-auto px-4 py-3">
             {!lines.length && phase === "idle" && (
               <div className="flex h-full flex-col items-center justify-center gap-5 py-6 text-center">
-                <span className="grid h-16 w-16 place-items-center rounded-full bg-blue-50 text-[var(--accent)] ring-8 ring-blue-50/50">
+                <span className="mic-orb grid h-16 w-16 place-items-center rounded-full text-[var(--pink)]">
                   <Mic size={26} />
                 </span>
                 <div>
@@ -216,15 +276,34 @@ export function VisitMode() {
                 </ol>
               </div>
             )}
-            {lines.map((l, i) => (
-              <div key={i} className="fade mb-2.5 grid grid-cols-[44px_1fr] gap-2">
-                <span className="mono pt-0.5 text-[11px] text-ink-4">{l.t}</span>
-                <div>
-                  <span className={`text-[11.5px] font-semibold ${l.who.startsWith("Dr") ? "text-[var(--accent)]" : "text-ink-2"}`}>{l.who}</span>
-                  <p className="text-[13.5px] leading-relaxed">{l.text}</p>
+            {lines.map((l, i) => {
+              const side = l.who === "Side conversation";
+              const c = l.who.startsWith("Dr") || l.who === "Doctor" ? "var(--sky)" : side ? "var(--ink-4)" : l.who === "Speaker" ? "var(--ink-3)" : "var(--violet)";
+              return (
+                <div key={`${i}-${l.who}`} className={`fade-up mb-2.5 grid grid-cols-[44px_1fr] gap-2 ${side ? "opacity-55" : ""}`} style={{ animationDelay: `${Math.min(i, 12) * 30}ms` }}>
+                  <span className="mono pt-0.5 text-[11px] text-ink-4">{l.t}</span>
+                  <div className="border-l-2 pl-2.5" style={{ borderColor: c }}>
+                    <span className="flex items-center gap-1.5 text-[11.5px] font-semibold" style={{ color: c }}>
+                      {l.who}
+                      {side && <span className="badge" style={{ "--c": "var(--ink-3)" } as React.CSSProperties}>not part of the visit · left out</span>}
+                    </span>
+                    <p className={`text-[13.5px] leading-relaxed ${side ? "line-through decoration-[var(--line-2)]" : ""}`}>{l.text}</p>
+                  </div>
                 </div>
+              );
+            })}
+            {recording && interim && (
+              <div className="mb-2.5 grid grid-cols-[44px_1fr] gap-2">
+                <span className="live-dot mt-1.5" style={{ "--c": "var(--rose)" } as React.CSSProperties} />
+                <p className="text-[13.5px] leading-relaxed text-ink-3 italic">{interim}…</p>
               </div>
-            ))}
+            )}
+            {phase === "labeling" && <div className="fade mt-2 flex items-center gap-2 text-[12.5px] text-[var(--violet)]"><span className="live-dot" style={{ "--c": "var(--violet)" } as React.CSSProperties} /> Claude is working out who said what…</div>}
+            {phase === "review" && labeled && (
+              <div className="fade mt-2 rounded-lg border border-[var(--line)] bg-[var(--surface-2)] px-3 py-2 text-[12px] text-ink-2">
+                Speakers labeled by Claude; every line checked word for word against what was heard{labeled.kept ? ` (${labeled.kept} kept unlabeled)` : ""}.{labeled.other ? ` ${labeled.other} side-conversation line${labeled.other > 1 ? "s" : ""} will be left out.` : ""}
+              </div>
+            )}
             {phase === "reading" && <div className="fade mt-2 flex items-center gap-2 text-[12.5px] text-ink-3"><span className="live-dot" /> Reading the conversation, matching it against orders and the signed note…</div>}
           </div>
           <div className="flex flex-wrap items-center gap-2 border-t border-[var(--line)] px-4 py-2.5">
@@ -238,11 +317,15 @@ export function VisitMode() {
               </button>
             )}
             {recording ? (
-              <button className="btn" onClick={sendRecording}>
-                <MicOff size={12} /> Stop and send to CareThread
+              <button className="btn" onClick={stopRecording}>
+                <MicOff size={12} /> Stop recording
+              </button>
+            ) : phase === "review" ? (
+              <button className="btn btn-primary" onClick={sendRecording}>
+                <ArrowUpRight size={12} /> Send to CareThread
               </button>
             ) : (
-              <button className="btn" disabled={playing || phase === "reading" || !chosen} onClick={startRecording}>
+              <button className="btn" disabled={playing || phase === "reading" || phase === "labeling" || !chosen} onClick={startRecording}>
                 <Mic size={12} /> Record a visit
               </button>
             )}

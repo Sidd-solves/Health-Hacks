@@ -96,7 +96,7 @@ export function DueBar({ task, now }: { task: Task; now: string }) {
   return (
     <div className="pt-4 pb-4">
       <div className="relative h-1.5 rounded-full bg-[var(--surface-3)]">
-        <div className="absolute top-0 h-1.5 rounded-full" style={{ left: `${pct(w.start)}%`, width: `${Math.max(1.2, pct(w.end) - pct(w.start))}%`, background: closed ? "#10b981" : "#93c5fd" }} />
+        <div className="absolute top-0 h-1.5 rounded-full" style={{ left: `${pct(w.start)}%`, width: `${Math.max(1.2, pct(w.end) - pct(w.start))}%`, background: closed ? "var(--emerald)" : "var(--sky)" }} />
         {late && <div className="absolute top-0 h-1.5 rounded-r-full bg-rose-300" style={{ left: `${pct(w.end)}%`, width: `${Math.max(0, pct(now) - pct(w.end))}%` }} />}
         <span className="absolute -top-4 -translate-x-1/2 text-[11px] text-ink-3" style={{ left: `${pct(w.start)}%` }}>
           {fmtDate(w.start, false)}

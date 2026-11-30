@@ -20,7 +20,7 @@ export function SiteNav({ className = "" }: { className?: string }) {
           </a>
         );
       })}
-      <a href="/app" className="ml-1 hidden rounded-full bg-[#4cc9ff] px-3.5 py-1.5 font-semibold text-[#04121a] transition-transform duration-200 hover:scale-[1.04] sm:block">
+      <a href="/app/upload" className="ml-1 hidden rounded-full bg-[#4cc9ff] px-3.5 py-1.5 font-semibold text-[#04121a] transition-transform duration-200 hover:scale-[1.04] sm:block">
         Open the app
       </a>
     </nav>

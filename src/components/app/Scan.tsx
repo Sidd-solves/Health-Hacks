@@ -13,10 +13,10 @@ import { Chip, CountUp, Segmented, Skeleton } from "./ui";
 type Size = "100" | "250" | "500" | "1000";
 type CellState = "idle" | "clear" | "closed" | "waiting" | "open" | "late" | "lost";
 const CELL: Record<CellState, { color: string; label: string }> = {
-  idle: { color: "#e2e8f0", label: "Not read yet" },
-  clear: { color: "#e2e8f0", label: "No follow-up needed" },
+  idle: { color: "#1d2852", label: "Not read yet" },
+  clear: { color: "#2a3768", label: "No follow-up needed" },
   closed: { color: "#34d399", label: "Evidence it was done" },
-  waiting: { color: "#cbd5e1", label: "Not due yet" },
+  waiting: { color: "#5b6896", label: "Not due yet" },
   open: { color: "#fbbf24", label: "Open, due now" },
   late: { color: "#fb7185", label: "Overdue" },
   lost: { color: "#e11d48", label: "Over a year late" },
@@ -218,7 +218,7 @@ function Intro({ size }: { size: number }) {
       </div>
       <div className="grid gap-[3px] p-3" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }} aria-hidden>
         {Array.from({ length: size }, (_, i) => (
-          <span key={i} className="idle-breathe aspect-square rounded-[3px] bg-[#e2e8f0]" style={{ animationDelay: `${(i % cols) * 40 + Math.floor(i / cols) * 25}ms` }} />
+          <span key={i} className="idle-breathe aspect-square rounded-[3px] bg-[#1d2852]" style={{ animationDelay: `${(i % cols) * 40 + Math.floor(i / cols) * 25}ms` }} />
         ))}
       </div>
     </section>
@@ -538,7 +538,7 @@ function Funnel({ s }: { s: ScanSummary }) {
   const steps = [
     { label: "Follow-ups recommended", n: s.recommendations, c: "var(--accent)" },
     { label: "Evidence it was done, or a decision", n: s.closed, c: "#10b981" },
-    { label: "Not due yet", n: s.notDue, c: "#94a3b8" },
+    { label: "Not due yet", n: s.notDue, c: "#7581ad" },
     { label: "Still unfinished", n: s.open, c: "#f59e0b" },
     { label: "Past their window", n: s.overdue, c: "#fb7185" },
     { label: "Over a year late", n: s.overYear, c: "#e11d48" },
@@ -613,7 +613,7 @@ function ByTest({ result }: { result: Result }) {
               {k}
             </span>
             <span className="relative h-2.5 overflow-hidden rounded-full bg-[var(--surface-3)]">
-              <span className="bar-grow absolute inset-y-0 left-0 rounded-full bg-[#cbd5e1]" style={{ width: `${(v.total / max) * 100}%`, animationDelay: `${i * 70}ms` }} />
+              <span className="bar-grow absolute inset-y-0 left-0 rounded-full bg-[#3a4778]" style={{ width: `${(v.total / max) * 100}%`, animationDelay: `${i * 70}ms` }} />
               <span className="bar-grow absolute inset-y-0 left-0 rounded-full bg-[#f59e0b]" style={{ width: `${(v.open / max) * 100}%`, animationDelay: `${i * 70 + 120}ms` }} />
             </span>
             <span className="text-right text-ink-3 tabular-nums">
@@ -694,10 +694,10 @@ function Drawer({ f, result, onClose }: { f: ScanFind; result: Result; onClose: 
   }, [onClose, f]);
   const marks = new Map<string, { q: { start: number; end: number }; tone: string; label: string }[]>();
   const add = (docId: string, q: { start: number; end: number }, tone: string, label: string) => marks.set(docId, [...(marks.get(docId) ?? []), { q, tone, label }]);
-  add(f.quote.docId, f.quote, "#fde68a", "Recommendation");
-  if (f.evidence) add(f.evidence.docId, f.evidence.quote, f.status === "declined" ? "#e2e8f0" : "#a7f3d0", f.status === "declined" ? "Decision" : "Proof");
-  if (f.falseCompletion) add(f.falseCompletion.docId, f.falseCompletion.quote, "#fed7aa", "Not the follow-up");
-  if (f.barrier) add(f.barrier.docId, f.barrier.quote, "#ddd6fe", "Barrier");
+  add(f.quote.docId, f.quote, "rgba(255,181,71,.32)", "Recommendation");
+  if (f.evidence) add(f.evidence.docId, f.evidence.quote, f.status === "declined" ? "rgba(159,180,216,.35)" : "rgba(59,228,139,.35)", f.status === "declined" ? "Decision" : "Proof");
+  if (f.falseCompletion) add(f.falseCompletion.docId, f.falseCompletion.quote, "rgba(255,138,61,.32)", "Not the follow-up");
+  if (f.barrier) add(f.barrier.docId, f.barrier.quote, "rgba(160,140,255,.32)", "Barrier");
   return (
     <div className="fixed inset-0 z-[55] flex justify-end bg-slate-900/25" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div ref={box} tabIndex={-1} role="dialog" aria-label={`${f.patientName}: ${f.test}`} className="drawer-in flex h-full w-full max-w-[560px] flex-col bg-white shadow-2xl outline-none">
@@ -735,7 +735,7 @@ function Drawer({ f, result, onClose }: { f: ScanFind; result: Result; onClose: 
           <ol className="relative flex flex-col gap-3 border-l border-[var(--line)] pl-4">
             {p.docs.map((d) => (
               <li key={d.id} className="relative">
-                <span className="absolute top-1.5 -left-[21px] h-2.5 w-2.5 rounded-full border-2 border-white" style={{ background: marks.has(d.id) ? marks.get(d.id)![0].tone.replace("fe", "f9") : "#cbd5e1" }} />
+                <span className="absolute top-1.5 -left-[21px] h-2.5 w-2.5 rounded-full border-2 border-white" style={{ background: marks.has(d.id) ? marks.get(d.id)![0].tone.replace("fe", "f9") : "#3a4778" }} />
                 <div className="mb-1 flex items-center gap-1.5 text-[12.5px]">
                   <FileText size={12} className="text-ink-3" /> <b>{d.title}</b> <span className="text-ink-3">· {fmtDate(d.date)}</span>
                   {marks.get(d.id)?.map((m) => (

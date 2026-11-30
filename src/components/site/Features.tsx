@@ -560,7 +560,7 @@ export function FeaturesPage() {
         <Reveal>
           <p className="mx-auto max-w-[760px] text-[clamp(28px,4vw,48px)] leading-[1.05] font-semibold tracking-[-0.035em]">AI reads. Rules decide. A clinician signs off.</p>
           <p className="mx-auto mt-4 max-w-[600px] text-[16px] leading-relaxed text-[#9aa6c8]">All patients are fictional. Every message is simulated. CareThread supports clinical judgment; it is not a medical device.</p>
-          <a href="/app" className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-[#4cc9ff] px-6 text-[15px] font-semibold text-[#04121a] transition-transform hover:scale-[1.03]">
+          <a href="/app/upload" className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-[#4cc9ff] px-6 text-[15px] font-semibold text-[#04121a] transition-transform hover:scale-[1.03]">
             Open the app <ArrowUpRight size={16} />
           </a>
         </Reveal>

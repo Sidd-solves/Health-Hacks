@@ -4,25 +4,28 @@ import { Tour, startTour } from "./Tour";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { AlertTriangle, Cable, CalendarClock, CheckCircle2, ChevronDown, FastForward, FlaskConical, Inbox, Info, ListChecks, Mic, PanelLeft, PanelTop, Play, Radar, RefreshCcw, RotateCcw, ShieldCheck, Smartphone, Sun, Users, X } from "lucide-react";
+import { AlertTriangle, Cable, CalendarClock, FilePlus2, CheckCircle2, ChevronDown, FastForward, FlaskConical, Inbox, Info, ListChecks, Mic, PanelLeft, PanelTop, Play, Radar, RefreshCcw, RotateCcw, ShieldCheck, Smartphone, Sun, Users, X } from "lucide-react";
 import type { Actor, WorklistRow } from "@/shared/types";
 import { STAFF, SessionContext, apiGet, apiPost, useApi, useSession, type Session } from "@/ui/api";
 import { fmtDate } from "@/ui/labels";
 import { Avatar } from "./ui";
 
+/** Every page owns one color, everywhere it appears (nav icon, underline, page kicker). */
 const NAV = [
-  { href: "/app/today", label: "Today", icon: Sun, group: "Work" },
-  { href: "/app", label: "Worklist", icon: ListChecks, group: "Work" },
-  { href: "/app/scan", label: "Lost Patients scan", icon: Radar, group: "Work" },
-  { href: "/app/visit", label: "Visit mode", icon: Mic, group: "Work" },
-  { href: "/app/patients", label: "Patients", icon: Users, group: "Patients" },
-  { href: "/app/patient-view", label: "Patient view", icon: Smartphone, group: "Patients" },
-  { href: "/app/loops", label: "Open loops", icon: RefreshCcw, group: "Patients" },
-  { href: "/app/intake", label: "Add records", icon: Inbox, group: "System" },
-  { href: "/app/quality", label: "Quality", icon: ShieldCheck, group: "System" },
-  { href: "/app/integrations", label: "Integrations", icon: Cable, group: "System" },
+  { href: "/app/upload", label: "New case", icon: FilePlus2, group: "Work", c: "#4cc9ff" },
+  { href: "/app/today", label: "Today", icon: Sun, group: "Work", c: "#ffb547" },
+  { href: "/app", label: "Worklist", icon: ListChecks, group: "Work", c: "#2de2c3" },
+  { href: "/app/scan", label: "Lost Patients scan", icon: Radar, group: "Work", c: "#ff8a3d" },
+  { href: "/app/visit", label: "Visit mode", icon: Mic, group: "Work", c: "#ff7ad9" },
+  { href: "/app/patients", label: "Patients", icon: Users, group: "Patients", c: "#a08cff" },
+  { href: "/app/patient-view", label: "Patient view", icon: Smartphone, group: "Patients", c: "#9fb4d8" },
+  { href: "/app/loops", label: "Open loops", icon: RefreshCcw, group: "Patients", c: "#4cc9ff" },
+  { href: "/app/intake", label: "Add records", icon: Inbox, group: "System", c: "#2de2c3" },
+  { href: "/app/quality", label: "Quality", icon: ShieldCheck, group: "System", c: "#3be48b" },
+  { href: "/app/integrations", label: "Integrations", icon: Cable, group: "System", c: "#a08cff" },
 ];
 const SUBTITLE: Record<string, string> = {
+  "/app/upload": "Drop in any records and watch the case build itself",
   "/app/today": "Your five most important follow-ups for today",
   "/app": "Every unfinished follow-up, across every patient",
   "/app/scan": "Find the follow-ups nobody finished",
@@ -124,7 +127,7 @@ function TopBar({ layout, setLayout }: { layout: "side" | "tabs"; setLayout: (v:
   }, [actor, version]);
   const current = STAFF.find((s) => actor.kind === "user" && s.actor.userId === actor.userId) ?? STAFF[0];
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-white/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[rgba(6,9,20,0.72)] backdrop-blur-xl">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[70] focus:rounded-md focus:bg-white focus:px-3 focus:py-2 focus:shadow-lg">
         Skip to content
       </a>
@@ -143,8 +146,11 @@ function TopBar({ layout, setLayout }: { layout: "side" | "tabs"; setLayout: (v:
         </div>
         <div className="ml-auto flex h-14 shrink-0 items-center gap-2">
           {clock && (
-            <span className="hidden items-center gap-1.5 rounded-full bg-[var(--surface-3)] px-2.5 py-1 text-[11.5px] text-ink-2 xl:flex" title="Every patient date in the demo is measured from this simulated day">
-              <CalendarClock size={13} /> Demo date {fmtDate(clock.now)}
+            <span className="hidden flex-col items-end leading-tight xl:flex" title="Every patient date in the demo is measured from this simulated day">
+              <span className="font-mono text-[9.5px] tracking-[0.18em] text-ink-3">CASE CLOCK</span>
+              <span className="flex items-center gap-1 font-mono text-[11.5px] tracking-[0.08em] text-[var(--sky)]">
+                <CalendarClock size={11} /> {fmtDate(clock.now).toUpperCase()}
+              </span>
             </span>
           )}
           <button
@@ -182,7 +188,7 @@ function Nav() {
         const active = isActive(n.href, path);
         return (
           <Link key={n.href} href={n.href} aria-current={active ? "page" : undefined} className={`relative flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1.5 text-[13px] transition-colors ${active ? "bg-[var(--surface-3)] font-semibold text-ink" : "text-ink-3 hover:text-ink"}`}>
-            <n.icon size={13} /> {n.label}
+            <n.icon size={13} style={{ color: n.c }} /> {n.label}
           </Link>
         );
       })}
@@ -205,10 +211,10 @@ function TabBar() {
               const active = isActive(n.href, path);
               return (
                 <Link key={n.href} href={n.href} aria-current={active ? "page" : undefined} className={`relative flex h-10 shrink-0 items-center gap-1.5 px-2.5 text-[13px] transition-colors ${active ? "font-semibold text-ink" : "text-ink-3 hover:text-ink"}`}>
-                  <n.icon size={14} className={active ? "text-[var(--accent)]" : ""} />
+                  <n.icon size={14} style={{ color: n.c, opacity: active ? 1 : 0.75, filter: active ? `drop-shadow(0 0 6px ${n.c})` : undefined }} />
                   {n.label}
                   {n.href === "/app" && wl.data && <span className="rounded bg-[var(--surface-3)] px-1.5 text-[11px] text-ink-2 tabular-nums">{open}</span>}
-                  {active && <span className="absolute inset-x-2 bottom-0 h-[2px] rounded-full bg-[var(--accent)]" />}
+                  {active && <span className="tab-glow absolute inset-x-2 bottom-0 h-[2px] rounded-full" style={{ background: n.c, boxShadow: `0 0 12px ${n.c}` }} />}
                 </Link>
               );
             })}
@@ -222,8 +228,15 @@ function TabBar() {
 function Logo() {
   return (
     <svg width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden>
-      <rect width="32" height="32" rx="8" fill="#0f172a" />
-      <path d="M7 19c3.5-8 7-8 9.5-3.2S23 21 25.5 13" stroke="#60a5fa" strokeWidth="2.4" strokeLinecap="round" />
+      <defs>
+        <linearGradient id="ct-logo" x1="0" x2="1">
+          <stop offset="0" stopColor="#2de2c3" />
+          <stop offset=".5" stopColor="#4cc9ff" />
+          <stop offset="1" stopColor="#a08cff" />
+        </linearGradient>
+      </defs>
+      <rect width="32" height="32" rx="9" fill="#0c1330" stroke="rgba(160,180,255,.22)" />
+      <path d="M7 19c3.5-8 7-8 9.5-3.2S23 21 25.5 13" stroke="url(#ct-logo)" strokeWidth="2.6" strokeLinecap="round" />
     </svg>
   );
 }
@@ -232,13 +245,20 @@ function PageTitle() {
   const path = usePathname();
   const n = NAV.find((x) => (x.href === "/app" ? path === "/app" : path.startsWith(x.href))) ?? (path.startsWith("/app/cases") ? { label: "Patient case", href: "/app/cases", icon: Users } : null);
   if (!n) return null;
+  const c = "c" in n ? n.c : "#a08cff";
+  const num = String(Math.max(1, NAV.findIndex((x) => x.href === n.href) + 1)).padStart(2, "0");
   return (
-    <div className="hidden min-w-0 items-center gap-2.5 lg:flex">
-      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[var(--surface-3)] text-ink-2">
-        <n.icon size={16} />
+    <div key={n.href} className="stage-in hidden min-w-0 items-center gap-2.5 lg:flex">
+      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border" style={{ borderColor: `${c}55`, background: `${c}14`, boxShadow: `0 0 18px -6px ${c}` }}>
+        <n.icon size={15} style={{ color: c }} />
       </span>
       <div className="min-w-0 leading-tight">
-        <div className="truncate text-[15px] font-semibold tracking-tight">{n.label}</div>
+        <div className="flex items-center gap-2">
+          <span className="font-mono text-[9.5px] tracking-[0.18em]" style={{ color: c }}>
+            {num}
+          </span>
+          <span className="truncate text-[15px] font-semibold tracking-tight">{n.label}</span>
+        </div>
         <div className="truncate text-[11.5px] text-ink-3">{SUBTITLE[n.href] ?? "One patient's whole story, with sources"}</div>
       </div>
     </div>

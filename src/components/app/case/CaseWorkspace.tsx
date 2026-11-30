@@ -335,7 +335,7 @@ function OrdersTable() {
                               onClick={() => setActive(v.citation, f ? "rose" : "teal")}
                               title={`Reference range in the report: ${v.refRange ?? "not stated"}`}
                               className="rounded border px-1.5 py-0.5 text-[11px] tabular-nums hover:bg-[var(--surface-2)]"
-                              style={{ borderColor: f ? "#fecdd3" : "var(--line)", color: f ? "var(--rose)" : "var(--ink-2)" }}
+                              style={{ borderColor: f ? "rgba(255,92,122,.45)" : "var(--line)", color: f ? "var(--rose)" : "var(--ink-2)" }}
                             >
                               {v.name} {v.value}
                               {v.unit && !String(v.value).trim().toLowerCase().endsWith(v.unit.toLowerCase()) ? ` ${v.unit}` : ""} {f && <b>{f}</b>}

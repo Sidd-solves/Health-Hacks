@@ -572,7 +572,7 @@ function Cta() {
       <Beat ch="cta" at={[0.45, 0.55, 9, 9]} className="absolute inset-x-0 bottom-[11%] px-5 text-center">
         <p className="mx-auto max-w-[620px] text-[16px] leading-relaxed text-[#c7d0ea]">Reads the whole case. Finds what slipped. Does the next step with your team. Closes it with proof.</p>
         <div className="pointer-events-auto mt-6 flex flex-wrap justify-center gap-2.5">
-          <a href="/app" className="group flex h-11 items-center gap-2 rounded-full px-5 text-[14px] font-semibold text-[#04121a] shadow-[0_10px_34px_-10px_rgba(76,201,255,.9)] transition-transform duration-300 hover:scale-[1.04]" style={{ background: "linear-gradient(100deg,#2de2c3,#4cc9ff 45%,#a08cff)" }}>
+          <a href="/app/upload" className="group flex h-11 items-center gap-2 rounded-full px-5 text-[14px] font-semibold text-[#04121a] shadow-[0_10px_34px_-10px_rgba(76,201,255,.9)] transition-transform duration-300 hover:scale-[1.04]" style={{ background: "linear-gradient(100deg,#2de2c3,#4cc9ff 45%,#a08cff)" }}>
             Open the workspace <ArrowUp size={15} className="rotate-45 transition-transform group-hover:translate-x-0.5" />
           </a>
           <button onClick={() => (window as unknown as { __lenis?: { scrollTo: (y: number, o?: object) => void } }).__lenis?.scrollTo(0, { duration: 4 })} className="group flex h-11 items-center gap-2 rounded-full border border-white/15 px-5 text-[14px] font-medium text-[#eef2ff] transition-colors hover:bg-white/5">
