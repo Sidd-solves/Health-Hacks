@@ -33,7 +33,7 @@ import type { StepInput, StepOutcome } from "./steps/common";
 import { bestOrderMatch, gateEvidence, predates } from "../rules/matching";
 import { decideOutcome } from "../rules/completion";
 import { classifyRecommendation, orderFulfilsRecommendation } from "../rules/dedupe";
-import { appointmentStatusConflicts, completionClaimConflicts, conflictFromInconsistency, sameSubject } from "../rules/conflicts";
+import { appointmentStatusConflicts, completionClaimConflicts, conflictFromInconsistency, lateralityConflicts, sameSubject, valueConflicts } from "../rules/conflicts";
 import { addDuration, evaluateTiming } from "../rules/timing";
 import { decideEscalation } from "../rules/escalation";
 import { outputLooksSteered } from "./injection";
@@ -407,7 +407,7 @@ async function rulesPassInner(patientId: string, trigger: string, ctx: RulesCont
     const c = conflictFromInconsistency(inc.description, inc.citations[0], inc.citations[1], dates);
     if (!state.conflicts.some((x) => x.id === c.id)) conflictEvents.push({ patientId, type: "conflict.detected", actor: sys("conflicts.inconsistency"), payload: { conflict: c } });
   }
-  for (const c of [...appointmentStatusConflicts(state), ...completionClaimConflicts(state)].filter((c, i, all) => all.findIndex((x) => x.id === c.id) === i))
+  for (const c of [...appointmentStatusConflicts(state), ...completionClaimConflicts(state), ...valueConflicts(state), ...lateralityConflicts(state)].filter((c, i, all) => all.findIndex((x) => x.id === c.id) === i))
     if (!state.conflicts.some((x) => x.id === c.id)) conflictEvents.push({ patientId, type: "conflict.detected", actor: sys("conflicts.appointmentStatus"), payload: { conflict: c } });
   await write(conflictEvents);
 

@@ -43,3 +43,20 @@ describe("a model-reported disagreement must be about the same thing", () => {
     expect(sameSubject("Imaging of the right side only. No abnormality on the right. No follow-up needed.", "1.2 cm TI-RADS 4 nodule, left thyroid lobe.")).toBe(false);
   });
 });
+
+import { lateralityConflicts, valueConflicts } from "./conflicts";
+const d2 = (id: string, type: string, text: string, occurredAt?: string): Document => ({ id, text, title: id, type, status: "ready", issues: [], fictional: true, occurredAt } as unknown as Document);
+describe("numbers and sides copied wrong", () => {
+  it("a note's A1c that the same-day lab contradicts is a conflict; a matching one is not", () => {
+    const lab = d2("lab", "lab_report", "Collected: 04/02/2026\nHemoglobin A1c   9.4 %   H   (4.0-5.6)", "2026-04-02");
+    expect(valueConflicts(state([lab, d2("n", "visit_note", "Type 2 diabetes. A1c drawn 4/2 was 6.2 %, at goal.")], []))).toHaveLength(1);
+    expect(valueConflicts(state([lab, d2("n", "visit_note", "Type 2 diabetes. A1c on 4/2 was 9.4 %, above goal.")], []))).toHaveLength(0);
+    expect(valueConflicts(state([lab, d2("n", "visit_note", "A1c 6.2 % in January.")], []))).toHaveLength(0); // a different draw
+  });
+  it("the same finding on opposite sides is a conflict; a different finding is not", () => {
+    const rep = d2("r", "imaging_report", "Findings: 12 mm irregular mass, LEFT breast, 2 o'clock. Right breast: no suspicious findings.");
+    expect(lateralityConflicts(state([rep, d2("n", "visit_note", "Mammogram 2/10 showed a 12 mm mass in the RIGHT breast. Plan biopsy.")], []))).toHaveLength(1);
+    expect(lateralityConflicts(state([rep, d2("n", "visit_note", "Mammogram 2/10 showed a 12 mm mass in the LEFT breast.")], []))).toHaveLength(0);
+    expect(lateralityConflicts(state([rep, d2("n", "visit_note", "5 mm cyst in the right kidney.")], []))).toHaveLength(0);
+  });
+});
