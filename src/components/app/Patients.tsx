@@ -40,8 +40,8 @@ export function Patients() {
           </p>
         </div>
         <div className="ml-auto flex items-center gap-2">
-          <Link href="/app/intake" className="btn btn-primary">
-            <UserPlus size={13} /> Add a patient from a record
+          <Link href="/app/upload" className="btn btn-primary">
+            <UserPlus size={13} /> Add patients from a PDF
           </Link>
           <Segmented
             value={filter}

@@ -29,7 +29,7 @@ export function Worklist() {
   const role = (actor.kind === "user" && actor.role !== "patient" && actor.role !== "caregiver" ? actor.role : "clinician") as RoleKey;
   const queue = QUEUES[role];
   const [mode, setMode] = useState<"ai" | "standard">("ai");
-  const [view, setView] = useState<View>("queue");
+  const [picked, setView] = useState<View | null>(null);
   const [q, setQ] = useState("");
   const [sel, setSel] = useState<string | null>(null);
   const rows = useMemo(() => wl.data ?? [], [wl.data]);
@@ -38,6 +38,8 @@ export function Worklist() {
 
   const open = rows.filter((r) => !r.categories.includes("resolved"));
   const mine = open.filter((r) => queue.match(r, now));
+  // Start on your own queue, or on everything open when your queue is empty (never an empty first screen).
+  const view: View = picked ?? (wl.data && !mine.length && open.length ? "all" : "queue");
   const closed = rows.filter((r) => r.categories.includes("resolved"));
   const base = view === "queue" ? mine : view === "all" ? open : closed;
   const shown = base.filter((r) => !q || `${r.patientName} ${r.title}`.toLowerCase().includes(q.toLowerCase()));

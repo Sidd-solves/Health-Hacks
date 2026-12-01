@@ -80,6 +80,9 @@ export function Quality() {
             ? "Measured with scripted, correct AI answers, so these numbers test CareThread’s rules (linking, timing, completion), not a live model."
             : "Measured on real Claude Sonnet 5.5 answers, recorded during live runs and replayed here, so the AI reading and CareThread’s rules are both being tested."}{" "}
           {r.data.disclaimer}
+          <span className="mt-1.5 block">
+            <b className="text-ink">Why so many 100%s?</b> Every number is counted, not estimated: each of the {r.data.cases.total} cases has hand-written labels for what must happen, and the scorer compares CareThread&apos;s output to them. It does this well on cases like these. The cases are fictional and smaller than a real chart, so this shows the engine keeps its promises, not clinical accuracy. Every miss is listed below, never rounded away.
+          </span>
         </span>
       </div>
       {(() => {

@@ -46,7 +46,7 @@ export function Impact() {
     { icon: EyeOff, n: m.silent, label: "Closed with no alert", hint: "nobody was bothered", tone: "teal" },
     { icon: MessageSquareWarning, n: m.falseCaught, label: "False completions caught", hint: "a visit that wasn't the follow-up", tone: "orange" },
     { icon: Megaphone, n: m.spoken, label: "Said, never ordered", hint: m.spoken ? "promises caught from visit talk" : "play the sample in Visit mode to catch one", tone: "sky" },
-    { icon: Timer, n: m.medianLate, label: "Median days overdue when caught", hint: `${m.overdue} overdue follow-ups across ${m.patients} patients`, tone: "rose" },
+    { icon: Timer, n: m.medianLate, label: "Median days overdue when caught", hint: m.overdue ? `${m.overdue} overdue follow-ups across ${m.patients} patients` : "nothing is overdue right now", tone: "rose" },
   ];
   return (
     <section data-tour="impact" className="card mb-3 overflow-hidden">

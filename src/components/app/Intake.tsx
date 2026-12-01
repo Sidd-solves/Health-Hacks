@@ -68,7 +68,7 @@ export function Intake() {
     <div className="mx-auto max-w-[1300px]">
       <div className="page-head mb-3">
         <div className="flex flex-wrap items-center gap-2">
-          <h1 className="text-[18px] font-semibold tracking-tight">Add records</h1>
+          <h1 className="text-[18px] font-semibold tracking-tight">Record inbox</h1>
         </div>
         <p className="text-[12px] text-ink-3">Bring your own record or start a new patient from one. A person confirms the patient, type and dates before anything joins a case.</p>
       </div>

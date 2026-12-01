@@ -1,8 +1,10 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Cable, Check, Copy, Database, Network, Play, ShieldCheck } from "lucide-react";
+import { Bot, Cable, Check, Copy, Database, Hospital, Loader2, Network, Play, ShieldCheck, X } from "lucide-react";
+import type { CaseState } from "@/shared/types";
 import type { Patient } from "@/shared/types";
 import { apiPost, useAction, useApi, useSession } from "@/ui/api";
+import { useModelMode } from "@/ui/data";
 import { fmtDate } from "@/ui/labels";
 import { Chip, Dropdown, Skeleton } from "./ui";
 
@@ -29,6 +31,9 @@ const STATUS: Record<Capability["status"], { label: string; tone: "emerald" | "s
   not_started: { label: "Not started", tone: "slate" },
 };
 
+/** Wall-clock milliseconds, for timing a live tool call. */
+const nowMs = () => performance.now();
+
 export function Integrations() {
   const { actor } = useSession();
   const [toolList, setToolList] = useState<{ name: string; description: string }[] | null>(null);
@@ -36,11 +41,14 @@ export function Integrations() {
   const fhir = useApi<{ name: string; base: string; status: string; reachable: boolean; checkedAt: string; note: string }>("/api/fhir/status");
   const cov = useApi<Coverage>("/api/coverage");
   const patients = useApi<Patient[]>("/api/patients");
-  const [out, setOut] = useState<{ tool: string; text: string } | null>(null);
+  const [out, setOut] = useState<{ tool: string; text: string; ms: number } | null>(null);
+  const [running, setRunning] = useState<string | null>(null);
+  const [toolPid, setToolPid] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [pid, setPid] = useState<string | null>(null);
   const [fhirId, setFhirId] = useState("");
   const { run, busy } = useAction();
+  const mode = useModelMode();
 
   const rpc = async (method: string, params?: unknown) => {
     const r = await fetch("/api/mcp", { method: "POST", headers: { "content-type": "application/json", "x-carethread-actor": JSON.stringify(actor) }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
@@ -57,15 +65,37 @@ export function Integrations() {
     };
   }, []);
 
-  const sample: Record<string, Record<string, unknown>> = {
-    get_worklist: {},
-    get_case: { patientId: "pat_rosa_delgado" },
-    list_patients: {},
-    get_patient_summary: { patientId: "pat_rosa_delgado" },
-    get_care_team: { patientId: "pat_rosa_delgado" },
-    search_documents: { patientId: "pat_rosa_delgado", type: "imaging_report" },
-    get_open_loops: {},
-    export_fhir_tasks: { patientId: "pat_rosa_delgado" },
+  const who = toolPid ?? patients.data?.find((p) => p.id === "pat_rosa_delgado")?.id ?? patients.data?.[0]?.id ?? "pat_rosa_delgado";
+  // Real arguments for every tool, taken from the chosen patient's case (ids are looked up, never typed).
+  const argsFor = async (name: string): Promise<Record<string, unknown>> => {
+    if (name === "get_worklist" || name === "list_patients") return {};
+    if (name === "get_open_loops") return { patientId: who };
+    if (name === "search_documents") return { patientId: who, text: "" };
+    if (name === "get_document" || name === "get_evidence" || name === "propose_action") {
+      const c = (await (await fetch(`/api/cases/${who}`, { headers: { "x-carethread-actor": JSON.stringify(actor) } })).json()) as CaseState;
+      if (name === "get_document") return { patientId: who, documentId: c.documents[c.documents.length - 1]?.id ?? "" };
+      const t = c.tasks.find((x) => x.outcome !== "verified" && x.outcome !== "declined") ?? c.tasks[0];
+      if (name === "get_evidence") return { patientId: who, taskId: t?.id ?? "" };
+      return { patientId: who, taskId: t?.id ?? "", kind: "agenda_item", what: `Put "${t?.title ?? "this follow-up"}" on the next visit agenda`, why: "Raised by an outside agent over MCP (demo)", performer: t?.owner.name ?? "Care team" };
+    }
+    return { patientId: who };
+  };
+  const callTool = async (name: string) => {
+    setRunning(name);
+    const t0 = nowMs();
+    try {
+      const j = await rpc("tools/call", { name, arguments: await argsFor(name) });
+      const text = j.result?.content?.[0]?.text ?? JSON.stringify(j.error ?? j);
+      let pretty = text;
+      try {
+        pretty = JSON.stringify(JSON.parse(text), null, 2);
+      } catch {
+        /* tool errors are plain text */
+      }
+      setOut({ tool: name, text: pretty.slice(0, 6000), ms: nowMs() - t0 });
+    } finally {
+      setRunning(null);
+    }
   };
   const downloadFhir = async () => {
     if (!pid) return;
@@ -85,12 +115,33 @@ export function Integrations() {
         <p className="text-[12px] text-ink-3">How other systems and AI agents use CareThread: an MCP server, an A2A agent card, and a read-only FHIR sandbox. All live in this demo.</p>
       </div>
 
+      <div className="mb-3 grid gap-2 sm:grid-cols-3">
+        {[
+          { icon: Bot, c: "var(--violet)", t: "Other AI agents ask CareThread", d: "MCP: any agent (a scheduling bot, a prior-auth agent) can read a case or propose a step. Press Run to call a tool live." },
+          { icon: Network, c: "var(--sky)", t: "Agents can find CareThread", d: "A2A agent card: the public profile other agents read to know what CareThread can do." },
+          { icon: Hospital, c: "var(--teal)", t: "Hospital records in and out", d: "FHIR R4: pull records from a test hospital server, export follow-ups as FHIR Tasks an EHR can read." },
+        ].map((x, i) => (
+          <div key={x.t} className="card rise lift flex gap-2.5 p-3" style={{ "--i": i } as React.CSSProperties}>
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg" style={{ background: `color-mix(in oklab, ${x.c} 16%, transparent)` }}>
+              <x.icon size={15} style={{ color: x.c }} />
+            </span>
+            <div className="min-w-0">
+              <div className="text-[12.5px] font-semibold">{x.t}</div>
+              <div className="text-[11.5px] leading-snug text-ink-3">{x.d}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+
       <div className="mb-3 grid gap-3 lg:grid-cols-3 [&>*]:min-w-0">
         <div className="card lg:col-span-2">
           <div className="card-head">
             <Cable size={13} className="text-ink-3" /> MCP server
             <span className="font-normal text-ink-3">tools any agent platform can call</span>
-            <code className="mono ml-auto rounded bg-[var(--surface-3)] px-1.5 py-0.5 text-[11px] font-normal">POST /api/mcp</code>
+            <span className="ml-auto flex items-center gap-1.5 font-normal">
+              <Dropdown value={who} placeholder="Select patient..." width={150} options={(patients.data ?? []).map((p) => ({ value: p.id, label: p.name }))} onChange={setToolPid} />
+              <code className="mono hidden rounded bg-[var(--surface-3)] px-1.5 py-0.5 text-[11px] sm:inline">POST /api/mcp</code>
+            </span>
           </div>
           {!toolList ? (
             <Skeleton className="m-3 h-32" />
@@ -100,37 +151,24 @@ export function Integrations() {
                 <li key={t.name} className="flex flex-wrap items-start gap-x-3 gap-y-1 sm:flex-nowrap border-b border-[var(--line)] px-3.5 py-2.5 last:border-0">
                   <code className="mono mt-0.5 shrink-0 rounded bg-[var(--surface-3)] px-1.5 py-0.5 text-[11.5px]">{t.name}</code>
                   <span className="min-w-0 flex-1 text-[12px] text-ink-2">{t.description}</span>
-                  {t.name in sample ? (
-                    <button
-                      className="btn h-6 text-[11.5px]"
-                      onClick={async () => {
-                        const j = await rpc("tools/call", { name: t.name, arguments: sample[t.name] });
-                        const text = j.result?.content?.[0]?.text ?? JSON.stringify(j);
-                        let pretty = text;
-                        try {
-                          pretty = JSON.stringify(JSON.parse(text), null, 2);
-                        } catch {
-                          /* tool errors are plain text */
-                        }
-                        setOut({ tool: t.name, text: pretty.slice(0, 4000) });
-                      }}
-                    >
-                      <Play size={11} /> Run
-                    </button>
-                  ) : (
-                    <span className="shrink-0 text-[11px] text-ink-3">{t.name === "propose_action" ? "Proposes only; needs your identity" : "Needs a document id"}</span>
+                  <button className="btn h-6 shrink-0 text-[11.5px]" disabled={!!running} onClick={() => callTool(t.name)}>
+                    {running === t.name ? <Loader2 size={11} className="animate-spin" /> : <Play size={11} />} {t.name === "propose_action" ? "Propose" : "Run"}
+                  </button>
+                  {out?.tool === t.name && (
+                    <div className="fade w-full basis-full">
+                      <div className="flex items-center gap-2 pt-1.5 text-[11px] text-ink-3">
+                        <span className="live-dot" style={{ "--c": "var(--emerald)" } as React.CSSProperties} /> Live response in {Math.round(out.ms)} ms, called as {actor.kind === "user" ? actor.name : actor.kind}
+                        {t.name === "propose_action" && " · recorded as a proposal for a person to approve; nothing was sent"}
+                        <button className="ml-auto text-ink-3 hover:text-ink" onClick={() => setOut(null)} aria-label="Close response">
+                          <X size={12} />
+                        </button>
+                      </div>
+                      <pre className="mono scroll-thin mt-1 max-h-64 overflow-auto rounded-md bg-[#0b1220] p-2.5 text-[10.5px] leading-relaxed text-slate-200">{out.text}</pre>
+                    </div>
                   )}
                 </li>
               ))}
             </ul>
-          )}
-          {out && (
-            <div className="border-t border-[var(--line)]">
-              <div className="flex items-center gap-2 px-3.5 pt-2 text-[11.5px] text-ink-3">
-                Response from <code className="mono">{out.tool}</code>, called as {actor.kind === "user" ? actor.name : actor.kind}
-              </div>
-              <pre className="mono scroll-thin m-3 mt-1.5 max-h-72 overflow-auto rounded-md bg-[#0f172a] p-3 text-[11px] leading-relaxed text-slate-100">{out.text}</pre>
-            </div>
           )}
         </div>
 
@@ -180,6 +218,9 @@ export function Integrations() {
             <div className="flex flex-wrap items-center gap-1.5 border-t border-[var(--line)] px-3.5 py-2.5">
               <Dropdown value={pid} placeholder="Select patient..." width={150} options={(patients.data ?? []).map((p) => ({ value: p.id, label: p.name }))} onChange={setPid} />
               <input value={fhirId} onChange={(e) => setFhirId(e.target.value)} placeholder="Sandbox patient id" aria-label="Sandbox patient id" className="field w-[130px]" />
+              <button className="btn btn-ghost h-7 px-2 text-[11px]" onClick={() => setFhirId("example")} title="Fill in a test patient id from the public HAPI server">
+                Use a test id
+              </button>
               <button className="btn" disabled={!pid || !fhirId.trim() || !!busy} onClick={() => run("fhir", (a) => apiPost("/api/fhir/import", a, { patientId: pid, fhirPatientId: fhirId.trim(), max: 10 }), "Sandbox records sent to the intake inbox for confirmation")}>
                 Import
               </button>
@@ -200,7 +241,13 @@ export function Integrations() {
           <span className="font-normal text-ink-3">what is proven today, and how</span>
           {cov.data && <span className="ml-auto text-[11px] font-normal text-ink-3">Updated {fmtDate(cov.data.updatedAt)}</span>}
         </div>
-        {cov.data && <div className="border-b border-[var(--line)] bg-[var(--surface-2)] px-3.5 py-2 text-[11.5px] text-ink-2">{cov.data.honestyNote}</div>}
+        {cov.data && (
+          <div className="border-b border-[var(--line)] bg-[var(--surface-2)] px-3.5 py-2 text-[11.5px] text-ink-2">
+            {mode === "live"
+              ? "Live in this deployment: Claude Sonnet 5.5 reads every new upload (PDFs, scans through vision, many patients in one file, recorded visits). The preloaded fictional cases replay answers recorded from live runs (225 cases; see Quality). Deadlines, completion and escalation come from rules proven by tests."
+              : cov.data.honestyNote}
+          </div>
+        )}
         <div className="scroll-thin max-h-[60vh] overflow-auto">
           <table className="tbl">
             <thead>

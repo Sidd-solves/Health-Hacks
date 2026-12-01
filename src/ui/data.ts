@@ -4,7 +4,7 @@
  * Everything is computed from the engine's CaseState; nothing here decides clinical outcomes.
  */
 import { useEffect, useState } from "react";
-import type { Actor, CaseState, Order, Patient, Task, WorklistRow } from "@/shared/types";
+import type { Actor, Appointment, CaseState, Order, Patient, Task, WorklistRow } from "@/shared/types";
 import { apiGet, useSession } from "./api";
 import { plainWhy, relDays } from "./labels";
 import { dueWindow } from "./timing";
@@ -53,6 +53,13 @@ export interface OrderLoop {
   resultTitle?: string;
   task?: Task;
   reason?: string;
+  /** How far the loop got: ordered -> scheduled -> performed -> resulted -> reviewed. */
+  steps: { ordered?: string; scheduled?: string; performed?: string; resulted?: string; reviewed?: string };
+  /** A visit that looked like this order but was for something else, or a missed one. */
+  appts: Appointment[];
+  /** Who has to act now, and whether a person confirmed it or CareThread only suggests it. */
+  actor: { name: string; confirmed: boolean } | null;
+  barrier?: string;
 }
 
 /** Every order across patients with whether its loop closed (Loop Tracker). */
@@ -66,14 +73,42 @@ export function orderLoops(cases: Map<string, CaseState>, now: string): OrderLoo
       const spoken = s.tasks.find((t) => t.orderId === o.id && t.kind === "clarification" && /^said in the visit/i.test(t.title) && !isClosed(t.outcome) && t.outcome !== "evidence_found");
       const status: OrderLoop["status"] = o.state === "canceled" || o.state === "replaced" ? "canceled" : linked ? (linked.reviewedBy ? "reviewed" : "resulted") : spoken ? "not_ordered" : "waiting";
       const end = linked ? s.documents.find((d) => d.id === linked.documentId)?.occurredAt : undefined;
+      const appts = s.appointments.filter((a) => a.relatedOrderIds.includes(o.id));
+      const sched = appts.find((a) => a.status === "scheduled" || a.status === "attended" || a.status === "rescheduled");
+      const went = appts.find((a) => a.status === "attended");
+      const resultDoc = linked ? s.documents.find((d) => d.id === linked.documentId) : undefined;
+      const past = ["attended", "performed", "resulted", "reviewed"];
+      const steps: OrderLoop["steps"] = {
+        ordered: status === "not_ordered" ? undefined : (o.orderedAt ?? "yes"),
+        scheduled: sched?.scheduledFor ?? (o.state === "scheduled" || past.includes(o.state) || linked ? "yes" : undefined),
+        performed: went?.scheduledFor ?? (o.state === "performed" || o.state === "resulted" || o.state === "reviewed" || linked ? (resultDoc?.occurredAt ?? "yes") : undefined),
+        resulted: linked ? (resultDoc?.occurredAt ?? "yes") : undefined,
+        reviewed: linked?.reviewedBy ? (linked.reviewedBy.at ?? "yes") : undefined,
+      };
+      const team = s.patient.careTeam;
+      const clin = team.find((m) => m.role === "clinician")?.name;
+      const coord = team.find((m) => m.role === "coordinator")?.name;
+      const owner = task && task.owner.state !== "none" ? { name: task.owner.name ?? "", confirmed: task.owner.state === "acknowledged" || task.owner.state === "assigned" } : null;
+      const act =
+        status === "canceled" || status === "reviewed"
+          ? null
+          : owner?.name
+            ? owner
+            : status === "resulted"
+              ? clin ? { name: clin, confirmed: false } : null
+              : coord ? { name: coord, confirmed: false } : clin ? { name: clin, confirmed: false } : null;
       out.push({
         patient: s.patient,
         order: o,
         status,
         daysOpen: o.orderedAt ? relDays(o.orderedAt, end ?? now) : null,
-        resultTitle: linked ? s.documents.find((d) => d.id === linked.documentId)?.title : undefined,
+        resultTitle: resultDoc?.title,
         task,
         reason: barrier ? (barrier.nextAction ?? barrier.kind.replace(/_/g, " ")) : task && !isClosed(task.outcome) ? plainWhy(task.due.why).split(". ")[0] : undefined,
+        steps,
+        appts,
+        actor: act,
+        barrier: barrier ? barrier.kind.replace(/_/g, " ") : undefined,
       });
     }
   }

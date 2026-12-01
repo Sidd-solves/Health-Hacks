@@ -12,7 +12,7 @@ import { Avatar } from "./ui";
 
 /** Every page owns one color, everywhere it appears (nav icon, underline, page kicker). */
 const NAV = [
-  { href: "/app/upload", label: "New case", icon: FilePlus2, group: "Work", c: "#4cc9ff" },
+  { href: "/app/upload", label: "Upload records", icon: FilePlus2, group: "Work", c: "#4cc9ff" },
   { href: "/app/today", label: "Today", icon: Sun, group: "Work", c: "#ffb547" },
   { href: "/app", label: "Worklist", icon: ListChecks, group: "Work", c: "#2de2c3" },
   { href: "/app/scan", label: "Lost Patients scan", icon: Radar, group: "Work", c: "#ff8a3d" },
@@ -20,12 +20,12 @@ const NAV = [
   { href: "/app/patients", label: "Patients", icon: Users, group: "Patients", c: "#a08cff" },
   { href: "/app/patient-view", label: "Patient view", icon: Smartphone, group: "Patients", c: "#9fb4d8" },
   { href: "/app/loops", label: "Open loops", icon: RefreshCcw, group: "Patients", c: "#4cc9ff" },
-  { href: "/app/intake", label: "Add records", icon: Inbox, group: "System", c: "#2de2c3" },
+  { href: "/app/intake", label: "Record inbox", icon: Inbox, group: "System", c: "#2de2c3" },
   { href: "/app/quality", label: "Quality", icon: ShieldCheck, group: "System", c: "#3be48b" },
   { href: "/app/integrations", label: "Integrations", icon: Cable, group: "System", c: "#a08cff" },
 ];
 const SUBTITLE: Record<string, string> = {
-  "/app/upload": "Drop in any records and watch the case build itself",
+  "/app/upload": "One patient or a whole clinic in one PDF: watch every case build",
   "/app/today": "Your five most important follow-ups for today",
   "/app": "Every unfinished follow-up, across every patient",
   "/app/scan": "Find the follow-ups nobody finished",
@@ -33,7 +33,7 @@ const SUBTITLE: Record<string, string> = {
   "/app/patients": "Everyone CareThread is watching",
   "/app/patient-view": "Exactly what the patient sees",
   "/app/loops": "Every order, and whether its result came back",
-  "/app/intake": "Upload your own records or start a new patient from one",
+  "/app/intake": "Single records and FHIR imports wait here for a person to confirm",
   "/app/quality": "How accurate CareThread is, measured",
   "/app/integrations": "MCP, FHIR and agent connections",
 };
@@ -383,6 +383,9 @@ function DemoMenu() {
   const { open, setOpen, ref } = usePopover();
   const [busy, setBusy] = useState<string | null>(null);
   const fixtures = useApi<{ fixtureId: string; title: string; patient: string; caseId: string }[]>("/api/demo/inject");
+  const loaded = useApi<{ name: string }[]>("/api/patients");
+  // Only records for patients who are in the demo right now (a record for someone else would arrive with no history).
+  const shown = (fixtures.data ?? []).filter((f) => !loaded.data || loaded.data.some((p) => p.name === f.patient));
   const go = async (id: string, fn: () => Promise<unknown>, text: string) => {
     setBusy(id);
     try {
@@ -412,7 +415,7 @@ function DemoMenu() {
           </div>
           <div className="eyebrow mb-1.5">A new document arrives</div>
           <div className="scroll-thin mb-3 flex max-h-44 flex-col gap-1 overflow-auto">
-            {(fixtures.data ?? []).map((f) => (
+            {shown.map((f) => (
               <button key={f.fixtureId} disabled={!!busy} className="flex items-center gap-2 rounded-md border border-[var(--line)] px-2 py-1.5 text-left hover:bg-[var(--surface-2)]" onClick={() => go(f.fixtureId, () => apiPost("/api/demo/inject", actor, { fixtureId: f.fixtureId }), `${f.title} arrived; the pipeline ran on it`)}>
                 <Avatar id={f.caseId} name={f.patient} size={20} />
                 <span className="min-w-0 flex-1">

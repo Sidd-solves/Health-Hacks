@@ -11,16 +11,17 @@ import type { CaseState, DocumentIssue, DocumentType } from "@/shared/types";
 import { apiGet, apiPost, useSession } from "@/ui/api";
 import { DOC_TYPE, fmtDate } from "@/ui/labels";
 import { isClosed } from "@/ui/data";
+import { BatchBuilding, BatchReview, useBatchBuild, type BatchPerson } from "./UploadBatch";
 
 type Rec = { title: string; type: DocumentType; occurredAt?: string; author?: string; organization?: string; pages: number[]; text: string; issues: DocumentIssue[] };
-type Packet = { pages: { n: number; scanned: boolean; vision: boolean; chars: number }[]; records: Rec[]; setAside: { pages: number[]; title: string; reason: string }[]; patient: { name?: string; dob?: string }; splitBy: "ai" | "pages"; ms: number };
+type Packet = { pages: { n: number; scanned: boolean; vision: boolean; chars: number }[]; records: Rec[]; setAside: { pages: number[]; title: string; reason: string }[]; patient: { name?: string; dob?: string }; patients: BatchPerson[]; splitBy: "ai" | "pages"; ms: number };
 type Ev =
   | { stage: "pages"; pages: number; scanned: number[] }
   | { stage: "vision"; pages: number[] }
   | { stage: "vision_done"; pages: number[]; ms: number }
   | { stage: "split"; lines: number }
   | { stage: "split_done"; records: number; ms: number }
-  | { stage: "done"; packet: Packet; match: { id: string; name: string } | null; file: string }
+  | { stage: "done"; packet: Packet; match: { id: string; name: string } | null; matches?: ({ id: string; name: string } | null)[]; file: string }
   | { stage: "error"; message: string };
 
 /** One color per kind of record, the same meanings the home page uses. */
@@ -41,6 +42,7 @@ const kc = (t: DocumentType) => KIND_COLOR[t] ?? KIND_COLOR.default;
 const SAMPLES = [
   { file: "/samples/denise-carter-records.pdf", name: "denise-carter-records.pdf", label: "Faxed chart · 8 pages", sub: "Fax cover, notes, a lab table, a scanned CT, a portal message" },
   { file: "/samples/denise-carter-mri-result.pdf", name: "denise-carter-mri-result.pdf", label: "Later result · 1 page", sub: "Upload after the chart: does it close anything?" },
+  { file: "/samples/clinic-batch-20-patients.pdf", name: "clinic-batch-20-patients.pdf", label: "Clinic batch · 20 patients · 26 pages", sub: "Many people in one fax: scans, a blank page, one patient already here" },
 ];
 
 function useElapsed(running: boolean) {
@@ -71,6 +73,9 @@ export function Upload() {
   const [log, setLog] = useState<{ t: number; text: string; c: string }[]>([]);
   const [packet, setPacket] = useState<Packet | null>(null);
   const [match, setMatch] = useState<{ id: string; name: string } | null>(null);
+  const [matches, setMatches] = useState<({ id: string; name: string } | null)[]>([]);
+  const [batchTotal, setBatchTotal] = useState(0);
+  const batch = useBatchBuild(file);
   const [useMatch, setUseMatch] = useState(true);
   const [name, setName] = useState("");
   const [dob, setDob] = useState("");
@@ -133,6 +138,7 @@ export function Upload() {
         else if (ev.stage === "done") {
           setPacket(ev.packet);
           setMatch(ev.match);
+          setMatches(ev.matches ?? []);
           setUseMatch(!!ev.match);
           setName(ev.packet.patient.name ?? "");
           setDob(ev.packet.patient.dob ?? "");
@@ -194,6 +200,8 @@ export function Upload() {
   }, [built, phase, actor, bump]);
 
   const reset = () => {
+    batch.reset();
+    setBatchTotal(0);
     setPhase("idle");
     setPacket(null);
     setBuilt(null);
@@ -211,9 +219,9 @@ export function Upload() {
               NEW CASE · FROM ANY RECORDS
             </div>
             <h1 className="mt-2 text-[clamp(28px,3.6vw,44px)] leading-[1.02] font-semibold tracking-[-0.035em]">
-              Drop in a patient&apos;s records. <span className="font-serif font-normal italic text-[var(--sky)]">However messy.</span>
+              Drop in records. One patient or a whole clinic. <span className="font-serif font-normal italic text-[var(--sky)]">However messy.</span>
             </h1>
-            <p className="mt-2 max-w-[640px] text-[13.5px] text-ink-2">Faxed charts, scanned pages, lab tables, portal printouts, all in one file. CareThread reads every page, splits it into its records and builds the case, with every fact tied to its source.</p>
+            <p className="mt-2 max-w-[640px] text-[13.5px] text-ink-2">Faxed charts, scanned pages, lab tables, portal printouts, even twenty patients in one fax. CareThread reads every page, sorts each record to the right person and builds every case, with every fact tied to its source.</p>
           </div>
           <div className="grid gap-3 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
             <label
@@ -251,13 +259,13 @@ export function Upload() {
                 <div className="kicker mb-2" style={{ "--c": "var(--amber)" } as CSSProperties}>
                   SAMPLE · NEVER SEEN BY CARETHREAD
                 </div>
-                <div className="text-[14px] font-semibold">Denise Carter&apos;s records</div>
-                <p className="mb-3 text-[12px] text-ink-3">A fictional patient, delivered the way real records arrive. Download it and drag it in, or use it directly.</p>
+                <div className="text-[14px] font-semibold">Sample records</div>
+                <p className="mb-3 text-[12px] text-ink-3">Fictional patients, delivered the way real records arrive. Download one and drag it in, or read it directly.</p>
                 <div className="flex flex-col gap-2">
                   {SAMPLES.map((s, i) => (
                     <div key={s.file} className="lift flex items-center gap-2.5 rounded-xl border border-[var(--line)] bg-[var(--surface-2)] p-2.5">
-                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg" style={{ background: `color-mix(in oklab, ${i ? "var(--emerald)" : "var(--amber)"} 16%, transparent)` }}>
-                        <FileText size={16} style={{ color: i ? "var(--emerald)" : "var(--amber)" }} />
+                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg" style={{ background: `color-mix(in oklab, ${["var(--amber)", "var(--emerald)", "var(--violet)"][i]} 16%, transparent)` }}>
+                        <FileText size={16} style={{ color: ["var(--amber)", "var(--emerald)", "var(--violet)"][i] }} />
                       </span>
                       <div className="min-w-0 flex-1">
                         <div className="truncate text-[12.5px] font-medium">{s.label}</div>
@@ -294,7 +302,7 @@ export function Upload() {
           <div className="mb-4 flex flex-wrap items-end gap-3">
             <div className="min-w-0">
               <div className="kicker" style={{ "--c": phase === "built" ? "var(--emerald)" : "var(--sky)" } as CSSProperties}>
-                {phase === "reading" ? "01 · READING THE FILE" : phase === "review" ? "02 · CHECK WHAT WAS FOUND" : phase === "building" ? "03 · BUILDING THE CASE" : "CASE READY"}
+                {phase === "reading" ? "01 · READING THE FILE" : phase === "review" ? "02 · CHECK WHAT WAS FOUND" : phase === "building" ? (batchTotal ? `03 · BUILDING ${batchTotal} CASES AT ONCE` : "03 · BUILDING THE CASE") : batchTotal ? `${batchTotal} CASES READY` : "CASE READY"}
               </div>
               <div className="mt-1 truncate text-[22px] font-semibold tracking-tight">{file}</div>
             </div>
@@ -326,7 +334,22 @@ export function Upload() {
             </div>
           )}
 
-          {phase === "review" && packet && (
+          {phase === "review" && packet && packet.patients.length > 1 && (
+            <BatchReview
+              records={packet.records}
+              people={packet.patients}
+              matches={matches}
+              setAside={packet.setAside.length}
+              readMs={readMs}
+              onBuild={(sel) => {
+                resetElapsed();
+                setBatchTotal(sel.length);
+                setPhase("building");
+                void batch.start(sel, packet.records);
+              }}
+            />
+          )}
+          {phase === "review" && packet && packet.patients.length <= 1 && (
             <div className="mt-3 grid gap-3 lg:grid-cols-[340px_minmax(0,1fr)]">
               <div className="card h-fit p-4">
                 <div className="kicker mb-2" style={{ "--c": "var(--violet)" } as CSSProperties}>
@@ -408,7 +431,17 @@ export function Upload() {
             </div>
           )}
 
-          {(phase === "building" || phase === "built") && built && <Building built={built} cs={cs} done={phase === "built"} ms={buildMs} readMs={readMs} />}
+          {(phase === "building" || phase === "built") && batchTotal > 0 && batch.built && (
+            <BatchBuilding
+              built={batch.built}
+              total={batchTotal}
+              onDone={() => {
+                setBuildMs(elapsedRef.current);
+                setPhase("built");
+              }}
+            />
+          )}
+          {(phase === "building" || phase === "built") && !batchTotal && built && <Building built={built} cs={cs} done={phase === "built"} ms={buildMs} readMs={readMs} />}
         </div>
       )}
     </div>

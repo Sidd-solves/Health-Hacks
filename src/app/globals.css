@@ -614,3 +614,10 @@ body {
 .app-body [class*="text-slate-9"], .app-body [class*="text-gray-9"] { color: var(--ink) !important; }
 .mic-orb { background: radial-gradient(circle at 50% 40%, rgba(255, 122, 217, 0.28), rgba(255, 122, 217, 0.06) 70%); box-shadow: 0 0 0 8px rgba(255, 122, 217, 0.06), 0 0 40px -6px rgba(255, 122, 217, 0.6); animation: ct-orb 2.8s ease-in-out infinite; }
 @keyframes ct-orb { 0%, 100% { box-shadow: 0 0 0 8px rgba(255, 122, 217, 0.06), 0 0 40px -6px rgba(255, 122, 217, 0.6); } 50% { box-shadow: 0 0 0 14px rgba(255, 122, 217, 0.03), 0 0 60px -4px rgba(255, 122, 217, 0.75); } }
+
+/* Open loops: bars grow in; the step a loop is stuck at pulses. */
+@keyframes ct-grow-up { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.grow-up { transform-origin: bottom; animation: ct-grow-up 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes ct-stuck { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--c) 60%, transparent); } 50% { box-shadow: 0 0 0 5px color-mix(in oklab, var(--c) 0%, transparent); } }
+.loop-stuck { animation: ct-stuck 1.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .grow-up { animation-duration: 0.01s; } .loop-stuck { animation-duration: 4s; } }

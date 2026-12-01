@@ -130,7 +130,7 @@ export function dueWords(task: Pick<Task, "due" | "outcome">, now: string): stri
 }
 
 /** The closure rule the engine applies to this follow-up, in plain words (the "contract" for what counts as done). */
-function doneWhen(t: Task): string {
+export function doneWhen(t: Task): string {
   const what = t.title.replace(/\s*\(.*\)\s*$/, "").replace(/^(Said in the visit, never ordered|Result not received|Consult not received|Review result|Review outside record):\s*/i, "");
   switch (t.kind) {
     case "follow_up_recommendation":
