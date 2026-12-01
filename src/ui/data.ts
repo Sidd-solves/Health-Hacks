@@ -62,6 +62,14 @@ export interface OrderLoop {
   barrier?: string;
 }
 
+/**
+ * Late means past the documented window AND not done yet. A follow-up whose proof arrived (waiting
+ * for a clinician's check) is never counted as overdue or blocked anywhere: it is "proof to check".
+ */
+export const PROVEN = new Set(["evidence_found", "awaiting_review"]);
+export const isLate = (t: { due: { state: string }; outcome: string }) => t.due.state === "overdue" && !PROVEN.has(t.outcome) && !isClosed(t.outcome as Task["outcome"]);
+export const isLateRow = (r: { due: { state: string }; categories: string[] }) => r.due.state === "overdue" && !r.categories.includes("evidence_to_verify") && !r.categories.includes("resolved");
+
 /** Every order across patients with whether its loop closed (Loop Tracker). */
 export function orderLoops(cases: Map<string, CaseState>, now: string): OrderLoop[] {
   const out: OrderLoop[] = [];

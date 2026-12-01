@@ -7,7 +7,7 @@ import { Fragment, useMemo, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUp, Ban, ChevronDown, CircleCheck, Flag, UserRound } from "lucide-react";
 import type { CaseState } from "@/shared/types";
-import { fmtDate } from "@/ui/labels";
+import { fmtDate, plainExplanation } from "@/ui/labels";
 import { orderLoops, useAllCases, type OrderLoop } from "@/ui/data";
 import { doneWhen } from "./case/TaskPanel";
 import { Avatar, Chip, Segmented, Skeleton } from "./ui";
@@ -261,7 +261,7 @@ function LoopDetail({ l }: { l: OrderLoop }) {
   for (const a of l.appts) trail.push({ at: a.scheduledFor, text: `Appointment ${a.status.replace(/_/g, " ")}${a.purpose ? `: ${a.purpose}` : ""}`, c: a.status === "attended" ? "var(--violet)" : a.status === "no_show" || a.status === "canceled" ? "var(--rose)" : "var(--ice)", bad: a.status === "no_show" || a.status === "canceled" });
   if (l.steps.resulted) trail.push({ at: l.steps.resulted !== "yes" ? l.steps.resulted : undefined, text: `Result arrived: ${l.resultTitle ?? "linked record"}`, c: "var(--teal)" });
   if (l.steps.reviewed) trail.push({ at: l.steps.reviewed !== "yes" ? l.steps.reviewed : undefined, text: "Result reviewed by a clinician", c: "var(--emerald)" });
-  if (l.task) for (const e of l.task.evidence.filter((x) => x.supports === "against")) trail.push({ text: `Looked like progress, wasn't: ${e.explanation ?? "a record for something else"}`, c: "var(--violet)", bad: true });
+  if (l.task) for (const e of l.task.evidence.filter((x) => x.supports === "against")) trail.push({ text: `Looked like progress, wasn't: ${e.explanation ? plainExplanation(e.explanation) : "a record for something else"}`, c: "var(--violet)", bad: true });
   return (
     <div className="fade grid gap-3 border-t border-[var(--line)] bg-[var(--surface-2)] px-4 py-3 md:grid-cols-3">
       <div className="min-w-0">

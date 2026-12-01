@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { Search, UserPlus } from "lucide-react";
 import type { CaseState } from "@/shared/types";
 import { DOC_TYPE, DUE, TONE_VAR, fmtDate } from "@/ui/labels";
-import { ageOf, isClosed, lateness, useAllCases } from "@/ui/data";
+import { ageOf, isClosed, isLate, lateness, useAllCases } from "@/ui/data";
 import { Avatar, Chip, Segmented, Skeleton } from "./ui";
 import { dueWords } from "./case/TaskPanel";
 
@@ -24,7 +24,7 @@ export function Patients() {
         const worst = [...open].sort((a, b) => (lateness(b, s.asOf) ?? -999) - (lateness(a, s.asOf) ?? -999))[0];
         const last = [...s.documents].sort((a, b) => b.receivedAt.localeCompare(a.receivedAt))[0];
         const pcp = s.patient.careTeam.find((m) => m.role === "clinician");
-        return { s, open, worst, last, pcp, overdue: open.filter((t) => t.due.state === "overdue").length, closed: s.tasks.length - open.length };
+        return { s, open, worst, last, pcp, overdue: open.filter(isLate).length, closed: s.tasks.length - open.length };
       })
       .sort((a, b) => b.overdue - a.overdue || b.open.length - a.open.length || a.s.patient.name.localeCompare(b.s.patient.name));
   }, [cases]);
@@ -80,7 +80,7 @@ export function Patients() {
                       <div className="min-w-0">
                         <div className="truncate font-medium">{s.patient.name}</div>
                         <div className="text-[11px] text-ink-3">
-                          {ageOf(s.patient.dob, s.asOf)} years · {s.documents.length} records
+                          {ageOf(s.patient.dob, s.asOf)} years · {s.documents.length} record{s.documents.length === 1 ? "" : "s"}
                         </div>
                       </div>
                     </div>

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { ArrowRight, Check, Coffee, Sparkles } from "lucide-react";
 import type { CaseState, WorklistRow } from "@/shared/types";
 import { useApi, useSession } from "@/ui/api";
-import { QUEUES, isClosed, lateness, useAllCases, type RoleKey } from "@/ui/data";
+import { QUEUES, isClosed, isLateRow, lateness, useAllCases, type RoleKey } from "@/ui/data";
 import { BARRIER, fmtDate } from "@/ui/labels";
 import { Avatar, LoadError, Skeleton } from "./ui";
 
@@ -20,7 +20,9 @@ function rank(row: WorklistRow, s: CaseState | undefined, role: RoleKey, now: st
   let score = 0;
   let next = "Schedule it with the patient";
   const task = s?.tasks.find((t) => t.id === row.taskId);
-  const barrier = s?.barriers.find((b) => b.taskId === row.taskId && b.status !== "addressed");
+  // Once proof has arrived, the barriers and the old deadline are history: the only job left is the check.
+  const proven = row.categories.includes("evidence_to_verify");
+  const barrier = proven ? undefined : s?.barriers.find((b) => b.taskId === row.taskId && b.status !== "addressed");
   const late = lateness(row, now) ?? -999;
   if (barrier) {
     score += barrier.provenance === "patient_reported" ? 400 : 250;
@@ -32,7 +34,7 @@ function rank(row: WorklistRow, s: CaseState | undefined, role: RoleKey, now: st
     why.push("Proof it was done has arrived");
     next = "Check the proof and close it";
   }
-  if (late > 0 && (row.due.state === "overdue" || row.categories.includes("overdue"))) {
+  if (!proven && late > 0 && (row.due.state === "overdue" || row.categories.includes("overdue"))) {
     score += Math.min(late, 365);
     why.push(`${late} days past its window`);
   } else if (row.due.state === "due") {
@@ -170,11 +172,17 @@ export function Today() {
 
 /** Right rail: the shape of the day, what patients said, and what is about to go overdue. */
 function DayPanel({ open, cases, now }: { open: WorklistRow[]; cases: Map<string, CaseState>; now: string }) {
-  const overdue = open.filter((r) => r.due.state === "overdue").length;
+  const overdue = open.filter(isLateRow).length;
   const due = open.filter((r) => r.due.state === "due").length;
   const proof = open.filter((r) => r.categories.includes("evidence_to_verify")).length;
   const blocked = open.filter((r) => r.categories.includes("blocked")).length;
-  const reported = [...cases.values()].flatMap((s) => s.barriers.filter((b) => b.provenance === "patient_reported" && b.status !== "addressed").map((b) => ({ s, b, t: s.tasks.find((t) => t.id === b.taskId) })));
+  const reported = [...cases.values()].flatMap((s) =>
+    s.barriers
+      .filter((b) => b.provenance === "patient_reported" && b.status !== "addressed")
+      .map((b) => ({ s, b, t: s.tasks.find((t) => t.id === b.taskId) }))
+      // A barrier to something already done (proof arrived) or closed is history, not a current blocker.
+      .filter(({ t }) => !t || (!isClosed(t.outcome) && t.outcome !== "evidence_found" && t.outcome !== "awaiting_review")),
+  );
   const soon = open
     .map((r) => ({ r, l: lateness(r, now) }))
     .filter((x) => x.l !== null && x.l > -14 && x.l <= 0)

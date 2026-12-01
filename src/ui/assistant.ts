@@ -7,6 +7,7 @@
 import type { CaseState, Citation, Task } from "@/shared/types";
 import { BARRIER, DUE, fmtDate, plainWhy } from "./labels";
 import { unanalyzedDocs } from "./caseGaps";
+import { isLate } from "./data";
 
 export interface AnswerLine {
   text: string;
@@ -162,7 +163,7 @@ function part(id: string, s: CaseState, q: string, first: string): Part {
       return barriers(s, q);
     case "status": {
       const lines = tasks.map<AnswerLine>((t) => ({ text: `${t.title}: ${DUE[t.due.state].label.toLowerCase()}. ${plainWhy(t.due.why)}`, cite: originCite(s, t), tone: t.due.state === "overdue" ? "rose" : "amber" }));
-      const overdue = tasks.filter((t) => t.due.state === "overdue").length;
+      const overdue = tasks.filter(isLate).length;
       return { headline: lines.length ? `${first} has ${lines.length} open follow-up${lines.length > 1 ? "s" : ""}${overdue ? `, ${overdue} overdue` : ""}.` : `${first} has no open tracked follow-ups.`, lines, basis: "Open follow-ups and their documented timing", found: true };
     }
     case "next": {

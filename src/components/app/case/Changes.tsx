@@ -3,7 +3,7 @@ import { useState, type CSSProperties, type ReactNode } from "react";
 import { Bot, Cog, FilePlus2, Flag, Handshake, History, Link2, Send, ShieldCheck, UserRound, Ban, Scale, HelpCircle, Building2 } from "lucide-react";
 import type { CaseEvent, CaseState } from "@/shared/types";
 import { useApi } from "@/ui/api";
-import { OUTCOME, STEP_LABEL, TONE_VAR, fmtDate, type Tone } from "@/ui/labels";
+import { OUTCOME, STEP_LABEL, TONE_VAR, fmtDate, plainExplanation, type Tone } from "@/ui/labels";
 import { useCase } from "./context";
 
 type P = Record<string, unknown>;
@@ -25,8 +25,8 @@ function describe(e: CaseEvent, s: CaseState): { text: string; icon: ReactNode; 
       return { text: `New follow-up found: ${(p.task as P | undefined)?.title ?? ""}`, icon: <Flag size={12} />, tone: "amber" };
     case "task.outcome_changed": {
       const o = OUTCOME[p.outcome as keyof typeof OUTCOME];
-      if (p.outcome === p.from) return { text: `Evidence updated: ${task(p.taskId)}`, icon: <ShieldCheck size={12} />, tone: "teal", detail: str(p.explanation) };
-      return { text: `${task(p.taskId)} → ${o?.label ?? str(p.outcome)}`, icon: <ShieldCheck size={12} />, tone: o?.tone ?? "teal", detail: str(p.explanation) };
+      if (p.outcome === p.from) return { text: `Evidence updated: ${task(p.taskId)}`, icon: <ShieldCheck size={12} />, tone: "teal", detail: plainExplanation(str(p.explanation)) };
+      return { text: `${task(p.taskId)} → ${o?.label ?? str(p.outcome)}`, icon: <ShieldCheck size={12} />, tone: o?.tone ?? "teal", detail: plainExplanation(str(p.explanation)) };
     }
     case "clinical.decision_recorded": {
       const o = OUTCOME[p.outcome as keyof typeof OUTCOME];

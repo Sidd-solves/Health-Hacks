@@ -86,6 +86,7 @@ export function CaseWorkspace() {
             <h1 className="text-[17px] font-semibold tracking-tight">{p.name}</h1>
             {open.length ? <Chip tone="amber">{open.length} open follow-up{open.length > 1 ? "s" : ""}</Chip> : <Chip tone="emerald">No open tracked follow-ups</Chip>}
             {overdue > 0 && <Chip tone="rose">{overdue} overdue</Chip>}
+            {gaps.proof > 0 && <Chip tone="teal">{gaps.proof} proof to check</Chip>}
             {gaps.unreviewed > 0 && <Chip tone="sky">{gaps.unreviewed} result{gaps.unreviewed > 1 ? "s" : ""} awaiting review</Chip>}
             {gaps.waitingOrders > 0 && <Chip tone="slate">{gaps.waitingOrders} order{gaps.waitingOrders > 1 ? "s" : ""} waiting</Chip>}
             {gaps.unanalyzed.length > 0 && <Chip tone="violet">{gaps.unanalyzed.length} record{gaps.unanalyzed.length > 1 ? "s" : ""} not analyzed yet</Chip>}

@@ -3,7 +3,7 @@ import { useState, type ReactNode } from "react";
 import { BadgeCheck, Ban, Bot, CalendarClock, Check, ChevronDown, CircleDashed, Cog, HelpCircle, Lock, Scale, Send, ShieldCheck, Undo2, UserCheck, X } from "lucide-react";
 import type { CaseState, ProposedAction, Task } from "@/shared/types";
 import { apiGet, apiPost, mcpCall, useAction, useSession, STAFF } from "@/ui/api";
-import { BARRIER, DUE, EVIDENCE, OUTCOME, PROVENANCE, STEP_LABEL, TASK_KIND, TONE_VAR, fmtDate, relDays, plainWhy } from "@/ui/labels";
+import { BARRIER, DUE, EVIDENCE, OUTCOME, PROVENANCE, STEP_LABEL, TASK_KIND, TONE_VAR, fmtDate, plainExplanation, relDays, plainWhy } from "@/ui/labels";
 import { spokenOnly } from "@/ui/clinical";
 import { dueWindow, timingWords } from "@/ui/timing";
 import { isClosed } from "@/ui/data";
@@ -78,7 +78,7 @@ function ConflictCard({ id }: { id: string }) {
   );
 }
 
-export function DueBar({ task, now }: { task: Task; now: string }) {
+export function DueBar({ task, now, doneAt }: { task: Task; now: string; doneAt?: string }) {
   const w = dueWindow(task.due.timing);
   if (!w)
     return (
@@ -92,7 +92,8 @@ export function DueBar({ task, now }: { task: Task; now: string }) {
   const hi = Math.max(Date.parse(w.end) + pad * 864e5, Date.parse(now) + 20 * 864e5);
   const pct = (iso: string) => ((Date.parse(iso.slice(0, 10)) - lo) / (hi - lo)) * 100;
   const closed = task.due.state === "none";
-  const late = task.due.state === "overdue";
+  // Done (proof arrived): no red "late" stretch to today; a marker shows when it actually happened.
+  const late = task.due.state === "overdue" && !doneAt;
   return (
     <div className="pt-4 pb-4">
       <div className="relative h-1.5 rounded-full bg-[var(--surface-3)]">
@@ -105,6 +106,14 @@ export function DueBar({ task, now }: { task: Task; now: string }) {
           <span className="absolute -top-4 -translate-x-1/2 text-[11px] text-ink-3" style={{ left: `${pct(w.end)}%` }}>
             {fmtDate(w.end, false)}
           </span>
+        )}
+        {doneAt && (
+          <>
+            <span className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[var(--surface)] bg-[var(--teal)]" style={{ left: `${pct(doneAt)}%` }} title={`Done ${fmtDate(doneAt)}`} />
+            <span className="absolute top-2.5 -translate-x-1/2 text-[11px] font-semibold whitespace-nowrap text-[var(--teal)]" style={{ left: `${Math.min(pct(doneAt), pct(now) - 8)}%` }}>
+              Done {fmtDate(doneAt, false)}
+            </span>
+          </>
         )}
         <span className="absolute top-1/2 h-3.5 w-[2px] -translate-x-1/2 -translate-y-1/2 rounded bg-ink" style={{ left: `${pct(now)}%` }} />
         <span className="absolute top-2.5 -translate-x-1/2 text-[11px] font-semibold" style={{ left: `${pct(now)}%` }}>
@@ -153,10 +162,11 @@ export function TaskCard({ task, open, onToggle, flat = false }: { task: Task; o
   const o = OUTCOME[task.outcome];
   const due = DUE[task.due.state];
   const closed = isClosed(task.outcome);
+  const proven = task.outcome === "evidence_found" || task.outcome === "awaiting_review";
   const barriers = state.barriers.filter((b) => b.taskId === task.id);
   const actions = state.actions.filter((a) => a.taskId === task.id);
   const questions = state.questions.filter((q) => q.about.includes(task.id) && !q.answer);
-  const stripe = closed ? "var(--emerald)" : TONE_VAR[due.tone];
+  const stripe = closed ? "var(--emerald)" : proven ? "var(--teal)" : TONE_VAR[due.tone];
   return (
     <div className={`${flat ? "" : "card"} relative overflow-hidden`} id={`task-${task.id}`}>
       {!flat && <span className="absolute top-0 bottom-0 left-0 w-[3px]" style={{ background: stripe }} />}
@@ -165,8 +175,8 @@ export function TaskCard({ task, open, onToggle, flat = false }: { task: Task; o
           <div className="mb-1 flex flex-wrap items-center gap-1.5">
             <span className="eyebrow">{TASK_KIND[task.kind]}</span>
             <Chip tone={o.tone}>{o.label}</Chip>
-            {!closed && <Chip tone={due.tone}>{dueWords(task, state.asOf)}</Chip>}
-            {barriers.filter((b) => b.status !== "addressed").map((b) => (
+            {!closed && <Chip tone={proven ? "teal" : due.tone}>{dueWords(task, state.asOf)}</Chip>}
+            {!proven && barriers.filter((b) => b.status !== "addressed").map((b) => (
               <Chip key={b.id} tone="orange">
                 <Ban size={10} /> {BARRIER[b.kind]}
               </Chip>
@@ -179,7 +189,7 @@ export function TaskCard({ task, open, onToggle, flat = false }: { task: Task; o
       {open && (
         <div className={`fade flex flex-col gap-4 ${flat ? "" : "px-4 pb-4"}`}>
           <div>
-            <DueBar task={task} now={state.asOf} />
+            <DueBar task={task} now={state.asOf} doneAt={proven ? state.documents.find((d) => d.id === task.evidence.find((e) => e.supports === "completion")?.documentId)?.occurredAt : undefined} />
             <p className="text-[12.5px] leading-relaxed text-ink-2">{plainWhy(task.due.why)}</p>
             <p className="mt-1.5 rounded-md bg-[var(--surface-2)] px-2.5 py-1.5 text-[12px] leading-snug text-ink-2">
               <b className="font-semibold text-ink">Done when: </b>
@@ -207,7 +217,7 @@ export function TaskCard({ task, open, onToggle, flat = false }: { task: Task; o
                     <Chip tone={PROVENANCE[e.provenance].tone}>{PROVENANCE[e.provenance].label}</Chip>
                     <span className="text-[11px] text-ink-3">{state.documents.find((d) => d.id === e.documentId)?.title}</span>
                   </div>
-                  <div className="mb-1.5 text-[12.5px] leading-snug">{e.explanation}</div>
+                  <div className="mb-1.5 text-[12.5px] leading-snug">{plainExplanation(e.explanation)}</div>
                   <div className="flex flex-col gap-1">
                     {e.citations.slice(0, 2).map((c, j) => (
                       <Cite key={j} c={c} tone={EVIDENCE[e.supports].tone} />
@@ -452,7 +462,7 @@ function ActionCard({ a }: { a: ProposedAction }) {
   return (
     <div className="rounded-md border border-[var(--line)] p-2.5">
       <div className="mb-0.5 text-[12.5px] font-semibold">{a.what}</div>
-      <div className="mb-1.5 text-[12px] text-ink-2">{a.why}</div>
+      <div className="mb-1.5 text-[12px] text-ink-2">{a.why.replace(/\b([Aa]) (?=(?:insurance|other|ability|access|appointment)\b)/g, "$1n ")}</div>
       {a.citations.slice(0, 1).map((c, j) => (
         <Cite key={j} c={c} tone="pink" />
       ))}

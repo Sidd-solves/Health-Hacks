@@ -8,6 +8,7 @@ import { AlertTriangle, Cable, CalendarClock, FilePlus2, CheckCircle2, ChevronDo
 import type { Actor, WorklistRow } from "@/shared/types";
 import { STAFF, SessionContext, apiGet, apiPost, useApi, useSession, type Session } from "@/ui/api";
 import { fmtDate } from "@/ui/labels";
+import { isLateRow } from "@/ui/data";
 import { Avatar } from "./ui";
 
 /** Every page owns one color, everywhere it appears (nav icon, underline, page kicker). */
@@ -274,7 +275,7 @@ function Sidebar() {
     "/app": wl.data ? open.length : undefined,
     "/app/today": wl.data ? Math.min(5, open.length) : undefined,
   };
-  const overdue = open.filter((r) => r.due.state === "overdue").length;
+  const overdue = open.filter(isLateRow).length;
   const groups = [...new Set(NAV.map((n) => n.group))];
   return (
     <aside className="fixed inset-y-0 left-0 z-50 hidden w-[232px] flex-col bg-[#0b1220] text-[#c7cfe0] lg:flex">

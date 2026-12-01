@@ -10,7 +10,7 @@ import { ArrowRight, Check, CircleDashed, Download, Eye, FileText, Layers, Loade
 import type { CaseState, DocumentIssue, DocumentType } from "@/shared/types";
 import { apiGet, apiPost, useSession } from "@/ui/api";
 import { DOC_TYPE, fmtDate } from "@/ui/labels";
-import { isClosed } from "@/ui/data";
+import { isClosed, isLate } from "@/ui/data";
 import { BatchBuilding, BatchReview, useBatchBuild, type BatchPerson } from "./UploadBatch";
 
 type Rec = { title: string; type: DocumentType; occurredAt?: string; author?: string; organization?: string; pages: number[]; text: string; issues: DocumentIssue[] };
@@ -554,7 +554,7 @@ function Building({ built, cs, done, ms, readMs }: { built: { patientId: string;
   const open = cs?.tasks.filter((t) => !isClosed(t.outcome)) ?? [];
   const tiles = [
     { k: "Unfinished follow-ups", v: open.length, c: "var(--amber)" },
-    { k: "Overdue", v: open.filter((t) => t.due.state === "overdue").length, c: "var(--rose)" },
+    { k: "Overdue", v: open.filter(isLate).length, c: "var(--rose)" },
     { k: "Barriers", v: cs?.barriers.filter((b) => b.status !== "addressed").length ?? 0, c: "var(--orange)" },
     { k: "False progress caught", v: cs?.tasks.flatMap((t) => t.evidence).filter((e) => e.supports === "against").length ?? 0, c: "var(--violet)" },
     { k: "AI steps run", v: cs?.aiRuns.length ?? 0, c: "var(--sky)" },

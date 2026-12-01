@@ -160,3 +160,18 @@ export function plainWhy(text: string): string {
   t = t.replace(/\s*Inside the window \(([^)]*)\)\./, (m, range) => (t.includes(range.split(" to ")[0]) ? " Inside the window now." : m));
   return t.replace(/^Service requested:\s*/i, "");
 }
+
+/**
+ * An AI explanation in plain words: a sentence that talks in the engine's own labels
+ * ("marked satisfies rather than clinician_reviewed_complete") is replaced by what it means.
+ */
+export function plainExplanation(text: string | undefined): string {
+  if (!text) return "";
+  const parts = text.match(/[^.!?]+[.!?]*\s*/g) ?? [text];
+  const internal = /\b[a-z]+(?:_[a-z]+)+\b|\b(?:marked|relation(?: is)?|classified as)\s+(?:satisfies|partial|against|completion)\b/;
+  const kept = parts.filter((p) => !internal.test(p));
+  const dropped = kept.length < parts.length;
+  let out = kept.join("").trim();
+  if (dropped && /satisf|clinician_review|review/i.test(text) && !/clinician still needs/i.test(out)) out = `${out} A clinician still needs to review it.`.trim();
+  return out || "See the record's own words below.";
+}

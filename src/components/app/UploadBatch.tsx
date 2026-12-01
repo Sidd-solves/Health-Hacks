@@ -10,7 +10,7 @@ import { ArrowRight, Check, ChevronDown, Layers, ListChecks, Loader2, RefreshCcw
 import type { CaseState, DocumentIssue, DocumentType } from "@/shared/types";
 import { apiGet, apiPost, useSession } from "@/ui/api";
 import { DOC_TYPE, fmtDate } from "@/ui/labels";
-import { isClosed } from "@/ui/data";
+import { isClosed, isLate } from "@/ui/data";
 import { KIND_COLOR } from "./Upload";
 
 export type BatchRec = { title: string; type: DocumentType; occurredAt?: string; author?: string; organization?: string; pages: number[]; text: string; issues: DocumentIssue[] };
@@ -238,7 +238,7 @@ export function BatchBuilding({ built, total, onDone }: { built: Built[]; total:
   const tiles = [
     { k: "Cases ready", v: built.filter((b) => isReady(b, cases.get(b.patientId))).length, c: "var(--emerald)" },
     { k: "Unfinished follow-ups", v: open.length, c: "var(--amber)" },
-    { k: "Overdue", v: open.filter((t) => t.due.state === "overdue").length, c: "var(--rose)" },
+    { k: "Overdue", v: open.filter(isLate).length, c: "var(--rose)" },
     { k: "Barriers", v: all.flatMap((s) => barriersFrom(s, mine)).length, c: "var(--orange)" },
     { k: "Proof found", v: all.flatMap((s) => proofFrom(s, mine)).length, c: "var(--teal)" },
     { k: "AI steps run", v: all.reduce((n, s) => n + s.aiRuns.filter((r) => r.inputDocumentIds.some((id) => mine.has(id))).length, 0), c: "var(--sky)" },
@@ -305,7 +305,7 @@ function PersonTile({ b, s, i }: { b?: Built; s?: CaseState; i: number }) {
   const ready = !!b && !!s && read === total;
   const ids: Ids = new Set(b?.documents.map((d) => d.id) ?? []);
   const open = s ? tasksFrom(s, ids) : [];
-  const overdue = open.filter((t) => t.due.state === "overdue").length;
+  const overdue = open.filter(isLate).length;
   const proof = s ? proofFrom(s, ids).length : 0;
   const barriers = s ? barriersFrom(s, ids).length : 0;
   const R = 13;

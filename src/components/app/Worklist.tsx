@@ -6,7 +6,7 @@ import { ArrowUpRight, BadgeCheck, Ban, Inbox, Search, Sparkles } from "lucide-r
 import type { CaseState, Citation, WorklistRow } from "@/shared/types";
 import { apiPost, useAction, useApi, useSession } from "@/ui/api";
 import { BARRIER, DOC_TYPE, DUE, OUTCOME, TONE_VAR, fmtDate, type Tone } from "@/ui/labels";
-import { QUEUES, ageOf, lateness, useAllCases, type RoleKey } from "@/ui/data";
+import { QUEUES, ageOf, isLateRow, lateness, useAllCases, type RoleKey } from "@/ui/data";
 import { Avatar, Chip, CountUp, Empty, LoadError, Segmented, Skeleton } from "./ui";
 import { CaseContext, type CaseCtx } from "./case/context";
 import { TaskCard, dueWords } from "./case/TaskPanel";
@@ -80,7 +80,7 @@ export function Worklist() {
 
   const kpis: { label: string; n: number; tone: Tone; hint: string }[] = [
     { label: "Open follow-ups", n: open.length, tone: "slate", hint: `${new Set(open.map((r) => r.patientId)).size} patients` },
-    { label: "Overdue", n: open.filter((r) => r.due.state === "overdue").length, tone: "rose", hint: "past the documented window" },
+    { label: "Overdue", n: open.filter(isLateRow).length, tone: "rose", hint: "past the documented window" },
     { label: "Need a decision", n: open.filter((r) => r.categories.includes("evidence_to_verify") || r.categories.includes("needs_review")).length, tone: "teal", hint: "evidence or a result to review" },
     { label: "Blocked", n: open.filter((r) => r.categories.includes("blocked")).length, tone: "orange", hint: "a barrier is in the way" },
     { label: "Nobody named", n: open.filter((r) => r.owner.state === "none").length, tone: "violet", hint: "no owner at all, not even suggested" },

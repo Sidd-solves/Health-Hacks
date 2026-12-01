@@ -3,7 +3,7 @@
  * unreviewed results or records CareThread has not read yet. "No open follow-ups" is not "nothing left".
  */
 import type { CaseState } from "@/shared/types";
-import { isClosed } from "./data";
+import { isClosed, isLate } from "./data";
 
 /** Records CareThread has not fully read: no reading step finished, or a reading step failed and never succeeded later. */
 export function unanalyzedDocs(s: CaseState) {
@@ -19,7 +19,8 @@ export function caseGaps(s: CaseState) {
   const open = s.tasks.filter((t) => !isClosed(t.outcome));
   return {
     open,
-    overdue: open.filter((t) => t.due.state === "overdue").length,
+    overdue: open.filter(isLate).length,
+    proof: open.filter((t) => t.outcome === "evidence_found" || t.outcome === "awaiting_review").length,
     unreviewed: s.results.filter((r) => !r.reviewedBy).length,
     waitingOrders: s.orders.filter((o) => o.state === "requested").length,
     unanalyzed: unanalyzedDocs(s),
@@ -29,5 +30,6 @@ export function caseGaps(s: CaseState) {
 /** A barrier on a follow-up that is already closed: kept as history, never shown as a next step. */
 export function barrierIsPast(s: CaseState, taskId: string) {
   const t = s.tasks.find((x) => x.id === taskId);
-  return !!t && isClosed(t.outcome);
+  // Closed, or done and waiting for a clinician's check: either way the barrier no longer blocks anything.
+  return !!t && (isClosed(t.outcome) || t.outcome === "evidence_found" || t.outcome === "awaiting_review");
 }
