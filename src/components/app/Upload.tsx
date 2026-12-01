@@ -20,6 +20,7 @@ type Ev =
   | { stage: "vision"; pages: number[] }
   | { stage: "vision_done"; pages: number[]; ms: number; replayed?: boolean }
   | { stage: "split"; lines: number }
+  | { stage: "ai_off"; message: string }
   | { stage: "split_done"; records: number; ms: number; replayed?: boolean }
   | { stage: "done"; packet: Packet; match: { id: string; name: string } | null; matches?: ({ id: string; name: string } | null)[]; file: string }
   | { stage: "error"; message: string };
@@ -77,6 +78,8 @@ export function Upload() {
   const [batchTotal, setBatchTotal] = useState(0);
   /** This exact file was read before: answers come from the recording, not new live calls. Said out loud, never hidden. */
   const [replayed, setReplayed] = useState(false);
+  /** Live AI spending limit reached: said plainly, the file is still read as far as rules and recordings allow. */
+  const [aiOff, setAiOff] = useState<string | null>(null);
   const batch = useBatchBuild(file);
   const [useMatch, setUseMatch] = useState(true);
   const [name, setName] = useState("");
@@ -100,6 +103,7 @@ export function Upload() {
       setLog([]);
       setPages([]);
       setReplayed(false);
+      setAiOff(null);
       resetElapsed();
       const fd = new FormData();
       fd.set("file", f);
@@ -152,6 +156,9 @@ export function Upload() {
           setKeep(ev.packet.records.map(() => true));
           setReadMs(elapsedRef.current);
           setPhase("review");
+        } else if (ev.stage === "ai_off") {
+          setAiOff(ev.message);
+          note(`${ev.message} A file read before still replays; anything new is held, never guessed.`, "var(--amber)");
         } else if (ev.stage === "error") throw new Error(ev.message);
       }
     },
@@ -210,6 +217,7 @@ export function Upload() {
   const reset = () => {
     batch.reset();
     setReplayed(false);
+    setAiOff(null);
     setBatchTotal(0);
     setPhase("idle");
     setPacket(null);
@@ -323,6 +331,14 @@ export function Upload() {
             </div>
           </div>
 
+          {aiOff && !replayed && phase !== "reading" && (
+            <div className="fade mb-3 flex items-center gap-2 rounded-xl border border-[color-mix(in_oklab,var(--amber)_40%,var(--line))] bg-[color-mix(in_oklab,var(--amber)_8%,transparent)] px-3.5 py-2 text-[12.5px] text-ink-2">
+              <ShieldAlert size={14} className="shrink-0 text-[var(--amber)]" />
+              <span>
+                <b className="text-ink">Live AI limit reached.</b> {aiOff} Scanned pages stay unread and records are split one per page. Building saves them as &ldquo;held, not read&rdquo; until the limit is raised.
+              </span>
+            </div>
+          )}
           {replayed && phase !== "reading" && (
             <div className="fade mb-3 flex items-center gap-2 rounded-xl border border-[color-mix(in_oklab,var(--amber)_40%,var(--line))] bg-[color-mix(in_oklab,var(--amber)_8%,transparent)] px-3.5 py-2 text-[12.5px] text-ink-2">
               <RotateCcw size={14} className="shrink-0 text-[var(--amber)]" />

@@ -10,7 +10,7 @@ import { Impact } from "./Impact";
 const GAP_NOTE: Record<string, string> = {
   concernStatus:
     "The label for the original clinical question (for example \"suspected\" vs \"being investigated\") often differs from the human label on borderline wording. When the words don't support a stronger status, the engine shows the weaker one and flags it for review. It never affects whether a follow-up is closed.",
-  conflicts: "Only one labeled case has records that disagree, too few to measure. Missed in that case; treat contradiction detection as unproven.",
+  conflicts: "Only one labeled case in this set has records that disagree, too few to measure here. See the conflict suite below.",
   noFollowUpPreserved: "One report's \"no follow-up needed\" sentence was not tied to its finding; no task was created from it.",
   evidence: "A few evidence classifications differ from the labels; completion still requires the rules gate and a clinician.",
   barriers: "One barrier was not detected in replay; barriers never close a follow-up on their own.",
@@ -105,6 +105,7 @@ export function Quality() {
           </div>
         );
       })()}
+      <ConflictSuite />
       <div className="card mb-3">
         <div className="card-head">How CareThread stays safe</div>
         <ul className="grid gap-x-6 gap-y-2 px-4 py-3 text-[12.5px] md:grid-cols-2">
@@ -181,6 +182,65 @@ function BuildLine({ run, mode }: { run: string; mode?: string }) {
       <span className={chip} style={{ color: ai === "live" ? "var(--emerald)" : "var(--amber)" }}>
         live AI in this deployment: {ai === "live" ? "on" : ai ? "off" : "checking"}
       </span>
+    </div>
+  );
+}
+
+type SuiteCase = { id: string; kind: "conflict" | "agree"; title: string; why: string; pass: boolean; held: number; conflicts: { description: string; a: string; b: string }[] };
+type Suite = { status?: "not_run"; generatedAt?: string; mode?: string; summary?: { detected: number; conflictCases: number; quiet: number; agreeCases: number; unread: number }; scan?: { cases: number; falseConflicts: number }; cases?: SuiteCase[] };
+
+/** Records that disagree, and look-alikes that agree: measured on their own, every case listed. */
+function ConflictSuite() {
+  const r = useApi<Suite>("/api/evals/conflicts");
+  const d = r.data;
+  if (!d) return null;
+  if (d.status === "not_run" || !d.summary || !d.cases)
+    return (
+      <div className="card mb-3 p-3.5 text-[12.5px] text-ink-2">
+        <b className="text-ink">Conflict detection suite: not run yet.</b> 6 cases where two records disagree and 3 that only look like they might. Until it runs live, treat contradiction detection as unproven.
+        {d.scan && (
+          <span className="mt-1 block">
+            Already measured: <b className="text-ink">{d.scan.falseConflicts}</b> false conflict{d.scan.falseConflicts === 1 ? "" : "s"} raised across {d.scan.cases} labeled cases whose records agree.
+          </span>
+        )}
+      </div>
+    );
+  const s = d.summary;
+  const live = d.mode === "live" || d.mode === "recorded";
+  return (
+    <div className="card mb-3 overflow-hidden">
+      <div className="card-head">
+        Conflict detection suite <span className="font-normal text-ink-3">records that disagree, and look-alikes that don&apos;t</span>
+        {d.generatedAt && <span className="ml-auto text-[11px] font-normal text-ink-3">{live ? "Claude Sonnet 5.5 answers" : d.mode} · {fmtDate(d.generatedAt)}</span>}
+      </div>
+      <div className="grid gap-px bg-[var(--line)] sm:grid-cols-3">
+        {[
+          { k: "Contradictions caught", v: `${s.detected}/${s.conflictCases}`, c: s.detected === s.conflictCases ? "var(--emerald)" : "var(--amber)" },
+          { k: "Agreeing pairs left alone", v: `${s.quiet}/${s.agreeCases}`, c: s.quiet === s.agreeCases ? "var(--emerald)" : "var(--amber)" },
+          { k: "False conflicts on 225 labeled cases", v: d.scan ? String(d.scan.falseConflicts) : "not scanned", c: d.scan && !d.scan.falseConflicts ? "var(--emerald)" : "var(--ink-3)" },
+        ].map((t) => (
+          <div key={t.k} className="bg-[var(--surface)] px-4 py-2.5">
+            <div className="text-[11.5px] text-ink-3">{t.k}</div>
+            <div className="text-[20px] font-semibold tabular-nums" style={{ color: t.c }}>{t.v}</div>
+          </div>
+        ))}
+      </div>
+      <ul className="divide-y divide-[var(--line)]">
+        {d.cases.map((c) => (
+          <li key={c.id} className="flex items-start gap-2.5 px-4 py-2 text-[12px]">
+            <span className="mt-0.5 shrink-0 rounded px-1.5 text-[10.5px] font-semibold" style={{ background: c.pass ? "color-mix(in oklab, var(--emerald) 16%, transparent)" : "color-mix(in oklab, var(--rose) 16%, transparent)", color: c.pass ? "var(--emerald)" : "var(--rose)" }}>
+              {c.pass ? "PASS" : "MISS"}
+            </span>
+            <div className="min-w-0">
+              <div className="font-medium">
+                {c.title} <span className="font-normal text-ink-3">· {c.kind === "conflict" ? "should flag" : "should stay quiet"}</span>
+              </div>
+              <div className="text-[11.5px] text-ink-3">{c.why}{c.held ? ` · ${c.held} record(s) not read` : ""}</div>
+              {c.conflicts[0] && <div className="mt-0.5 truncate text-[11.5px] text-ink-2">Flagged: {c.conflicts[0].description}</div>}
+            </div>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

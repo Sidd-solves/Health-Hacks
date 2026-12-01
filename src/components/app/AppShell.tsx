@@ -187,8 +187,8 @@ function Nav() {
       {NAV.map((n) => {
         const active = isActive(n.href, path);
         return (
-          <Link key={n.href} href={n.href} aria-current={active ? "page" : undefined} className={`relative flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1.5 text-[13px] transition-colors ${active ? "bg-[var(--surface-3)] font-semibold text-ink" : "text-ink-3 hover:text-ink"}`}>
-            <n.icon size={13} style={{ color: n.c }} /> {n.label}
+          <Link key={n.href} href={n.href} title={n.label} aria-current={active ? "page" : undefined} className={`relative flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1.5 text-[13px] transition-colors ${active ? "bg-[var(--surface-3)] font-semibold text-ink" : "text-ink-3 hover:bg-[var(--surface-2)] hover:text-ink"}`}>
+            <n.icon size={14} style={{ color: n.c }} /> <span className={active ? "" : "sr-only"}>{n.label}</span>
           </Link>
         );
       })}
@@ -210,9 +210,9 @@ function TabBar() {
             {NAV.filter((n) => n.group === g).map((n) => {
               const active = isActive(n.href, path);
               return (
-                <Link key={n.href} href={n.href} aria-current={active ? "page" : undefined} className={`relative flex h-10 shrink-0 items-center gap-1.5 px-2.5 text-[13px] transition-colors ${active ? "font-semibold text-ink" : "text-ink-3 hover:text-ink"}`}>
-                  <n.icon size={14} style={{ color: n.c, opacity: active ? 1 : 0.75, filter: active ? `drop-shadow(0 0 6px ${n.c})` : undefined }} />
-                  {n.label}
+                <Link key={n.href} href={n.href} title={n.label} aria-current={active ? "page" : undefined} className={`group/tab relative flex h-10 shrink-0 items-center gap-1.5 px-2.5 text-[13px] transition-colors ${active ? "font-semibold text-ink" : "text-ink-3 hover:text-ink"}`}>
+                  <n.icon size={15} className="transition-transform group-hover/tab:scale-110" style={{ color: n.c, opacity: active ? 1 : 0.8, filter: active ? `drop-shadow(0 0 6px ${n.c})` : undefined }} />
+                  <span className={active ? "" : "sr-only min-[1360px]:not-sr-only"}>{n.label}</span>
                   {n.href === "/app" && wl.data && <span className="rounded bg-[var(--surface-3)] px-1.5 text-[11px] text-ink-2 tabular-nums">{open}</span>}
                   {active && <span className="tab-glow absolute inset-x-2 bottom-0 h-[2px] rounded-full" style={{ background: n.c, boxShadow: `0 0 12px ${n.c}` }} />}
                 </Link>
