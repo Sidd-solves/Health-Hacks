@@ -49,3 +49,20 @@ describe("concern status rulebook (from real note wording)", () => {
     expect(locateConcern(t, "Exertional chest tightness")).toBeGreaterThan(t.indexOf("A/P"));
   });
 });
+
+describe("an uncertain CAUSE is not an uncertain condition", () => {
+  it("'Anemia, likely from bleeding' documents the anemia", () => {
+    expect(ruleStatus("2. Iron deficiency anemia, likely from heavy menstrual bleeding.\n   Start ferrous sulfate 325 mg PO daily w/ vit C.\n   Celiac panel (tTG-IgA) to evaluate for malabsorption.\n   Recheck CBC and ferritin in 3 months.", true, "Iron deficiency anemia")?.status).toBe("established");
+    expect(rule("Anemia, likely from bleeding.")).toBe("established");
+  });
+  it("'Possible anemia' and 'Evaluate for anemia' stay uncertain, and differ", () => {
+    expect(rule("Possible anemia.")).toBe("suspected");
+    expect(rule("Evaluate for anemia.")).toBe("investigating");
+    expect(rule("Leukocytosis - mild, likely reactive.")).toBe("suspected");
+  });
+  it("the wording guard allows 'established' only when the hedge is about the cause", async () => {
+    const { checkConcernStatus } = await import("./wording");
+    expect(checkConcernStatus("Iron deficiency anemia, likely from heavy menstrual bleeding.", "established").ok).toBe(true);
+    expect(checkConcernStatus("Possible iron deficiency anemia.", "established").ok).toBe(false);
+  });
+});

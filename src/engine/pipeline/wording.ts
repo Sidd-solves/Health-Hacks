@@ -30,6 +30,17 @@ const HEDGE = [
   /\?\s*\w/,
 ];
 
+/**
+ * A hedge about a condition's CAUSE, not the condition: "Iron deficiency anemia, likely from heavy
+ * menstrual bleeding" documents the anemia and is unsure only where it comes from.
+ * ("Leukocytosis, likely reactive" has no cause clause: that hedge is about the finding itself.)
+ */
+export const CAUSE_HEDGE = /,?\s*\b(?:most\s+)?(?:likely|probably|possibly|presumably|presumed|suspected(?:\s+to\s+be)?)\s+(?:from|due\s+to|secondary\s+to|caused\s+by|related\s+to|because\s+of|2\/2)\b[^.;\n]*/gi;
+/** The words with any cause-only hedge removed. */
+export const stripCause = (s: string) => s.replace(CAUSE_HEDGE, "");
+/** A diagnosis line whose only hedge is about its cause: "2. Iron deficiency anemia, likely from ...". */
+export const CAUSE_ONLY_LINE = /^[\s#\d.)-]*[A-Za-z][^,;:\n?]{2,60},\s*(?:most\s+)?(?:likely|probably|possibly|presumably|presumed)\s+(?:from|due\s+to|secondary\s+to|caused\s+by|related\s+to|because\s+of|2\/2)\b/im;
+
 /** Language that genuinely documents an established condition. */
 const ESTABLISHED = [/\bdiagnosed with\b/i, /\bconfirmed\b/i, /\bknown\b/i, /\bhistory of\b|\bh\/o\b/i, /\bestablished\b/i, /\bdx:?\b/i, /\b(well[- ])?controlled\b/i, /\bchronic\b/i, /\bstable on\b/i, /^[\s#\d.)-]*[A-Za-z][^.;:\n]{2,60}?[,\-–]\s*(improving|stable|worsening|resolving|unchanged)\b/i, /^\s*(assessment|diagnos[ie]s|impression)\s*:/im];
 
@@ -58,8 +69,9 @@ export interface WordingCheck {
  * explicit established language AND no hedging.
  */
 export function checkConcernStatus(statusWords: string, proposed: ConcernStatus): WordingCheck {
-  const hedged = HEDGE.some((r) => r.test(statusWords));
-  const established = ESTABLISHED.some((r) => r.test(statusWords));
+  const own = CAUSE_ONLY_LINE.test(statusWords) ? stripCause(statusWords) : statusWords;
+  const hedged = HEDGE.some((r) => r.test(own));
+  const established = ESTABLISHED.some((r) => r.test(statusWords)) || CAUSE_ONLY_LINE.test(statusWords);
   const allowed: ConcernStatus[] = ["unclear", "suspected", "investigating"];
   if (NEGATED.some((r) => r.test(statusWords))) allowed.push("not_pursued");
   if (PRIOR.some((r) => r.test(statusWords))) allowed.push("previously_considered");

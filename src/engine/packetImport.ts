@@ -112,12 +112,33 @@ export async function importPacket(
  * Check every record in parallel (they are independent), then read them one after another in date
  * order, each as of its own arrival, then run the rules once more as of today.
  */
-export function processImported(patientId: string, docs: { id: string; arrivedAt: string }[], actor: Actor): Promise<void> {
+/**
+ * A record split out of a fax keeps the fax's page header ("P.07/08"), so on its own it can look
+ * like pages are missing. When the whole file was received, page completeness was already checked
+ * at the file level: drop that page-count warning (any other "incomplete" finding stays).
+ */
+export function pagesCheckedAtFileLevel(text: string, reason: string, filePages?: number): boolean {
+  if (!filePages || !/\bpages?\b|\bP\.\s?\d/i.test(reason)) return false;
+  const totals = [...text.matchAll(/\bP\.?\s*\d{1,3}\s*\/\s*(\d{1,3})\b|\bpage\s+\d{1,3}\s+of\s+(\d{1,3})\b/gi)].map((m) => Number(m[1] ?? m[2]));
+  return totals.length > 0 && Math.max(...totals) <= filePages;
+}
+
+export function processImported(patientId: string, docs: { id: string; arrivedAt: string }[], actor: Actor, filePages?: number): Promise<void> {
   const prev = running.get(patientId) ?? Promise.resolve();
   const next = prev.then(async () => {
     const t0 = Date.now();
     const lap = (what: string) => console.log(`[packet] ${patientId} ${what} at ${((Date.now() - t0) / 1000).toFixed(1)}s`);
     await Promise.all(docs.map((d) => withClock(d.arrivedAt, () => validateDocument(d.id, actor)).catch((e) => console.error("[packet] validate", d.id, e))));
+    if (filePages) {
+      const store = getStore();
+      for (const d of docs) {
+        const row = await store.getDocument(d.id);
+        if (!row) continue;
+        const doc = row.document;
+        const keep = doc.issues.filter((i) => !(i.kind === "incomplete" && pagesCheckedAtFileLevel(doc.text, i.message, filePages)));
+        if (keep.length !== doc.issues.length) await store.updateDocument(d.id, { ...doc, issues: keep });
+      }
+    }
     lap("checked");
     for (const d of docs) {
       try {

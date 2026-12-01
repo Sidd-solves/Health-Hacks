@@ -30,7 +30,7 @@ import { runFindBarriers } from "./steps/findBarriers";
 import { runReviewCompletion, type ReviewOutput } from "./steps/reviewCompletion";
 import { recordUncertaintyRun, runCheckCompleteness, runProposeEscalation, runProposeOwner } from "./steps/secondary";
 import type { StepInput, StepOutcome } from "./steps/common";
-import { bestOrderMatch, gateEvidence } from "../rules/matching";
+import { bestOrderMatch, gateEvidence, predates } from "../rules/matching";
 import { decideOutcome } from "../rules/completion";
 import { classifyRecommendation, orderFulfilsRecommendation } from "../rules/dedupe";
 import { appointmentStatusConflicts, conflictFromInconsistency } from "../rules/conflicts";
@@ -373,6 +373,7 @@ async function rulesPassInner(patientId: string, trigger: string, ctx: RulesCont
             o.id !== best.order.id &&
             o.citations[0]?.documentId === best.order.citations[0]?.documentId &&
             !state.results.some((r) => r.orderId === o.id) &&
+            !(cand.examDate && o.orderedAt && predates(cand.examDate, o.orderedAt)) &&
             testNamedIn(o.label, rtext),
         );
         await write(

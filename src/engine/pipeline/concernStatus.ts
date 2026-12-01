@@ -15,7 +15,7 @@
 import { z } from "zod";
 import type { ConcernStatus } from "@/shared/types";
 import { MODELS } from "@/shared/ai";
-import { checkConcernStatus } from "./wording";
+import { CAUSE_ONLY_LINE, checkConcernStatus, stripCause } from "./wording";
 import { runStep, SHARED_RULES } from "./llm";
 
 export const JUDGE_VERSION = "judge_concern_status@2";
@@ -67,11 +67,23 @@ function ruledOutNear(block: string, label: string): boolean {
     .some((clause) => RULED_OUT.test(clause) && (!keys.length || keys.some((k) => clause.toLowerCase().includes(k.length > 6 ? k.slice(0, 6) : k))));
 }
 
+/** Workup words in a clause about THIS concern ("evaluate for malabsorption" under anemia is about its cause). */
+function workupNear(block: string, label: string): boolean {
+  const keys = (label.toLowerCase().match(/[a-z]{3,}/g) ?? []).filter((w) => !STOP.has(w));
+  return block
+    .split(/[.;\n]+/)
+    .some((clause) => WORKUP.test(clause) && (!keys.length || keys.some((k) => clause.toLowerCase().includes(k.length > 6 ? k.slice(0, 6) : k))));
+}
+
 export function ruleStatus(block: string, hasLinkedOrder: boolean, label = ""): RuleVerdict {
   const hearsay = HEARSAY.test(block);
   const ruledOut = label ? ruledOutNear(block, label) : RULED_OUT.test(block);
-  const workup = WORKUP.test(block);
-  const hedged = HEDGED_DX.test(block);
+  // A diagnosis whose only uncertainty is its cause: the condition is documented; the cause is not.
+  const causeOnly = CAUSE_ONLY_LINE.test(block);
+  const workup = causeOnly && label ? workupNear(block, label) : WORKUP.test(block);
+  // Only a "<diagnosis>, likely from <cause>" line has its cause hedge set aside; any other hedge still counts.
+  const hedged = HEDGED_DX.test(causeOnly ? stripCause(block) : block);
+  if (causeOnly && !hearsay && !ruledOut && !workup && !hedged) return { status: "established", rule: "R5" };
   const established = ESTABLISHED.test(block) && checkConcernStatus(block, "established").ok;
   const negatedDx = /\b(never|not|no|denies|without)\b[^.\n]{0,25}\b(diagnosed|known|history|dx)\b/i.test(block);
   if (hearsay) return { status: "unclear", rule: "R1" };

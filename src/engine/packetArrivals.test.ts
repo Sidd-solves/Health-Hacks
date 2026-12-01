@@ -15,3 +15,17 @@ describe("arrivals (records imported into a case)", () => {
     for (const a of at) expect(Date.parse(a)).toBeLessThanOrEqual(Date.parse(now));
   });
 });
+
+import { pagesCheckedAtFileLevel } from "./packetImport";
+
+describe("page completeness is judged on the whole file", () => {
+  const fax = "SEP-10-2026 16:49  FROM:NORTHSIDE FAM MED   P.07/08\nAPPOINTMENT ...";
+  it("a page-7-of-8 record from a fully received 8-page file is not missing pages", () => {
+    expect(pagesCheckedAtFileLevel(fax, "Document looks incomplete: fax header shows page 7 of 8; other pages missing.", 8)).toBe(true);
+  });
+  it("keeps the warning when the file really was short, or the problem is not about pages", () => {
+    expect(pagesCheckedAtFileLevel(fax, "Document looks incomplete: other pages missing.", 6)).toBe(false);
+    expect(pagesCheckedAtFileLevel(fax, "Document looks incomplete: the impression section is cut off.", 8)).toBe(false);
+    expect(pagesCheckedAtFileLevel(fax, "Document looks incomplete: pages missing.", undefined)).toBe(false);
+  });
+});
