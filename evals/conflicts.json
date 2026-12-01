@@ -1,0 +1,9 @@
+{
+  "scan": {
+    "cases": 224,
+    "falseConflicts": 1,
+    "where": [
+      "amended-report (1)"
+    ]
+  }
+}

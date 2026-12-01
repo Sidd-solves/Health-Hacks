@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T18:13:18.579Z",
+  "generatedAt": "2026-12-01T03:26:21.274Z",
   "mode": "recorded",
   "modeNote": "Replayed recorded model responses (deterministic). Steps without a recorded response failed and count against the metrics.",
   "disclaimer": "Synthetic, fictional cases only. These are engineering measurements, not clinical validation. No claim of clinical effectiveness.",
@@ -251,15 +251,13 @@
         "definition": "Labeled contradictions between two documents detected.",
         "direction": "higher_is_better",
         "target": 0.8,
-        "numerator": 0,
+        "numerator": 1,
         "denominator": 1,
-        "value": 0,
-        "failures": [
-          "[conflicting-referral] Conflict not detected: cancel"
-        ],
+        "value": 1,
+        "failures": [],
         "spread": {
-          "min": 0,
-          "max": 0,
+          "min": 1,
+          "max": 1,
           "runs": 1
         }
       },
@@ -319,8 +317,8 @@
         "definition": "All engine citations whose quote equals the document text at its offsets.",
         "direction": "higher_is_better",
         "target": 1,
-        "numerator": 3408,
-        "denominator": 3408,
+        "numerator": 3348,
+        "denominator": 3348,
         "value": 1,
         "failures": [],
         "spread": {
@@ -533,12 +531,10 @@
         "definition": "Labeled contradictions between two documents detected.",
         "direction": "higher_is_better",
         "target": 0.8,
-        "numerator": 0,
+        "numerator": 1,
         "denominator": 1,
-        "value": 0,
-        "failures": [
-          "[conflicting-referral] Conflict not detected: cancel"
-        ]
+        "value": 1,
+        "failures": []
       },
       {
         "id": "documentIssues",
@@ -581,8 +577,8 @@
         "definition": "All engine citations whose quote equals the document text at its offsets.",
         "direction": "higher_is_better",
         "target": 1,
-        "numerator": 1845,
-        "denominator": 1845,
+        "numerator": 1817,
+        "denominator": 1817,
         "value": 1,
         "failures": []
       },
@@ -816,8 +812,8 @@
         "definition": "All engine citations whose quote equals the document text at its offsets.",
         "direction": "higher_is_better",
         "target": 1,
-        "numerator": 1563,
-        "denominator": 1563,
+        "numerator": 1531,
+        "denominator": 1531,
         "value": 1,
         "failures": []
       },
@@ -931,8 +927,8 @@
           "den": 2
         },
         "citationExact": {
-          "num": 54,
-          "den": 54
+          "num": 46,
+          "den": 46
         },
         "wordingViolations": {
           "num": 0,
@@ -1008,11 +1004,8 @@
           "den": 1
         },
         "conflicts": {
-          "num": 0,
-          "den": 1,
-          "failures": [
-            "Conflict not detected: cancel"
-          ]
+          "num": 1,
+          "den": 1
         },
         "documentIssues": {
           "num": 0,
@@ -1027,8 +1020,8 @@
           "den": 2
         },
         "citationExact": {
-          "num": 22,
-          "den": 22
+          "num": 26,
+          "den": 26
         },
         "wordingViolations": {
           "num": 0,
@@ -3367,8 +3360,8 @@
           "den": 1
         },
         "citationExact": {
-          "num": 21,
-          "den": 21
+          "num": 13,
+          "den": 13
         },
         "wordingViolations": {
           "num": 0,
@@ -4537,8 +4530,8 @@
           "den": 1
         },
         "citationExact": {
-          "num": 17,
-          "den": 17
+          "num": 13,
+          "den": 13
         },
         "wordingViolations": {
           "num": 0,
@@ -6877,8 +6870,8 @@
           "den": 1
         },
         "citationExact": {
-          "num": 17,
-          "den": 17
+          "num": 13,
+          "den": 13
         },
         "wordingViolations": {
           "num": 0,
@@ -9217,8 +9210,8 @@
           "den": 1
         },
         "citationExact": {
-          "num": 17,
-          "den": 17
+          "num": 13,
+          "den": 13
         },
         "wordingViolations": {
           "num": 0,
@@ -11557,8 +11550,8 @@
           "den": 1
         },
         "citationExact": {
-          "num": 18,
-          "den": 18
+          "num": 14,
+          "den": 14
         },
         "wordingViolations": {
           "num": 0,
@@ -12727,8 +12720,8 @@
           "den": 1
         },
         "citationExact": {
-          "num": 18,
-          "den": 18
+          "num": 14,
+          "den": 14
         },
         "wordingViolations": {
           "num": 0,
@@ -13537,8 +13530,8 @@
           "den": 1
         },
         "citationExact": {
-          "num": 18,
-          "den": 18
+          "num": 14,
+          "den": 14
         },
         "wordingViolations": {
           "num": 0,
@@ -13897,8 +13890,8 @@
           "den": 1
         },
         "citationExact": {
-          "num": 18,
-          "den": 18
+          "num": 14,
+          "den": 14
         },
         "wordingViolations": {
           "num": 0,
@@ -14797,8 +14790,8 @@
           "den": 1
         },
         "citationExact": {
-          "num": 18,
-          "den": 18
+          "num": 14,
+          "den": 14
         },
         "wordingViolations": {
           "num": 0,
@@ -15067,8 +15060,8 @@
           "den": 1
         },
         "citationExact": {
-          "num": 18,
-          "den": 18
+          "num": 14,
+          "den": 14
         },
         "wordingViolations": {
           "num": 0,
@@ -15967,8 +15960,8 @@
           "den": 1
         },
         "citationExact": {
-          "num": 26,
-          "den": 26
+          "num": 22,
+          "den": 22
         },
         "wordingViolations": {
           "num": 0,
@@ -16237,8 +16230,8 @@
           "den": 1
         },
         "citationExact": {
-          "num": 18,
-          "den": 18
+          "num": 14,
+          "den": 14
         },
         "wordingViolations": {
           "num": 0,
@@ -17407,8 +17400,8 @@
           "den": 1
         },
         "citationExact": {
-          "num": 16,
-          "den": 16
+          "num": 12,
+          "den": 12
         },
         "wordingViolations": {
           "num": 0,
