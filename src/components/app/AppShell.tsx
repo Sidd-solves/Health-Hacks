@@ -402,7 +402,7 @@ function DemoMenu() {
   };
   return (
     <div ref={ref} className="relative">
-      <button className="btn h-8" onClick={() => setOpen(!open)}>
+      <button className="btn h-8" aria-label="Demo controls" aria-expanded={open} onClick={() => setOpen(!open)}>
         <FlaskConical size={13} className="text-amber" /> <span className="hidden sm:inline">Demo</span>
       </button>
       {open && (

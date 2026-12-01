@@ -433,6 +433,9 @@ const ACTION_STEPS: ProposedAction["state"][] = ["proposed", "approved", "sent",
 /** A pending proposal is obsolete once its follow-up has completion evidence or is closed: never offer to arrange care that already happened. */
 export function isObsolete(a: ProposedAction, state: CaseState) {
   if (a.state !== "proposed" && a.state !== "edited") return false;
+  // A patient explanation is judged by when it was written (a.outdated), not by the task's state:
+  // a new "your MRI was done" draft written after the proof arrived is exactly what should be sent.
+  if (a.kind === "patient_explanation") return false;
   const t = a.taskId ? state.tasks.find((x) => x.id === a.taskId) : undefined;
   return Boolean(t && (isClosed(t.outcome) || t.outcome === "evidence_found"));
 }
@@ -467,6 +470,11 @@ function ActionCard({ a }: { a: ProposedAction }) {
           {obsolete ? "No longer needed: completion evidence for this follow-up arrived. Kept for the record; nothing will be sent." : a.state === "rejected" ? "Rejected." : "Deferred."}
         </div>
       )}
+      {a.outdated && (a.state === "proposed" || a.state === "edited") && !obsolete && (
+        <div className="mb-2 rounded-md border border-[color-mix(in_oklab,var(--amber)_45%,var(--line))] bg-[color-mix(in_oklab,var(--amber)_8%,transparent)] px-2.5 py-1.5 text-[11.5px] text-ink-2">
+          <b className="text-ink">Outdated draft.</b> It was written before {a.outdated}. It can&apos;t be approved; use Explain to patient to write a new one. The patient has not seen it.
+        </div>
+      )}
       {editing && <textarea value={draft} onChange={(e) => setDraft(e.target.value)} rows={4} className="field mb-2 h-auto py-2" />}
       <div className="flex flex-wrap items-center gap-1.5">
         <span className="mr-auto flex items-center gap-1.5 text-[11px] text-ink-3">
@@ -486,7 +494,7 @@ function ActionCard({ a }: { a: ProposedAction }) {
             <button className="btn btn-ghost" disabled={!!busy} onClick={() => run("rej", (x) => apiPost(`/api/actions/${a.id}`, x, { decision: "reject", note: "Not needed", patientId }), "Rejected")}>
               Reject
             </button>
-            <button className="btn btn-primary" disabled={!!busy} onClick={() => run("ok", (x) => apiPost(`/api/actions/${a.id}`, x, { decision: "approve", patientId }), "Approved. Simulated send only; nothing left the demo.")}>
+            <button className="btn btn-primary" disabled={!!busy || Boolean(a.outdated)} title={a.outdated ? "Outdated: write a new draft" : undefined} onClick={() => run("ok", (x) => apiPost(`/api/actions/${a.id}`, x, { decision: "approve", patientId }), "Approved. Simulated send only; nothing left the demo.")}>
               <Send size={12} /> Approve and send
             </button>
           </>

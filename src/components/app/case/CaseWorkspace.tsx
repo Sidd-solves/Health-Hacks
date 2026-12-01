@@ -20,7 +20,8 @@ import { TaskList } from "./TaskPanel";
 import { Thread } from "./Thread";
 
 interface ReviewQueue {
-  items: { documentId?: string; targetId?: string; reason: string; sources: string[]; at: string; documentTitle?: string }[];
+  items: { key: string; documentId?: string; targetId?: string; reason: string; sources: string[]; at: string; documentTitle?: string }[];
+  resolved?: { key: string; reason: string; decision: "accepted" | "corrected" | "dismissed"; note?: string; by: string; decidedAt: string; documentTitle?: string }[];
   failedRuns?: { step: string; error?: string }[];
 }
 
@@ -390,28 +391,111 @@ function OrdersTable() {
 
 function ReviewFlags({ patientId }: { patientId: string }) {
   const q = useApi<ReviewQueue>(`/api/cases/${patientId}/review-queue`);
+  const { state, setActive, readOnly } = useCase();
+  const { run, busy } = useAction();
+  const [noteFor, setNoteFor] = useState<{ key: string; decision: "corrected" | "dismissed" } | null>(null);
+  const [note, setNote] = useState("");
+  const [showDone, setShowDone] = useState(false);
   const items = q.data?.items ?? [];
-  if (!items.length) return null;
+  const done = q.data?.resolved ?? [];
+  if (!items.length && !done.length) return null;
+  // The quoted words in a flag ("FERRITIN 6 L ng/mL 15-150"), located in the record so a person can see them in place.
+  const sourceOf = (x: ReviewQueue["items"][number]): Citation | null => {
+    const quote = /"([^"]{3,300})"/.exec(x.reason)?.[1];
+    const doc = state.documents.find((d) => d.id === x.documentId);
+    if (!doc) return null;
+    const at = quote ? doc.text.indexOf(quote) : -1;
+    return at >= 0 ? { documentId: doc.id, start: at, end: at + quote!.length, quote: quote! } : { documentId: doc.id, start: 0, end: Math.min(80, doc.text.length), quote: doc.text.slice(0, Math.min(80, doc.text.length)) };
+  };
+  const decide = (key: string, decision: "accepted" | "corrected" | "dismissed", n?: string) =>
+    run(`rv-${key}`, (a) => apiPost(`/api/cases/${patientId}/review-queue`, a, { key, decision, note: n }), decision === "accepted" ? "Accepted. Saved to the case." : decision === "corrected" ? "Correction saved." : "Dismissed, with your reason.").then(() => {
+      setNoteFor(null);
+      setNote("");
+      q.reload();
+    });
   return (
     <section className="card overflow-hidden">
       <div className="card-head">
         <AlertTriangle size={13} className="text-amber" /> Flagged for human review
         <span className="font-normal text-ink-3">where the AI was unsure, the engine kept the record’s own words and asks a person</span>
-        <Chip tone="amber">{items.length}</Chip>
+        {items.length > 0 && <Chip tone="amber">{items.length} to decide</Chip>}
+        {done.length > 0 && (
+          <button className="ml-auto text-[11.5px] font-normal text-ink-3 hover:text-ink" onClick={() => setShowDone(!showDone)}>
+            {showDone ? "Hide" : "Show"} {done.length} decided
+          </button>
+        )}
       </div>
       <ul>
-        {items.slice(0, 8).map((x, i) => (
-          <li key={i} className="flex items-start gap-3 border-b border-[var(--line)] px-3.5 py-2 last:border-0" style={{ "--i": i } as CSSProperties}>
-            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" />
-            <div className="min-w-0 flex-1">
-              <div className="text-[12.5px]">{x.reason}</div>
-              <div className="text-[11px] text-ink-3">
-                {x.documentTitle ?? "Case"} · {fmtDate(x.at)} · {x.sources.map((s) => UNCERTAINTY[s as keyof typeof UNCERTAINTY] ?? s).join(", ")}
+        {items.slice(0, 12).map((x, i) => {
+          const src = sourceOf(x);
+          const missedValue = /missed (finding|result|value)/i.test(x.reason) && state.results.some((r) => r.documentId === x.documentId);
+          return (
+            <li key={x.key} className="border-b border-[var(--line)] px-3.5 py-2 last:border-0" style={{ "--i": i } as CSSProperties}>
+              <div className="flex items-start gap-3">
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" />
+                <div className="min-w-0 flex-1">
+                  <div className="text-[12.5px]">{x.reason}</div>
+                  <div className="text-[11px] text-ink-3">
+                    {x.documentTitle ?? "Case"} · {fmtDate(x.at)} · {x.sources.map((s) => UNCERTAINTY[s as keyof typeof UNCERTAINTY] ?? s).join(", ")}
+                  </div>
+                </div>
               </div>
-            </div>
-          </li>
-        ))}
+              <div className="mt-1.5 flex flex-wrap items-center gap-1.5 pl-4">
+                {src && (
+                  <button className="btn btn-ghost h-6 text-[11.5px]" onClick={() => setActive(src, "amber")}>
+                    <Eye size={11} /> See it in the record
+                  </button>
+                )}
+                {!readOnly && (
+                  <>
+                    <button className="btn h-6 text-[11.5px]" disabled={!!busy} onClick={() => decide(x.key, "accepted")} title={missedValue ? "Adds these exact words to the result's summary" : "Marks it as reviewed and relevant"}>
+                      <CheckCheck size={11} /> {missedValue ? "Accept: add to the result" : "Accept"}
+                    </button>
+                    <button className="btn btn-ghost h-6 text-[11.5px]" onClick={() => setNoteFor({ key: x.key, decision: "corrected" })}>
+                      Correct
+                    </button>
+                    <button className="btn btn-ghost h-6 text-[11.5px]" onClick={() => setNoteFor({ key: x.key, decision: "dismissed" })}>
+                      Dismiss
+                    </button>
+                  </>
+                )}
+              </div>
+              {noteFor?.key === x.key && (
+                <div className="fade mt-1.5 flex flex-wrap gap-1.5 pl-4">
+                  <input
+                    autoFocus
+                    className="field h-7 min-w-[220px] flex-1 text-[12px]"
+                    placeholder={noteFor.decision === "corrected" ? "What is right (e.g. 'Return in 2 weeks is a visit, not a test')" : "Why it doesn't matter"}
+                    value={note}
+                    onChange={(e) => setNote(e.target.value)}
+                    onKeyDown={(e) => e.key === "Enter" && note.trim() && decide(x.key, noteFor.decision, note.trim())}
+                  />
+                  <button className="btn h-7 text-[11.5px]" disabled={!note.trim() || !!busy} onClick={() => decide(x.key, noteFor.decision, note.trim())}>
+                    Save {noteFor.decision === "corrected" ? "correction" : "dismissal"}
+                  </button>
+                  <button className="btn btn-ghost h-7 text-[11.5px]" onClick={() => setNoteFor(null)}>
+                    Cancel
+                  </button>
+                </div>
+              )}
+            </li>
+          );
+        })}
       </ul>
+      {showDone && (
+        <ul className="border-t border-[var(--line)] bg-[var(--surface-2)]">
+          {done.map((d) => (
+            <li key={d.key} className="flex items-start gap-2.5 px-3.5 py-1.5 text-[11.5px]">
+              <Chip tone={d.decision === "accepted" ? "emerald" : d.decision === "corrected" ? "sky" : "slate"}>{d.decision}</Chip>
+              <span className="min-w-0 flex-1 text-ink-2">
+                {d.reason}
+                {d.note ? <span className="text-ink-3"> · “{d.note}”</span> : null}
+                <span className="text-ink-4"> · {d.by}, {fmtDate(d.decidedAt)}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   );
 }

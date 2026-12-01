@@ -77,9 +77,41 @@ export function Dropdown<T extends string>({
     return () => document.removeEventListener("mousedown", close);
   }, []);
   const cur = options.find((o) => o.value === value);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const list = useRef<HTMLDivElement>(null);
+  // Keyboard: arrows move through the options, Escape closes and returns focus to the button.
+  const focusOption = (i: number) => {
+    const items = [...(list.current?.querySelectorAll<HTMLButtonElement>("[role=option]") ?? [])];
+    items[(i + items.length) % items.length]?.focus();
+  };
+  const onListKey = (e: React.KeyboardEvent) => {
+    const items = [...(list.current?.querySelectorAll<HTMLButtonElement>("[role=option]") ?? [])];
+    const at = items.indexOf(document.activeElement as HTMLButtonElement);
+    if (e.key === "ArrowDown") (e.preventDefault(), focusOption(at + 1));
+    else if (e.key === "ArrowUp") (e.preventDefault(), focusOption(at - 1));
+    else if (e.key === "Escape") {
+      e.preventDefault();
+      setOpen(false);
+      trigger.current?.focus();
+    }
+  };
   return (
-    <div ref={ref} className="relative" style={{ width, maxWidth: "100%" }}>
-      <button type="button" className="btn w-full justify-between" onClick={() => setOpen((o) => !o)}>
+    <div ref={ref} className="relative" style={{ width, maxWidth: "100%" }} onKeyDown={open ? onListKey : undefined}>
+      <button
+        ref={trigger}
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        className="btn w-full justify-between"
+        onClick={() => setOpen((o) => !o)}
+        onKeyDown={(e) => {
+          if (!open && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+            e.preventDefault();
+            setOpen(true);
+            setTimeout(() => focusOption(Math.max(0, options.findIndex((o) => o.value === value))), 0);
+          }
+        }}
+      >
         <span className={`flex min-w-0 items-center gap-2 truncate ${cur ? "" : "text-ink-3"}`}>
           {cur?.icon}
           <span className="truncate">{cur?.label ?? placeholder}</span>
@@ -87,15 +119,18 @@ export function Dropdown<T extends string>({
         <ChevronDown size={13} className={`shrink-0 text-ink-3 transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
       {open && (
-        <div className="card fade scroll-thin absolute z-50 mt-1 max-h-72 overflow-auto p-1 shadow-lg" style={{ width: typeof width === "number" ? Math.max(width, 220) : 240, [align]: 0 }}>
+        <div ref={list} role="listbox" className="card fade scroll-thin absolute z-50 mt-1 max-h-72 overflow-auto p-1 shadow-lg" style={{ width: typeof width === "number" ? Math.max(width, 220) : 240, [align]: 0 }}>
           {options.map((o) => (
             <button
               type="button"
+              role="option"
+              aria-selected={o.value === value}
               key={o.value}
               className="flex w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-left text-[12.5px] hover:bg-[var(--surface-3)]"
               onClick={() => {
                 onChange(o.value);
                 setOpen(false);
+                trigger.current?.focus();
               }}
             >
               {o.icon ?? (o.tone ? <span className="dot" style={toneStyle(o.tone)} /> : null)}

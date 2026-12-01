@@ -39,7 +39,7 @@ export function Patients() {
             {rows.length} patients with a full case (fictional or added by you; the Lost Patients scan screens a simulated clinic of hundreds more) · {rows.filter((r) => r.open.length).length} with open follow-ups · {rows.filter((r) => !r.open.length).length} with nothing unfinished (no alert raised)
           </p>
         </div>
-        <div className="ml-auto flex items-center gap-2">
+        <div className="flex w-full flex-wrap items-center gap-2 sm:ml-auto sm:w-auto">
           <Link href="/app/upload" className="btn btn-primary">
             <UserPlus size={13} /> Add patients from a PDF
           </Link>
