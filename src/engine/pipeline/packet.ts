@@ -29,9 +29,9 @@ export const PAGES_VISION_VERSION = "vision_pages@1";
 export type PacketProgress =
   | { stage: "pages"; pages: number; scanned: number[] }
   | { stage: "vision"; pages: number[] }
-  | { stage: "vision_done"; pages: number[]; ms: number }
+  | { stage: "vision_done"; pages: number[]; ms: number; replayed?: boolean }
   | { stage: "split"; lines: number }
-  | { stage: "split_done"; records: number; ms: number };
+  | { stage: "split_done"; records: number; ms: number; replayed?: boolean };
 
 export interface PacketPage {
   n: number;
@@ -70,11 +70,13 @@ const CACHE = () => process.env.CARETHREAD_MODEL_CACHE_DIR || path.join(process.
 const TYPES = ["visit_note", "order", "imaging_report", "lab_report", "consult_note", "referral", "appointment", "discharge", "patient_message", "correspondence", "outside_record"] as const;
 
 /** Read a cached answer, or make one live call (budgeted, ledgered, recorded when CARETHREAD_RECORD=1). */
-async function cached<T>(key: string, step: string, version: string, live: () => Promise<T>): Promise<T | null> {
+async function cached<T>(key: string, step: string, version: string, live: () => Promise<T>, onReplay?: () => void): Promise<T | null> {
   const file = path.join(CACHE(), `${key}.json`);
   if (fs.existsSync(file)) {
     try {
-      return (JSON.parse(fs.readFileSync(file, "utf8")) as { output: T }).output;
+      const out = (JSON.parse(fs.readFileSync(file, "utf8")) as { output: T }).output;
+      onReplay?.(); // this file was read before: the answer is a recording, not a new live call
+      return out;
     } catch {
       /* fall through to a live call */
     }
@@ -101,7 +103,7 @@ Rules:
 Reply with the transcriptions only.`;
 
 /** Transcribe only the scanned pages of a PDF, in one vision call. */
-async function transcribePages(bytes: Uint8Array, pages: number[]): Promise<Map<number, string> | null> {
+async function transcribePages(bytes: Uint8Array, pages: number[], onReplay?: () => void): Promise<Map<number, string> | null> {
   const key = sha256(JSON.stringify([PAGES_VISION_VERSION, MODELS.extraction, pages, sha256(Buffer.from(bytes).toString("base64"))]));
   const text = await cached<string>(key, "vision_pages", PAGES_VISION_VERSION, async () => {
     const { getClaude } = await import("@/shared/ai");
@@ -121,7 +123,7 @@ async function transcribePages(bytes: Uint8Array, pages: number[]): Promise<Map<
     });
     recordCost(MODELS.extraction, res.usage);
     return res.content.map((c) => (c.type === "text" ? c.text : "")).join("").trim();
-  });
+  }, onReplay);
   if (text === null) return null;
   const out = new Map<number, string>();
   const parts = text.split(/^=== PAGE (\d+) ===\s*$/m);
@@ -149,7 +151,8 @@ export async function readPages(bytes: Uint8Array, mimeType: string, onProgress?
   if (scanned.length && scanned.length <= CONFIG.upload.maxVisionPages) {
     onProgress?.({ stage: "vision", pages: scanned });
     const t0 = Date.now();
-    const got = await transcribePages(bytes, scanned).catch(() => null);
+    let replayed = false;
+    const got = await transcribePages(bytes, scanned, () => (replayed = true)).catch(() => null);
     for (const p of pages) {
       const t = got?.get(p.n);
       if (p.scanned && t) {
@@ -157,7 +160,7 @@ export async function readPages(bytes: Uint8Array, mimeType: string, onProgress?
         p.vision = true;
       }
     }
-    onProgress?.({ stage: "vision_done", pages: scanned, ms: Date.now() - t0 });
+    onProgress?.({ stage: "vision_done", pages: scanned, ms: Date.now() - t0, replayed });
   }
   return pages;
 }
@@ -249,6 +252,7 @@ export async function readPacket(bytes: Uint8Array, mimeType: string, onProgress
   onProgress?.({ stage: "split", lines: lines.length });
   const t1 = Date.now();
   const key = sha256(JSON.stringify([PACKET_VERSION, MODELS.extraction, SPLIT_SYSTEM, numbered]));
+  let splitReplayed = false;
   const out = await cached<z.infer<typeof SplitOut>>(key, "packet_split", PACKET_VERSION, async () => {
     const { getClaude } = await import("@/shared/ai");
     const { zodOutputFormat } = await import("@anthropic-ai/sdk/helpers/zod");
@@ -262,7 +266,7 @@ export async function readPacket(bytes: Uint8Array, mimeType: string, onProgress
     recordCost(MODELS.extraction, res.usage);
     if (res.parsed_output == null) throw new Error("No split came back");
     return res.parsed_output as z.infer<typeof SplitOut>;
-  }).catch(() => null);
+  }, () => (splitReplayed = true)).catch(() => null);
 
   const scanIssue = (ps: number[]): DocumentIssue[] =>
     ps.some((n) => pages.find((p) => p.n === n)?.vision) ? [{ kind: "other", message: "Read from a scan by AI (vision). Check the text against the original image before confirming." }] : [];
@@ -325,7 +329,7 @@ export async function readPacket(bytes: Uint8Array, mimeType: string, onProgress
     patients[0].name ??= patient.name;
     patients[0].dob ??= patient.dob;
   }
-  onProgress?.({ stage: "split_done", records: records.length, ms: Date.now() - t1 });
+  onProgress?.({ stage: "split_done", records: records.length, ms: Date.now() - t1, replayed: splitReplayed });
   return { pages, records, setAside, patient, patients, splitBy, ms: Date.now() - t0 };
 }
 
