@@ -105,6 +105,7 @@ export function Quality() {
           </div>
         );
       })()}
+      <RealReports />
       <ReleaseChecks />
       <ConflictSuite />
       <div className="card mb-3">
@@ -288,6 +289,66 @@ function ReleaseChecks() {
             ))}
           </ul>
         ))}
+      </div>
+    </div>
+  );
+}
+
+type RealRun = {
+  status?: "not_run";
+  generatedAt?: string;
+  source?: string;
+  method?: string;
+  summary?: { reports: number; read: number; withFollowUp: number; withFollowUpInFlaggedGroup: number; withFollowUpInRandomGroup: number; withTiming: number; errors: number };
+  results?: { uid: string; group: string; recommendations: { recommendation?: string; timing?: string }[] }[];
+};
+
+/** Real, de-identified reports (not ours): what CareThread found, stated exactly, with accuracy still to be marked. */
+function RealReports() {
+  const r = useApi<RealRun>("/api/evals/real-reports");
+  const d = r.data;
+  if (!d || d.status === "not_run" || !d.summary || !d.results) return null;
+  const s = d.summary;
+  const missedByKeywords = d.results.filter((x) => x.group === "random rest" && x.recommendations.length);
+  const examples = d.results.filter((x) => x.recommendations.some((y) => y.timing && y.timing !== "unspecified")).slice(0, 3);
+  const tiles = [
+    { k: "real reports read", v: `${s.read}/${s.reports}`, c: "var(--sky)" },
+    { k: "with a recommended follow-up found", v: String(s.withFollowUp), c: "var(--amber)" },
+    { k: "with its timing pulled out", v: String(s.withTiming), c: "var(--teal)" },
+    { k: "found where a keyword search saw none", v: String(missedByKeywords.length), c: "var(--violet)" },
+  ];
+  return (
+    <div id="real-reports" className="card mb-3 overflow-hidden">
+      <div className="card-head">
+        Real reports
+        <span className="font-normal text-ink-3">real, de-identified chest X-ray reports from Indiana University, not written by us</span>
+        {d.generatedAt && <span className="ml-auto text-[11px] font-normal text-ink-3">Claude Sonnet 5.5 · first run · {fmtDate(d.generatedAt)}</span>}
+      </div>
+      <div className="grid grid-cols-2 gap-px bg-[var(--line)] md:grid-cols-4">
+        {tiles.map((t) => (
+          <div key={t.k} className="bg-[var(--surface)] px-4 py-2.5">
+            <div className="text-[22px] font-semibold tabular-nums" style={{ color: t.c }}>{t.v}</div>
+            <div className="text-[11.5px] text-ink-3">{t.k}</div>
+          </div>
+        ))}
+      </div>
+      <div className="grid gap-3 px-4 py-3 text-[12px] md:grid-cols-2">
+        <div className="min-w-0">
+          <div className="eyebrow mb-1">In the reports&apos; own words</div>
+          <ul className="flex flex-col gap-1.5">
+            {[...missedByKeywords, ...examples].slice(0, 4).map((x) => (
+              <li key={x.uid} className="text-ink-2">
+                <span className="mono text-[11px] text-ink-3">#{x.uid}</span> &ldquo;{x.recommendations[0].recommendation}&rdquo;
+                {x.recommendations[0].timing && x.recommendations[0].timing !== "unspecified" && <span className="text-[var(--teal)]"> · {x.recommendations[0].timing}</span>}
+                {x.group === "random rest" && <span className="text-[var(--violet)]"> · no follow-up keywords in this report</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="min-w-0 text-[11.5px] leading-snug text-ink-3">
+          <b className="text-ink-2">What this does and doesn&apos;t show.</b> CareThread&apos;s follow-up finder read {s.reports} real reports ({s.withFollowUpInFlaggedGroup} of its {s.withFollowUp} finds were in the half sampled for follow-up wording; {s.withFollowUpInRandomGroup} in the random half). It shows the reading works on real hospital wording, including redactions like &ldquo;XXXX&rdquo;. It is <b className="text-ink-2">not yet an accuracy score</b>: a person who is not tuning CareThread is marking the right answers. Single reports only, not a patient&apos;s full history; not clinical validation.
+          <div className="mt-1.5">Source: {d.source}</div>
+        </div>
       </div>
     </div>
   );

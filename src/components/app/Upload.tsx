@@ -239,6 +239,9 @@ export function Upload() {
               Drop in records. One patient or a whole clinic. <span className="font-serif font-normal italic text-[var(--sky)]">However messy.</span>
             </h1>
             <p className="mt-2 max-w-[640px] text-[13.5px] text-ink-2">Faxed charts, scanned pages, lab tables, portal printouts, even twenty patients in one fax. CareThread reads every page, sorts each record to the right person and builds every case, with every fact tied to its source.</p>
+            <Link href="/app/quality#real-reports" className="lift mt-2.5 inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface-2)] px-3 py-1 text-[11.5px] text-ink-2 hover:text-ink">
+              <span className="live-dot" style={{ "--c": "var(--teal)" } as CSSProperties} /> Also run on 100 real, de-identified hospital radiology reports <ArrowRight size={12} />
+            </Link>
           </div>
           <div className="grid gap-3 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
             <label
