@@ -131,7 +131,7 @@ export function dueWords(task: Pick<Task, "due" | "outcome">, now: string): stri
 
 /** The closure rule the engine applies to this follow-up, in plain words (the "contract" for what counts as done). */
 export function doneWhen(t: Task): string {
-  const what = t.title.replace(/\s*\(.*\)\s*$/, "").replace(/^(Said in the visit, never ordered|Result not received|Consult not received|Review result|Review outside record):\s*/i, "");
+  const what = t.title.replace(/\s*\(.*\)\s*$/, "").replace(/^(Said in the visit, never ordered|Result not received|Consult not received|Review result|Review outside record):\s*/i, "").replace(/\s+(?:is|are)\s+(?:recommended|advised|suggested)\.?$/i, "");
   switch (t.kind) {
     case "follow_up_recommendation":
       return `a later record shows ${what.charAt(0).toLowerCase()}${what.slice(1)} was actually performed: same exam, same body part and side. Scheduled, canceled, or a visit for something else never counts. Then a clinician verifies it.`;

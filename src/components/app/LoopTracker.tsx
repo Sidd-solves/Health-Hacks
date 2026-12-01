@@ -146,7 +146,7 @@ export function LoopTracker() {
 
       <div className="card overflow-hidden">
         <div className="scroll-thin max-h-[calc(100vh-330px)] min-h-[200px] overflow-auto">
-          <table className="tbl">
+          <table className="tbl min-w-[620px]">
             <thead>
               <tr>
                 {head("patient", "Patient", "w-[170px]")}
