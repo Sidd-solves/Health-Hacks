@@ -26,10 +26,20 @@ export const POST = handle(async (req) => {
       const send = (o: unknown) => ctrl.enqueue(enc.encode(JSON.stringify(o) + "\n"));
       try {
         const packet = await readPacket(bytes, mime, (p: PacketProgress) => send(p));
-        const patients = await getStore().listPatients();
-        const n = packet.patient.name?.toLowerCase();
-        const match = patients.find((p) => n && p.name.toLowerCase() === n && (!packet.patient.dob || p.dob.slice(0, 10) === packet.patient.dob)) ?? null;
-        send({ stage: "done", packet: { ...packet, pages: packet.pages.map((p) => ({ n: p.n, scanned: p.scanned, vision: p.vision, chars: p.text.length })) }, match: match ? { id: match.id, name: match.name } : null, file: file.name });
+        const known = await getStore().listPatients();
+        const find = (who: { name?: string; dob?: string }) => {
+          const n = who.name?.toLowerCase();
+          const p = known.find((x) => n && x.name.toLowerCase() === n && (!who.dob || x.dob.slice(0, 10) === who.dob));
+          return p ? { id: p.id, name: p.name } : null;
+        };
+        send({
+          stage: "done",
+          packet: { ...packet, pages: packet.pages.map((p) => ({ n: p.n, scanned: p.scanned, vision: p.vision, chars: p.text.length })) },
+          match: find(packet.patient.name ? packet.patient : (packet.patients[0] ?? {})),
+          // A clinic batch: which of the people found are already in CareThread.
+          matches: packet.patients.map(find),
+          file: file.name,
+        });
       } catch (e) {
         send({ stage: "error", message: e instanceof Error ? e.message : String(e) });
       }

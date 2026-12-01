@@ -178,7 +178,14 @@ export async function injectFixture(fixtureId: string) {
     await setClock(due);
     clockMovedTo = due;
   }
-  const doc = await ingestFixture(found.kase, found.doc, { useFixtureReceivedAt: Boolean(clockMovedTo) || Date.parse(due ?? "") <= Date.parse(clock) });
+  const past = !clockMovedTo && Date.parse(due ?? "") <= Date.parse(clock);
+  const doc = await ingestFixture(found.kase, found.doc, { useFixtureReceivedAt: Boolean(clockMovedTo) || past });
+  // A record dated in the past is stamped with its own date, but the demo clock never runs backwards
+  // (that would hide every later record in every case as "in the future").
+  if (past && (await now()) !== clock) {
+    await setClock(clock);
+    for (const p of await store.listPatients()) await rulesPass(p.id, "demo.inject: clock restored");
+  }
   return { document: doc, simulated: true as const, clockMovedTo };
 }
 

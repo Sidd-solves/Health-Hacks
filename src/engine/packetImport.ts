@@ -42,14 +42,16 @@ export interface ImportResult {
 const running = new Map<string, Promise<void>>();
 const MIN = 60_000;
 
-/** When each record "arrives": its own date (noon if no time), strictly increasing, after anything already in the case, never in the future. */
-function arrivals(records: ImportRecord[], after: string, today: string): string[] {
+/** When each record "arrives": its own date (noon if no time), in order, after anything already in the case, never in the future. */
+export function arrivals(records: ImportRecord[], after: string, today: string): string[] {
   let cursor = Date.parse(after);
   return records.map((r) => {
     const own = r.occurredAt ? Date.parse(r.occurredAt.length === 10 ? `${r.occurredAt}T12:00:00.000Z` : r.occurredAt) : NaN;
     let at = Number.isNaN(own) ? Date.parse(today) : own + 5 * MIN; // a few minutes after it was written
     if (at <= cursor) at = cursor + MIN;
-    if (at > Date.parse(today)) at = Math.max(cursor + MIN, Date.parse(today));
+    // Never in the future: a record stamped even a minute after "now" would be hidden from the case.
+    // Records that land on the same instant keep their order through the event log's sequence.
+    if (at > Date.parse(today)) at = Date.parse(today);
     cursor = at;
     return new Date(at).toISOString();
   });
