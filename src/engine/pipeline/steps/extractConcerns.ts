@@ -121,13 +121,32 @@ export async function runExtractConcerns(input: StepInput): Promise<StepOutcome>
   return postCheck(res.output, input, res.runId, res.model, verdicts);
 }
 
+/**
+ * A concern's condition without its hedge or workup words, for matching mentions across records:
+ * "Possible iron deficiency anemia" / "Iron deficiency anemia" / "Evaluate for iron deficiency anemia".
+ * Too short a remainder (a bare symptom word) never merges.
+ */
+export function coreKey(label: string): string {
+  const k = label
+    .toLowerCase()
+    .replace(/^(?:(?:possible|possibly|probable|probably|suspected|suspect|likely|presumed|presumptive|query|\?|evaluate for|evaluation for|evaluation of|rule out|r\/o|work-?up for|workup of|concern for|concerning for|known|history of|h\/o|new)\s+)+/, "")
+    .replace(/[^a-z0-9 ]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  return k.split(" ").filter((w) => w.length > 2).length >= 2 ? k : "";
+}
+
 export type Verdicts = Map<string, { status: Concern["status"]; reason: string; by: "rules" | "ai" }>;
 
 export function postCheck(out: Output, input: StepInput, runId: string, model: string, verdicts: Verdicts = new Map()): StepOutcome {
   const pc = new PostCheck(input.documents);
   const doc = input.documents[0];
   const concernIdByLabel = new Map<string, string>();
-  for (const c of input.state.concerns) concernIdByLabel.set(c.label.toLowerCase(), c.id);
+  const concernIdByCore = new Map<string, string>();
+  for (const c of input.state.concerns) {
+    concernIdByLabel.set(c.label.toLowerCase(), c.id);
+    if (coreKey(c.label)) concernIdByCore.set(coreKey(c.label), c.id);
+  }
 
   for (const c of out.concerns) {
     const cite = pc.cite(c.quote, doc.id);
@@ -142,7 +161,9 @@ export function postCheck(out: Output, input: StepInput, runId: string, model: s
     const wording = checkConcernStatus(ctx.text, c.status);
     // A concern already in the case (the model reused its label) keeps its grounded label, and keeps its
     // status when this document's words don't support a new one: a later mention must not degrade it.
-    const reused = input.state.concerns.find((x) => x.label.toLowerCase() === c.label.toLowerCase());
+    // The same condition written with or without its hedge ("Possible iron deficiency anemia" on Apr 6,
+    // "Iron deficiency anemia" on Apr 20) is ONE question whose status changed, not two concerns.
+    const reused = input.state.concerns.find((x) => x.label.toLowerCase() === c.label.toLowerCase()) ?? input.state.concerns.find((x) => coreKey(x.label) && coreKey(x.label) === coreKey(c.label));
     let status: Concern["status"] = wording.ok ? c.status : reused ? reused.status : wording.allowed.includes("investigating") ? "investigating" : "unclear";
     const quoteSentence = sentenceAround(doc.text, cite.start, cite.end).text;
     if (status === "established" && negatedInContext(cite.quote, quoteSentence)) status = "unclear";
@@ -156,10 +177,11 @@ export function postCheck(out: Output, input: StepInput, runId: string, model: s
     // The label shown must be made of the document's words, and never upgrade them.
     const g = groundLabel(c.label, quoteSentence, cite.quote);
     const label = reused && !g.grounded ? reused.label : isUpgrade(ctx.text, g.text) ? cite.quote : g.text;
-    const existing = concernIdByLabel.get(label.toLowerCase()) ?? concernIdByLabel.get(c.label.toLowerCase());
+    const existing = concernIdByLabel.get(label.toLowerCase()) ?? concernIdByLabel.get(c.label.toLowerCase()) ?? concernIdByCore.get(coreKey(label)) ?? concernIdByCore.get(coreKey(c.label));
     const id = existing ?? stableId("concern", input.patientId, label.toLowerCase());
     concernIdByLabel.set(label.toLowerCase(), id);
     concernIdByLabel.set(c.label.toLowerCase(), id);
+    if (coreKey(label)) concernIdByCore.set(coreKey(label), id);
     const concern: Concern = {
       id,
       label,

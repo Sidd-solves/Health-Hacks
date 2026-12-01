@@ -21,7 +21,7 @@ import { MODELS } from "@/shared/ai";
 import { sha256 } from "../ids";
 import { CONFIG } from "../config";
 import { EngineError } from "../errors";
-import { assertBudget, liveCallsAllowed, recordCost } from "./llm";
+import { assertBudget, budgetReached, liveCallsAllowed, recordCost } from "./llm";
 
 export const PACKET_VERSION = "packet_split@2";
 export const PAGES_VISION_VERSION = "vision_pages@1";
@@ -31,6 +31,7 @@ export type PacketProgress =
   | { stage: "vision"; pages: number[] }
   | { stage: "vision_done"; pages: number[]; ms: number; replayed?: boolean }
   | { stage: "split"; lines: number }
+  | { stage: "ai_off"; message: string }
   | { stage: "split_done"; records: number; ms: number; replayed?: boolean };
 
 export interface PacketPage {
@@ -244,6 +245,9 @@ function splitByPages(pages: PacketPage[]): Pick<PacketRead, "records" | "setAsi
 
 export async function readPacket(bytes: Uint8Array, mimeType: string, onProgress?: (p: PacketProgress) => void): Promise<PacketRead> {
   const t0 = Date.now();
+  // Say it up front, never fail silently: a file read before still replays; a new one can't use Claude.
+  const limit = liveCallsAllowed() ? budgetReached() : null;
+  if (limit) onProgress?.({ stage: "ai_off", message: limit });
   const pages = await readPages(bytes, mimeType, onProgress);
   // Number every line; remember which page it came from.
   const lines: { page: number; text: string }[] = [];

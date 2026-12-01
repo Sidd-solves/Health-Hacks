@@ -66,3 +66,13 @@ describe("an uncertain CAUSE is not an uncertain condition", () => {
     expect(checkConcernStatus("Possible iron deficiency anemia.", "established").ok).toBe(false);
   });
 });
+
+describe("one condition across records", () => {
+  it("hedged and plain mentions of the same condition share a key; different conditions do not", async () => {
+    const { coreKey } = await import("./steps/extractConcerns");
+    expect(coreKey("Possible iron deficiency anemia")).toBe(coreKey("Iron deficiency anemia"));
+    expect(coreKey("Evaluate for community-acquired pneumonia")).toBe(coreKey("Community-acquired pneumonia"));
+    expect(coreKey("Iron deficiency anemia")).not.toBe(coreKey("Evaluate for malabsorption"));
+    expect(coreKey("Fatigue")).toBe(""); // a bare symptom word never merges
+  });
+});

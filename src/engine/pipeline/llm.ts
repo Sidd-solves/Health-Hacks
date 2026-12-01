@@ -138,11 +138,17 @@ export function recordCost(model: string, u: Usage) {
   fs.appendFileSync(LEDGER(), JSON.stringify({ at: new Date().toISOString(), phase: process.env.CARETHREAD_PHASE ?? "", model, input: u.input_tokens, output: u.output_tokens, cacheWrite: u.cache_creation_input_tokens ?? 0, cacheRead: u.cache_read_input_tokens ?? 0, usd }) + "\n");
 }
 
+/** The plain reason live calls are stopped by the spending limit, or null while there is budget left. */
+export function budgetReached(): string | null {
+  const cap = Number(process.env.CARETHREAD_BUDGET_USD ?? 60);
+  return ledgerTotal() >= cap ? "This deployment's live AI spending limit is reached, so new pages are not sent to Claude." : null;
+}
+
 /** Stops live calls once the budget (CARETHREAD_BUDGET_USD, default $60) is reached. */
 export function assertBudget() {
   const cap = Number(process.env.CARETHREAD_BUDGET_USD ?? 60);
   const spent = ledgerTotal();
-  if (spent >= cap) throw new ModelUnavailableError(`Budget reached: $${spent.toFixed(2)} of $${cap.toFixed(2)} spent on live model calls. Raise CARETHREAD_BUDGET_USD to continue.`);
+  if (spent >= cap) throw new ModelUnavailableError(`Budget reached: this deployment's live AI spending limit is used up ($${spent.toFixed(2)} of $${cap.toFixed(2)}), so nothing was sent to Claude. Recorded answers still replay. (Operators: raise CARETHREAD_BUDGET_USD.)`);
 }
 
 async function defaultInvoker(call: StepCall<unknown>) {
