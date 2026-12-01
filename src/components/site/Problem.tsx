@@ -3,6 +3,7 @@ import { animate, createTimeline, stagger } from "animejs";
 import { ArrowRight, BellRing, Check } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Count, Reveal, SitePage } from "./SitePage";
+import { RealReports } from "./RealReports";
 
 /* ---------- scroll helpers ---------- */
 /** 0→1 progress of a tall "scrub" section scrolling past. */
@@ -345,6 +346,9 @@ export function ProblemPage() {
       <Thread />
       <Stadium />
       <Carries />
+      <section className="border-y border-white/5 bg-[#0a1024] px-5 py-[16vh] sm:px-8">
+        <RealReports compact />
+      </section>
       <section className="mx-auto max-w-[900px] px-5 py-[16vh] text-center sm:px-8">
         <Reveal>
           <p className="text-[clamp(32px,5vw,64px)] leading-[1.02] font-semibold tracking-[-0.04em]">

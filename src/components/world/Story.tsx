@@ -13,6 +13,7 @@ import { Weave } from "../landing/Weave";
 import { Beat, Kicker, Words } from "./Beats";
 import { COLOR } from "./chapters";
 import { W, clamp } from "./state";
+import { RealReports } from "../site/RealReports";
 
 const H1 = "font-semibold tracking-[-0.04em] leading-[0.98] text-[#eef2ff]";
 const MONO = "font-mono text-[10.5px] tracking-[0.16em]";
@@ -571,6 +572,9 @@ function Cta() {
     <Cinema id="cta" vh={240}>
       <Beat ch="cta" at={[0.45, 0.55, 9, 9]} className="absolute inset-x-0 bottom-[11%] px-5 text-center">
         <p className="mx-auto max-w-[620px] text-[16px] leading-relaxed text-[#c7d0ea]">Reads the whole case. Finds what slipped. Does the next step with your team. Closes it with proof.</p>
+        <p className="mx-auto mt-3 inline-flex items-center gap-2 rounded-full border border-[#3be48b]/30 bg-[#3be48b]/[0.08] px-3.5 py-1.5 text-[13px] text-[#c9f7dc]">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#3be48b] shadow-[0_0_10px_#3be48b]" /> Tested on 100 real, de-identified hospital radiology reports
+        </p>
         <div className="pointer-events-auto mt-6 flex flex-wrap justify-center gap-2.5">
           <a href="/app/upload" className="group flex h-11 items-center gap-2 rounded-full px-5 text-[14px] font-semibold text-[#04121a] shadow-[0_10px_34px_-10px_rgba(76,201,255,.9)] transition-transform duration-300 hover:scale-[1.04]" style={{ background: "linear-gradient(100deg,#2de2c3,#4cc9ff 45%,#a08cff)" }}>
             Open the workspace <ArrowUp size={15} className="rotate-45 transition-transform group-hover:translate-x-0.5" />
@@ -582,7 +586,7 @@ function Cta() {
             See the code
           </a>
         </div>
-        <div className={`${MONO} mt-8 text-[#4a5679]`}>CARETHREAD · HACKATHON PROJECT · FICTIONAL DATA ONLY · NOT A MEDICAL DEVICE</div>
+        <div className={`${MONO} mt-8 text-[#4a5679]`}>CARETHREAD · HACKATHON PROJECT · DEMO CASES ARE FICTIONAL · TESTED ON REAL DE-IDENTIFIED REPORTS · NOT A MEDICAL DEVICE</div>
       </Beat>
     </Cinema>
   );
@@ -600,6 +604,9 @@ export default function Story() {
       <How />
       <Features />
       <Proof />
+      <section className="relative px-5 py-[16vh] sm:px-12">
+        <RealReports />
+      </section>
       <Scale />
       <Honest />
       <Cta />

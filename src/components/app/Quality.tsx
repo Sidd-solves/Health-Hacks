@@ -346,7 +346,7 @@ function RealReports() {
           </ul>
         </div>
         <div className="min-w-0 text-[11.5px] leading-snug text-ink-3">
-          <b className="text-ink-2">What this does and doesn&apos;t show.</b> CareThread&apos;s follow-up finder read {s.reports} real reports ({s.withFollowUpInFlaggedGroup} of its {s.withFollowUp} finds were in the half sampled for follow-up wording; {s.withFollowUpInRandomGroup} in the random half). It shows the reading works on real hospital wording, including redactions like &ldquo;XXXX&rdquo;. It is <b className="text-ink-2">not yet an accuracy score</b>: a person who is not tuning CareThread is marking the right answers. Single reports only, not a patient&apos;s full history; not clinical validation.
+          <b className="text-ink-2">What this does and doesn&apos;t show.</b> CareThread&apos;s follow-up finder read {s.reports} real reports ({s.withFollowUpInFlaggedGroup} of its {s.withFollowUp} finds were in the half sampled for follow-up wording; {s.withFollowUpInRandomGroup} in the random half). It shows the reading works on real hospital wording, including redactions like &ldquo;XXXX&rdquo;. It is <b className="text-ink-2">not yet an accuracy score</b>: that needs the right answers marked by someone who is not tuning CareThread. Single reports only, not a patient&apos;s full history; not clinical validation.
           <div className="mt-1.5">Source: {d.source}</div>
         </div>
       </div>
