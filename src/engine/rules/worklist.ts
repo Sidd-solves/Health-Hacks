@@ -59,9 +59,16 @@ export function explainTask(t: Task, state: CaseState, extras: CaseExtras, asOf:
 
   if (t.outcome === "deferred") reasons.push(`Deferred review date reached (${t.reviewAt?.slice(0, 10)})`);
 
+  // Done, not yet verified: the deadline and the barriers are history. It is waiting on a clinician's
+  // check, not overdue and not blocked (a coordinator must not chase a test that already happened).
+  const proven = t.outcome === "evidence_found" || t.outcome === "awaiting_review";
   // Timing (documented windows only).
   const ev = evaluateTiming(t.due.timing, asOf);
-  if (ev.dueState === "overdue") {
+  if (proven) {
+    const proof = t.evidence.find((e) => e.supports === "completion");
+    const on = proof ? state.documents.find((d) => d.id === proof.documentId)?.occurredAt : undefined;
+    if (on) reasons.push(`Done ${formatDate(on)}${ev.windowEnd && on.slice(0, 10) > ev.windowEnd.slice(0, 10) ? ", after the window" : ""}`);
+  } else if (ev.dueState === "overdue") {
     cats.add("overdue");
     reasons.push(`Overdue: window ended ${formatDate(ev.windowEnd!)}`);
   } else if (ev.dueState === "due") {
@@ -111,7 +118,7 @@ export function explainTask(t: Task, state: CaseState, extras: CaseExtras, asOf:
   // Barriers.
   const openBarriers = state.barriers.filter((b) => b.taskId === t.id && b.status !== "addressed");
   let barrier: string | undefined;
-  if (openBarriers.length) {
+  if (openBarriers.length && !proven) {
     cats.add("blocked");
     barrier = openBarriers.map((b) => b.kind.replace(/_/g, " ")).join(", ");
     reasons.push(`Blocked: ${barrier}${openBarriers.some((b) => b.provenance === "patient_reported") ? " (patient-reported)" : ""}`);

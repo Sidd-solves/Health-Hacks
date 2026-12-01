@@ -1017,7 +1017,7 @@ async function rulesPassInner(patientId: string, trigger: string, ctx: RulesCont
           targetId: b.id,
           kind: "record_barrier",
           what,
-          why: `${b.provenance === "patient_reported" ? "The patient reported" : "Records document"} a ${b.kind.replace(/_/g, " ")} problem blocking: ${task.title}. Addressing it does not complete the follow-up itself.`,
+          why: `${b.provenance === "patient_reported" ? "The patient reported" : "Records document"} ${/^[aeiou]/i.test(b.kind) ? "an" : "a"} ${b.kind.replace(/_/g, " ")} problem blocking: ${task.title}. Addressing it does not complete the follow-up itself.`,
           citations: b.citations,
           performer: state.patient.careTeam.find((m) => m.role === "coordinator")?.name ?? "Care Coordination",
           needsApproval: true,
