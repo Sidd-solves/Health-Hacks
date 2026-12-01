@@ -1,0 +1,48 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-12-01T22:04:50.890Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Large medial right upper lobe mass, approximately 5.8 cm x 6.0 cm, highly concerning for primary lung cancer",
+    "quote": "Large medial right upper lobe mass lesion, measuring approximately 5.8 cm x 6.0 cm in diameter.",
+    "location": "medial right upper lobe",
+    "laterality": "right",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "XXXX chest with intravenous contrast for further evaluation.",
+     "modality": "chest with intravenous contrast",
+     "body_site": "chest",
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "missing_source_info",
+      "incomplete_extraction",
+      "unclear_timing"
+     ],
+     "would_resolve": "The exam type in the recommendation is redacted (XXXX), and no timing is given. The original unredacted report would resolve both."
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

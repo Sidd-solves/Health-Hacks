@@ -1,0 +1,48 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-12-01T22:05:56.528Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Circumscribed structure in the AP XXXX, could represent lymphadenopathy, mass, pulmonary arterial abnormality such as aneurysm, or enlargement of the left atrial appendage",
+    "quote": "Circumscribed structure in the AP XXXX could represent lymphadenopathy, mass, pulmonary arterial abnormality XXXX as aneurysm, or enlargement of the left atrial appendage.",
+    "location": "AP XXXX",
+    "laterality": "unknown",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "As prior chest x-XXXX are not available online at this XXXX should be considered.",
+     "modality": null,
+     "body_site": null,
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "low",
+     "uncertainty": [
+      "poor_readability",
+      "missing_source_info",
+      "ambiguous_language"
+     ],
+     "would_resolve": "The redacted text of the recommendation sentence, which would show what 'should be considered' (the exam or action), and the redacted anatomic location."
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

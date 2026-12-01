@@ -1,0 +1,46 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-12-01T22:05:32.132Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Right lower lobe pneumonia",
+    "quote": "Consider followup radiograph to document resolution.",
+    "location": "right lower lobe",
+    "laterality": "right",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Consider followup radiograph to document resolution.",
+     "modality": "followup radiograph",
+     "body_site": "chest",
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [
+      "unclear_timing"
+     ],
+     "would_resolve": "The report gives no timing for the followup radiograph."
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

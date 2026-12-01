@@ -1,0 +1,84 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-12-01T22:05:22.147Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Left PICC line tip near junction of brachiocephalic vein and SVC",
+    "quote": "Left PICC line tip near junction of brachiocephalic vein and SVC; repositioning with a slight advancement may be helpful.",
+    "location": "junction of brachiocephalic vein and SVC",
+    "laterality": "left",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Left PICC line tip near junction of brachiocephalic vein and SVC; repositioning with a slight advancement may be helpful.",
+     "modality": "PICC line repositioning with slight advancement",
+     "body_site": "left PICC line",
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language",
+      "unclear_timing"
+     ],
+     "would_resolve": "Clarification of whether repositioning is required and when"
+    }
+   },
+   {
+    "description": "Large lung volumes with widened AP diameter of the chest, XXXX due to COPD",
+    "quote": "Large lung volumes with widened AP diameter of the chest, XXXX due to COPD; recommend clinical correlation.",
+    "location": "chest",
+    "laterality": "unknown",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Large lung volumes with widened AP diameter of the chest, XXXX due to COPD; recommend clinical correlation.",
+     "modality": "clinical correlation",
+     "body_site": "chest",
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language",
+      "poor_readability",
+      "unclear_timing"
+     ],
+     "would_resolve": "The redacted (XXXX) word before 'due to COPD' and the intended follow-up action"
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-12-01T22:04:44.240Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Haziness in the right lung apex",
+    "quote": "There is haziness in the right lung apex.",
+    "location": "right lung apex",
+    "laterality": "right",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "These may be explained by overlapping structures, XXXX chest would be useful for further evaluation.",
+     "modality": null,
+     "body_site": "chest",
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "missing_source_info"
+     ],
+     "would_resolve": "The recommended exam type is redacted (XXXX) in the source text."
+    }
+   },
+   {
+    "description": "1.7 cm nodular density in the medial right lung base on frontal view, not seen on lateral view; impression: questionable right middle lobe pulmonary nodule",
+    "quote": "There is a 1.7 cm nodular density in the medial right lung base seen on the frontal view, not identified on the lateral view.",
+    "location": "medial right lung base / right middle lobe",
+    "laterality": "right",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "These may be explained by overlapping structures, XXXX chest would be useful for further evaluation.",
+     "modality": null,
+     "body_site": "chest",
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "missing_source_info",
+      "ambiguous_language"
+     ],
+     "would_resolve": "The recommended exam type is redacted (XXXX); the report also says the density 'may represent a vessel on end'."
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-12-01T22:06:15.622Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Chest radiograph recommended conditionally; the underlying finding and the condition are redacted in the report (XXXX)",
+    "quote": "XXXX chest radiograph is recommended if XXXX is not XXXX.",
+    "location": null,
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "XXXX chest radiograph is recommended if XXXX is not XXXX.",
+     "modality": "chest radiograph",
+     "body_site": "chest",
+     "timing": {
+      "kind": "conditional",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": "if XXXX is not XXXX"
+     },
+     "conditions": [
+      "if XXXX is not XXXX"
+     ]
+    },
+    "confidence": {
+     "level": "low",
+     "uncertainty": [
+      "missing_source_info",
+      "ambiguous_language",
+      "unclear_timing"
+     ],
+     "would_resolve": "The unredacted impression text, showing what the follow-up chest radiograph is for, what the condition is, and the timing."
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-12-01T22:04:18.529Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Fractures may not be demonstrated on chest radiograph; additional imaging suggested as clinically warranted (no acute osseous injury demonstrated)",
+    "quote": "Please note that fractures may not be demonstrated and consider additional imaging as clinically warranted.",
+    "location": null,
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Please note that fractures may not be demonstrated and consider additional imaging as clinically warranted.",
+     "modality": "additional imaging",
+     "body_site": null,
+     "timing": {
+      "kind": "conditional",
+      "timing_words": "as clinically warranted",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": "as clinically warranted"
+     },
+     "conditions": [
+      "as clinically warranted"
+     ]
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language",
+      "missing_source_info"
+     ],
+     "would_resolve": "Clarification of which imaging and which body region the radiologist intended, and under what clinical circumstances."
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-12-01T22:05:02.049Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Right lower lobe infiltrate, compatible with pneumonia in the appropriate clinical setting",
+    "quote": "There is an infiltrate in the right lower lobe.",
+    "location": "right lower lobe",
+    "laterality": "right",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Consider followup PA and lateral chest x-XXXX in 4-6 weeks to ensure resolution and exclude an underlying mass.",
+     "modality": "followup PA and lateral chest x-XXXX",
+     "body_site": "chest",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 4-6 weeks",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 4,
+      "max_value": 6,
+      "unit": "weeks",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language",
+      "poor_readability"
+     ],
+     "would_resolve": "The modality is partly redacted ('x-XXXX'); the original word is probably 'ray', but the text does not say so. The reason for the exam is also unknown."
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

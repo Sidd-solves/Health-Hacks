@@ -1,0 +1,47 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-12-01T22:07:50.259Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Left mid lung opacity, most compatible with atelectasis versus infiltrate; not visualized on prior",
+    "quote": "Left mid lung opacity noted, most compatible with atelectasis versus infiltrate.",
+    "location": "left mid lung",
+    "laterality": "left",
+    "incidental": false,
+    "previously_documented": false,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend clinical correlation.",
+     "modality": "clinical correlation",
+     "body_site": null,
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language",
+      "unclear_timing"
+     ],
+     "would_resolve": "Clarification of whether imaging follow-up is intended beyond clinical correlation, and the timing."
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

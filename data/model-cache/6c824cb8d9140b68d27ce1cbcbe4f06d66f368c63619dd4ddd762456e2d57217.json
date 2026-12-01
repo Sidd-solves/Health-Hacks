@@ -1,0 +1,47 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-12-01T22:05:49.771Z",
+ "output": {
+  "findings": [
+   {
+    "description": "very mild anterior wedge deformity of a midthoracic vertebra, possibly T7, age-indeterminate",
+    "quote": "There is a very mild anterior wedge deformity of a midthoracic vertebrae, possibly T7, age-indeterminate.",
+    "location": "midthoracic vertebra, possibly T7",
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Correlate for midthoracic tenderness.",
+     "modality": "clinical correlation for midthoracic tenderness",
+     "body_site": "midthoracic spine",
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language",
+      "unclear_timing"
+     ],
+     "would_resolve": "Clarification from the radiologist on whether clinical correlation is the only follow-up intended and on the expected timing."
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

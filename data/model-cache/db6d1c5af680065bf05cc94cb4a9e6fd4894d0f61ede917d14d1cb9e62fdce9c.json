@@ -1,0 +1,47 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-12-01T22:07:53.019Z",
+ "output": {
+  "findings": [
+   {
+    "description": "3 cm nodular infiltrate in left midlung, could represent pneumonia or a tumor",
+    "quote": "There is a 3 cm nodular infiltrate in left midlung. This could represent pneumonia or a tumor.",
+    "location": "left midlung",
+    "laterality": "left",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend followup radiology until clear.",
+     "modality": "followup radiology",
+     "body_site": "left midlung",
+     "timing": {
+      "kind": "conditional",
+      "timing_words": "until clear",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": "until clear"
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "unclear_timing",
+      "ambiguous_language"
+     ],
+     "would_resolve": "Specific follow-up modality and interval for repeat imaging until the nodular infiltrate clears."
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}
