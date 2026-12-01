@@ -187,7 +187,7 @@ function BuildLine({ run, mode }: { run: string; mode?: string }) {
 }
 
 type SuiteCase = { id: string; kind: "conflict" | "agree"; title: string; why: string; pass: boolean; held: number; conflicts: { description: string; a: string; b: string }[] };
-type Suite = { status?: "not_run"; generatedAt?: string; mode?: string; summary?: { detected: number; conflictCases: number; quiet: number; agreeCases: number; unread: number }; scan?: { cases: number; falseConflicts: number }; cases?: SuiteCase[] };
+type Suite = { status?: "not_run"; note?: string; firstLiveRun?: { at: string; summary: { detected: number; conflictCases: number; quiet: number; agreeCases: number }; missed: string[] }; generatedAt?: string; mode?: string; summary?: { detected: number; conflictCases: number; quiet: number; agreeCases: number; unread: number }; scan?: { cases: number; falseConflicts: number }; cases?: SuiteCase[] };
 
 /** Records that disagree, and look-alikes that agree: measured on their own, every case listed. */
 function ConflictSuite() {
@@ -225,6 +225,11 @@ function ConflictSuite() {
           </div>
         ))}
       </div>
+      {d.firstLiveRun && (
+        <div className="border-b border-[var(--line)] bg-[var(--surface-2)] px-4 py-2 text-[11.5px] text-ink-2">
+          <b className="text-ink">How these numbers were reached.</b> First live run: {d.firstLiveRun.summary.detected}/{d.firstLiveRun.summary.conflictCases} contradictions caught and {d.firstLiveRun.summary.quiet}/{d.firstLiveRun.summary.agreeCases} look-alikes left alone. The {d.firstLiveRun.missed.length} misses were fixed with rules, then the same recorded answers were re-scored. These cases shaped the rules, so they are not a held-out test.
+        </div>
+      )}
       <ul className="divide-y divide-[var(--line)]">
         {d.cases.map((c) => (
           <li key={c.id} className="flex items-start gap-2.5 px-4 py-2 text-[12px]">
