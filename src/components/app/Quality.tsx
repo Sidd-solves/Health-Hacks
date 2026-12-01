@@ -105,6 +105,7 @@ export function Quality() {
           </div>
         );
       })()}
+      <ReleaseChecks />
       <ConflictSuite />
       <div className="card mb-3">
         <div className="card-head">How CareThread stays safe</div>
@@ -246,6 +247,48 @@ function ConflictSuite() {
           </li>
         ))}
       </ul>
+    </div>
+  );
+}
+
+type Check = { id: string; title: string; kind: "live" | "tests"; pass: boolean; detail: string };
+type Release = { status?: "not_run"; build?: string; generatedAt?: string; how?: string; checks?: Check[] };
+
+/** What a reviewer can't see us run: end-to-end behaviours on an isolated copy, plus the test suites behind them. */
+function ReleaseChecks() {
+  const r = useApi<Release>("/api/evals/release-checks");
+  const d = r.data;
+  if (!d || d.status === "not_run" || !d.checks?.length) return null;
+  const passed = d.checks.filter((c) => c.pass).length;
+  const group = (k: Check["kind"]) => d.checks!.filter((c) => c.kind === k);
+  return (
+    <div className="card mb-3 overflow-hidden">
+      <div className="card-head">
+        Release checks
+        <span className="font-normal text-ink-3">what happens end to end, checked on build {d.build}</span>
+        <span className="ml-auto rounded px-1.5 text-[11.5px] font-semibold tabular-nums" style={{ color: passed === d.checks.length ? "var(--emerald)" : "var(--rose)", background: passed === d.checks.length ? "color-mix(in oklab, var(--emerald) 14%, transparent)" : "color-mix(in oklab, var(--rose) 14%, transparent)" }}>
+          {passed}/{d.checks.length} pass
+        </span>
+      </div>
+      {d.how && <div className="border-b border-[var(--line)] bg-[var(--surface-2)] px-4 py-2 text-[11.5px] text-ink-2">{d.how}{d.generatedAt ? ` Run ${fmtDate(d.generatedAt)}.` : ""}</div>}
+      <div className="grid md:grid-cols-2 md:divide-x md:divide-[var(--line)]">
+        {(["live", "tests"] as const).map((k) => (
+          <ul key={k} className="divide-y divide-[var(--line)]">
+            <li className="eyebrow px-4 pt-2.5 pb-1.5">{k === "live" ? "End to end, on the running app" : "Test suites behind them"}</li>
+            {group(k).map((c) => (
+              <li key={c.id} className="flex items-start gap-2.5 px-4 py-2 text-[12px]">
+                <span className="mt-0.5 shrink-0 rounded px-1.5 text-[10.5px] font-semibold" style={{ background: c.pass ? "color-mix(in oklab, var(--emerald) 16%, transparent)" : "color-mix(in oklab, var(--rose) 16%, transparent)", color: c.pass ? "var(--emerald)" : "var(--rose)" }}>
+                  {c.pass ? "PASS" : "FAIL"}
+                </span>
+                <div className="min-w-0">
+                  <div className="font-medium">{c.title}</div>
+                  <div className="text-[11.5px] text-ink-3">{c.detail}</div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
     </div>
   );
 }

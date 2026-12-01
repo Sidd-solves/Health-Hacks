@@ -30,7 +30,9 @@ function rank(row: WorklistRow, s: CaseState | undefined, role: RoleKey, now: st
     next = barrier.nextAction ?? "Remove the barrier";
   }
   if (row.categories.includes("evidence_to_verify")) {
-    score += role === "clinician" ? 350 : role === "coordinator" ? 120 : 30;
+    // For a clinician, checking proof really does come first (the header promises it): it outranks
+    // any barrier or lateness, which belong to the coordinator's queue.
+    score += role === "clinician" ? 1000 : role === "coordinator" ? 120 : 30;
     why.push("Proof it was done has arrived");
     next = "Check the proof and close it";
   }
