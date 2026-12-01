@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowUpRight, Check, CircleAlert, Mic, MicOff, Play, Square, Volume2, VolumeX } from "lucide-react";
+import { ArrowUpRight, Check, CircleAlert, FastForward, Mic, MicOff, Play, Square, Volume2, VolumeX } from "lucide-react";
 import type { CaseState, Document, Patient } from "@/shared/types";
 import { apiGet, apiPost, useApi, useSession } from "@/ui/api";
 import { fmtDate } from "@/ui/labels";
@@ -49,6 +49,7 @@ export function VisitMode() {
   const keepListening = useRef(false);
   const linesRef = useRef<{ t: string; who: string; text: string }[]>([]);
   const stop = useRef(false);
+  const skip = useRef(false);
   const box = useRef<HTMLDivElement>(null);
 
   const sampleAvailable = chosen === SAMPLE_PATIENT && (fixtures.data ?? []).some((f) => f.fixtureId === SAMPLE_FIXTURE);
@@ -83,11 +84,14 @@ export function VisitMode() {
     setPlaying(true);
     setPhase("listening");
     stop.current = false;
+    skip.current = false;
     for (const l of SAMPLE) {
       if (stop.current) break;
       setLines((x) => [...x, { t: l.t, who: l.who === "doctor" ? "Dr. Chen" : "Dennis", text: l.text }]);
+      // "Skip to the end": the rest of the same conversation appears at once (nothing is cut out of it).
+      if (skip.current) continue;
       await speak(l.text, l.who);
-      await new Promise((r) => setTimeout(r, 250));
+      if (!skip.current) await new Promise((r) => setTimeout(r, 250));
     }
     setPlaying(false);
     if (stop.current) return setPhase("idle");
@@ -308,9 +312,14 @@ export function VisitMode() {
           </div>
           <div className="flex flex-wrap items-center gap-2 border-t border-[var(--line)] px-4 py-2.5">
             {playing ? (
-              <button className="btn" onClick={() => { stop.current = true; window.speechSynthesis?.cancel(); }}>
-                <Square size={12} /> Stop
-              </button>
+              <>
+                <button className="btn" onClick={() => { stop.current = true; window.speechSynthesis?.cancel(); }}>
+                  <Square size={12} /> Stop
+                </button>
+                <button className="btn btn-primary" onClick={() => { skip.current = true; window.speechSynthesis?.cancel(); }}>
+                  <FastForward size={12} /> Skip to the end
+                </button>
+              </>
             ) : (
               <button className="btn btn-primary" disabled={!sampleAvailable || recording || phase === "reading"} onClick={playSample}>
                 <Play size={12} /> Play the sample visit

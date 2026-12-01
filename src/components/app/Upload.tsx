@@ -6,7 +6,7 @@
  */
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type DragEvent } from "react";
-import { ArrowRight, Check, CircleDashed, Download, Eye, FileText, Layers, Loader2, ScanLine, ShieldAlert, Sparkles, UserPlus, Users, X } from "lucide-react";
+import { ArrowRight, Check, CircleDashed, Download, Eye, FileText, Layers, Loader2, RotateCcw, ScanLine, ShieldAlert, Sparkles, UserPlus, Users, X } from "lucide-react";
 import type { CaseState, DocumentIssue, DocumentType } from "@/shared/types";
 import { apiGet, apiPost, useSession } from "@/ui/api";
 import { DOC_TYPE, fmtDate } from "@/ui/labels";
@@ -18,9 +18,9 @@ type Packet = { pages: { n: number; scanned: boolean; vision: boolean; chars: nu
 type Ev =
   | { stage: "pages"; pages: number; scanned: number[] }
   | { stage: "vision"; pages: number[] }
-  | { stage: "vision_done"; pages: number[]; ms: number }
+  | { stage: "vision_done"; pages: number[]; ms: number; replayed?: boolean }
   | { stage: "split"; lines: number }
-  | { stage: "split_done"; records: number; ms: number }
+  | { stage: "split_done"; records: number; ms: number; replayed?: boolean }
   | { stage: "done"; packet: Packet; match: { id: string; name: string } | null; matches?: ({ id: string; name: string } | null)[]; file: string }
   | { stage: "error"; message: string };
 
@@ -75,6 +75,8 @@ export function Upload() {
   const [match, setMatch] = useState<{ id: string; name: string } | null>(null);
   const [matches, setMatches] = useState<({ id: string; name: string } | null)[]>([]);
   const [batchTotal, setBatchTotal] = useState(0);
+  /** This exact file was read before: answers come from the recording, not new live calls. Said out loud, never hidden. */
+  const [replayed, setReplayed] = useState(false);
   const batch = useBatchBuild(file);
   const [useMatch, setUseMatch] = useState(true);
   const [name, setName] = useState("");
@@ -97,6 +99,7 @@ export function Upload() {
       setPacket(null);
       setLog([]);
       setPages([]);
+      setReplayed(false);
       resetElapsed();
       const fd = new FormData();
       fd.set("file", f);
@@ -132,9 +135,13 @@ export function Upload() {
         } else if (ev.stage === "vision") note(`Page ${ev.pages.join(", ")} is only an image. Claude vision is reading it word for word…`, "var(--violet)");
         else if (ev.stage === "vision_done") {
           setPages((p) => p.map((x) => (x.scanned ? { ...x, state: "done" } : x)));
-          note(`Scan transcribed in ${secs(ev.ms)}.`, "var(--violet)");
+          if (ev.replayed) setReplayed(true);
+          note(ev.replayed ? "This scan was read before: replaying its recorded transcription (no new AI call)." : `Scan transcribed in ${secs(ev.ms)}.`, "var(--violet)");
         } else if (ev.stage === "split") note(`Finding where each record starts and ends (${ev.lines} lines)…`, "var(--teal)");
-        else if (ev.stage === "split_done") note(`${ev.records} separate records found in ${secs(ev.ms)}.`, "var(--teal)");
+        else if (ev.stage === "split_done") {
+          if (ev.replayed) setReplayed(true);
+          note(ev.replayed ? `${ev.records} separate records, from the recorded answer for this same file.` : `${ev.records} separate records found in ${secs(ev.ms)}.`, "var(--teal)");
+        }
         else if (ev.stage === "done") {
           setPacket(ev.packet);
           setMatch(ev.match);
@@ -201,6 +208,7 @@ export function Upload() {
 
   const reset = () => {
     batch.reset();
+    setReplayed(false);
     setBatchTotal(0);
     setPhase("idle");
     setPacket(null);
@@ -314,6 +322,14 @@ export function Upload() {
             </div>
           </div>
 
+          {replayed && phase !== "reading" && (
+            <div className="fade mb-3 flex items-center gap-2 rounded-xl border border-[color-mix(in_oklab,var(--amber)_40%,var(--line))] bg-[color-mix(in_oklab,var(--amber)_8%,transparent)] px-3.5 py-2 text-[12.5px] text-ink-2">
+              <RotateCcw size={14} className="shrink-0 text-[var(--amber)]" />
+              <span>
+                <b className="text-ink">Replay.</b> CareThread has read this exact file before, so it is replaying the recorded Claude answers instead of calling the AI again. A file it has never seen is read live.
+              </span>
+            </div>
+          )}
           {(phase === "reading" || phase === "review") && <PageStrip pages={pages} packet={packet} />}
 
           {phase === "reading" && (

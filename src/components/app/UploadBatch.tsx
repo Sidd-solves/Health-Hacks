@@ -23,6 +23,20 @@ const initials = (n?: string) => (n ?? "?").split(/\s+/).map((w) => w[0]).slice(
 const HUES = ["var(--sky)", "var(--violet)", "var(--teal)", "var(--amber)", "var(--emerald)", "var(--orange)", "var(--ice)"];
 const secs = (ms: number) => `${(ms / 1000).toFixed(1)}s`;
 
+/**
+ * Only what THIS file added: a follow-up raised from one of its records, proof one of its records
+ * supplied, a barrier it reported. A patient already in CareThread keeps their older work out of these counts.
+ */
+type Ids = Set<string>;
+/** The records a follow-up came from: the finding that recommends it, its order, its concerns. */
+const sourceDocs = (s: CaseState, t: CaseState["tasks"][number]) => {
+  const direct = [...(s.findings.find((f) => f.id === t.recommendationOf)?.citations ?? []), ...(s.orders.find((o) => o.id === t.orderId)?.citations ?? [])];
+  return (direct.length ? direct : s.concerns.filter((c) => t.concernIds.includes(c.id)).flatMap((c) => c.citations)).map((c) => c.documentId);
+};
+const tasksFrom = (s: CaseState, ids: Ids) => s.tasks.filter((t) => !isClosed(t.outcome) && t.outcome !== "evidence_found" && sourceDocs(s, t).some((d) => ids.has(d)));
+const proofFrom = (s: CaseState, ids: Ids) => s.tasks.filter((t) => t.outcome === "evidence_found" && t.evidence.some((e) => e.supports === "completion" && ids.has(e.documentId)));
+const barriersFrom = (s: CaseState, ids: Ids) => s.barriers.filter((b) => b.status !== "addressed" && b.citations.some((c) => ids.has(c.documentId)));
+
 export function BatchReview({ records, people, matches, setAside, readMs, onBuild }: { records: BatchRec[]; people: BatchPerson[]; matches: Match[]; setAside: number; readMs: number; onBuild: (sel: { person: BatchPerson; match: Match; name: string; dob: string }[]) => void }) {
   const [keep, setKeep] = useState(() => people.map(() => true));
   const [open, setOpen] = useState<number | null>(null);
@@ -217,15 +231,15 @@ export function BatchBuilding({ built, total, onDone }: { built: Built[]; total:
 
   const all = [...cases.values()];
   const mine = new Set(built.flatMap((b) => b.documents.map((d) => d.id)));
-  const open = all.flatMap((s) => s.tasks.filter((t) => !isClosed(t.outcome)));
+  const open = all.flatMap((s) => tasksFrom(s, mine));
   const docsDone = built.reduce((n, b) => n + b.documents.filter((d) => ["ready", "needs_attention", "failed"].includes(cases.get(b.patientId)?.documents.find((x) => x.id === d.id)?.status ?? "")).length, 0);
   const docsAll = built.reduce((n, b) => n + b.documents.length, 0);
   const tiles = [
     { k: "Cases ready", v: built.filter((b) => isReady(b, cases.get(b.patientId))).length, c: "var(--emerald)" },
     { k: "Unfinished follow-ups", v: open.length, c: "var(--amber)" },
     { k: "Overdue", v: open.filter((t) => t.due.state === "overdue").length, c: "var(--rose)" },
-    { k: "Barriers", v: all.flatMap((s) => s.barriers.filter((b) => b.status !== "addressed")).length, c: "var(--orange)" },
-    { k: "Proof found", v: all.flatMap((s) => s.tasks.filter((t) => t.outcome === "evidence_found")).length, c: "var(--teal)" },
+    { k: "Barriers", v: all.flatMap((s) => barriersFrom(s, mine)).length, c: "var(--orange)" },
+    { k: "Proof found", v: all.flatMap((s) => proofFrom(s, mine)).length, c: "var(--teal)" },
     { k: "AI steps run", v: all.reduce((n, s) => n + s.aiRuns.filter((r) => r.inputDocumentIds.some((id) => mine.has(id))).length, 0), c: "var(--sky)" },
   ];
   return (
@@ -288,10 +302,11 @@ function PersonTile({ b, s, i }: { b?: Built; s?: CaseState; i: number }) {
   const total = b?.documents.length ?? 0;
   const read = b && s ? b.documents.filter((d) => ["ready", "needs_attention", "failed"].includes(s.documents.find((x) => x.id === d.id)?.status ?? "")).length : 0;
   const ready = !!b && !!s && read === total;
-  const open = s?.tasks.filter((t) => !isClosed(t.outcome)) ?? [];
+  const ids: Ids = new Set(b?.documents.map((d) => d.id) ?? []);
+  const open = s ? tasksFrom(s, ids) : [];
   const overdue = open.filter((t) => t.due.state === "overdue").length;
-  const proof = s?.tasks.filter((t) => t.outcome === "evidence_found").length ?? 0;
-  const barriers = s?.barriers.filter((x) => x.status !== "addressed").length ?? 0;
+  const proof = s ? proofFrom(s, ids).length : 0;
+  const barriers = s ? barriersFrom(s, ids).length : 0;
   const R = 13;
   const C = 2 * Math.PI * R;
   const pct = total ? read / total : 0;
