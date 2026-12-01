@@ -1,0 +1,25 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-12-01T03:32:51.967Z",
+ "output": {
+  "concerns": [],
+  "orders": [],
+  "appointments": [
+   {
+    "quote": "Appointment 03/12/2026 10:15  Exam: diagnostic mammogram, right breast",
+    "date": "2026-03-12T10:15",
+    "status": "canceled",
+    "status_quote": "Status: CANCELED (technologist out). Reschedule pending.",
+    "purpose": null,
+    "purpose_quote": null,
+    "department": "NORTHGATE BREAST IMAGING",
+    "procedure_performed": null
+   }
+  ],
+  "suggested_reasons": [],
+  "awaited_records": [],
+  "embedded_instructions": []
+ }
+}

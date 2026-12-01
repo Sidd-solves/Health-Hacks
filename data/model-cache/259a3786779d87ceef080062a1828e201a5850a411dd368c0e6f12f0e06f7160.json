@@ -1,0 +1,42 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-12-01T03:33:38.372Z",
+ "output": {
+  "descriptor": {
+   "modality": "Hemoglobin A1c",
+   "body_site": null,
+   "laterality": "none",
+   "exam_date": "2026-04-02",
+   "exam_date_quote": "Collected: 04/02/2026",
+   "order_reference": "Hemoglobin A1c",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Lab report from Lakeshore Labs showing a hemoglobin A1c of 9.4 %, flagged H against a listed reference range of 4.0-5.6. No clinician interpretation is included.",
+  "summary_quotes": [
+   "Hemoglobin A1c   9.4 %   H   (4.0-5.6)"
+  ],
+  "values": [
+   {
+    "name": "Hemoglobin A1c",
+    "value": "9.4",
+    "unit": "%",
+    "ref_range": "4.0-5.6",
+    "collected_at": "04/02/2026",
+    "quote": "Hemoglobin A1c   9.4 %   H   (4.0-5.6)"
+   }
+  ],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

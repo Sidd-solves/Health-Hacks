@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-12-01T03:34:16.909Z",
+ "output": {
+  "detected_type": "appointment",
+  "patient_name": "HUANG, VICTOR",
+  "patient_name_quote": "Patient: HUANG, VICTOR",
+  "patient_dob": "1966-12-01",
+  "patient_dob_quote": "DOB 12/01/1966",
+  "occurred": {
+   "date": null,
+   "quote": null
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": null,
+  "author_quote": null,
+  "organization": "SUMMIT DERMATOLOGY GROUP",
+  "organization_quote": "SUMMIT DERMATOLOGY GROUP - SCHEDULING",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

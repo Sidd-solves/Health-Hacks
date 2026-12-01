@@ -1,0 +1,17 @@
+{
+ "step": "find_barriers",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_barriers@4",
+ "recordedAt": "2026-12-01T03:32:54.411Z",
+ "output": {
+  "barriers": [],
+  "patient_says_already_done": [
+   {
+    "quote": "I had my mammogram on March 12 so I think we're all set on that.",
+    "task_id": null
+   }
+  ],
+  "patient_questions": [],
+  "embedded_instructions": []
+ }
+}

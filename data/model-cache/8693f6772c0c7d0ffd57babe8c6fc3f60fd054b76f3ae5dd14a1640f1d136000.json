@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-12-01T03:33:55.275Z",
+ "output": {
+  "detected_type": "visit_note",
+  "patient_name": "Denise Okoro",
+  "patient_name_quote": "Patient: Denise Okoro  DOB 09/17/1975",
+  "patient_dob": "1975-09-17",
+  "patient_dob_quote": "DOB 09/17/1975",
+  "occurred": {
+   "date": "2026-02-12",
+   "quote": "Visit 02/12/2026"
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Lisa Moreno, MD",
+  "author_quote": "Lisa Moreno, MD",
+  "organization": "Westfield Women's Health",
+  "organization_quote": "WESTFIELD WOMEN'S HEALTH - VISIT NOTE",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

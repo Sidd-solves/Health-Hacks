@@ -1,0 +1,17 @@
+{
+ "step": "judge_concern_status",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "judge_concern_status@2",
+ "recordedAt": "2026-12-01T03:33:47.758Z",
+ "output": {
+  "judgements": [
+   {
+    "concern": "Type 2 diabetes",
+    "status": "established",
+    "status_words": "Type 2 diabetes. A1c drawn 4/2 was 6.2 %, at goal. Continue metformin, no changes.",
+    "rule": "R5",
+    "reason": "Named diagnosis stated as fact with its course (at goal, continue metformin), with no hedging or workup words."
+   }
+  ]
+ }
+}

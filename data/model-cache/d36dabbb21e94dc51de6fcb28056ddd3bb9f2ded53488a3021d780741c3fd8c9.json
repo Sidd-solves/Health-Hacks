@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-12-01T03:32:40.057Z",
+ "output": {
+  "detected_type": "appointment",
+  "patient_name": "BECKER, LORRAINE",
+  "patient_name_quote": "Patient: BECKER, LORRAINE",
+  "patient_dob": "1968-02-02",
+  "patient_dob_quote": "DOB 02/02/1968",
+  "occurred": {
+   "date": null,
+   "quote": null
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": null,
+  "author_quote": null,
+  "organization": "NORTHGATE BREAST IMAGING",
+  "organization_quote": "NORTHGATE BREAST IMAGING - APPOINTMENT",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

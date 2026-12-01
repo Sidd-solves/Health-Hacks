@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-12-01T03:34:04.278Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "finding",
+    "quote": "Impression: BI-RADS 4, left breast.",
+    "description": "BI-RADS 4 assessment (suspicious abnormality) for the left breast, the category that prompts the biopsy recommendation. Not captured as a separate finding in the earlier extraction."
+   }
+  ]
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-12-01T03:34:19.273Z",
+ "output": {
+  "detected_type": "correspondence",
+  "patient_name": "Victor Huang",
+  "patient_name_quote": "Patient: Victor Huang",
+  "patient_dob": "1966-12-01",
+  "patient_dob_quote": "DOB 12/01/1966",
+  "occurred": {
+   "date": null,
+   "quote": null
+  },
+  "documented": {
+   "date": "2026-06-17",
+   "quote": "Date: 06/17/2026"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": null,
+  "author_quote": null,
+  "organization": "Maple Street Primary Care",
+  "organization_quote": "Maple Street Primary Care - Referral Tracking",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

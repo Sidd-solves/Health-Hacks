@@ -1,0 +1,43 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-12-01T03:34:36.126Z",
+ "output": {
+  "concerns": [],
+  "orders": [
+   {
+    "label": "Dermatology referral",
+    "kind": "referral",
+    "quote": "Dermatology referral completed 6/2 per Summit visit summary.",
+    "reason_quote": null,
+    "reason": null,
+    "concern_labels": [],
+    "ordered_date": null,
+    "status_words": "completed",
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [
+   {
+    "quote": "Dermatology referral completed 6/2 per Summit visit summary.",
+    "date": "2026-06-02",
+    "status": "attended",
+    "status_quote": "Dermatology referral completed 6/2 per Summit visit summary",
+    "purpose": null,
+    "purpose_quote": null,
+    "department": "Dermatology",
+    "procedure_performed": null
+   }
+  ],
+  "suggested_reasons": [],
+  "awaited_records": [
+   {
+    "description": "dermatology consult note",
+    "quote": "Awaiting consult note.",
+    "source": "Summit"
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

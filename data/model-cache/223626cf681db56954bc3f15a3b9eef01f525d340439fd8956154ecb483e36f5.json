@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-12-01T03:33:33.216Z",
+ "output": {
+  "detected_type": "lab_report",
+  "patient_name": "SIMMS, HAROLD",
+  "patient_name_quote": "Patient: SIMMS, HAROLD  DOB 01/21/1957",
+  "patient_dob": "1957-01-21",
+  "patient_dob_quote": "DOB 01/21/1957",
+  "occurred": {
+   "date": "2026-04-02",
+   "quote": "Collected: 04/02/2026"
+  },
+  "documented": {
+   "date": "2026-04-09",
+   "quote": "Reported: 04/09/2026"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": null,
+  "author_quote": null,
+  "organization": "LAKESHORE LABS",
+  "organization_quote": "LAKESHORE LABS",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

@@ -1,9 +1,160 @@
 {
+  "generatedAt": "2026-12-01T03:36:57.264Z",
+  "mode": "recorded",
+  "note": "Fictional records through the real upload path. First live run (Claude Sonnet 5.5): 3/6 contradictions caught, 2/3 look-alikes left alone. The misses were fixed with rules, then the same recorded answers were re-scored, so these cases now TUNED the rules: they are not a held-out test. Engineering measurement, not clinical validation.",
+  "summary": {
+    "detected": 6,
+    "conflictCases": 6,
+    "quiet": 3,
+    "agreeCases": 3,
+    "unread": 0
+  },
   "scan": {
     "cases": 224,
     "falseConflicts": 1,
     "where": [
       "amended-report (1)"
     ]
+  },
+  "cases": [
+    {
+      "id": "tracker-vs-no-show",
+      "kind": "conflict",
+      "title": "Referral tracker says the colonoscopy was completed; the GI clinic says no-show",
+      "why": "A completion claim in a staff note against the clinic's own attendance record",
+      "pass": true,
+      "held": 0,
+      "conflicts": [
+        {
+          "description": "One record says the 2026-05-12 visit happened; another says it was canceled.",
+          "a": "Procedure: screening colonoscopy",
+          "b": "GI referral for screening colonoscopy"
+        },
+        {
+          "description": "One record says the 2026-05-12 visit was completed; the clinic's own record says it was canceled or missed.",
+          "a": "Status: NO SHOW. Patient did not arrive. Not rescheduled.",
+          "b": "GI referral for screening colonoscopy: colonoscopy completed 5/12 per scheduling portal."
+        }
+      ]
+    },
+    {
+      "id": "patient-says-done-vs-canceled",
+      "kind": "conflict",
+      "title": "Patient writes she had her mammogram; the imaging center canceled it",
+      "why": "A patient-reported completion against the imaging center's record",
+      "pass": true,
+      "held": 0,
+      "conflicts": [
+        {
+          "description": "One record says the 2026-03-12 visit was completed; the clinic's own record says it was canceled or missed.",
+          "a": "Status: CANCELED (technologist out). Reschedule pending.",
+          "b": "Chen, I had my mammogram on March 12 so I think we're all set on that."
+        }
+      ]
+    },
+    {
+      "id": "discharge-vs-cardiology",
+      "kind": "conflict",
+      "title": "Discharge summary says cardiology saw him; the cardiology clinic canceled",
+      "why": "A hospital summary repeating a plan as if it happened",
+      "pass": true,
+      "held": 0,
+      "conflicts": [
+        {
+          "description": "One record says the 2026-08-03 visit was completed; the clinic's own record says it was canceled or missed.",
+          "a": "Seen by cardiology on 8/3; no further cardiac workup planned.",
+          "b": "Status: CANCELED by clinic, not rescheduled."
+        }
+      ]
+    },
+    {
+      "id": "note-says-canceled-vs-attended",
+      "kind": "conflict",
+      "title": "PCP note says the sleep study was canceled; the sleep center says it was done",
+      "why": "The reverse direction: a record wrongly says a visit did NOT happen",
+      "pass": true,
+      "held": 0,
+      "conflicts": [
+        {
+          "description": "One record says the 2026-07-21 visit was canceled or missed; the clinic's own record says it happened.",
+          "a": "Status: ATTENDED. Study completed; report to follow.",
+          "b": "Sleep study 7/21 was canceled, will re-refer."
+        }
+      ]
+    },
+    {
+      "id": "note-a1c-vs-lab",
+      "kind": "conflict",
+      "title": "A note quotes the A1c as 6.2 at goal; the lab report says 9.4",
+      "why": "A number copied wrong into a note (AI reads both; both quotes are located by code)",
+      "pass": true,
+      "held": 0,
+      "conflicts": [
+        {
+          "description": "A note quotes Hemoglobin A1c from 2026-04-02 as 6.2; the lab report says 9.4.",
+          "a": "Hemoglobin A1c   9.4 %   H   (4.0-5.6)",
+          "b": "A1c drawn 4/2 was 6.2 %, at goal."
+        }
+      ]
+    },
+    {
+      "id": "note-side-vs-report",
+      "kind": "conflict",
+      "title": "A note says the mass is in the right breast; the report says left",
+      "why": "Laterality: the most dangerous kind of copy error",
+      "pass": true,
+      "held": 0,
+      "conflicts": [
+        {
+          "description": "The same 12 mm mass is on the left in the imaging report and on the right in another record.",
+          "a": "Findings: 12 mm irregular mass, LEFT breast, 2 o'clock.",
+          "b": "Mammogram 2/10 showed a 12 mm mass in the RIGHT breast."
+        }
+      ]
+    },
+    {
+      "id": "rescheduled-then-done",
+      "kind": "agree",
+      "title": "Canceled 6/2, then seen 6/16; the tracker says completed 6/16",
+      "why": "Different days: the cancellation and the completion are both true",
+      "pass": true,
+      "held": 0,
+      "conflicts": []
+    },
+    {
+      "id": "same-day-different-service",
+      "kind": "agree",
+      "title": "Dermatology completed 6/2; an eye appointment the same day was canceled",
+      "why": "Same day, different service: not a contradiction",
+      "pass": true,
+      "held": 0,
+      "conflicts": []
+    },
+    {
+      "id": "note-a1c-matches-lab",
+      "kind": "agree",
+      "title": "Note and lab agree: A1c 9.4",
+      "why": "Two records that say the same thing must raise nothing",
+      "pass": true,
+      "held": 0,
+      "conflicts": []
+    }
+  ],
+  "firstLiveRun": {
+    "at": "2026-12-01T03:34:54.216Z",
+    "summary": {
+      "detected": 3,
+      "conflictCases": 6,
+      "quiet": 2,
+      "agreeCases": 3,
+      "unread": 0
+    },
+    "missed": [
+      "Patient writes she had her mammogram; the imaging center canceled it",
+      "A note quotes the A1c as 6.2 at goal; the lab report says 9.4",
+      "A note says the mass is in the right breast; the report says left",
+      "Dermatology completed 6/2; an eye appointment the same day was canceled"
+    ],
+    "spentUsd": 0.241
   }
 }

@@ -1,0 +1,25 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-12-01T03:33:01.621Z",
+ "output": {
+  "concerns": [],
+  "orders": [],
+  "appointments": [
+   {
+    "quote": "08/03/2026 13:30  Cardiology new patient visit (palpitations)  Raj Patel, MD",
+    "date": "2026-08-03T13:30",
+    "status": "canceled",
+    "status_quote": "Status: CANCELED by clinic, not rescheduled.",
+    "purpose": "Cardiology new patient visit (palpitations)",
+    "purpose_quote": "Cardiology new patient visit (palpitations)",
+    "department": "Cardiology",
+    "procedure_performed": null
+   }
+  ],
+  "suggested_reasons": [],
+  "awaited_records": [],
+  "embedded_instructions": []
+ }
+}

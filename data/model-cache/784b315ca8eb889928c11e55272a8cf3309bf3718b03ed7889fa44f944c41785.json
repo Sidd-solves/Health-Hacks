@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-12-01T03:33:18.292Z",
+ "output": {
+  "detected_type": "appointment",
+  "patient_name": "FUENTES, GLORIA",
+  "patient_name_quote": "Patient: FUENTES, GLORIA  DOB 05/09/1980",
+  "patient_dob": "1980-05-09",
+  "patient_dob_quote": "DOB 05/09/1980",
+  "occurred": {
+   "date": "2026-07-21T20:00",
+   "quote": "07/21/2026 20:00  In-lab polysomnography (sleep study)"
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": null,
+  "author_quote": null,
+  "organization": "NORTHGATE SLEEP CENTER",
+  "organization_quote": "NORTHGATE SLEEP CENTER",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}
