@@ -123,6 +123,7 @@ export async function getReviewQueue(patientId: string) {
     patientId,
     asOf: state.asOf,
     items: extras.reviewQueue.map((r) => ({ ...r, documentTitle: r.documentId ? state.documents.find((d) => d.id === r.documentId)?.title : undefined })),
+    resolved: extras.reviewResolved.map((r) => ({ ...r, documentTitle: r.documentId ? state.documents.find((d) => d.id === r.documentId)?.title : undefined })),
     suggestedReasons: extras.suggestedReasons.map((s) => ({ ...s, provenance: "ai_interpretation" as const, note: "Suggestion only; the reason is not documented" })),
     patientReports: extras.patientReports,
     failedRuns: state.aiRuns.filter((r) => r.status === "failed").map((r) => ({ id: r.id, step: r.step, error: r.error, startedAt: r.startedAt })),

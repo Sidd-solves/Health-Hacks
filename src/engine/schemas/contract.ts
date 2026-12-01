@@ -437,6 +437,7 @@ export const ProposedAction = z.object({
   decidedBy: Decision.optional(),
   state: ProposedActionState,
   delivery: z.object({ system: z.string(), at: ISODate, simulated: z.boolean() }).optional(),
+  outdated: z.string().optional(),
 });
 
 export const ActionDecision = z.discriminatedUnion("decision", [
@@ -464,6 +465,7 @@ export const CaseEventType = z.enum([
   "document.failed",
   "extraction.completed",
   "extraction.corrected",
+  "review.resolved",
   "concern.added",
   "concern.updated",
   "result.linked",

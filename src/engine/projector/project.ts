@@ -37,9 +37,19 @@ import { explainTask } from "../rules/worklist";
 import { buildSummary } from "./summary";
 
 /** Engine-internal extras carried alongside the contract CaseState. */
+/** A stable key for a review item: the same record and the same reason are the same question. */
+export function reviewKey(documentId: string | undefined, reason: string): string {
+  let h = 0;
+  const t = `${documentId ?? ""}|${reason}`;
+  for (let i = 0; i < t.length; i++) h = (Math.imul(31, h) + t.charCodeAt(i)) | 0;
+  return `rv_${(h >>> 0).toString(36)}`;
+}
+
 export interface CaseExtras {
   /** Low-confidence or rejected items waiting for a human (spec §19). Never silently dropped. */
-  reviewQueue: (ReviewQueueItem & { runId?: string; at: string })[];
+  reviewQueue: (ReviewQueueItem & { runId?: string; at: string; key: string })[];
+  /** Review items a person already decided, with the decision (kept for the audit trail). */
+  reviewResolved: (ReviewQueueItem & { at: string; key: string; decision: "accepted" | "corrected" | "dismissed"; note?: string; by: string; decidedAt: string })[];
   /** AI-suggested order reasons, kept apart from documented facts (spec §8). */
   suggestedReasons: { orderId: string; text: string; confidence: Concern["confidence"] }[];
   /** Ids of events applied (for diffing / audit). */
@@ -127,6 +137,10 @@ export function project(input: ProjectInput): ProjectedCase {
   const barriers = new Map<string, Barrier>();
   const conflicts = new Map<string, Conflict>();
   const actions = new Map<string, ProposedAction>();
+  /** A patient explanation already written is outdated by any later change to its follow-up. */
+  const outdate = (match: (a: ProposedAction) => boolean, why: string) => {
+    for (const a of actions.values()) if (a.kind === "patient_explanation" && !a.outdated && match(a)) a.outdated = why;
+  };
   const questions = new Map<string, ClarifyingQuestion>();
   const edges = new Map<string, CaseEdge>();
   const all: Map<string, Entity>[] = [
@@ -146,6 +160,7 @@ export function project(input: ProjectInput): ProjectedCase {
 
   const extras: CaseExtras = {
     reviewQueue: [],
+    reviewResolved: [],
     suggestedReasons: [],
     appliedEventIds: [],
     taskTimeline: {},
@@ -210,6 +225,7 @@ export function project(input: ProjectInput): ProjectedCase {
         const p = e.payload as PayloadOf<"document.amended">;
         const d = documents.get(p.documentId);
         if (d) d.amends = p.amends;
+        outdate((a) => a.citations.some((c) => c.documentId === p.amends), "a report it cites was amended");
         break;
       }
       case "document.failed": {
@@ -265,7 +281,11 @@ export function project(input: ProjectInput): ProjectedCase {
         f.suggestedReasons?.forEach((s) =>
           extras.suggestedReasons.push({ orderId: s.orderId, text: s.text, confidence: s.confidence }),
         );
-        for (const r of p.reviewQueue) extras.reviewQueue.push({ ...r, runId: p.runId, at });
+        for (const r of p.reviewQueue) {
+          const key = reviewKey(r.documentId, r.reason);
+          // Decided once, decided for good: a re-read of the same record does not bring it back.
+          if (!extras.reviewResolved.some((x) => x.key === key) && !extras.reviewQueue.some((x) => x.key === key)) extras.reviewQueue.push({ ...r, runId: p.runId, at, key });
+        }
         for (const { documentId, issue } of p.issues ?? []) {
           const d = documents.get(documentId);
           if (d && !d.issues.some((i) => i.kind === issue.kind && i.message === issue.message)) d.issues.push(issue);
@@ -279,6 +299,13 @@ export function project(input: ProjectInput): ProjectedCase {
           const d = documents.get(id);
           if (d && d.status !== "failed") d.status = p.documentStatus;
         }
+        break;
+      }
+      case "review.resolved": {
+        const p = e.payload as PayloadOf<"review.resolved">;
+        const item = extras.reviewQueue.find((r) => r.key === p.key);
+        extras.reviewQueue = extras.reviewQueue.filter((r) => r.key !== p.key);
+        extras.reviewResolved.push({ ...(item ?? { documentId: p.documentId, reason: p.reason, sources: [], at }), key: p.key, decision: p.decision, note: p.note, by: p.by.by.kind === "user" ? p.by.by.name : p.by.by.kind, decidedAt: at });
         break;
       }
       case "extraction.corrected": {
@@ -352,6 +379,7 @@ export function project(input: ProjectInput): ProjectedCase {
         const p = e.payload as PayloadOf<"task.outcome_changed">;
         const t = tasks.get(p.taskId);
         if (t) {
+          if (t.outcome !== p.outcome) outdate((a) => a.taskId === p.taskId, `the follow-up changed to "${p.outcome.replace(/_/g, " ")}"`);
           t.outcome = p.outcome;
           if (p.evidence) t.evidence = structuredClone(p.evidence);
           if (p.decision) t.decision = p.decision;
@@ -365,6 +393,7 @@ export function project(input: ProjectInput): ProjectedCase {
         const t = tasks.get(p.taskId);
         if (t) {
           deadlineSet.add(t.id);
+          outdate((a) => a.taskId === p.taskId, "a clinician changed its timing");
           t.due = { ...t.due, timing: p.timing };
           touchTask(p.taskId, "Timing changed by a clinician", at);
         }
@@ -374,6 +403,7 @@ export function project(input: ProjectInput): ProjectedCase {
         const p = e.payload as PayloadOf<"task.reopened">;
         const t = tasks.get(p.taskId);
         if (t) {
+          outdate((a) => a.taskId === p.taskId, "the follow-up was reopened");
           t.outcome = "open";
           delete t.decision;
           delete t.reviewAt;
@@ -557,6 +587,7 @@ export function project(input: ProjectInput): ProjectedCase {
         const p = e.payload as PayloadOf<"clinical.decision_recorded">;
         const t = tasks.get(p.taskId);
         if (t) {
+          outdate((a) => a.taskId === p.taskId, `a clinician recorded a decision ("${p.outcome}")`);
           t.outcome = p.outcome;
           t.decision = p.decision;
           if (p.reviewAt) t.reviewAt = p.reviewAt;

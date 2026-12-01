@@ -43,7 +43,7 @@ const emptyState = (extra: Partial<CaseState> = {}): CaseState => ({
   aiRuns: [],
   ...extra,
 });
-const extras = () => ({ reviewQueue: [], suggestedReasons: [], appliedEventIds: [], taskTimeline: {}, resultRecordedAt: {}, patientReports: [], notifications: [], deferredActions: {}, rejectedActions: {}, excludedEvidence: {} });
+const extras = () => ({ reviewQueue: [], reviewResolved: [], suggestedReasons: [], appliedEventIds: [], taskTimeline: {}, resultRecordedAt: {}, patientReports: [], notifications: [], deferredActions: {}, rejectedActions: {}, excludedEvidence: {} });
 
 describe("matching", () => {
   it("reads modality, site and laterality; quadrants are not laterality", () => {

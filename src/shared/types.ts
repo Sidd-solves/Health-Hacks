@@ -315,6 +315,12 @@ export interface ProposedAction {
   /** Draft is not sent, sent is not delivered, delivered is not read. */
   state: "proposed" | "edited" | "approved" | "rejected" | "deferred" | "sent" | "delivered" | "acknowledged";
   delivery?: { system: string; at: ISODate; simulated: boolean };
+  /**
+   * A patient explanation written before its follow-up changed (proof arrived, a clinician decided,
+   * it was reopened, its timing or a cited report changed): why it no longer matches the case.
+   * It cannot be approved, and the patient view never shows it as current.
+   */
+  outdated?: string;
 }
 
 export type ActionDecision =
@@ -336,7 +342,7 @@ export interface ClarifyingQuestion {
 
 export type CaseEventType =
   | "document.received" | "document.confirmed" | "document.amended" | "document.failed"
-  | "extraction.completed" | "extraction.corrected"
+  | "extraction.completed" | "extraction.corrected" | "review.resolved"
   | "concern.added" | "concern.updated"
   | "result.linked" | "result.reviewed"
   | "finding.added"
