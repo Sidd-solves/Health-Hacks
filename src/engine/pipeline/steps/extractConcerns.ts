@@ -184,7 +184,8 @@ export function postCheck(out: Output, input: StepInput, runId: string, model: s
     // A reused hedged label ("Possible iron deficiency anemia") whose condition this record states
     // plainly becomes the condition itself, so the current heading matches the current evidence.
     const plain = coreText(c.label);
-    const plainHere = !g.grounded && plain && plain.length < c.label.length && quoteSentence.toLowerCase().includes(plain.toLowerCase()) && !isUpgrade(ctx.text, plain);
+    const hedge = plain ? c.label.slice(0, c.label.length - plain.length).trim().toLowerCase() : "";
+    const plainHere = !!hedge && quoteSentence.toLowerCase().includes(plain.toLowerCase()) && !quoteSentence.toLowerCase().includes(hedge) && !isUpgrade(ctx.text, plain);
     const label = plainHere ? plain.charAt(0).toUpperCase() + plain.slice(1) : reused && !g.grounded ? reused.label : isUpgrade(ctx.text, g.text) ? cite.quote : g.text;
     const existing = concernIdByLabel.get(label.toLowerCase()) ?? concernIdByLabel.get(c.label.toLowerCase()) ?? concernIdByCore.get(coreKey(label)) ?? concernIdByCore.get(coreKey(c.label));
     const id = existing ?? stableId("concern", input.patientId, label.toLowerCase());
