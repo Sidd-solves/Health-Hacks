@@ -164,7 +164,7 @@ export function BatchReview({ records, people, matches, setAside, readMs, onBuil
 export function useBatchBuild(file: string) {
   const { actor, bump, toast } = useSession();
   const [built, setBuilt] = useState<Built[] | null>(null);
-  const start = async (sel: { person: BatchPerson; match: Match; name: string; dob: string }[], records: BatchRec[]) => {
+  const start = async (sel: { person: BatchPerson; match: Match; name: string; dob: string }[], records: BatchRec[], filePages?: number) => {
     const out: Built[] = [];
     // A few at a time: each call only saves the records (202); the reading runs on the server.
     for (let i = 0; i < sel.length; i += 5) {
@@ -176,6 +176,7 @@ export function useBatchBuild(file: string) {
               patient: s.match ? { id: s.match.id } : { name: s.name, dob: s.dob },
               records: s.person.records.map((n) => records[n]).map(({ title, type, text, occurredAt, author, organization, issues }) => ({ title, type, text, occurredAt, author, organization, issues })),
               sourceName: file,
+              filePages,
             });
             return { key: i + k, name, ...r };
           } catch (e) {

@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 import { Bot, Languages, Mic, Phone, PhoneOff, Send, Volume2 } from "lucide-react";
 import type { Document, Task } from "@/shared/types";
 import { apiPost, mcpCall, useAction, useApi, useSession } from "@/ui/api";
+import { useModelMode } from "@/ui/data";
 import { Chip, Dropdown } from "../ui";
 import { useCase } from "./context";
 
@@ -70,6 +71,7 @@ export function ExplainPanel({ task, onDone }: { task: Task; onDone: () => void 
   const cites = (finding?.recommendation?.citations ?? order?.citations ?? []).slice(0, 1);
   const clinician = state.patient.careTeam.find((m) => m.role === "clinician")?.name ?? "The clinician";
   const L = LANGS.find((l) => l.value === lang);
+  const mode = useModelMode();
 
   const write = () =>
     run("draft", async (a) => {
@@ -83,11 +85,17 @@ export function ExplainPanel({ task, onDone }: { task: Task; onDone: () => void 
       <div className="mb-2 flex flex-wrap items-center gap-2">
         <Languages size={14} className="text-ink-3" />
         <span className="text-[12.5px] font-semibold">Explain to the patient</span>
-        <Dropdown value={lang} width={170} options={LANGS.map((l) => ({ value: l.value, label: l.label, hint: l.template ? "Reviewed template" : "Untested · live AI only" }))} onChange={setLang} />
-        <button className="btn btn-primary" disabled={!lang || !!busy} onClick={write}>
+        <Dropdown value={lang} width={170} options={LANGS.map((l) => ({ value: l.value, label: l.label, hint: l.template ? (mode === "live" ? "Claude draft" : "Reviewed template") : mode === "live" ? "Claude draft · untested" : "Translation unavailable here" }))} onChange={setLang} />
+        <button className="btn btn-primary" disabled={!lang || !!busy || (!!L && !L.template && mode !== "live")} onClick={write}>
           <Bot size={12} /> {draft ? "Write again" : "Write draft"}
         </button>
-        {L && !L.template && <span className="text-[11px] text-ink-3">Not tested yet. Only patient explanations, never record reading or Ask, and it needs live AI (off in this preview).</span>}
+        {L && !L.template && (
+          <span className="text-[11px] text-ink-3">
+            {mode === "live"
+              ? `Claude writes the ${L.label} draft. This language is not tested yet, so a clinician who reads ${L.label} should check it before approving.`
+              : `Translation unavailable here: ${L.label} needs a live Claude draft, and this deployment replays recorded answers. English and Spanish use reviewed templates.`}
+          </span>
+        )}
       </div>
       {draft && (
         <div className="fade">
@@ -137,6 +145,7 @@ type SR = { start: () => void; stop: () => void; onresult: (e: { results: ArrayL
 
 /** Feature 3: a simulated phone call. The answer comes back into the case as a patient message the engine reads. */
 export function CallPanel({ task, onDone }: { task: Task; onDone: () => void }) {
+  const mode = useModelMode();
   const { state, patientId } = useCase();
   const { actor, bump, toast } = useSession();
   const fixtures = useApi<{ fixtureId: string; title: string; patient: string }[]>("/api/demo/inject");
@@ -176,7 +185,7 @@ export function CallPanel({ task, onDone }: { task: Task; onDone: () => void }) 
           sourceName: "CareThread call (simulated)",
         });
         await apiPost(`/api/documents/${doc.id}/confirm`, actor, { patientId, type: "patient_message" });
-        toast({ tone: "info", text: "Reply saved to the case. Reading a new reply needs live AI, which is off in this preview; the sample replies work now." });
+        if (mode !== "live") toast({ tone: "info", text: "Reply saved to the case. Reading a typed reply needs live Claude, which this deployment does not have; the sample replies work now." });
       }
       await new Promise((r) => setTimeout(r, 1200));
       bump();

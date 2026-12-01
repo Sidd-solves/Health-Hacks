@@ -497,7 +497,7 @@ function Results({ result }: { result: Result }) {
                       const d = deep.get(findKey(f));
                       if (!d) return null;
                       if (d === "loading") return <div className="mt-1 flex items-center gap-1.5 text-[11.5px] text-ink-3"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--accent)]" /> Claude is re-reading the records…</div>;
-                      if (d.unavailable || !d.verdict) return <div className="mt-1 text-[11.5px] text-ink-3">Deep read unavailable (live AI is off in this preview).</div>;
+                      if (d.unavailable || !d.verdict) return <div className="mt-1 text-[11.5px] text-ink-3">Deep read unavailable right now: no live Claude answer and no recording for this patient.</div>;
                       return (
                         <div className="fade mt-1.5 rounded-md border border-[var(--line)] bg-[var(--surface-2)] p-1.5">
                           <Chip tone={VERDICT[d.verdict].tone}>{VERDICT[d.verdict].label}</Chip>

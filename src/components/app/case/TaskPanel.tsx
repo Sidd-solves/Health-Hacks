@@ -131,10 +131,12 @@ export function dueWords(task: Pick<Task, "due" | "outcome">, now: string): stri
 
 /** The closure rule the engine applies to this follow-up, in plain words (the "contract" for what counts as done). */
 export function doneWhen(t: Task): string {
-  const what = t.title.replace(/\s*\(.*\)\s*$/, "").replace(/^(Said in the visit, never ordered|Result not received|Consult not received|Review result|Review outside record):\s*/i, "").replace(/\s+(?:is|are)\s+(?:recommended|advised|suggested)\.?$/i, "");
+  const what = t.title.replace(/\s*\(.*\)\s*$/, "").replace(/^(Said in the visit, never ordered|Result not received|Consult not received|Review result|Review outside record):\s*/i, "").replace(/\s+(?:is|are)\s+(?:recommended|advised|suggested)\.?$/i, "").replace(/\s+(?:in|within)\s+\d+(?:\s*(?:-|to)\s*\d+)?\s+(?:days?|weeks?|months?|years?)\s*$/i, "");
+  // Lower-case the first letter for the sentence, but never an acronym ("MRI", "CT").
+  const lead = /^[A-Z][a-z]/.test(what) ? what.charAt(0).toLowerCase() + what.slice(1) : what;
   switch (t.kind) {
     case "follow_up_recommendation":
-      return `a later record shows ${what.charAt(0).toLowerCase()}${what.slice(1)} was actually performed: same exam, same body part and side. Scheduled, canceled, or a visit for something else never counts. Then a clinician verifies it.`;
+      return `a later record shows ${lead} was actually performed: same exam, same body part and side. Scheduled, canceled, or a visit for something else never counts. Then a clinician verifies it.`;
     case "missing_result":
       return `the ${/consult/i.test(t.title) ? "consult note" : "result"} for ${what} arrives and is linked to this order. A clinician then reviews it.`;
     case "result_review":
@@ -186,7 +188,7 @@ export function TaskCard({ task, open, onToggle, flat = false }: { task: Task; o
           </div>
 
           {actions.length > 0 && (
-            <Block title="Proposed next steps" icon={<Send size={12} />}>
+            <Block title={actions.every((a) => isObsolete(a, state) || a.state === "rejected") ? "Previous proposals" : "Proposed next steps"} icon={<Send size={12} />}>
               {actions.map((a) => (
                 <ActionCard key={a.id} a={a} />
               ))}
@@ -217,15 +219,20 @@ export function TaskCard({ task, open, onToggle, flat = false }: { task: Task; o
           )}
 
           {barriers.length > 0 && (
-            <Block title={isClosed(task.outcome) ? "Previous barriers" : "Barriers"} icon={<Ban size={12} />}>
+            <Block title={isClosed(task.outcome) || task.outcome === "evidence_found" ? "Previous barriers" : "Barriers"} icon={<Ban size={12} />}>
               {barriers.map((b) => (
                 <div key={b.id} className="rounded-md border border-[var(--line)] p-2.5">
                   <div className="mb-1 flex flex-wrap items-center gap-1.5">
                     <Chip tone="orange">{BARRIER[b.kind]}</Chip>
                     <Chip tone={PROVENANCE[b.provenance].tone}>{PROVENANCE[b.provenance].label}</Chip>
-                    {isClosed(task.outcome) ? <span className="text-[11px] text-ink-3">Affected this follow-up before it closed</span> : <span className="text-[11px] text-ink-3 capitalize">{b.status}</span>}
+                    {isClosed(task.outcome) ? <span className="text-[11px] text-ink-3">Affected this follow-up before it closed</span> : task.outcome === "evidence_found" ? <span className="text-[11px] text-ink-3">No longer blocking: the follow-up was done</span> : <span className="text-[11px] text-ink-3 capitalize">{b.status}</span>}
                   </div>
-                  {b.nextAction && !isClosed(task.outcome) && <div className="mb-1.5 text-[12.5px]">Next: {b.nextAction}</div>}
+                  {b.nextAction && !isClosed(task.outcome) && task.outcome !== "evidence_found" && <div className="mb-1.5 text-[12.5px]">Next: {b.nextAction}</div>}
+                  {b.nextAction && task.outcome === "evidence_found" && (
+                    <div className="mb-1.5 text-[12px] text-ink-3">
+                      <span className="line-through decoration-[var(--line-2)]">Next: {b.nextAction}</span> · no longer needed: a record shows the follow-up was done. Kept for the history.
+                    </div>
+                  )}
                   {b.citations.slice(0, 1).map((c, j) => (
                     <Cite key={j} c={c} tone="pink" />
                   ))}

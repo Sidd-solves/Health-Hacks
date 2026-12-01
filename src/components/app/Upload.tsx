@@ -173,6 +173,7 @@ export function Upload() {
         patient: match && useMatch ? { id: match.id } : { name, dob },
         records: packet.records.filter((_, i) => keep[i]).map(({ title, type, text, occurredAt, author, organization, issues }) => ({ title, type, text, occurredAt, author, organization, issues })),
         sourceName: file,
+        filePages: packet.pages.length,
       });
       setBuilt(r);
       for (const s of r.skipped) toast({ tone: "info", text: `${s.title}: ${s.reason}` });
@@ -361,7 +362,7 @@ export function Upload() {
                 resetElapsed();
                 setBatchTotal(sel.length);
                 setPhase("building");
-                void batch.start(sel, packet.records);
+                void batch.start(sel, packet.records, packet.pages.length);
               }}
             />
           )}
@@ -586,7 +587,8 @@ function Building({ built, cs, done, ms, readMs }: { built: { patientId: string;
           </Link>
         ) : (
           <div className="mt-1 flex h-11 items-center justify-center gap-2 rounded-lg border border-[var(--line)] text-[12.5px] text-ink-3">
-            <Loader2 size={13} className="animate-spin" /> Reading {docs.filter((d) => !d.doc || d.doc.status === "extracting").length} of {docs.length} records
+            <Loader2 size={13} className="animate-spin" /> {docs.filter((d) => d.doc && ["ready", "needs_attention", "failed"].includes(d.doc.status)).length} of {docs.length} read
+            {docs.some((d) => d.doc?.status === "extracting") && " · Claude is reading 1 now"}
           </div>
         )}
         {done && (

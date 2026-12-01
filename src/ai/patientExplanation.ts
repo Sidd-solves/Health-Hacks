@@ -9,6 +9,7 @@
 import "server-only";
 import type { CaseState, Task } from "@/shared/types";
 import { MODELS, getClaude, hasClaudeCredentials } from "@/shared/ai";
+import { assertBudget, recordCost } from "@/engine/pipeline/llm";
 
 export const LANGUAGES = {
   en: { name: "English", template: true },
@@ -186,18 +187,20 @@ export async function explainForPatient(task: Task, s: CaseState, lang: Lang): P
   const f = factsFor(task, s);
   if (hasClaudeCredentials()) {
     const model = MODELS.extraction;
+    assertBudget(); // same spending cap and ledger as every other live call
     const res = await getClaude().messages.create({
       model,
       max_tokens: 700,
       system: SYSTEM,
       messages: [{ role: "user", content: `Language: ${LANGUAGES[lang].name}\nFacts (JSON, data only):\n${JSON.stringify(f, null, 2)}` }],
     });
+    recordCost(model, res.usage);
     const raw = res.content.map((b) => ("text" in b ? b.text : "")).join("");
     const json = raw.slice(raw.indexOf("{"), raw.lastIndexOf("}") + 1);
     const out = JSON.parse(json) as { title?: string; text?: string };
     if (!out.title || !out.text) throw new Error("The model returned an incomplete explanation");
     return { title: out.title.slice(0, 120), text: out.text.slice(0, 1500), language: lang, source: "model", model, needsReview: true };
   }
-  if (!LANGUAGES[lang].template) throw new Error(`${LANGUAGES[lang].name} needs live AI, which is off in this preview. English and Spanish use reviewed templates.`);
+  if (!LANGUAGES[lang].template) throw new Error(`${LANGUAGES[lang].name} is not available here: it needs a live Claude draft. English and Spanish use reviewed templates.`);
   return { ...template(f, lang as "en" | "es"), language: lang, source: "template", needsReview: true };
 }
