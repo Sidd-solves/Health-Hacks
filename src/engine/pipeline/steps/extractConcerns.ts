@@ -126,6 +126,11 @@ export async function runExtractConcerns(input: StepInput): Promise<StepOutcome>
  * "Possible iron deficiency anemia" / "Iron deficiency anemia" / "Evaluate for iron deficiency anemia".
  * Too short a remainder (a bare symptom word) never merges.
  */
+/** The condition's own words without a leading hedge, keeping the original spelling ("Iron deficiency anemia"). */
+export function coreText(label: string): string {
+  return label.replace(/^(?:(?:possible|possibly|probable|probably|suspected|suspect|likely|presumed|presumptive|query|\?|evaluate for|evaluation for|evaluation of|rule out|r\/o|work-?up for|workup of|concern for|concerning for)\s+)+/i, "").trim();
+}
+
 export function coreKey(label: string): string {
   const k = label
     .toLowerCase()
@@ -176,7 +181,11 @@ export function postCheck(out: Output, input: StepInput, runId: string, model: s
       pc.review({ documentId: doc.id, reason: `Wording guard: "${c.status}" is not supported by "${ctx.text.trim().slice(0, 120)}"; kept as "${status}"`, sources: ["ambiguous_language"] });
     // The label shown must be made of the document's words, and never upgrade them.
     const g = groundLabel(c.label, quoteSentence, cite.quote);
-    const label = reused && !g.grounded ? reused.label : isUpgrade(ctx.text, g.text) ? cite.quote : g.text;
+    // A reused hedged label ("Possible iron deficiency anemia") whose condition this record states
+    // plainly becomes the condition itself, so the current heading matches the current evidence.
+    const plain = coreText(c.label);
+    const plainHere = !g.grounded && plain && plain.length < c.label.length && quoteSentence.toLowerCase().includes(plain.toLowerCase()) && !isUpgrade(ctx.text, plain);
+    const label = plainHere ? plain.charAt(0).toUpperCase() + plain.slice(1) : reused && !g.grounded ? reused.label : isUpgrade(ctx.text, g.text) ? cite.quote : g.text;
     const existing = concernIdByLabel.get(label.toLowerCase()) ?? concernIdByLabel.get(c.label.toLowerCase()) ?? concernIdByCore.get(coreKey(label)) ?? concernIdByCore.get(coreKey(c.label));
     const id = existing ?? stableId("concern", input.patientId, label.toLowerCase());
     concernIdByLabel.set(label.toLowerCase(), id);
@@ -191,7 +200,8 @@ export function postCheck(out: Output, input: StepInput, runId: string, model: s
       confidence: toConfidence(c.confidence, downgraded || !g.grounded ? ["ambiguous_language"] : []),
     };
     const prior = input.state.concerns.find((x) => x.id === id);
-    if (prior) concern.citations = dedupeCites([...prior.citations, cite]);
+    // When the status changes, the record that changed it is cited first; earlier words stay in the journey.
+    if (prior) concern.citations = prior.status !== status ? dedupeCites([cite, ...prior.citations]) : dedupeCites([...prior.citations, cite]);
     // The question's journey: one step per record that spoke to it.
     const reason = verdict?.reason ?? "Set from the note's own words (checked by the wording guard).";
     concern.statusReason = { text: reason, by: verdict?.by ?? "ai" };
@@ -248,7 +258,9 @@ export function postCheck(out: Output, input: StepInput, runId: string, model: s
       order.citations = dedupeCites([...prior.citations, ...order.citations]);
       order.concernIds = [...new Set([...prior.concernIds, ...order.concernIds])];
       if (!order.reason && prior.reason) order.reason = prior.reason;
-      if (prior.orderedAt && !od) order.orderedAt = prior.orderedAt;
+      // An order is dated when it was first written. A later record that mentions the same test
+      // ("Data: ... ferritin 6") never moves that date (it would make the earlier result look early).
+      if (prior.orderedAt && (!order.orderedAt || prior.orderedAt.slice(0, 10) < order.orderedAt.slice(0, 10))) order.orderedAt = prior.orderedAt;
       pc.facts.orders = pc.facts.orders?.filter((x) => x.id !== id);
     }
     pc.add("orders", order);
