@@ -67,7 +67,12 @@ export function orderLoops(cases: Map<string, CaseState>, now: string): OrderLoo
   const out: OrderLoop[] = [];
   for (const s of cases.values()) {
     for (const o of s.orders) {
-      const linked = s.results.find((r) => r.orderId === o.id || s.edges.some((e) => e.kind === "result_of" && e.from === r.id && e.to === o.id && e.status === "accepted"));
+      const predates = (r: CaseState["results"][number]) => {
+        const at = s.documents.find((d) => d.id === r.documentId)?.occurredAt;
+        return !!(at && o.orderedAt && Date.parse(at.slice(0, 10)) + 86_400_000 < Date.parse(o.orderedAt.slice(0, 10)));
+      };
+      // A result dated before the order can never close it: that loop is still waiting.
+      const linked = s.results.find((r) => (r.orderId === o.id || s.edges.some((e) => e.kind === "result_of" && e.from === r.id && e.to === o.id && e.status === "accepted")) && !predates(r));
       const task = s.tasks.find((t) => t.orderId === o.id);
       const barrier = task ? s.barriers.find((b) => b.taskId === task.id && b.status !== "addressed") : undefined;
       const spoken = s.tasks.find((t) => t.orderId === o.id && t.kind === "clarification" && /^said in the visit/i.test(t.title) && !isClosed(t.outcome) && t.outcome !== "evidence_found");
@@ -101,7 +106,8 @@ export function orderLoops(cases: Map<string, CaseState>, now: string): OrderLoo
         patient: s.patient,
         order: o,
         status,
-        daysOpen: o.orderedAt ? relDays(o.orderedAt, end ?? now) : null,
+        // Never a negative interval: a result dated before its order is not shown as fulfilment.
+        daysOpen: o.orderedAt ? Math.max(0, relDays(o.orderedAt, end ?? now)) : null,
         resultTitle: resultDoc?.title,
         task,
         reason: barrier ? (barrier.nextAction ?? barrier.kind.replace(/_/g, " ")) : task && !isClosed(task.outcome) ? plainWhy(task.due.why).split(". ")[0] : undefined,

@@ -384,6 +384,8 @@ function DemoMenu() {
   const [busy, setBusy] = useState<string | null>(null);
   const fixtures = useApi<{ fixtureId: string; title: string; patient: string; caseId: string }[]>("/api/demo/inject");
   const loaded = useApi<{ name: string }[]>("/api/patients");
+  const [confirm, setConfirm] = useState<"main" | "all" | null>(null);
+  const patientCount = loaded.data?.length ?? 0;
   // Only records for patients who are in the demo right now (a record for someone else would arrive with no history).
   const shown = (fixtures.data ?? []).filter((f) => !loaded.data || loaded.data.some((p) => p.name === f.patient));
   const go = async (id: string, fn: () => Promise<unknown>, text: string) => {
@@ -428,14 +430,37 @@ function DemoMenu() {
             {fixtures.data?.length === 0 && <span className="text-[11.5px] text-ink-3">All demo documents have arrived.</span>}
           </div>
           <div className="eyebrow mb-1.5">Reset</div>
+          {confirm ? (
+            <div className="fade rounded-md border border-[color-mix(in_oklab,var(--amber)_45%,var(--line))] bg-[color-mix(in_oklab,var(--amber)_8%,transparent)] p-2 text-[11.5px] text-ink-2">
+              <b className="text-ink">This erases everything added since the last reset</b> ({patientCount} patient{patientCount === 1 ? "" : "s"} now, including any uploads, approvals and visits) for everyone using this demo.
+              <div className="mt-2 grid grid-cols-2 gap-1.5">
+                <button className="btn justify-center" onClick={() => setConfirm(null)}>
+                  Keep everything
+                </button>
+                <button
+                  className="btn justify-center"
+                  disabled={!!busy}
+                  onClick={() => {
+                    const which = confirm;
+                    setConfirm(null);
+                    if (which === "main") void go("main", () => apiPost("/api/demo/reset", actor, { cases: ["rosa-delgado", "daniel-okafor", "spoken-promise"] }), "Reset to the main demo (Rosa, Daniel, Dennis)");
+                    else void go("all", () => apiPost("/api/demo/reset", actor, { cases: "all" }), "Loaded all 25 fictional cases");
+                  }}
+                >
+                  <RotateCcw size={12} /> Erase and reset
+                </button>
+              </div>
+            </div>
+          ) : (
           <div className="grid grid-cols-2 gap-1.5">
-            <button className="btn justify-center" disabled={!!busy} onClick={() => go("main", () => apiPost("/api/demo/reset", actor, { cases: ["rosa-delgado", "daniel-okafor", "spoken-promise"] }), "Reset to the main demo (Rosa, Daniel, Dennis)")}>
+            <button className="btn justify-center" disabled={!!busy} onClick={() => setConfirm("main")}>
               <RotateCcw size={12} /> Main demo
             </button>
-            <button className="btn justify-center" disabled={!!busy} onClick={() => go("all", () => apiPost("/api/demo/reset", actor, { cases: "all" }), "Loaded all 25 fictional cases")}>
+            <button className="btn justify-center" disabled={!!busy} onClick={() => setConfirm("all")}>
               <RotateCcw size={12} /> All 25 cases
             </button>
           </div>
+          )}
           <p className="mt-2.5 text-[11px] leading-snug text-ink-3">{busy ? "Running the real pipeline…" : "Simulation only. All patients and records are fictional."}</p>
         </div>
       )}

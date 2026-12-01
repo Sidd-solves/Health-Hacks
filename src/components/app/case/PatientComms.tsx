@@ -73,12 +73,20 @@ export function ExplainPanel({ task, onDone }: { task: Task; onDone: () => void 
   const L = LANGS.find((l) => l.value === lang);
   const mode = useModelMode();
 
-  const write = () =>
-    run("draft", async (a) => {
-      const d = await apiPost<Draft>("/api/drafts/patient-explanation", a, { taskId: task.id, language: lang, patientId });
-      setDraft(d);
-      return d;
+  // Every attempt ends in a visible outcome: a draft, or the reason it failed with Retry.
+  const [failed, setFailed] = useState<string | null>(null);
+  const write = async () => {
+    setFailed(null);
+    const d = await run("draft", async (a) => {
+      try {
+        return await apiPost<Draft>("/api/drafts/patient-explanation", a, { taskId: task.id, language: lang, patientId });
+      } catch (e) {
+        setFailed(e instanceof Error ? e.message : String(e));
+        throw e;
+      }
     });
+    if (d) setDraft(d);
+  };
 
   return (
     <div className="fade mt-2.5 rounded-md border border-[var(--line)] bg-[var(--surface-2)] p-3">
@@ -97,6 +105,19 @@ export function ExplainPanel({ task, onDone }: { task: Task; onDone: () => void 
           </span>
         )}
       </div>
+      {busy === "draft" && (
+        <div className="fade mb-2 flex items-center gap-2 text-[12px] text-ink-3">
+          <span className="live-dot" style={{ "--c": "var(--sky)" } as React.CSSProperties} /> {L && !L.template ? `Claude is writing the ${L.label} draft…` : "Writing the draft…"}
+        </div>
+      )}
+      {failed && busy !== "draft" && (
+        <div className="fade mb-2 flex flex-wrap items-center gap-2 rounded-md border border-[color-mix(in_oklab,var(--rose)_40%,var(--line))] bg-[color-mix(in_oklab,var(--rose)_8%,transparent)] px-2.5 py-1.5 text-[12px] text-ink-2">
+          <b className="text-ink">Draft not written.</b> {failed}
+          <button className="btn h-6 text-[11.5px]" onClick={write}>
+            Retry
+          </button>
+        </div>
+      )}
       {draft && (
         <div className="fade">
           <div className="mb-1.5 flex flex-wrap items-center gap-1.5">

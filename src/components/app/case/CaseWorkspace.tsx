@@ -313,7 +313,7 @@ function OrdersTable() {
                   <td className="text-ink-2 tabular-nums">{spokenOnly(state, o.id) ? <Chip tone="orange">Said, not ordered</Chip> : fmtDate(o.orderedAt)}</td>
                   <td>{spokenOnly(state, o.id) ? <Chip tone="orange">Never ordered</Chip> : canceled ? <Chip tone="slate">{o.state === "replaced" ? "Replaced" : "Canceled"}</Chip> : r ? (r.reviewedBy ? <Chip tone="emerald">Reviewed</Chip> : <Chip tone="amber">Result in, review pending</Chip>) : <Chip tone="rose">Waiting</Chip>}</td>
                   <td className="tabular-nums" style={{ color: !r && !canceled && (days ?? 0) > 21 ? "var(--rose)" : undefined }}>
-                    {days !== null ? `${days} d` : "—"}
+                    {days !== null && days < 0 ? <span className="text-[var(--amber)]" title="A result dated before its order cannot complete it. A clinician should check this link.">result predates order</span> : days !== null ? `${days} d` : "—"}
                   </td>
                   <td className="max-w-0">
                     {rdoc ? (
