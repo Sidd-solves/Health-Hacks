@@ -1,0 +1,8 @@
+# Never upload local secrets, local data or build output to Vercel.
+.env*
+!.env.example
+.data
+.cost-ledger.jsonl
+.next
+node_modules
+.p1
