@@ -17,7 +17,7 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   // Engine: fictional fixtures, recorded model responses and eval reports are read at runtime.
   outputFileTracingIncludes: {
-    "/api/**": ["./data/fictional/**/*", "./data/model-cache/**/*", "./evals/*.json"],
+    "/api/**": ["./data/fictional/**/*", "./data/model-cache/**/*", "./data/demo-seed.json", "./evals/*.json"],
   },
   turbopack: {
     rules: {

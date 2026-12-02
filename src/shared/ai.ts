@@ -25,6 +25,8 @@ let client: Anthropic | null = null;
 
 /** True when an Anthropic credential is configured for live model calls. */
 export function hasClaudeCredentials(): boolean {
+  // The public Vercel demo is replay-only unless CARETHREAD_ALLOW_LIVE=1 (see engine/pipeline/llm.ts).
+  if (process.env.VERCEL && process.env.CARETHREAD_ALLOW_LIVE !== "1") return false;
   return Boolean(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN);
 }
 
