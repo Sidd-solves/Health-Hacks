@@ -6,11 +6,12 @@
  */
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type DragEvent } from "react";
-import { ArrowRight, Check, CircleDashed, Download, Eye, FileText, Layers, Loader2, RotateCcw, ScanLine, ShieldAlert, Sparkles, UserPlus, Users, X } from "lucide-react";
+import { ArrowRight, Check, CircleDashed, CopyCheck, Download, Eye, FileText, Layers, Loader2, RotateCcw, ScanLine, ShieldAlert, Sparkles, UserPlus, Users, X } from "lucide-react";
 import type { CaseState, DocumentIssue, DocumentType } from "@/shared/types";
 import { apiGet, apiPost, useSession } from "@/ui/api";
 import { DOC_TYPE, fmtDate } from "@/ui/labels";
 import { isClosed, isLate } from "@/ui/data";
+import { unanalyzedDocs } from "@/ui/caseGaps";
 import { BatchBuilding, BatchReview, useBatchBuild, type BatchPerson } from "./UploadBatch";
 
 type Rec = { title: string; type: DocumentType; occurredAt?: string; author?: string; organization?: string; pages: number[]; text: string; issues: DocumentIssue[] };
@@ -85,7 +86,7 @@ export function Upload() {
   const [name, setName] = useState("");
   const [dob, setDob] = useState("");
   const [keep, setKeep] = useState<boolean[]>([]);
-  const [built, setBuilt] = useState<{ patientId: string; created: boolean; documents: { id: string; title: string }[] } | null>(null);
+  const [built, setBuilt] = useState<Built | null>(null);
   const [cs, setCs] = useState<CaseState | null>(null);
   const [elapsed, resetElapsed] = useElapsed(phase === "reading" || phase === "building");
   const elapsedRef = useRef(0);
@@ -183,7 +184,9 @@ export function Upload() {
         filePages: packet.pages.length,
       });
       setBuilt(r);
-      for (const s of r.skipped) toast({ tone: "info", text: `${s.title}: ${s.reason}` });
+      const dup = r.skipped.filter((s) => s.reason === "Already in this case").length;
+      if (dup) toast({ tone: "info", text: `${dup} of ${r.skipped.length + r.documents.length} records were already in this case, so they were not added twice.` });
+      for (const s of r.skipped.filter((s) => s.reason !== "Already in this case")) toast({ tone: "info", text: `${s.title}: ${s.reason}` });
       bump();
     } catch (e) {
       toast({ tone: "error", text: e instanceof Error ? e.message : String(e) });
@@ -533,9 +536,13 @@ function PageStrip({ pages, packet }: { pages: { n: number; scanned: boolean; st
   );
 }
 
+type Built = { patientId: string; created: boolean; documents: { id: string; title: string }[]; skipped: { title: string; reason: string }[] };
+
 /** Each record being read, from real case state: status, AI steps run, and what it found. */
-function Building({ built, cs, done, ms, readMs }: { built: { patientId: string; created: boolean; documents: { id: string; title: string }[] }; cs: CaseState | null; done: boolean; ms: number; readMs: number }) {
+function Building({ built, cs, done, ms, readMs }: { built: Built; cs: CaseState | null; done: boolean; ms: number; readMs: number }) {
   const docs = built.documents.map((d) => ({ ...d, doc: cs?.documents.find((x) => x.id === d.id) }));
+  // Records already in the case (a re-upload) are listed too, with what the case already holds for them.
+  const kept = built.skipped.map((s) => ({ ...s, doc: cs?.documents.find((x) => x.title === s.title) }));
   const fromDoc = (id: string) => (c: { documentId: string }) => c.documentId === id;
   const found = (id: string) => {
     if (!cs) return [] as string[];
@@ -555,6 +562,7 @@ function Building({ built, cs, done, ms, readMs }: { built: { patientId: string;
     return out;
   };
   const open = cs?.tasks.filter((t) => !isClosed(t.outcome)) ?? [];
+  const unread = new Set(cs ? unanalyzedDocs(cs).map((d) => d.id) : []);
   const tiles = [
     { k: "Unfinished follow-ups", v: open.length, c: "var(--amber)" },
     { k: "Overdue", v: open.filter(isLate).length, c: "var(--rose)" },
@@ -581,13 +589,39 @@ function Building({ built, cs, done, ms, readMs }: { built: { patientId: string;
                 <div className="min-w-0 flex-1">
                   <div className="truncate text-[13px] font-medium">{d.title}</div>
                   <div className="flex flex-wrap gap-x-2 text-[11.5px] text-ink-3">
-                    {reading ? (st === "received" || st === "validating" ? "Checking the record (patient, dates, hidden instructions)" : st === "extracting" ? `Claude is reading it as of ${d.doc?.occurredAt ? fmtDate(d.doc.occurredAt) : "its date"}${runs.length ? ` · ${runs.length} AI step${runs.length > 1 ? "s" : ""}` : ""}` : "Checked · waiting its turn (read oldest first)") : f.length ? f.map((x) => <span key={x} className="fade" style={{ color: /isn't/.test(x) ? "var(--violet)" : undefined }}>{x}</span>) : "Nothing new to track"}
+                    {reading ? (st === "received" || st === "validating" ? "Checking the record (patient, dates, hidden instructions)" : st === "extracting" ? `Claude is reading it as of ${d.doc?.occurredAt ? fmtDate(d.doc.occurredAt) : "its date"}${runs.length ? ` · ${runs.length} AI step${runs.length > 1 ? "s" : ""}` : ""}` : "Checked · waiting its turn (read oldest first)") : unread.has(d.id) ? <span className="text-[var(--violet)]">Saved, not read by AI yet: nothing tracked from it</span> : f.length ? f.map((x) => <span key={x} className="fade" style={{ color: /isn't/.test(x) ? "var(--violet)" : undefined }}>{x}</span>) : "Nothing new to track"}
                   </div>
                 </div>
                 {!reading && <span className="mono text-[10.5px] text-ink-3">{runs.length} AI steps</span>}
               </li>
             );
           })}
+          {kept.map((d, i) => {
+            const f = d.doc ? found(d.doc.id) : [];
+            const runs = d.doc ? (cs?.aiRuns.filter((r) => r.inputDocumentIds.includes(d.doc!.id)) ?? []) : [];
+            const dup = d.reason === "Already in this case";
+            const c = dup ? "var(--sky)" : "var(--amber)";
+            return (
+              <li key={`k${i}`} className="rise flex items-center gap-3 border-b border-[var(--line)] px-1 py-2.5 last:border-0" style={{ "--i": docs.length + i } as CSSProperties}>
+                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full" style={{ background: `color-mix(in oklab, ${c} 16%, transparent)` }}>
+                  {dup ? <CopyCheck size={13} style={{ color: c }} /> : <CircleDashed size={13} style={{ color: c }} />}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="truncate text-[13px] font-medium">{d.title}</div>
+                  <div className="flex flex-wrap gap-x-2 text-[11.5px] text-ink-3">
+                    <span style={{ color: c }}>{dup ? "Already in this case · not added twice" : d.reason}</span>
+                    {f.map((x) => (
+                      <span key={x} className="fade" style={{ color: /isn't/.test(x) ? "var(--violet)" : undefined }}>
+                        {x}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                {d.doc && <span className="mono text-[10.5px] text-ink-3">{runs.length} AI steps</span>}
+              </li>
+            );
+          })}
+          {!docs.length && !kept.length && <li className="px-1 py-6 text-center text-[12.5px] text-ink-3">No records were selected to add.</li>}
         </ul>
       </div>
       <div className="flex flex-col gap-2">
@@ -612,8 +646,10 @@ function Building({ built, cs, done, ms, readMs }: { built: { patientId: string;
         )}
         {done && (
           <p className="fade text-center text-[11.5px] text-ink-3">
-            Whole file read and case built in <b className="text-ink">{secs(readMs + ms)}</b>
+            {docs.length ? "Whole file read and case built in " : "Whole file read in "}
+            <b className="text-ink">{secs(readMs + ms)}</b>
             {built.created ? " · new patient" : ""}
+            {!docs.length && kept.length ? ` · nothing new: all ${kept.length} records were already in ${name.split(" ")[0]}'s case` : ""}
           </p>
         )}
       </div>

@@ -11,12 +11,13 @@ import type { CaseState, DocumentIssue, DocumentType } from "@/shared/types";
 import { apiGet, apiPost, useSession } from "@/ui/api";
 import { DOC_TYPE, fmtDate } from "@/ui/labels";
 import { isClosed, isLate } from "@/ui/data";
+import { unanalyzedDocs } from "@/ui/caseGaps";
 import { KIND_COLOR } from "./Upload";
 
 export type BatchRec = { title: string; type: DocumentType; occurredAt?: string; author?: string; organization?: string; pages: number[]; text: string; issues: DocumentIssue[] };
 export type BatchPerson = { name?: string; dob?: string; records: number[] };
 type Match = { id: string; name: string } | null;
-type Built = { key: number; name: string; patientId: string; created: boolean; documents: { id: string; title: string }[]; error?: string };
+type Built = { key: number; name: string; patientId: string; created: boolean; documents: { id: string; title: string }[]; skipped?: { title: string; reason: string }[]; error?: string };
 
 const kc = (t: DocumentType) => KIND_COLOR[t] ?? KIND_COLOR.default;
 const initials = (n?: string) => (n ?? "?").split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
@@ -231,16 +232,19 @@ export function BatchBuilding({ built, total, onDone }: { built: Built[]; total:
   }, [built, total, actor, bump, onDone, done]);
 
   const all = [...cases.values()];
-  const mine = new Set(built.flatMap((b) => b.documents.map((d) => d.id)));
+  const mine = new Set(built.flatMap((b) => [...idsOf(b, cases.get(b.patientId))]));
   const open = all.flatMap((s) => tasksFrom(s, mine));
+  const notRead = all.flatMap((s) => unanalyzedDocs(s).filter((d) => mine.has(d.id))).length;
   const docsDone = built.reduce((n, b) => n + b.documents.filter((d) => ["ready", "needs_attention", "failed"].includes(cases.get(b.patientId)?.documents.find((x) => x.id === d.id)?.status ?? "")).length, 0);
   const docsAll = built.reduce((n, b) => n + b.documents.length, 0);
+  const nothingNew = built.length === total && !docsAll && built.some((b) => b.skipped?.length);
   const tiles = [
     { k: "Cases ready", v: built.filter((b) => isReady(b, cases.get(b.patientId))).length, c: "var(--emerald)" },
     { k: "Unfinished follow-ups", v: open.length, c: "var(--amber)" },
     { k: "Overdue", v: open.filter(isLate).length, c: "var(--rose)" },
     { k: "Barriers", v: all.flatMap((s) => barriersFrom(s, mine)).length, c: "var(--orange)" },
     { k: "Proof found", v: all.flatMap((s) => proofFrom(s, mine)).length, c: "var(--teal)" },
+    ...(notRead ? [{ k: "Records not read by AI yet", v: notRead, c: "var(--violet)" }] : []),
     { k: "AI steps run", v: all.reduce((n, s) => n + s.aiRuns.filter((r) => r.inputDocumentIds.some((id) => mine.has(id))).length, 0), c: "var(--sky)" },
   ];
   return (
@@ -248,11 +252,9 @@ export function BatchBuilding({ built, total, onDone }: { built: Built[]; total:
       <div className="min-w-0">
         <div className="mb-2 flex items-center gap-2 text-[12.5px] text-ink-3">
           <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--surface-3)]">
-            <div className="h-full rounded-full bg-[linear-gradient(90deg,var(--sky),var(--violet),var(--emerald))] transition-[width] duration-700" style={{ width: `${docsAll ? (docsDone / docsAll) * 100 : 0}%` }} />
+            <div className="h-full rounded-full bg-[linear-gradient(90deg,var(--sky),var(--violet),var(--emerald))] transition-[width] duration-700" style={{ width: `${docsAll ? (docsDone / docsAll) * 100 : nothingNew ? 100 : 0}%` }} />
           </div>
-          <span className="mono tabular-nums">
-            {docsDone}/{docsAll || "…"} records read
-          </span>
+          <span className="mono tabular-nums">{nothingNew ? "Nothing new: every record was already in CareThread" : `${docsDone}/${docsAll || "…"} records read`}</span>
         </div>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
           {Array.from({ length: total }, (_, i) => built[i]).map((b, i) => (
@@ -294,6 +296,12 @@ export function BatchBuilding({ built, total, onDone }: { built: Built[]; total:
   );
 }
 
+/** The new records, plus records the file repeats that were already in the case (not added twice). */
+function idsOf(b: Built, s?: CaseState): Ids {
+  const kept = s && b.skipped?.length ? s.documents.filter((d) => b.skipped!.some((k) => k.title === d.title)).map((d) => d.id) : [];
+  return new Set([...b.documents.map((d) => d.id), ...kept]);
+}
+
 function isReady(b: Built, s?: CaseState) {
   return !!s && b.documents.every((d) => ["ready", "needs_attention", "failed"].includes(s.documents.find((x) => x.id === d.id)?.status ?? ""));
 }
@@ -303,7 +311,9 @@ function PersonTile({ b, s, i }: { b?: Built; s?: CaseState; i: number }) {
   const total = b?.documents.length ?? 0;
   const read = b && s ? b.documents.filter((d) => ["ready", "needs_attention", "failed"].includes(s.documents.find((x) => x.id === d.id)?.status ?? "")).length : 0;
   const ready = !!b && !!s && read === total;
-  const ids: Ids = new Set(b?.documents.map((d) => d.id) ?? []);
+  const ids: Ids = b ? idsOf(b, s) : new Set();
+  const dup = !!b && !b.documents.length && !!b.skipped?.length;
+  const unread = s ? unanalyzedDocs(s).filter((d) => ids.has(d.id)).length : 0;
   const open = s ? tasksFrom(s, ids) : [];
   const overdue = open.filter(isLate).length;
   const proof = s ? proofFrom(s, ids).length : 0;
@@ -320,9 +330,11 @@ function PersonTile({ b, s, i }: { b?: Built; s?: CaseState; i: number }) {
     if (open.length - overdue > 0) parts.push(`${open.length - overdue} open`);
     if (barriers) parts.push(`${barriers} barrier${barriers > 1 ? "s" : ""}`);
     if (proof) parts.push("proof found");
+    if (unread) parts.unshift(unread === ids.size ? "Saved, not read by AI yet" : `${unread} of ${ids.size} records not read by AI yet`);
+    if (dup) parts.unshift("Already added");
     return parts.length ? parts.join(" · ") : "Nothing unfinished: no alert";
-  }, [b, s, ready, read, total, overdue, open.length, barriers, proof]);
-  const tone = !ready ? "var(--ink-3)" : overdue ? "var(--rose)" : open.length ? "var(--amber)" : "var(--emerald)";
+  }, [b, s, ready, read, total, overdue, open.length, barriers, proof, dup, unread, ids.size]);
+  const tone = !ready ? "var(--ink-3)" : overdue ? "var(--rose)" : open.length ? "var(--amber)" : unread ? "var(--violet)" : "var(--emerald)";
   const body = (
     <div className={`rise flex items-center gap-2.5 rounded-xl border bg-[var(--surface)] px-3 py-2 ${ready ? "lift" : ""}`} style={{ "--i": Math.min(i, 18), borderColor: ready ? `color-mix(in oklab, ${tone} 35%, var(--line))` : "var(--line)" } as CSSProperties}>
       <span className="relative grid h-8 w-8 shrink-0 place-items-center">
@@ -337,7 +349,7 @@ function PersonTile({ b, s, i }: { b?: Built; s?: CaseState; i: number }) {
           {b?.name ?? "…"}
           {b && !b.created && !b.error && <span className="ml-1.5 text-[10.5px] font-normal text-[var(--emerald)]">existing case</span>}
         </div>
-        <div className="truncate text-[11px]" style={{ color: b?.error ? "var(--rose)" : ready ? tone : "var(--ink-3)" }}>
+        <div className="truncate text-[11px]" title={line} style={{ color: b?.error ? "var(--rose)" : ready ? tone : "var(--ink-3)" }}>
           {line}
         </div>
       </div>

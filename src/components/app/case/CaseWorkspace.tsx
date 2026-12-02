@@ -84,7 +84,7 @@ export function CaseWorkspace() {
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-[17px] font-semibold tracking-tight">{p.name}</h1>
-            {open.length ? <Chip tone="amber">{open.length} open follow-up{open.length > 1 ? "s" : ""}</Chip> : <Chip tone="emerald">No open tracked follow-ups</Chip>}
+            {open.length ? <Chip tone="amber">{open.length} open follow-up{open.length > 1 ? "s" : ""}</Chip> : (gaps.unanalyzed.length ? <Chip tone="slate">Nothing tracked yet</Chip> : <Chip tone="emerald">No open tracked follow-ups</Chip>)}
             {overdue > 0 && <Chip tone="rose">{overdue} overdue</Chip>}
             {gaps.proof > 0 && <Chip tone="teal">{gaps.proof} proof to check</Chip>}
             {gaps.unreviewed > 0 && <Chip tone="sky">{gaps.unreviewed} result{gaps.unreviewed > 1 ? "s" : ""} awaiting review</Chip>}
@@ -397,7 +397,9 @@ function ReviewFlags({ patientId }: { patientId: string }) {
   const [noteFor, setNoteFor] = useState<{ key: string; decision: "corrected" | "dismissed" } | null>(null);
   const [note, setNote] = useState("");
   const [showDone, setShowDone] = useState(false);
-  const items = q.data?.items ?? [];
+  // A step that never ran ("find_incidental failed: ...") has nothing to accept or correct; the
+  // "Analysis incomplete" notice and the AI runs tab already show it.
+  const items = (q.data?.items ?? []).filter((x) => !/^[a-z_]+ failed: /i.test(x.reason));
   const done = q.data?.resolved ?? [];
   if (!items.length && !done.length) return null;
   // The quoted words in a flag ("FERRITIN 6 L ng/mL 15-150"), located in the record so a person can see them in place.
