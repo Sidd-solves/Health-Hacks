@@ -1,0 +1,14 @@
+{
+ "step": "deep_read",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "deep_read@1",
+ "recordedAt": "2026-12-01T02:40:46.086Z",
+ "output": {
+  "verdict": "confirmed_open",
+  "summary": "The 2022-12-01 CT report recommends an adrenal protocol CT in 12 months, so the window began around 2023-12-01 and is well past by 2026-10-15. The only later record is a cardiology visit, which is not the same exam, so no adrenal CT is documented.",
+  "recommendation_quote": "Recommend adrenal protocol CT in 12 months.",
+  "timing_words": "in 12 months",
+  "completion_quote": null,
+  "barrier_quote": null
+ }
+}

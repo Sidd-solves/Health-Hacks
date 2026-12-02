@@ -1,0 +1,75 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-12-01T01:22:47.644Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "R knee OA, likely medial compartment",
+    "status": "suspected",
+    "status_words": "likely medial compartment",
+    "quote": "R knee OA, likely medial compartment: home quad-strengthening handout; topical diclofenac; limit oral NSAIDs given BP.",
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language"
+     ],
+     "would_resolve": "Knee X-ray or clinician confirmation"
+    }
+   },
+   {
+    "label": "Osteoarthritis R knee",
+    "status": "established",
+    "status_words": "Osteoarthritis R knee - new",
+    "quote": "Osteoarthritis R knee - new",
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "conflicting_records"
+     ],
+     "would_resolve": "Clarify whether OA is diagnosed or likely, per A/P"
+    }
+   },
+   {
+    "label": "Lung nodule, RML 6 mm",
+    "status": "established",
+    "status_words": "Lung nodule, RML 6 mm (09/2025) - recommend follow-up CT in 6 months",
+    "quote": "Lung nodule, RML 6 mm (09/2025) - recommend follow-up CT in 6 months",
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "unclear_timing"
+     ],
+     "would_resolve": "Whether follow-up CT was ordered or done; it is not addressed in the A/P"
+    }
+   },
+   {
+    "label": "Essential hypertension",
+    "status": "established",
+    "status_words": "Essential hypertension - on amlodipine 5 mg",
+    "quote": "Essential hypertension - on amlodipine 5 mg",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [],
+  "appointments": [
+   {
+    "quote": "RTC 3 months.",
+    "date": null,
+    "status": "scheduled",
+    "status_quote": "RTC 3 months.",
+    "purpose": null,
+    "purpose_quote": null,
+    "department": "Fernwood Internal Medicine",
+    "procedure_performed": null
+   }
+  ],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ }
+}

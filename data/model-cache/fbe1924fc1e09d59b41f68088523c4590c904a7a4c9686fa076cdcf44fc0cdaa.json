@@ -1,0 +1,38 @@
+{
+ "step": "find_barriers",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_barriers@4",
+ "recordedAt": "2026-12-01T03:18:56.501Z",
+ "output": {
+  "barriers": [
+   {
+    "kind": "insurance",
+    "quote": "Also my insurance changed in May and when I called they said the MRI needs a prior authorization first, and without it I would owe $1,900.",
+    "speaker": "patient",
+    "task_id": "task_1474e61428d2df0b",
+    "next_action": "Obtain prior authorization for the MRI abdomen with and without contrast"
+   },
+   {
+    "kind": "financial",
+    "quote": "I can't pay that.",
+    "speaker": "patient",
+    "task_id": "task_1474e61428d2df0b",
+    "next_action": "Refer patient to financial counseling regarding MRI cost"
+   },
+   {
+    "kind": "patient_preference",
+    "quote": "I also work nights now so I can only do weekend appointments.",
+    "speaker": "patient",
+    "task_id": null,
+    "next_action": "Ask scheduling to offer weekend appointment times"
+   }
+  ],
+  "patient_says_already_done": [],
+  "patient_questions": [
+   {
+    "quote": "Is something wrong with my liver??"
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-12-01T01:36:32.589Z",
+ "output": {
+  "detected_type": "lab_report",
+  "patient_name": "BROOKS, DANIEL",
+  "patient_name_quote": "PATIENT: BROOKS, DANIEL",
+  "patient_dob": "1979-09-09",
+  "patient_dob_quote": "DOB: 09/09/1979",
+  "occurred": {
+   "date": "2026-04-28",
+   "quote": "COLLECTED: 04/28/2026"
+  },
+  "documented": {
+   "date": "2026-05-01",
+   "quote": "Signed out: Lena Ortiz, MD 05/01/2026"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Lena Ortiz, MD",
+  "author_quote": "Signed out: Lena Ortiz, MD 05/01/2026",
+  "organization": "Ridgeway Dermatopathology",
+  "organization_quote": "RIDGEWAY DERMATOPATHOLOGY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

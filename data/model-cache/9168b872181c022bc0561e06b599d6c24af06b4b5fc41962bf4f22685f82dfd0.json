@@ -1,0 +1,14 @@
+{
+ "step": "deep_read",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "deep_read@1",
+ "recordedAt": "2026-12-01T03:23:33.575Z",
+ "output": {
+  "verdict": "confirmed_open",
+  "summary": "The 2024-09-14 breast ultrasound recommends biopsy within 2-4 weeks for a BI-RADS 4 mass. That window ended long before the 2026-10-23 scan date, and no later record shows a biopsy was performed.",
+  "recommendation_quote": "Tissue sampling (biopsy) is recommended within 2-4 weeks.",
+  "timing_words": "within 2-4 weeks",
+  "completion_quote": null,
+  "barrier_quote": null
+ }
+}

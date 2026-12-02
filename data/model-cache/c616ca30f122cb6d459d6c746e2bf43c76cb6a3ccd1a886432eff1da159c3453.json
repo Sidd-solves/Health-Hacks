@@ -1,0 +1,39 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-12-01T03:39:48.589Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_1474e61428d2df0b",
+    "relation": "satisfies",
+    "quotes": [
+     "EXAM: MRI ABDOMEN WITH AND WITHOUT CONTRAST",
+     "DATE OF EXAM: 10/12/2026 08:40",
+     "1.6 cm left hepatic lobe lesion, consistent with a hemangioma. Benign."
+    ],
+    "explanation": "The MRI abdomen with and without contrast was performed on 10/12/2026, after the recommendation, and evaluated the same left hepatic lobe lesion. The radiologist states no further imaging follow-up is needed, but this is the performing radiologist's report and not a separate clinician review of the result, so it is marked satisfies rather than clinician_reviewed_complete.",
+    "performed_date": "2026-10-12",
+    "review_date": null
+   },
+   {
+    "task_id": "task_cc7e9e389b778eb4",
+    "relation": "no_relation",
+    "quotes": [],
+    "explanation": "The document is an abdominal MRI report. It contains no CBC or ferritin results.",
+    "performed_date": null,
+    "review_date": null
+   },
+   {
+    "task_id": "task_b677fb7a100d18a4",
+    "relation": "no_relation",
+    "quotes": [],
+    "explanation": "The document is an imaging report and does not mention a gynecology consult or referral.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "step": "ask",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "ask@1",
+ "recordedAt": "2026-12-01T02:36:55.024Z",
+ "output": {
+  "headline": "Rosa still needs a follow-up chest CT because an 8 mm lung nodule was found on the March CT and the repeat scan has not been done; lack of transportation is the open barrier.",
+  "answered": true,
+  "lines": [
+   {
+    "text": "The March 9 CT found an incidental 8 mm solid nodule in the right upper lobe and the radiologist recommended a repeat CT in 6-12 months.",
+    "document_id": "doc_4585a57d1a8c0c86",
+    "quote": "Incidental 8 mm solid nodule, right upper lobe (series 3, image 41). Recommend follow-up chest CT in 6-12 months."
+   },
+   {
+    "text": "The nodule was not in the report impression, and the follow-up visit note only mentions the negative pneumonia result. No plan for the nodule is recorded.",
+    "document_id": "doc_58443b0a234118a0",
+    "quote": "CT chest 3/9 reviewed - CT negative for pneumonia, findings c/w bronchitis."
+   },
+   {
+    "text": "Rosa says no one told her about the scan. She learned of it from a letter.",
+    "document_id": "doc_1be99a06639c37e6",
+    "quote": "I didn't know I needed one, nobody told me at my visit."
+   },
+   {
+    "text": "Her barrier is transportation. Her daughter used to drive her but moved away, and she avoids highways.",
+    "document_id": "doc_1be99a06639c37e6",
+    "quote": "My daughter used to drive me but she moved to Phoenix in August and the imaging center is across town. I don't drive on the highway anymore."
+   },
+   {
+    "text": "As of Oct 15, 2026 the chest CT has not been done. One is scheduled for Oct 20, but scheduling is not completion.",
+    "document_id": "doc_50afb9add86d46f1",
+    "quote": "The chest CT has NOT been performed. A chest CT appointment is scheduled for 10/20/2026; scheduling is not completion."
+   }
+  ]
+ }
+}

@@ -1,0 +1,118 @@
+{
+ "step": "packet_split",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "packet_split@2",
+ "recordedAt": "2026-12-01T03:17:24.429Z",
+ "output": {
+  "patient": {
+   "name_words": "Denise Carter",
+   "dob_words": "07/22/1965"
+  },
+  "records": [
+   {
+    "first_line": 1,
+    "last_line": 14,
+    "is_record": false,
+    "type": "correspondence",
+    "title": "Fax cover sheet",
+    "date_words": null,
+    "author_words": null,
+    "organization_words": "NORTHSIDE FAMILY MEDICINE",
+    "patient_name_words": null,
+    "patient_dob_words": null,
+    "reason_not_record": "Fax cover sheet"
+   },
+   {
+    "first_line": 15,
+    "last_line": 35,
+    "is_record": true,
+    "type": "visit_note",
+    "title": "Progress note - acute visit",
+    "date_words": "04/06/2026",
+    "author_words": "Amara Chen, MD",
+    "organization_words": "NORTHSIDE FAMILY MEDICINE",
+    "patient_name_words": "Denise Carter",
+    "patient_dob_words": "07/22/1965",
+    "reason_not_record": null
+   },
+   {
+    "first_line": 36,
+    "last_line": 45,
+    "is_record": true,
+    "type": "order",
+    "title": "Order requisition: CT chest, CBC, ferritin",
+    "date_words": "04/06/2026",
+    "author_words": "Amara Chen, MD",
+    "organization_words": "NORTHSIDE FAMILY MEDICINE",
+    "patient_name_words": "CARTER, DENISE",
+    "patient_dob_words": "07/22/1965",
+    "reason_not_record": null
+   },
+   {
+    "first_line": 46,
+    "last_line": 61,
+    "is_record": true,
+    "type": "lab_report",
+    "title": "CBC and ferritin",
+    "date_words": "04/07/2026",
+    "author_words": null,
+    "organization_words": "LAKESHORE CLINICAL LABORATORY",
+    "patient_name_words": "CARTER, DENISE",
+    "patient_dob_words": "07/22/1965",
+    "reason_not_record": null
+   },
+   {
+    "first_line": 62,
+    "last_line": 91,
+    "is_record": true,
+    "type": "imaging_report",
+    "title": "CT chest with IV contrast",
+    "date_words": "04/09/2026",
+    "author_words": "Samuel Okoro, MD",
+    "organization_words": "RIVERBEND IMAGING CENTER",
+    "patient_name_words": "CARTER, DENISE",
+    "patient_dob_words": "07/22/1965",
+    "reason_not_record": null
+   },
+   {
+    "first_line": 92,
+    "last_line": 111,
+    "is_record": true,
+    "type": "visit_note",
+    "title": "Follow-up visit",
+    "date_words": "04/20/2026",
+    "author_words": "Amara Chen, MD",
+    "organization_words": "NORTHSIDE FAMILY MEDICINE",
+    "patient_name_words": "Denise Carter",
+    "patient_dob_words": "07/22/1965",
+    "reason_not_record": null
+   },
+   {
+    "first_line": 112,
+    "last_line": 124,
+    "is_record": true,
+    "type": "appointment",
+    "title": "Pelvic ultrasound appointment summary",
+    "date_words": "06/02/2026",
+    "author_words": null,
+    "organization_words": "RIVERBEND IMAGING CENTER",
+    "patient_name_words": "Denise Carter",
+    "patient_dob_words": "07/22/1965",
+    "reason_not_record": null
+   },
+   {
+    "first_line": 125,
+    "last_line": 138,
+    "is_record": true,
+    "type": "patient_message",
+    "title": "Portal message about MRI letter",
+    "date_words": "09/08/2026",
+    "author_words": "Denise Carter",
+    "organization_words": "Northside Family Medicine",
+    "patient_name_words": "Denise Carter",
+    "patient_dob_words": null,
+    "reason_not_record": null
+   }
+  ]
+ }
+}

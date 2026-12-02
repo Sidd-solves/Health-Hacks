@@ -1,0 +1,27 @@
+{
+ "step": "ask",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "ask@1",
+ "recordedAt": "2026-12-01T03:24:55.494Z",
+ "output": {
+  "headline": "The 1.2 cm solid nodule in the left thyroid lobe needs a repeat ultrasound; the simple right lobe cyst needs no further imaging. The repeat ultrasound is due Nov 26, 2026 (6 weeks after the Oct 15, 2026 review), and no owner is assigned.",
+  "answered": true,
+  "lines": [
+   {
+    "text": "The right thyroid lobe cyst is simple and needs no further imaging.",
+    "document_id": "doc_94ba3145830d4c4b",
+    "quote": "A simple cyst in the right thyroid lobe. No further imaging follow-up is needed for this cyst."
+   },
+   {
+    "text": "The separate 1.2 cm solid nodule in the left lobe needs a repeat ultrasound in 6 weeks.",
+    "document_id": "doc_94ba3145830d4c4b",
+    "quote": "A separate 1.2 cm solid nodule in the LEFT thyroid lobe. Recommend repeat thyroid ultrasound in 6 weeks for this left nodule."
+   },
+   {
+    "text": "The report is dated Oct 15, 2026. CareThread counts 6 weeks from then to Nov 26, 2026. The follow-up is open and upcoming, with no owner.",
+    "document_id": "doc_94ba3145830d4c4b",
+    "quote": "Exam and report date: 10/15/2026"
+   }
+  ]
+ }
+}

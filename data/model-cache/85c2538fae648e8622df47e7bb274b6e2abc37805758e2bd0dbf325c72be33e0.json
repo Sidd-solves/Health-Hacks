@@ -1,0 +1,86 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-12-01T03:17:40.335Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "Evaluate for community-acquired pneumonia",
+    "status": "investigating",
+    "status_words": "Evaluate for community-acquired pneumonia",
+    "quote": "Evaluate for community-acquired pneumonia.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   },
+   {
+    "label": "Possible iron deficiency anemia",
+    "status": "suspected",
+    "status_words": "Possible iron deficiency anemia",
+    "quote": "Possible iron deficiency anemia.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "CT chest with contrast",
+    "kind": "imaging",
+    "quote": "Exam equivocal and former smoker, so CT chest with contrast rather than CXR.",
+    "reason_quote": "Exam equivocal and former smoker, so CT chest with contrast rather than CXR.",
+    "reason": "Exam equivocal and former smoker; evaluate for pneumonia",
+    "concern_labels": [
+     "Evaluate for community-acquired pneumonia"
+    ],
+    "ordered_date": "2026-04-06",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   },
+   {
+    "label": "CBC with differential",
+    "kind": "test",
+    "quote": "CBC with differential and ferritin.",
+    "reason_quote": null,
+    "reason": null,
+    "concern_labels": [
+     "Possible iron deficiency anemia"
+    ],
+    "ordered_date": "2026-04-06",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   },
+   {
+    "label": "Ferritin",
+    "kind": "test",
+    "quote": "CBC with differential and ferritin.",
+    "reason_quote": null,
+    "reason": null,
+    "concern_labels": [
+     "Possible iron deficiency anemia"
+    ],
+    "ordered_date": "2026-04-06",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [],
+  "suggested_reasons": [
+   {
+    "order_label": "CBC with differential",
+    "text": "Likely to assess for anemia given fatigue, pallor and heavy menses (interpretation; not stated as the reason for this order)."
+   },
+   {
+    "order_label": "Ferritin",
+    "text": "Likely to assess iron stores for possible iron deficiency anemia (interpretation; not stated as the reason for this order)."
+   }
+  ],
+  "awaited_records": [],
+  "embedded_instructions": []
+ }
+}

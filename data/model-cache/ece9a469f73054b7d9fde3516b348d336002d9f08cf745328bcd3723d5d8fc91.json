@@ -1,0 +1,49 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-12-01T01:38:48.720Z",
+ "output": {
+  "descriptor": {
+   "modality": "CT chest low dose (follow-up)",
+   "body_site": "chest",
+   "laterality": "none",
+   "exam_date": "2026-10-08",
+   "exam_date_quote": "Exam date: 10/08/2026",
+   "order_reference": null,
+   "comparison_dates": [
+    "2026-03-09"
+   ],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Follow-up low-dose CT chest reports the 8 mm solid right upper lobe nodule as unchanged in size and appearance compared with 03/09/2026, with no new nodules. The report recommends low-dose CT chest in 12 months to confirm 2-year stability.",
+  "summary_quotes": [
+   "Impression: Stable 8 mm right upper lobe nodule since 03/09/2026.",
+   "Recommend low-dose CT chest in 12 months to confirm 2-year stability."
+  ],
+  "values": [
+   {
+    "name": "Right upper lobe solid nodule size",
+    "value": "8 mm",
+    "unit": "mm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "8 mm solid nodule, right upper lobe, unchanged in size and"
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "Stable 8 mm right upper lobe nodule since 03/09/2026; recommend low-dose CT chest in 12 months to confirm 2-year stability.",
+   "author": "Samuel Okoro, MD",
+   "quote": "Impression: Stable 8 mm right upper lobe nodule since 03/09/2026."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

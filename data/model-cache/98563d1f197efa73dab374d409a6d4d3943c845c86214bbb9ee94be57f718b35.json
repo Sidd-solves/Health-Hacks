@@ -1,0 +1,53 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-12-01T03:46:21.552Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "Menorrhagia",
+    "status": "unclear",
+    "status_words": "Reason: Menorrhagia",
+    "quote": "Reason: Menorrhagia",
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language"
+     ],
+     "would_resolve": "A clinical note stating whether menorrhagia is a diagnosis or being evaluated"
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "US PELVIS TRANSABDOMINAL AND TRANSVAGINAL",
+    "kind": "imaging",
+    "quote": "Exam: US PELVIS TRANSABDOMINAL AND TRANSVAGINAL",
+    "reason_quote": "Reason: Menorrhagia",
+    "reason": "Menorrhagia",
+    "concern_labels": [
+     "Menorrhagia"
+    ],
+    "ordered_date": null,
+    "status_words": "Status: COMPLETED",
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [
+   {
+    "quote": "Date/time: 06/02/2026 09:15",
+    "date": "2026-06-02T09:15",
+    "status": "attended",
+    "status_quote": "Status: COMPLETED (arrived 09:02, exam completed 09:48)",
+    "purpose": "Menorrhagia",
+    "purpose_quote": "Reason: Menorrhagia",
+    "department": "Ultrasound Suite 3",
+    "procedure_performed": "US PELVIS TRANSABDOMINAL AND TRANSVAGINAL"
+   }
+  ],
+  "suggested_reasons": [],
+  "awaited_records": [],
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-12-01T03:39:50.761Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "decision",
+    "quote": "No further imaging follow-up is needed for this finding.",
+    "description": "The radiologist documents that no further imaging follow-up is needed for the hepatic lesion, so no follow-up task should be opened for it."
+   }
+  ]
+ }
+}

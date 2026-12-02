@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- dev script over loose JSON fixtures */
 /**
  * Phase 3 harness: every ugly document goes through the REAL path a user's upload takes
  * (text extraction -> identity check -> a person confirms -> AI pipeline -> rules), into

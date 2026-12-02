@@ -1,0 +1,27 @@
+{
+ "step": "packet_split",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "packet_split@2",
+ "recordedAt": "2026-12-01T03:20:42.822Z",
+ "output": {
+  "patient": {
+   "name_words": "CARTER, DENISE",
+   "dob_words": "07/22/1965"
+  },
+  "records": [
+   {
+    "first_line": 1,
+    "last_line": 19,
+    "is_record": true,
+    "type": "imaging_report",
+    "title": "MRI abdomen with and without contrast",
+    "date_words": "10/12/2026 08:40",
+    "author_words": "Samuel Okoro, MD",
+    "organization_words": "RIVERBEND IMAGING CENTER",
+    "patient_name_words": "CARTER, DENISE",
+    "patient_dob_words": "07/22/1965",
+    "reason_not_record": null
+   }
+  ]
+ }
+}

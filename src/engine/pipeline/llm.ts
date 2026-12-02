@@ -75,8 +75,17 @@ function writeRecorded(key: string, call: StepCall<unknown>, output: unknown) {
   );
 }
 
+/**
+ * The public Vercel demo replays recorded answers only: its files are read-only and its spending
+ * ledger would reset with every new server instance, so a budget cap could not hold there.
+ * Live calls on Vercel need an explicit CARETHREAD_ALLOW_LIVE=1 (and a key).
+ */
+export function publicReplayOnly(): boolean {
+  return Boolean(process.env.VERCEL) && process.env.CARETHREAD_ALLOW_LIVE !== "1";
+}
+
 export function liveCallsAllowed(): boolean {
-  if (process.env.CARETHREAD_OFFLINE === "1") return false;
+  if (process.env.CARETHREAD_OFFLINE === "1" || publicReplayOnly()) return false;
   return Boolean(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN);
 }
 
@@ -217,7 +226,9 @@ export async function runStep<O>(call: StepCall<O>, ctx: StepContext): Promise<S
   await store.insertRun({ ...base, status: "running", output: null, cacheHit: false });
 
   if (!liveCallsAllowed() && !invoker) {
-    const error = "No recorded response for this input and no model credentials configured (ANTHROPIC_API_KEY).";
+    const error = publicReplayOnly()
+      ? "No recorded response for this input: this public demo only replays recorded AI answers, so Claude was not called and nothing was guessed."
+      : "No recorded response for this input and no model credentials configured (ANTHROPIC_API_KEY).";
     await store.updateRun(runId, { status: "failed", error, finishedAt: await now(), needsHumanReview: true, latencyMs: Date.now() - wall0 });
     throw new ModelUnavailableError(error);
   }

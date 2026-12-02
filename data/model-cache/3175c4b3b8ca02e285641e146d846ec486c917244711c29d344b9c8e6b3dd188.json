@@ -1,0 +1,11 @@
+{
+ "step": "propose_escalation",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_escalation@2",
+ "recordedAt": "2026-12-01T03:18:07.879Z",
+ "output": {
+  "what": "Ask Dr. Amara Chen to confirm ownership of follow-up for the outstanding CT chest with contrast result.",
+  "why": "The CT chest with contrast result has not been received; it was ordered 2026-04-06 and CareThread policy expects imaging results within 35 days of the order. Dr. Amara Chen is only a suggested owner, not a confirmed one. This is an administrative timing flag, not a clinical urgency.",
+  "draft": "Dr. Chen, CareThread shows no result received for the CT chest with contrast ordered 2026-04-06. Under CareThread policy, imaging results are expected within 35 days of the order. You are listed as the suggested owner for this item, but ownership has not been confirmed. Please let us know whether you will own follow-up on this result, or tell us who should. This is an administrative check on timing only and does not reflect any documented clinical urgency."
+ }
+}

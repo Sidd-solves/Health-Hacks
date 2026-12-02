@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-12-01T01:36:57.177Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "Recommend low-dose CT chest in 12 months to confirm 2-year stability.",
+    "description": "Radiologist recommends a repeat low-dose CT chest in 12 months (about October 2027), which is an actionable follow-up order and date. The extraction captured it only as part of the finding, not as a separate recommendation."
+   }
+  ]
+ }
+}

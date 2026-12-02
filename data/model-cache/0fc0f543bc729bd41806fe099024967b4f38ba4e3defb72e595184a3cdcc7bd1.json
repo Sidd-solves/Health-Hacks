@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-12-01T03:18:44.331Z",
+ "output": {
+  "user_id": "usr_amara_chen",
+  "team": "Primary Care - Maple Street",
+  "reason": "Dr. Amara Chen documented the gynecology referral to Dr. Lisa Moreno in her 04/20/2026 visit note, so she is the documented responsible clinician. No document names anyone else as arranging the referral.",
+  "quote": "3. Menorrhagia. Refer to gynecology (Dr. Lisa Moreno)."
+ }
+}
