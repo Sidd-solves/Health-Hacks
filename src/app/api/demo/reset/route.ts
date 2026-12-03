@@ -4,7 +4,7 @@ import { listCaseIds } from "@/engine/demo/fixtures";
 import { handle, ok, parse, readJson, withActor } from "@/engine/http";
 import { assertAllowed } from "@/engine/permissions";
 
-export const maxDuration = 800;
+export const maxDuration = 300; // Vercel Hobby caps functions at 300 s
 
 /** SIMULATION: wipes fictional case data and re-seeds it through the REAL pipeline. { actor, cases?: string[] | "all" }. */
 export const POST = handle(async (req) => {
