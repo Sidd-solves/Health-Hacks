@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { hiddenMask } from "@/ui/recordText";
 import { useRouter } from "next/navigation";
 import { Fragment as Frag, memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { ArrowUpRight, CheckCircle2, Loader2, UserPlus, Sparkles, GitCompareArrows, Download, FileText, Gauge, Play, Quote as QuoteIcon, Radar, RotateCcw, Search, ShieldCheck, X } from "lucide-react";
@@ -141,7 +142,7 @@ export function Scan() {
           <h1 className="flex items-center gap-2 text-[18px] font-semibold tracking-tight">
             <Radar size={18} className="text-[var(--accent)]" /> Lost Patients scan
           </h1>
-          <p className="text-[12px] text-ink-3">A simulated clinic of fictional patients, generated for this screen, plus the patients already in CareThread. Find everyone whose follow-up nobody finished, each with the sentence that proves it.</p>
+          <p className="text-[12px] text-ink-3">A clinic population, plus the patients already in CareThread. Find everyone whose follow-up nobody finished, each with the sentence that proves it.</p>
         </div>
       </div>
 
@@ -161,7 +162,7 @@ export function Scan() {
           <input type="checkbox" checked={withDemo} disabled={running} onChange={(e) => setWithDemo(e.target.checked)} className="accent-[var(--accent)]" />
           Include your {demoCases?.size ?? 0} CareThread patients
         </label>
-        <span className="text-[11.5px] text-ink-4">The population is a simulated clinic (fictional, generated here); only patients with a full case appear in Patients. Quick scan: plain rules, no AI. Any patient can become a full case in one click.</span>
+        <span className="text-[11.5px] text-ink-4">Only patients with a full case appear in Patients. Quick scan: plain rules, no AI. Any patient can become a full case in one click.</span>
         <div className="ml-auto flex items-center gap-2">
           {running && (
             <button className="btn" onClick={skip}>
@@ -814,17 +815,23 @@ function Highlighted({ text, marks }: { text: string; marks: { q: { start: numbe
   const sorted = [...marks].sort((a, b) => a.q.start - b.q.start);
   const parts: React.ReactNode[] = [];
   let at = 0;
+  const hide = hiddenMask(text); // demo tag line: kept in the record, not shown
+  const shown = (a: number, b: number) => {
+    let s = "";
+    for (let k = a; k < b; k++) if (!hide[k]) s += text[k];
+    return s;
+  };
   sorted.forEach((m, i) => {
     if (m.q.start < at) return;
-    parts.push(text.slice(at, m.q.start));
+    parts.push(shown(at, m.q.start));
     parts.push(
       <mark key={i} className="rounded px-0.5" style={{ background: m.tone }}>
-        {text.slice(m.q.start, m.q.end)}
+        {shown(m.q.start, m.q.end)}
       </mark>,
     );
     at = m.q.end;
   });
-  parts.push(text.slice(at));
+  parts.push(shown(at, text.length));
   return <pre className="mono rounded-md border border-[var(--line)] bg-[var(--surface-2)] p-2.5 text-[11.5px] leading-relaxed whitespace-pre-wrap">{parts}</pre>;
 }
 
@@ -887,7 +894,7 @@ function BuildCase({ p }: { p: ScanPatient }) {
       const r = await apiPost<{ patientId: string; documents: { id: string }[] }>("/api/packets/import", actor, {
         patient: { name: p.name, dob: `${year}-01-01` },
         records: p.docs.map((d) => ({ title: d.title, type: type(d.type), text: d.text, occurredAt: d.date })),
-        sourceName: "Lost Patients scan (simulated clinic)",
+        sourceName: "Lost Patients scan",
       });
       for (let i = 0; i < 120; i++) {
         const c = await apiGet<CaseState>(`/api/cases/${r.patientId}`, actor).catch(() => null);
@@ -904,7 +911,7 @@ function BuildCase({ p }: { p: ScanPatient }) {
     }
   };
   return (
-    <button className="btn btn-primary ml-auto h-8" disabled={!!state} onClick={go} title="Runs the full engine on this patient's records and adds them to Patients (birth year estimated from age: simulated patient)">
+    <button className="btn btn-primary ml-auto h-8" disabled={!!state} onClick={go} title="Runs the full engine on this patient's records and adds them to Patients (birth year estimated from age)">
       {state ? <Loader2 size={13} className="animate-spin" /> : <UserPlus size={13} />} {state ?? "Build a full case"}
     </button>
   );

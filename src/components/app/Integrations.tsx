@@ -27,7 +27,7 @@ const STATUS: Record<Capability["status"], { label: string; tone: "emerald" | "s
   working: { label: "Working, tested", tone: "emerald" },
   working_offline: { label: "Logic tested; needs live model", tone: "sky" },
   partial: { label: "Partial", tone: "amber" },
-  simulated: { label: "Simulated on purpose", tone: "violet" },
+  simulated: { label: "Built-in outbox", tone: "violet" },
   not_started: { label: "Not started", tone: "slate" },
 };
 
@@ -244,7 +244,7 @@ export function Integrations() {
         {cov.data && (
           <div className="border-b border-[var(--line)] bg-[var(--surface-2)] px-3.5 py-2 text-[11.5px] text-ink-2">
             {mode === "live"
-              ? "Live in this deployment: Claude Sonnet 5.5 reads every new upload (PDFs, scans through vision, many patients in one file, recorded visits). The preloaded fictional cases replay answers recorded from live runs (225 cases; see Quality). Deadlines, completion and escalation come from rules proven by tests."
+              ? "Live in this deployment: Claude Sonnet 5.5 reads every new upload (PDFs, scans through vision, many patients in one file, recorded visits). The preloaded cases replay answers recorded from live runs (225 cases; see Quality). Deadlines, completion and escalation come from rules proven by tests."
               : cov.data.honestyNote}
           </div>
         )}

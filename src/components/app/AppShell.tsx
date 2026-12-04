@@ -147,7 +147,7 @@ function TopBar({ layout, setLayout }: { layout: "side" | "tabs"; setLayout: (v:
         </div>
         <div className="ml-auto flex h-14 shrink-0 items-center gap-2">
           {clock && (
-            <span className="hidden flex-col items-end leading-tight xl:flex" title="Every patient date in the demo is measured from this simulated day">
+            <span className="hidden flex-col items-end leading-tight xl:flex" title="Every patient date in the demo is measured from this day">
               <span className="font-mono text-[9.5px] tracking-[0.18em] text-ink-3">CASE CLOCK</span>
               <span className="flex items-center gap-1 font-mono text-[11.5px] tracking-[0.08em] text-[var(--sky)]">
                 <CalendarClock size={11} /> {fmtDate(clock.now).toUpperCase()}
@@ -318,7 +318,6 @@ function Sidebar() {
           </div>
         ))}
       </nav>
-      <div className="border-t border-white/[0.06] px-4 py-3 text-[11px] leading-snug text-[#7c88a6]">Fictional patients only. Every message is simulated.</div>
     </aside>
   );
 }
@@ -408,7 +407,7 @@ function DemoMenu() {
       </button>
       {open && (
         <div className="card fade absolute right-0 z-50 mt-1 w-[320px] p-3 shadow-lg">
-          <div className="eyebrow mb-1.5">Move the simulated clock</div>
+          <div className="eyebrow mb-1.5">Move the clock</div>
           <div className="mb-3 grid grid-cols-3 gap-1.5">
             {[1, 7, 30].map((d) => (
               <button key={d} className="btn justify-center" disabled={!!busy} onClick={() => go(`d${d}`, () => apiPost("/api/demo/advance-clock", actor, { days: d }), `Clock moved ${d} day${d > 1 ? "s" : ""} forward`)}>
@@ -445,7 +444,7 @@ function DemoMenu() {
                     const which = confirm;
                     setConfirm(null);
                     if (which === "main") void go("main", () => apiPost("/api/demo/reset", actor, { cases: ["rosa-delgado", "daniel-okafor", "spoken-promise"] }), "Reset to the main demo (Rosa, Daniel, Dennis)");
-                    else void go("all", () => apiPost("/api/demo/reset", actor, { cases: "all" }), "Loaded all 25 fictional cases");
+                    else void go("all", () => apiPost("/api/demo/reset", actor, { cases: "all" }), "Loaded all 25 cases");
                   }}
                 >
                   <RotateCcw size={12} /> Erase and reset
@@ -462,7 +461,7 @@ function DemoMenu() {
             </button>
           </div>
           )}
-          <p className="mt-2.5 text-[11px] leading-snug text-ink-3">{busy ? "Running the real pipeline…" : "Simulation only. All patients and records are fictional."}</p>
+          <p className="mt-2.5 text-[11px] leading-snug text-ink-3">{busy ? "Running the real pipeline…" : "Resets every case to its starting point."}</p>
         </div>
       )}
     </div>

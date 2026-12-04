@@ -90,7 +90,7 @@ export function CaseWorkspace() {
             {gaps.unreviewed > 0 && <Chip tone="sky">{gaps.unreviewed} result{gaps.unreviewed > 1 ? "s" : ""} awaiting review</Chip>}
             {gaps.waitingOrders > 0 && <Chip tone="slate">{gaps.waitingOrders} order{gaps.waitingOrders > 1 ? "s" : ""} waiting</Chip>}
             {gaps.unanalyzed.length > 0 && <Chip tone="violet">{gaps.unanalyzed.length} record{gaps.unanalyzed.length > 1 ? "s" : ""} not analyzed yet</Chip>}
-            <span className="text-[11px] text-ink-4">{/_[0-9a-f]{6}$/.test(p.id) ? "Added from an uploaded record" : "Fictional patient"}</span>
+            <span className="text-[11px] text-ink-4">{/_[0-9a-f]{6}$/.test(p.id) ? "Added from an uploaded record" : "Preloaded patient"}</span>
           </div>
           <div className="text-[12px] text-ink-3">
             {ageOf(p.dob, state.asOf)} years · DOB {fmtDate(p.dob)} · {state.documents.length} record{state.documents.length === 1 ? "" : "s"} · Care team: {p.careTeam.map((m) => `${m.name} (${m.role})`).join(", ")}

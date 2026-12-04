@@ -98,7 +98,7 @@ export function Loader() {
       <div className="ld-fade flex justify-between font-mono text-[11px] tracking-[0.2em] text-[#7c87b3]">
         <span>CARETHREAD</span>
         <span className="flex items-center gap-5">
-          <span className="hidden sm:inline">FICTIONAL CASE · ROSA D.</span>
+          <span className="hidden sm:inline">ONE CASE · ROSA D.</span>
           <a href="/app" className="text-[#4cc9ff] transition-colors hover:text-[#eef2ff]">
             SKIP TO THE WORKSPACE →
           </a>
@@ -264,7 +264,7 @@ export function Hud() {
         </div>
         <div className="mt-1.5 flex justify-between text-[#5d6a90]">
           <span>MAR 02</span>
-          <span className="hidden sm:inline">ONE FICTIONAL CASE · SCROLL IS TIME</span>
+          <span className="hidden sm:inline">ONE CASE · SCROLL IS TIME</span>
           <span>OCT 22</span>
         </div>
       </div>

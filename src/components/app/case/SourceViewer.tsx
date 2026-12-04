@@ -5,6 +5,7 @@ import type { Citation, Document } from "@/shared/types";
 import { DOC_TYPE, TONE_VAR, fmtDate, type Tone } from "@/ui/labels";
 import { Chip } from "../ui";
 import { useCase } from "./context";
+import { hiddenMask } from "@/ui/recordText";
 
 /** Every passage of this document that CareThread cites anywhere in the case, with its meaning color. */
 function citedSpans(docId: string, state: ReturnType<typeof useCase>["state"]): { c: Citation; tone: Tone }[] {
@@ -37,13 +38,15 @@ export function SourceViewer({ doc, plain = false, onClose }: { doc: Document | 
       const isActive = active?.documentId === doc.id && s.c.start === active.start && s.c.end === active.end;
       for (let i = Math.max(0, s.c.start); i < Math.min(doc.text.length, s.c.end); i++) if (!marks[i] || isActive) marks[i] = { tone: s.tone, active: isActive };
     }
+    const hide = hiddenMask(doc.text); // demo tag line: kept in the record, not shown
     const out: { text: string; mark: { tone: Tone; active: boolean } | null }[] = [];
     let i = 0;
     while (i < doc.text.length) {
       const m = marks[i];
+      const h = hide[i];
       let j = i + 1;
-      while (j < doc.text.length && JSON.stringify(marks[j]) === JSON.stringify(m)) j++;
-      out.push({ text: doc.text.slice(i, j), mark: m });
+      while (j < doc.text.length && hide[j] === h && JSON.stringify(marks[j]) === JSON.stringify(m)) j++;
+      if (!h) out.push({ text: doc.text.slice(i, j), mark: m });
       i = j;
     }
     return out;
@@ -72,7 +75,6 @@ export function SourceViewer({ doc, plain = false, onClose }: { doc: Document | 
           <div className="mb-1 flex flex-wrap items-center gap-1.5">
             <Chip tone={t.tone}>{t.label}</Chip>
             <span className="text-[11px] text-ink-3">{fmtDate(doc.occurredAt ?? doc.documentedAt)}</span>
-            {doc.fictional && <span className="text-[11px] text-ink-4">fictional record</span>}
           </div>
           <div className="truncate text-[13px] font-semibold">{doc.title}</div>
           <div className="truncate text-[11px] text-ink-3">{[doc.author, doc.organization ?? doc.source.name].filter(Boolean).join(" · ")}</div>

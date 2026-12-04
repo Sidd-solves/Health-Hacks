@@ -59,7 +59,7 @@ export function cardTexture(d: CardDef, lit: boolean) {
   g.fillStyle = lit ? acc : "rgba(170,185,215,0.5)";
   g.font = `600 22px ${MONO}`;
   g.fillText(d.date + " · 2026", 40, 58);
-  g.fillText("FICTIONAL", W - 170, 58);
+  g.fillText("RECORD", W - 140, 58);
   g.fillStyle = lit ? "#dde3f5" : "#a8b2c8";
   g.font = `700 46px ${FONT}`;
   g.fillText(d.title, 40, 124);
@@ -110,7 +110,7 @@ export function reportTexture() {
 
   g.fillStyle = "#9fb0d2";
   g.font = `600 26px ${MONO}`;
-  g.fillText("RADIOLOGY · FICTIONAL RECORD", 60, 90);
+  g.fillText("RADIOLOGY · REPORT", 60, 90);
   g.fillText("MAR 09 2026", W - 250, 90);
   g.fillStyle = "#d8def0";
   g.font = `700 64px ${FONT}`;

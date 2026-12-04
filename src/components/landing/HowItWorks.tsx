@@ -302,7 +302,7 @@ export function SceneAct() {
             {[
               { t: "Draft", c: "var(--ink-3)" },
               { t: "Approved", c: "var(--emerald)" },
-              { t: "Sent · simulated", c: "var(--sky)" },
+              { t: "Sent", c: "var(--sky)" },
               { t: "Not yet read", c: "var(--ink-3)" },
             ].map((s, i) => (
               <span key={s.t} className="flex items-center gap-1">

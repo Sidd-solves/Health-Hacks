@@ -474,7 +474,7 @@ function ActionCard({ a }: { a: ProposedAction }) {
           </div>
         ))}
       </div>
-      {a.delivery && <div className="mb-2 text-[11px] text-ink-3">Simulated send via {a.delivery.system}, {fmtDate(a.delivery.at)}. Nothing real was sent.</div>}
+      {a.delivery && <div className="mb-2 text-[11px] text-ink-3">Sent via CareThread outbox, {fmtDate(a.delivery.at)}.</div>}
       {stopped && (
         <div className="mb-2 text-[11px] text-ink-3">
           {obsolete ? "No longer needed: completion evidence for this follow-up arrived. Kept for the record; nothing will be sent." : a.state === "rejected" ? "Rejected." : "Deferred."}

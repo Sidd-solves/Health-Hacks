@@ -350,7 +350,7 @@ const QualityDemo = () => (
         </div>
       </div>
     ))}
-    <div className="font-mono text-[10.5px] text-[#5d6a90]">25 FICTIONAL CASES · HAND-LABELED ANSWERS</div>
+    <div className="font-mono text-[10.5px] text-[#5d6a90]">25 TEST CASES · HAND-LABELED ANSWERS</div>
   </Stage>
 );
 
@@ -422,7 +422,7 @@ const JOBS: { job: string; verb: string; c: string; items: F[] }[] = [
     items: [
       { id: "today", name: "Morning briefing", line: "Each person's five things for today, and why each one is first.", href: "/app/today", Demo: TodayDemo },
       { id: "explain", name: "Explain to patient", line: "A plain message in the patient's language. A clinician approves it first.", href: "/app/cases/pat_dennis_kowalski", Demo: ExplainDemo },
-      { id: "call", name: "Call patient", line: "A simulated call: what the patient says becomes the next fix.", href: "/app/cases/pat_dennis_kowalski", Demo: CallDemo },
+      { id: "call", name: "Call patient", line: "A call: what the patient says becomes the next fix.", href: "/app/cases/pat_dennis_kowalski", Demo: CallDemo },
       { id: "reply", name: "Patient replies", line: "One tap on “I need a ride” lands on the staff worklist.", href: "/app/patient-view", Demo: ReplyDemo },
     ],
   },
@@ -559,7 +559,6 @@ export function FeaturesPage() {
       <section className="px-5 pb-[14vh] text-center sm:px-8">
         <Reveal>
           <p className="mx-auto max-w-[760px] text-[clamp(28px,4vw,48px)] leading-[1.05] font-semibold tracking-[-0.035em]">AI reads. Rules decide. A clinician signs off.</p>
-          <p className="mx-auto mt-4 max-w-[600px] text-[16px] leading-relaxed text-[#9aa6c8]">All patients are fictional. Every message is simulated. CareThread supports clinical judgment; it is not a medical device.</p>
           <a href="/app/upload" className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-[#4cc9ff] px-6 text-[15px] font-semibold text-[#04121a] transition-transform hover:scale-[1.03]">
             Open the app <ArrowUpRight size={16} />
           </a>

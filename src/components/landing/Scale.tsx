@@ -63,7 +63,7 @@ export function Scale() {
         <div className="mt-10 grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
           <div ref={box} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 backdrop-blur-sm">
             <div className="mb-3 flex items-center gap-2 font-mono text-[11px] tracking-[0.12em] text-[#9aa6c8]">
-              <Radar size={14} className="text-[#4cc9ff]" /> LOST PATIENTS SCAN · {N} FICTIONAL PATIENTS
+              <Radar size={14} className="text-[#4cc9ff]" /> LOST PATIENTS SCAN · {N} PATIENTS
               <span className="ml-auto tabular-nums">
                 {shown}/{N}
               </span>

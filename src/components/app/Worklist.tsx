@@ -380,13 +380,13 @@ function StartHere() {
   const steps = [
     { n: 1, title: "A buried follow-up, caught in time", body: "Rosa’s CT report buried a lung-nodule follow-up. A later visit was for her knee, not the scan.", href: "/app/cases/pat_rosa_delgado", cta: "Open Rosa’s case" },
     { n: 2, title: "A promise said out loud", body: "Play a 1-minute visit. The MRI the doctor promised never got ordered.", href: "/app/visit", cta: "Open Visit mode" },
-    { n: 3, title: "Explain it, then call", body: "Draft a Spanish explanation for Dennis, approve it, then make the (simulated) call.", href: "/app/cases/pat_dennis_kowalski", cta: "Open Dennis’s case" },
+    { n: 3, title: "Explain it, then call", body: "Draft a Spanish explanation for Dennis, approve it, then make the call.", href: "/app/cases/pat_dennis_kowalski", cta: "Open Dennis’s case" },
   ];
   return (
     <div className="card fade mb-3 overflow-hidden">
       <div className="flex items-center gap-2 border-b border-[var(--line)] px-4 py-2">
         <span className="text-[12.5px] font-semibold">Start here</span>
-        <span className="hidden text-[12px] text-ink-3 sm:inline">three short steps show what CareThread does. All patients are fictional; Demo (top right) resets everything.</span>
+        <span className="hidden text-[12px] text-ink-3 sm:inline">three short steps show what CareThread does. Demo (top right) resets everything.</span>
         <button
           className="btn btn-ghost ml-auto h-6 text-[11.5px]"
           onClick={() => {
@@ -436,7 +436,7 @@ function EmptyDemo() {
   return (
     <div className="card mx-auto mt-10 max-w-md">
       <Empty icon={<Inbox size={24} />} title="No cases loaded">
-        Load the fictional demo records. Each one runs through the real pipeline.
+        Load the demo records. Each one runs through the real pipeline.
         <span className="mt-3 flex justify-center gap-2">
           <button className="btn btn-primary" disabled={!!busy} onClick={() => run("main", (a) => apiPost("/api/demo/reset", a, { cases: ["rosa-delgado", "daniel-okafor", "spoken-promise"] }), "Main demo loaded")}>
             Main demo

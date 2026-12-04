@@ -21,7 +21,7 @@ export function SitePage({ children }: { children: ReactNode }) {
         <span className="hidden w-[120px] sm:block" />
       </header>
       <main className="pt-20">{children}</main>
-      <footer className="border-t border-white/10 px-5 py-8 text-center font-mono text-[10.5px] tracking-[0.16em] text-[#4a5679]">CARETHREAD · HACKATHON PROJECT · FICTIONAL DATA ONLY · NOT A MEDICAL DEVICE</footer>
+      <footer className="border-t border-white/10 px-5 py-8 text-center font-mono text-[10.5px] tracking-[0.16em] text-[#4a5679]">CARETHREAD · FIND WHAT REMAINS UNFINISHED</footer>
     </div>
   );
 }

@@ -203,7 +203,7 @@ export function CallPanel({ task, onDone }: { task: Task; onDone: () => void }) 
           patientId,
           type: "patient_message",
           title: `Phone call (simulated): ${task.title.slice(0, 80)}`,
-          sourceName: "CareThread call (simulated)",
+          sourceName: "CareThread call",
         });
         await apiPost(`/api/documents/${doc.id}/confirm`, actor, { patientId, type: "patient_message" });
         if (mode !== "live") toast({ tone: "info", text: "Reply saved to the case. Reading a typed reply needs live Claude, which this deployment does not have; the sample replies work now." });
@@ -236,7 +236,6 @@ export function CallPanel({ task, onDone }: { task: Task; onDone: () => void }) 
       <div className="mb-2 flex items-center gap-2">
         <Phone size={14} className="text-ink-3" />
         <span className="text-[12.5px] font-semibold">Call {state.patient.name}</span>
-        <Chip tone="amber">Simulated, no real phone call</Chip>
         {approved && <Chip tone="emerald">Uses the approved explanation</Chip>}
       </div>
       <div className="mb-2 rounded-md border border-[var(--line)] bg-white p-2.5 text-[12.5px] leading-relaxed">

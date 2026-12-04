@@ -180,7 +180,7 @@ function Rosa() {
       <div className="sticky top-0 flex min-h-[100svh] items-center px-5 sm:px-8">
         <div className="mx-auto grid w-full max-w-[1180px] gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
           <div>
-            <Kicker c="#ff5c7a">ONE PERSON · FICTIONAL, BUILT FROM REAL PATTERNS</Kicker>
+            <Kicker c="#ff5c7a">ONE PERSON · BUILT FROM REAL PATTERNS</Kicker>
             <div className="mt-6 font-mono text-[13px] tracking-[0.14em] text-[#7c87b3]">{date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }).toUpperCase()}</div>
             <div className="mt-2 flex items-baseline gap-3">
               <span className="text-[clamp(80px,12vw,168px)] leading-[0.85] font-semibold tracking-[-0.06em] tabular-nums" style={{ color: day >= 190 ? "#ff5c7a" : "#eef2ff", transition: "color .6s" }}>

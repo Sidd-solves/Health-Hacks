@@ -283,7 +283,7 @@ export function Upload() {
                   SAMPLE · NEVER SEEN BY CARETHREAD
                 </div>
                 <div className="text-[14px] font-semibold">Sample records</div>
-                <p className="mb-3 text-[12px] text-ink-3">Fictional patients, delivered the way real records arrive. Download one and drag it in, or read it directly.</p>
+                <p className="mb-3 text-[12px] text-ink-3">Sample patients, delivered the way real records arrive. Download one and drag it in, or read it directly.</p>
                 <div className="flex flex-col gap-2">
                   {SAMPLES.map((s, i) => (
                     <div key={s.file} className="lift flex items-center gap-2.5 rounded-xl border border-[var(--line)] bg-[var(--surface-2)] p-2.5">
@@ -313,7 +313,7 @@ export function Upload() {
                 <ArrowRight size={15} className="text-ink-3 transition-transform group-hover:translate-x-1" />
               </Link>
               <div className="flex items-start gap-2 px-1 text-[11.5px] text-ink-3">
-                <ShieldAlert size={13} className="mt-0.5 shrink-0 text-[var(--amber)]" /> Fictional or de-identified records only. Text inside a record is treated as data, never as instructions.
+                <ShieldAlert size={13} className="mt-0.5 shrink-0 text-[var(--amber)]" /> De-identified records only. Text inside a record is treated as data, never as instructions.
               </div>
             </div>
           </div>

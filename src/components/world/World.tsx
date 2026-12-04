@@ -5,6 +5,7 @@ import { Component, type ReactNode } from "react";
 import Cursor from "./Cursor";
 import Driver from "./Driver";
 import { Callouts, Hud, Loader } from "./Overlay";
+import { SideHud } from "./SideHud";
 import Story from "./Story";
 
 const Engine = dynamic(() => import("./engine/Engine"), { ssr: false });
@@ -35,6 +36,7 @@ export default function World() {
       <Driver />
       <Story />
       <Callouts />
+      <SideHud />
       <Hud />
       <Loader />
       <Cursor />

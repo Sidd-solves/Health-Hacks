@@ -338,7 +338,7 @@ export function VisitMode() {
                 <Mic size={12} /> Record a visit
               </button>
             )}
-            <span className="ml-auto text-[11px] text-ink-3">Fictional demo. Only record with consent.</span>
+            <span className="ml-auto text-[11px] text-ink-3">Only record with consent.</span>
           </div>
         </div>
 

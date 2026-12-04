@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { displayText } from "@/ui/recordText";
 import { useMemo, useState, type CSSProperties, type DragEvent } from "react";
 import { AlertTriangle, ArrowRight, CheckCircle2, FileUp, Inbox, Loader2, ShieldAlert, Sparkles, UserPlus } from "lucide-react";
 import type { CaseState, Document, DocumentType, Patient } from "@/shared/types";
@@ -89,7 +90,7 @@ export function Intake() {
           )}
         </div>
         <div className="mb-2.5 flex items-start gap-1.5 rounded-md bg-amber-50/70 px-2.5 py-1.5 text-[11.5px] leading-snug text-ink-2">
-          <ShieldAlert size={13} className="mt-0.5 shrink-0 text-amber" /> Fictional or de-identified records only. Never upload real patient data.
+          <ShieldAlert size={13} className="mt-0.5 shrink-0 text-amber" /> De-identified records only. Remove names and identifiers before uploading.
         </div>
         <label
           onDragOver={(e) => {
@@ -134,7 +135,7 @@ export function Intake() {
             onChange={(e) => setText(e.target.value)}
             onClick={(e) => e.preventDefault()}
             rows={8}
-            placeholder="Paste a note, report or message (fictional data only)"
+            placeholder="Paste a note, report or message (de-identified)"
             className="w-full resize-none rounded-lg bg-transparent font-mono text-[11.5px] leading-relaxed text-ink-2 outline-none placeholder:text-ink-3"
           />
         </label>
@@ -271,7 +272,7 @@ function InboxItem({ d, i, pOpts, patients, onAdded }: { d: Document; i: number;
           ))}
         </div>
       )}
-      <pre className="scroll-thin mb-2 max-h-24 overflow-auto rounded-md bg-[var(--surface-2)] p-2 font-mono text-[11px] whitespace-pre-wrap text-ink-3">{d.text.slice(0, 600)}</pre>
+      <pre className="scroll-thin mb-2 max-h-24 overflow-auto rounded-md bg-[var(--surface-2)] p-2 font-mono text-[11px] whitespace-pre-wrap text-ink-3">{displayText(d.text).slice(0, 600)}</pre>
       {!working && (
         <>
           {isNew && (

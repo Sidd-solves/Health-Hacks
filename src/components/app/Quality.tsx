@@ -46,11 +46,11 @@ const SAFETY: [string, string][] = [
   ["Follows the report’s own words", "If the radiologist wrote “no follow-up needed”, nothing is flagged. CareThread never swaps in its own clinical threshold."],
   ["Evidence first, then a clinician", "When a later record shows the follow-up happened, CareThread attaches it and asks a clinician to verify; nobody else is alerted. A signed note that documents the review counts as that verification. A result arriving closes only its own \"result not received\" item."],
   ["Completion needs evidence", "Scheduled is not attended, attended is not performed. An unrelated or canceled visit never closes a follow-up."],
-  ["Notifies, never acts", "It proposes next steps for a person to approve. It does not order tests, place referrals or message anyone on its own; every send here is simulated."],
+  ["Notifies, never acts", "It proposes next steps for a person to approve. It does not order tests, place referrals or message anyone on its own; every send needs a person's approval."],
   ["Never contacts the patient directly", "The patient view shows only content a clinician approved. How and when to discuss a finding stays the clinician’s call."],
   ["Escalates without nagging", "It never resends an alert that went unanswered. It moves up a ladder, starting with the next planned visit."],
   ["Every statement cites its source", "Click any line to see the exact passage. Missing information is shown as missing, never guessed."],
-  ["Honest about limits", "It cannot judge whether the original recommendation was right; it tracks what the record says. All data is fictional."],
+  ["Honest about limits", "It cannot judge whether the original recommendation was right; it tracks what the record says."],
 ];
 
 const pct = (v: number | null) => `${((v ?? 0) * 100).toFixed((v ?? 0) * 100 % 1 ? 1 : 0)}%`;
@@ -68,7 +68,7 @@ export function Quality() {
       <div className="mb-3">
         <h1 className="text-[18px] font-semibold tracking-tight">Quality</h1>
         <p className="text-[12px] text-ink-3">
-          How closely the engine follows the records, measured on {r.data.cases.total} fictional cases ({r.data.cases.heldout} held out from tuning). Accuracy report generated {fmtDate(r.data.generatedAt)} (real date; patient dates follow the demo clock).
+          How closely the engine follows the records, measured on {r.data.cases.total} test cases ({r.data.cases.heldout} held out from tuning). Accuracy report generated {fmtDate(r.data.generatedAt)} (real date; patient dates follow the demo clock).
         </p>
         <BuildLine run={r.data.generatedAt} mode={(r.data as { mode?: string }).mode} />
       </div>

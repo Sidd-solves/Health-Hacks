@@ -43,7 +43,7 @@ function describe(e: CaseEvent, s: CaseState): { text: string; icon: ReactNode; 
     case "action.decided":
       return { text: `Next step ${str((p.decision as P | undefined)?.decision)}d`, icon: <Handshake size={12} />, tone: "sky" };
     case "action.delivered":
-      return { text: `Sent (simulated): ${str((p.delivery as P | undefined)?.system)}`, icon: <Send size={12} />, tone: "sky" };
+      return { text: "Sent via CareThread outbox", icon: <Send size={12} />, tone: "sky" };
     case "conflict.detected":
       return { text: `Records disagree: ${str((p.conflict as P | undefined)?.description)}`, icon: <Scale size={12} />, tone: "rose" };
     case "question.asked":

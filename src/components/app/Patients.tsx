@@ -37,7 +37,7 @@ export function Patients() {
         <div className="page-head">
           <h1 className="text-[18px] font-semibold tracking-tight">Patients</h1>
           <p className="text-[12px] text-ink-3">
-            {rows.length} patients with a full case (fictional or added by you; the Lost Patients scan screens a simulated clinic of hundreds more) · {rows.filter((r) => r.open.length).length} with open follow-ups · {rows.filter((r) => !r.open.length && !r.unread).length} with nothing unfinished (no alert raised)
+            {rows.length} patients with a full case (preloaded or added by you; the Lost Patients scan screens hundreds more) · {rows.filter((r) => r.open.length).length} with open follow-ups · {rows.filter((r) => !r.open.length && !r.unread).length} with nothing unfinished (no alert raised)
             {rows.some((r) => r.unread) ? ` · ${rows.filter((r) => r.unread).length} with records not read by AI yet` : ""}
           </p>
         </div>

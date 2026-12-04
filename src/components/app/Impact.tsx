@@ -51,7 +51,7 @@ export function Impact() {
   return (
     <section data-tour="impact" className="card mb-3 overflow-hidden">
       <div className="card-head">
-        Impact across {m.patients} fictional patients <span className="font-normal text-ink-3">counted live from the case data</span>
+        Impact across {m.patients} patients <span className="font-normal text-ink-3">counted live from the case data</span>
       </div>
       <div className="grid grid-cols-2 gap-px bg-[var(--line)] md:grid-cols-4 lg:grid-cols-7">
         <div className="col-span-2 flex flex-col justify-center bg-white px-4 py-3 lg:col-span-1">

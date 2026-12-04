@@ -124,7 +124,6 @@ export function PatientViewScreen() {
               </div>
             )}
           </div>
-          <div className="border-t border-[var(--line)] px-5 py-2.5 text-[11.5px] text-ink-3">Fictional demo data. Nothing here is medical advice.</div>
         </div>
 
         {/* why it looks like this */}

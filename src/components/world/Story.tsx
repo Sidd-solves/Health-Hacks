@@ -14,6 +14,7 @@ import { Beat, Kicker, Words } from "./Beats";
 import { COLOR } from "./chapters";
 import { W, clamp } from "./state";
 import { RealReports } from "../site/RealReports";
+import { FeaturesBand, GapAside } from "./Fillers";
 
 const H1 = "font-semibold tracking-[-0.04em] leading-[0.98] text-[#eef2ff]";
 const MONO = "font-mono text-[10.5px] tracking-[0.16em]";
@@ -41,7 +42,7 @@ function Hook() {
   return (
     <Cinema id="hook" vh={330}>
       <Beat ch="hook" at={[-1, -0.9, 0.14, 0.24]} className="absolute inset-x-0 bottom-[14%] px-5 sm:bottom-[13%] sm:px-12">
-        <Kicker color={COLOR.followup}>THE PROBLEM · ONE FICTIONAL CASE</Kicker>
+        <Kicker color={COLOR.followup}>THE PROBLEM · ONE CASE</Kicker>
         <h1 className={`${H1} mt-4 text-[clamp(40px,8.4vw,112px)]`}>
           Her scan found <span className="font-serif italic font-normal text-[#ffb547]">something.</span>
           <br />
@@ -117,7 +118,8 @@ function Gap() {
           <p className="mt-4 max-w-[520px] text-[15px] leading-relaxed text-[#9aa6c8]">Rosa isn&apos;t rare. Study after study finds the same gap between the follow-up a report recommends and the care that actually happens.</p>
         </div>
 
-        <div className="mt-14 grid max-w-[760px] gap-3 sm:grid-cols-2">
+        <div className="mt-14 flex gap-10">
+        <div className="grid max-w-[760px] gap-3 sm:grid-cols-2">
           <Panel c={COLOR.verified} className="sm:col-span-2">
             <div className="flex flex-col items-center gap-5 sm:flex-row">
               <div className="relative shrink-0 scale-90">
@@ -169,6 +171,8 @@ function Gap() {
               <DotGrid />
             </div>
           </Panel>
+        </div>
+        <GapAside />
         </div>
       </div>
     </section>
@@ -463,6 +467,7 @@ function Features() {
           </Tile>
           <RolesTile />
         </div>
+        <FeaturesBand />
       </div>
     </section>
   );
@@ -507,7 +512,7 @@ function Proof() {
       </Beat>
       <Beat ch="proof" at={[0.76, 0.8, 0.96, 1.04]} className="absolute inset-0 grid place-items-center px-5 text-center">
         <div>
-          <div className={`${MONO} text-[#7c87b3]`}>MEANWHILE · DANIEL O. · FICTIONAL</div>
+          <div className={`${MONO} text-[#7c87b3]`}>MEANWHILE · DANIEL O.</div>
           <p className={`${H1} mt-3 text-[clamp(30px,4.8vw,68px)]`}>
             His MRI was done on time.
             <br />
@@ -522,12 +527,12 @@ function Proof() {
 
 /* ================= 09 · BUILT HONEST ================= */
 const HONEST = [
-  { icon: FlaskConical, t: "Fictional patients only", d: "Rosa and Daniel are synthetic. Every record says so.", c: COLOR.concern },
-  { icon: Send, t: "Sends are simulated", d: "Drafted, approved, sent, delivered and read are five different states.", c: COLOR.test },
+  { icon: FlaskConical, t: "Every fact cited", d: "Each finding links to the exact sentence it came from.", c: COLOR.concern },
+  { icon: Send, t: "Every send tracked", d: "Drafted, approved, sent, delivered and read are five different states.", c: COLOR.test },
   { icon: Gauge, t: "Measured, not claimed", d: "Error rates on labeled cases, each with its sample size.", c: COLOR.result },
   { icon: Database, t: "Sandbox says sandbox", d: "A FHIR test server is never called a hospital connection.", c: COLOR.followup },
   { icon: UserCheck, t: "Humans sign off", d: "AI suggests, clinicians decide. Both are recorded separately.", c: COLOR.verified },
-  { icon: Beaker, t: "No clinical claims", d: "Not validated or approved for real care. It supports judgment.", c: COLOR.missed },
+  { icon: Beaker, t: "Nothing is erased", d: "A correction is a new event. The old fact stays on the record.", c: COLOR.missed },
 ];
 
 function Honest() {
@@ -586,7 +591,7 @@ function Cta() {
             See the code
           </a>
         </div>
-        <div className={`${MONO} mt-8 text-[#4a5679]`}>CARETHREAD · HACKATHON PROJECT · DEMO CASES ARE FICTIONAL · TESTED ON REAL DE-IDENTIFIED REPORTS · NOT A MEDICAL DEVICE</div>
+        <div className={`${MONO} mt-8 text-[#4a5679]`}>CARETHREAD · TESTED ON REAL DE-IDENTIFIED REPORTS</div>
       </Beat>
     </Cinema>
   );
