@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight, Check, CircleAlert, FastForward, Mic, MicOff, Play, Square, Volume2, VolumeX } from "lucide-react";
 import type { CaseState, Document, Patient } from "@/shared/types";
-import { apiGet, apiPost, useApi, useSession } from "@/ui/api";
+import { ApiError, apiGet, apiPost, useApi, useSession } from "@/ui/api";
 import { fmtDate } from "@/ui/labels";
 import { Avatar, Chip, Dropdown, Empty } from "./ui";
 import { DemoModeBanner } from "./DemoModeBanner";
@@ -96,8 +96,14 @@ export function VisitMode() {
     setPlaying(false);
     if (stop.current) return setPhase("idle");
     setPhase("reading");
+    const readStart = Date.now();
     try {
-      await apiPost("/api/demo/inject", actor, { fixtureId: SAMPLE_FIXTURE });
+      try {
+        await apiPost("/api/demo/inject", actor, { fixtureId: SAMPLE_FIXTURE });
+      } catch (e) {
+        // Played before: this exact conversation is already in the case, so show what CareThread read from it.
+        if (!(e instanceof ApiError && e.status === 409)) throw e;
+      }
       // The pipeline may still be finishing: re-read until the conversation's facts are in.
       for (let i = 0; i < 8; i++) {
         const s = await apiGet<CaseState>(`/api/cases/${chosen}`, actor);
@@ -107,6 +113,8 @@ export function VisitMode() {
       }
       void fixtures.reload();
       bump();
+      // Keep "Reading the conversation…" on screen for a moment so the handoff from listening is visible.
+      await new Promise((r) => setTimeout(r, Math.max(0, 1400 - (Date.now() - readStart))));
       setPhase("done");
       toast({ tone: "ok", text: "Conversation read. CareThread compared what was said with what was ordered." });
     } catch (e) {
@@ -217,6 +225,8 @@ export function VisitMode() {
   };
 
   const caught = useMemo(() => (state ? analyze(state) : null), [state]);
+  // Results appear only once a visit has been heard and read on this screen, so nothing looks pre-made.
+  const shown = phase === "done" && !!caught?.hasConversation;
 
   return (
     <div data-tour="visit" className="mx-auto max-w-[1400px]">
@@ -353,8 +363,8 @@ export function VisitMode() {
                 </Link>
               )}
             </div>
-            {!caught || !caught.hasConversation ? (
-              <Empty icon={<Check size={22} />} title={playing || recording ? "Listening…" : "Waiting for a conversation"}>
+            {!shown || !caught ? (
+              <Empty icon={<Check size={22} />} title={playing || recording ? "Listening…" : phase === "reading" || phase === "labeling" ? "Reading the conversation…" : "Waiting for a conversation"}>
                 After the visit, every test or plan that was said out loud shows up here, next to what was actually ordered and written in the note.
               </Empty>
             ) : (
@@ -367,8 +377,8 @@ export function VisitMode() {
                     </tr>
                   </thead>
                   <tbody>
-                    {caught.rows.map((r) => (
-                      <tr key={r.key} className="!cursor-default">
+                    {caught.rows.map((r, i) => (
+                      <tr key={r.key} className="fade !cursor-default" style={{ animationDelay: `${i * 450}ms`, animationFillMode: "both" }}>
                         <td className="max-w-0">
                           <div className="mb-0.5 flex items-center gap-1.5">
                             <span className="font-semibold">{r.what}</span>
@@ -405,8 +415,8 @@ export function VisitMode() {
               </div>
             )}
           </div>
-          {caught?.hasConversation && caught.missing > 0 && (
-            <div className="card fade border-amber-200 bg-amber-50/60 p-3.5 text-[12.5px]">
+          {shown && caught && caught.missing > 0 && (
+            <div className="card fade border-amber-200 bg-amber-50/60 p-3.5 text-[12.5px]" style={{ animationDelay: `${caught.rows.length * 450}ms`, animationFillMode: "both" }}>
               <div className="mb-1 font-semibold text-orange">
                 {caught.missing} thing{caught.missing > 1 ? "s" : ""} said in the visit never made it into an order
               </div>
