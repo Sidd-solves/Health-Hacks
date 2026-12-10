@@ -106,7 +106,8 @@ export function Worklist() {
         </div>
       </div>
 
-      <StartHere />
+      {/* The guided steps open the demo patients; hide them when those patients are not loaded (e.g. an empty app). */}
+      {cases?.has("pat_rosa_delgado") && cases.has("pat_dennis_kowalski") && <StartHere />}
       {mode === "standard" ? (
         <StandardInbox cases={cases} />
       ) : (

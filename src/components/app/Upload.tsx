@@ -331,9 +331,15 @@ export function Upload() {
             </div>
             <div className="ml-auto flex items-center gap-2">
               <Clock ms={phase === "review" ? readMs : phase === "built" ? readMs + buildMs : phase === "building" ? readMs + elapsed : elapsed} running={phase === "reading" || phase === "building"} />
-              <button className="btn btn-ghost" onClick={reset}>
-                <X size={13} /> Start over
-              </button>
+              {phase === "built" ? (
+                <button className="btn btn-primary" onClick={reset}>
+                  <FileText size={13} /> Upload another file
+                </button>
+              ) : (
+                <button className="btn btn-ghost" onClick={reset}>
+                  <X size={13} /> Start over
+                </button>
+              )}
             </div>
           </div>
 
