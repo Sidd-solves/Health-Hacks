@@ -12,7 +12,7 @@ import { generateCohort, type ScanDoc, type ScanPatient } from "@/ui/scan/cohort
 import { describe, isOpen, scanPatient, selfCheck, summarize, type ScanFind, type ScanSummary } from "@/ui/scan/scanner";
 import { Chip, CountUp, Segmented, Skeleton } from "./ui";
 
-type Size = "100" | "250" | "500" | "1000";
+type Size = "0" | "100" | "250" | "500" | "1000";
 type CellState = "idle" | "clear" | "closed" | "waiting" | "open" | "late" | "lost";
 const CELL: Record<CellState, { color: string; label: string }> = {
   idle: { color: "#1d2852", label: "Not read yet" },
@@ -105,14 +105,14 @@ export function Scan() {
 
   const start = useCallback(() => {
     const today = (clock.data?.now ?? new Date().toISOString()).slice(0, 10);
-    const res = runScan(Number(size), withDemo ? demoCases : null, today);
+    const res = runScan(Number(size), withDemo || size === "0" ? demoCases : null, today);
     LAST = { size, demo: withDemo, result: res };
     setResult(res);
     setShown(0);
     setRunning(true);
     const t0 = performance.now();
     const tick = () => {
-      const k = Math.min(1, (performance.now() - t0) / RUN_MS);
+      const k = Math.min(1, (performance.now() - t0) / (res.patients.length < 60 ? 3500 : RUN_MS));
       const eased = 1 - Math.pow(1 - k, 2.2);
       setShown(Math.round(eased * res.patients.length));
       if (k < 1) raf.current = requestAnimationFrame(tick);
@@ -152,6 +152,7 @@ export function Scan() {
           value={size}
           onChange={(v) => !running && setSize(v)}
           options={[
+            { value: "0", label: "Only my patients" },
             { value: "100", label: "100" },
             { value: "250", label: "250" },
             { value: "500", label: "500" },
@@ -159,7 +160,7 @@ export function Scan() {
           ]}
         />
         <label className="flex cursor-pointer items-center gap-1.5 text-[12.5px]">
-          <input type="checkbox" checked={withDemo} disabled={running} onChange={(e) => setWithDemo(e.target.checked)} className="accent-[var(--accent)]" />
+          <input type="checkbox" checked={withDemo || size === "0"} disabled={running || size === "0"} onChange={(e) => setWithDemo(e.target.checked)} className="accent-[var(--accent)]" />
           Include your {demoCases?.size ?? 0} CareThread patients
         </label>
         <span className="text-[11.5px] text-ink-4">Only patients with a full case appear in Patients. Quick scan: plain rules, no AI. Any patient can become a full case in one click.</span>
@@ -169,7 +170,7 @@ export function Scan() {
               Skip to results
             </button>
           )}
-          <button className="btn btn-primary h-9 px-4 text-[13px]" disabled={running || !clock.data || (withDemo && !demoCases)} onClick={start}>
+          <button className="btn btn-primary h-9 px-4 text-[13px]" disabled={running || !clock.data || ((withDemo || size === "0") && !demoCases)} onClick={start}>
             {result ? <RotateCcw size={14} /> : <Play size={14} />} {running ? "Scanning…" : result ? "Run again" : "Run scan"}
           </button>
         </div>
@@ -259,7 +260,7 @@ function Grid({ result, shown, running }: { result: Result; shown: number; runni
           ))}
           {result.agreement && (
             <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-[2px] ring-1 ring-slate-500 ring-offset-1" /> Demo case
+              <span className="h-2.5 w-2.5 rounded-[2px] ring-1 ring-slate-500 ring-offset-1" /> In CareThread
             </span>
           )}
         </div>
@@ -482,7 +483,7 @@ function Results({ result }: { result: Result }) {
                   <td className="text-ink-4 tabular-nums">{i + 1}</td>
                   <td>
                     <div className="font-medium">{f.patientName}</div>
-                    <div className="text-[11px] text-ink-4">{f.source === "demo" ? "Demo case" : "Generated"}</div>
+                    <div className="text-[11px] text-ink-4">{f.source === "demo" ? "In CareThread" : "Generated"}</div>
                   </td>
                   <td className="max-w-[380px]">
                     <div className="font-medium">{f.test}</div>
@@ -670,7 +671,13 @@ function TrustStrip({ result }: { result: Result }) {
           <CheckCircle2 size={14} className="text-emerald" /> Read the way it was written
         </div>
         <div className="text-[13px]">
-          On the generated records, the scan got <b>{c.right.toLocaleString()}</b> of {c.total.toLocaleString()} right (what the generator intended, scored after the scan).
+          {c.total > 0 ? (
+            <>
+              On the generated records, the scan got <b>{c.right.toLocaleString()}</b> of {c.total.toLocaleString()} right (what the generator intended, scored after the scan).
+            </>
+          ) : (
+            <>Only your uploaded patients were scanned, so there is no generated answer key. The full engine cross-check above is the comparison.</>
+          )}
         </div>
       </div>
       <div className="bg-white p-3">

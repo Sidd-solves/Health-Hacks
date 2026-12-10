@@ -384,7 +384,7 @@ function DemoMenu() {
   const [busy, setBusy] = useState<string | null>(null);
   const fixtures = useApi<{ fixtureId: string; title: string; patient: string; caseId: string }[]>("/api/demo/inject");
   const loaded = useApi<{ name: string }[]>("/api/patients");
-  const [confirm, setConfirm] = useState<"main" | "all" | null>(null);
+  const [confirm, setConfirm] = useState<"empty" | "main" | "all" | null>(null);
   const patientCount = loaded.data?.length ?? 0;
   // Only records for patients who are in the demo right now (a record for someone else would arrive with no history).
   const shown = (fixtures.data ?? []).filter((f) => !loaded.data || loaded.data.some((p) => p.name === f.patient));
@@ -443,7 +443,8 @@ function DemoMenu() {
                   onClick={() => {
                     const which = confirm;
                     setConfirm(null);
-                    if (which === "main") void go("main", () => apiPost("/api/demo/reset", actor, { cases: ["rosa-delgado", "daniel-okafor", "spoken-promise"] }), "Reset to the main demo (Rosa, Daniel, Dennis)");
+                    if (which === "empty") void go("empty", () => apiPost("/api/demo/reset", actor, { cases: [] }), "Emptied: no patients. Upload records to start.");
+                    else if (which === "main") void go("main", () => apiPost("/api/demo/reset", actor, { cases: ["rosa-delgado", "daniel-okafor", "spoken-promise"] }), "Reset to the main demo (Rosa, Daniel, Dennis)");
                     else void go("all", () => apiPost("/api/demo/reset", actor, { cases: "all" }), "Loaded all 25 cases");
                   }}
                 >
@@ -453,6 +454,9 @@ function DemoMenu() {
             </div>
           ) : (
           <div className="grid grid-cols-2 gap-1.5">
+            <button className="btn col-span-2 justify-center" disabled={!!busy} onClick={() => setConfirm("empty")}>
+              <RotateCcw size={12} /> Start empty (no patients)
+            </button>
             <button className="btn justify-center" disabled={!!busy} onClick={() => setConfirm("main")}>
               <RotateCcw size={12} /> Main demo
             </button>

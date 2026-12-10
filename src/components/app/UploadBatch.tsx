@@ -200,12 +200,21 @@ export function BatchBuilding({ built, total, onDone }: { built: Built[]; total:
   const [cases, setCases] = useState<Map<string, CaseState>>(new Map());
   const [done, setDone] = useState(false);
   const fired = useRef(false);
+  // The parent re-renders on every timer tick, so keep the callbacks in refs: the polling loop must not restart (and drop its answers) each render.
+  const cb = useRef({ actor, bump, onDone });
+  useEffect(() => {
+    cb.current = { actor, bump, onDone };
+  });
   useEffect(() => {
     if (done) return;
     let live = true;
+    let inFlight = false;
     const tick = async () => {
+      if (inFlight) return;
+      inFlight = true;
       const ids = built.filter((b) => b.patientId);
-      const got = await Promise.all(ids.map((b) => apiGet<CaseState>(`/api/cases/${b.patientId}`, actor).catch(() => null)));
+      const got = await Promise.all(ids.map((b) => apiGet<CaseState>(`/api/cases/${b.patientId}`, cb.current.actor).catch(() => null)));
+      inFlight = false;
       if (!live) return;
       const m = new Map<string, CaseState>();
       got.forEach((s, k) => s && m.set(ids[k].patientId, s));
@@ -219,8 +228,8 @@ export function BatchBuilding({ built, total, onDone }: { built: Built[]; total:
       if (finished && !fired.current) {
         fired.current = true;
         setDone(true);
-        bump();
-        onDone();
+        cb.current.bump();
+        cb.current.onDone();
       }
     };
     tick();
@@ -229,7 +238,7 @@ export function BatchBuilding({ built, total, onDone }: { built: Built[]; total:
       live = false;
       clearInterval(id);
     };
-  }, [built, total, actor, bump, onDone, done]);
+  }, [built, total, done]);
 
   const all = [...cases.values()];
   const mine = new Set(built.flatMap((b) => [...idsOf(b, cases.get(b.patientId))]));

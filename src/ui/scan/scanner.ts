@@ -60,6 +60,7 @@ const SITES: { key: string; label: string; re: RegExp }[] = [
   { key: "thyroid", label: "thyroid", re: /\bthyroid\b/i },
   { key: "breast", label: "breast", re: /\bbreast\b/i },
   { key: "liver", label: "liver", re: /\bliver\b|\bhepatic\b/i },
+  { key: "abdomen", label: "abdomen", re: /\babdom(en|inal)\b/i },
   { key: "adrenal", label: "adrenal", re: /\badrenal\b/i },
   { key: "kidney", label: "kidney", re: /\brenal\b|\bkidney/i },
   { key: "pancreas", label: "pancreas", re: /\bpancrea/i },
