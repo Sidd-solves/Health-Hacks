@@ -8,6 +8,7 @@ import type { CaseState } from "@/shared/types";
 import { apiGet, apiPost, useApi, useSession } from "@/ui/api";
 import { useAllCases } from "@/ui/data";
 import { fmtDate } from "@/ui/labels";
+import { unanalyzedDocs } from "@/ui/caseGaps";
 import { generateCohort, type ScanDoc, type ScanPatient } from "@/ui/scan/cohort";
 import { describe, isOpen, scanPatient, selfCheck, summarize, type ScanFind, type ScanSummary } from "@/ui/scan/scanner";
 import { Chip, CountUp, Segmented, Skeleton } from "./ui";
@@ -33,7 +34,7 @@ interface Result {
   computeMs: number;
   today: string;
   check: ReturnType<typeof selfCheck>;
-  agreement: { agree: number; total: number; rows: { name: string; id: string; engine: boolean; scan: boolean }[] } | null;
+  agreement: { agree: number; total: number; skipped: number; rows: { name: string; id: string; engine: boolean; scan: boolean }[] } | null;
 }
 let LAST: { size: Size; demo: boolean; result: Result } | null = null; // survives navigating away and back
 
@@ -80,13 +81,15 @@ function runScan(size: number, demo: Map<string, CaseState> | null, today: strin
   // Cross-check with the full engine on the demo cases: does each agree on "has an unfinished recommended follow-up"?
   let agreement: Result["agreement"] = null;
   if (demo) {
-    const rows = [...demo.values()].map((s) => ({
+    // Only patients the AI has fully read: for the rest the engine has tracked nothing yet, so there is nothing to compare.
+    const read = [...demo.values()].filter((s) => unanalyzedDocs(s).length === 0);
+    const rows = read.map((s) => ({
       id: s.patient.id,
       name: s.patient.name,
       engine: s.tasks.some((t) => t.kind === "follow_up_recommendation" && !["verified", "declined", "replaced", "deferred", "evidence_found"].includes(t.outcome)),
       scan: (byPatient.get(s.patient.id) ?? []).some((f) => isOpen(f) || f.status === "not_due"),
     }));
-    agreement = { agree: rows.filter((x) => x.engine === x.scan).length, total: rows.length, rows };
+    agreement = { agree: rows.filter((x) => x.engine === x.scan).length, total: rows.length, skipped: demo.size - read.length, rows };
   }
   return { patients, finds, byPatient, cell, summary: summarize(patients, finds), computeMs, today, check: selfCheck(patients, finds), agreement };
 }
@@ -642,7 +645,7 @@ function TrustStrip({ result }: { result: Result }) {
         {a ? (
           <>
             <div className="text-[13px]">
-              Agreed on <b>{a.agree}</b> of {a.total} demo patients about whether a recommended follow-up is unfinished. (Missing lab results and referrals are tracked by the full engine, not this quick scan.)
+              Agreed on <b>{a.agree}</b> of {a.total} patients the AI has read about whether a recommended follow-up is unfinished.{a.skipped > 0 && <> {a.skipped} not read by AI yet, so not compared.</>} (Missing lab results and referrals are tracked by the full engine, not this quick scan.)
             </div>
             {a.agree < a.total && (
               <details className="mt-1 text-[11.5px] text-ink-3">

@@ -42,7 +42,9 @@ export interface ScanFind {
 }
 
 const MODALITIES: { key: string; label: string; re: RegExp }[] = [
-  { key: "biopsy", label: "Biopsy", re: /\bbiops(y|ies)\b|tissue sampling/i },
+  { key: "biopsy", label: "Biopsy", re: /\bbiops(y|ies)\b|tissue sampling|fine needle aspiration|\bFNA\b/i },
+  { key: "colposcopy", label: "Colposcopy", re: /\bcolposcop(y|ies)\b/i },
+  { key: "excision", label: "Re-excision", re: /\bre-?excision\b|\bwide (local )?excision\b/i },
   { key: "colonoscopy", label: "Colonoscopy", re: /\bcolonoscop(y|ies)\b/i },
   { key: "mammogram", label: "Mammogram", re: /\bmammogra(m|phy)\b/i },
   { key: "mri", label: "MRI", re: /\bMRI\b|magnetic resonance/i },
@@ -70,7 +72,7 @@ const SITES: { key: string; label: string; re: RegExp }[] = [
   { key: "prostate", label: "prostate", re: /\bprostate|\bPSA\b/i },
 ];
 
-const RECOMMEND = /\b(recommend(ed|s)?|suggest(ed|s)?|advis(e|ed)|is indicated|should (have|undergo))\b|^\W*(repeat|follow-?up|surveillance)\b[^.]*\b(in|within)\s+\d|^\W*follow-?up (imaging|ct|mri|ultrasound|x-?ray)\b/i;
+const RECOMMEND = /\b(recommend(ed|s|ations?)?|suggest(ed|s)?|advis(e|ed)|is indicated|should (have|undergo))\b|^\W*(repeat|follow-?up|surveillance)\b[^.]*\b(in|within)\s+\d|^\W*follow-?up (imaging|ct|mri|ultrasound|x-?ray)\b/i;
 /** A sentence that says something did NOT happen, or is only planned, is never proof. */
 const NOT_DONE = /\b(not|never|no one|nobody|hasn'?t|haven'?t|wasn'?t|pending|overdue|due|reminder|schedul(e|ing)|will|plan(ned)?|needs?|order(ed)?|recommend|reviewed)\b/i;
 const SIDE = /\b(left|right)\b/i;
@@ -85,16 +87,35 @@ const BARRIER: [RegExp, string][] = [
   [/english|language|interpreter|translat/i, "Language"],
 ];
 
+/**
+ * Reports wrap long sentences onto the next line ("Recommend adrenal protocol\n   CT in 12 months.").
+ * A line break inside a sentence becomes a space (same length, so quote offsets stay exact) when the line
+ * has no closing punctuation and the next line continues it: it starts lowercase, or this line recommends something.
+ */
+function unwrap(text: string): string {
+  const lines = text.split("\n");
+  return lines
+    .map((l, i) => {
+      const next = lines[i + 1];
+      if (next === undefined) return l;
+      const t = l.trimEnd();
+      const cont = t.length > 0 && !/[.!?:;]$/.test(t) && next.trim().length > 0 && (/^\s*[a-z]/.test(next) || RECOMMEND.test(t.slice(t.lastIndexOf(".") + 1)));
+      return l + (cont ? " " : "\n");
+    })
+    .join("");
+}
+
 function sentences(doc: ScanDoc): Quote[] {
   const out: Quote[] = [];
   const re = /[^.!?\n]+[.!?]?/g;
+  const body = unwrap(doc.text);
   let m: RegExpExecArray | null;
-  while ((m = re.exec(doc.text))) {
+  while ((m = re.exec(body))) {
     const raw = m[0];
     const lead = raw.length - raw.trimStart().length;
-    const text = raw.trim();
+    const text = raw.trim().replace(/\s+/g, " ");
     if (text.length < 6) continue;
-    out.push({ docId: doc.id, start: m.index + lead, end: m.index + lead + text.length, text });
+    out.push({ docId: doc.id, start: m.index + lead, end: m.index + lead + raw.trim().length, text });
   }
   return out;
 }
@@ -123,7 +144,8 @@ export function scanPatient(p: ScanPatient, today: string): ScanFind[] {
       if (!mod && !negated) continue;
       // Body site: from the sentence, or else from the report's exam line.
       const site = SITES.find((s) => s.re.test(q.text)) ?? SITES.find((s) => s.re.test(doc.text.split("\n")[0] + " " + doc.title));
-      const test = `${mod?.label ?? "Follow-up"}${site && mod?.key !== "referral" && mod?.key !== "colonoscopy" && mod?.key !== "psa" ? ` ${site.label}` : mod?.key === "referral" && site ? ` to ${site.label}` : ""}`;
+      const either = mods.length > 1 && /\bor\b/i.test(q.text) ? [...mods].sort((a, b) => q.text.search(a.re) - q.text.search(b.re)).slice(0, 2).map((x) => x.label).join(" or ") : null;
+      const test = `${either ?? mod?.label ?? "Follow-up"}${site && mod?.key !== "referral" && mod?.key !== "colonoscopy" && mod?.key !== "psa" ? ` ${site.label}` : mod?.key === "referral" && site ? ` to ${site.label}` : ""}`;
       const base: Omit<ScanFind, "status" | "priority" | "why" | "daysLate"> = {
         patientId: p.id,
         patientName: p.name,
