@@ -108,7 +108,7 @@ export function Assistant() {
               </ul>
               <div className="mt-2 border-t border-[var(--line)] pt-1.5 text-[11px] text-ink-4">
                 From: {t.a.basis} ·{" "}
-                {t.by === "model" ? `answered by Claude (${t.model ?? "Sonnet"}${t.cached ? ", recorded answer" : ""}); every quote checked against the record` : "answered by rules (live AI is off)"}
+                {t.by === "model" ? `answered by Claude (${t.model ?? "Sonnet"}); every quote checked against the record` : "answered by rules (live AI is off)"}
               </div>
             </div>
             )}

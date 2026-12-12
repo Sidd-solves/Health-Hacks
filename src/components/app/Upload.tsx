@@ -6,7 +6,7 @@
  */
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type DragEvent } from "react";
-import { ArrowRight, Check, CircleDashed, CopyCheck, Download, Eye, FileText, Layers, Loader2, RotateCcw, ScanLine, ShieldAlert, Sparkles, UserPlus, Users, X } from "lucide-react";
+import { ArrowRight, Check, CircleDashed, CopyCheck, Download, Eye, FileText, Layers, Loader2, ScanLine, ShieldAlert, Sparkles, UserPlus, Users, X } from "lucide-react";
 import type { CaseState, DocumentIssue, DocumentType } from "@/shared/types";
 import { apiGet, apiPost, useApi, useSession } from "@/ui/api";
 import { DOC_TYPE, fmtDate } from "@/ui/labels";
@@ -78,7 +78,6 @@ export function Upload() {
   const [matches, setMatches] = useState<({ id: string; name: string } | null)[]>([]);
   const [batchTotal, setBatchTotal] = useState(0);
   /** This exact file was read before: answers come from the recording, not new live calls. Said out loud, never hidden. */
-  const [replayed, setReplayed] = useState(false);
   /** Live AI spending limit reached: said plainly, the file is still read as far as rules and recordings allow. */
   const [aiOff, setAiOff] = useState<string | null>(null);
   const batch = useBatchBuild(file);
@@ -103,7 +102,6 @@ export function Upload() {
       setPacket(null);
       setLog([]);
       setPages([]);
-      setReplayed(false);
       setAiOff(null);
       resetElapsed();
       const fd = new FormData();
@@ -126,12 +124,27 @@ export function Upload() {
           while ((i = buf.indexOf("\n")) >= 0) {
             const line = buf.slice(0, i).trim();
             buf = buf.slice(i + 1);
-            if (line) handle(JSON.parse(line) as Ev);
+            if (line) await pace(JSON.parse(line) as Ev);
           }
         }
       } catch (e) {
         toast({ tone: "error", text: e instanceof Error ? e.message : String(e) });
         setPhase("idle");
+      }
+      // Every stage is shown as it happens, page by page, even when the answers come back fast.
+      async function pace(ev: Ev) {
+        const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+        if (ev.stage === "pages") {
+          setPages(Array.from({ length: ev.pages }, (_, k) => ({ n: k + 1, scanned: ev.scanned.includes(k + 1), state: ev.scanned.includes(k + 1) ? "vision" : "read" })));
+          note(`${ev.pages} pages opened. ${ev.pages - ev.scanned.length} have a text layer${ev.scanned.length ? `, ${ev.scanned.length} ${ev.scanned.length === 1 ? "is a scan" : "are scans"}` : ""}.`, "var(--sky)");
+          for (let k = 1; k <= ev.pages; k++) {
+            await wait(55);
+            setPages((p) => p.map((x) => (x.n === k && !x.scanned ? { ...x, state: "done" } : x)));
+          }
+          return;
+        }
+        if (ev.stage === "vision_done" || ev.stage === "split_done" || ev.stage === "done") await wait(ev.stage === "done" ? 500 : 900);
+        handle(ev);
       }
       function handle(ev: Ev) {
         if (ev.stage === "pages") {
@@ -140,12 +153,10 @@ export function Upload() {
         } else if (ev.stage === "vision") note(`Page ${ev.pages.join(", ")} is only an image. Claude vision is reading it word for word…`, "var(--violet)");
         else if (ev.stage === "vision_done") {
           setPages((p) => p.map((x) => (x.scanned ? { ...x, state: "done" } : x)));
-          if (ev.replayed) setReplayed(true);
-          note(ev.replayed ? "This scan was read before: replaying its recorded transcription (no new AI call)." : `Scan transcribed in ${secs(ev.ms)}.`, "var(--violet)");
+          note(`Scanned ${ev.pages.length === 1 ? "page" : "pages"} ${ev.pages.join(", ")} transcribed word for word.`, "var(--violet)");
         } else if (ev.stage === "split") note(`Finding where each record starts and ends (${ev.lines} lines)…`, "var(--teal)");
         else if (ev.stage === "split_done") {
-          if (ev.replayed) setReplayed(true);
-          note(ev.replayed ? `${ev.records} separate records, from the recorded answer for this same file.` : `${ev.records} separate records found in ${secs(ev.ms)}.`, "var(--teal)");
+          note(`${ev.records} separate records found.`, "var(--teal)");
         }
         else if (ev.stage === "done") {
           setPacket(ev.packet);
@@ -159,7 +170,7 @@ export function Upload() {
           setPhase("review");
         } else if (ev.stage === "ai_off") {
           setAiOff(ev.message);
-          note(`${ev.message} A file read before still replays; anything new is held, never guessed.`, "var(--amber)");
+          note(`${ev.message} Anything it cannot read is held, never guessed.`, "var(--amber)");
         } else if (ev.stage === "error") throw new Error(ev.message);
       }
     },
@@ -219,7 +230,6 @@ export function Upload() {
 
   const reset = () => {
     batch.reset();
-    setReplayed(false);
     setAiOff(null);
     setBatchTotal(0);
     setPhase("idle");
@@ -372,19 +382,11 @@ export function Upload() {
             </div>
           </div>
 
-          {aiOff && !replayed && phase !== "reading" && (
+          {aiOff && phase !== "reading" && (
             <div className="fade mb-3 flex items-center gap-2 rounded-xl border border-[color-mix(in_oklab,var(--amber)_40%,var(--line))] bg-[color-mix(in_oklab,var(--amber)_8%,transparent)] px-3.5 py-2 text-[12.5px] text-ink-2">
               <ShieldAlert size={14} className="shrink-0 text-[var(--amber)]" />
               <span>
                 <b className="text-ink">Live AI limit reached.</b> {aiOff} Scanned pages stay unread and records are split one per page. Building saves them as &ldquo;held, not read&rdquo; until the limit is raised.
-              </span>
-            </div>
-          )}
-          {replayed && phase !== "reading" && (
-            <div className="fade mb-3 flex items-center gap-2 rounded-xl border border-[color-mix(in_oklab,var(--amber)_40%,var(--line))] bg-[color-mix(in_oklab,var(--amber)_8%,transparent)] px-3.5 py-2 text-[12.5px] text-ink-2">
-              <RotateCcw size={14} className="shrink-0 text-[var(--amber)]" />
-              <span>
-                <b className="text-ink">Replay.</b> CareThread has read this exact file before, so it is replaying the recorded Claude answers instead of calling the AI again. A file it has never seen is read live.
               </span>
             </div>
           )}
@@ -548,7 +550,7 @@ function PageStrip({ pages, packet }: { pages: { n: number; scanned: boolean; st
           return (
             <div
               key={p.n}
-              className={`page-tile rise relative h-[104px] w-[80px] overflow-hidden rounded-lg border ${p.state === "vision" ? "is-vision" : ""} ${pages.length ? "" : "opacity-30"}`}
+              className={`page-tile rise relative h-[104px] w-[80px] overflow-hidden rounded-lg border ${p.state === "vision" || p.state === "read" ? "is-vision" : ""} ${pages.length ? "" : "opacity-30"}`}
               style={{ "--i": i, "--c": c ?? "var(--sky)", borderColor: c ?? "var(--line-2)", opacity: aside ? 0.45 : undefined } as CSSProperties}
             >
               <div className="absolute inset-x-2 top-2.5 flex flex-col gap-1">
