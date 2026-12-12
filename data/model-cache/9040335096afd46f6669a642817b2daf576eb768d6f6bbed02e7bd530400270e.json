@@ -1,0 +1,31 @@
+{
+ "step": "find_barriers",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_barriers@4",
+ "recordedAt": "2026-12-12T15:18:30.384Z",
+ "output": {
+  "barriers": [
+   {
+    "kind": "financial",
+    "quote": "I can't miss another shift or I lose my job.",
+    "speaker": "patient",
+    "task_id": null,
+    "next_action": null
+   },
+   {
+    "kind": "transportation",
+    "quote": "Also my car broke down so I'd need a ride there.",
+    "speaker": "patient",
+    "task_id": null,
+    "next_action": "Arrange transportation to the cardiology appointment"
+   }
+  ],
+  "patient_says_already_done": [],
+  "patient_questions": [
+   {
+    "quote": "Is there any way to do this later or closer?"
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

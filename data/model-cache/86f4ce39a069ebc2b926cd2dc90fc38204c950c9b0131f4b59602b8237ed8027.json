@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-12-12T15:17:25.915Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "finding",
+    "quote": "Impression: Bosniak IIF complex cyst, left kidney.",
+    "description": "The impression classifies the left kidney cyst as Bosniak IIF. The extracted item covers the cyst size and the follow-up recommendation but not this classification."
+   }
+  ]
+ }
+}

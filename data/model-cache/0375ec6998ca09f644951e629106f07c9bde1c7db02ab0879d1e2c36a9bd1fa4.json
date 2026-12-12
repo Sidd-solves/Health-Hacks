@@ -1,0 +1,44 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-12-12T15:17:59.815Z",
+ "output": {
+  "findings": [
+   {
+    "description": "1.8 cm TR4 nodule, right lobe thyroid; cytology benign follicular nodule (Bethesda II)",
+    "quote": "Target: right lobe 1.8 cm TR4 nodule (ultrasound 2026-02-10).",
+    "location": "right lobe thyroid",
+    "laterality": "right",
+    "incidental": false,
+    "previously_documented": true,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommendation: Repeat thyroid ultrasound in 12-24 months.",
+     "modality": "thyroid ultrasound",
+     "body_site": "thyroid",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 12-24 months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 12,
+      "max_value": 24,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

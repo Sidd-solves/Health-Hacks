@@ -1,0 +1,23 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-12-12T15:18:02.142Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_0bb18e9f189e5967",
+    "relation": "satisfies",
+    "quotes": [
+     "THYROID FINE NEEDLE ASPIRATION",
+     "Target: right lobe 1.8 cm TR4 nodule (ultrasound 2026-02-10).",
+     "Cytology: Benign follicular nodule (Bethesda II)."
+    ],
+    "explanation": "The document is a report of a thyroid FNA actually performed on the 1.8 cm TR4 nodule on 2026-03-04, after the ultrasound of 2026-02-10 that recommended FNA. Same modality and target as the task. No clinician review stating no further follow-up is documented, so this is satisfies rather than clinician_reviewed_complete.",
+    "performed_date": "2026-03-04",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

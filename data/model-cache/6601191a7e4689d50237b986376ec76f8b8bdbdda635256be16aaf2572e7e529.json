@@ -1,0 +1,24 @@
+{
+ "step": "judge_concern_status",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "judge_concern_status@2",
+ "recordedAt": "2026-12-12T15:16:26.546Z",
+ "output": {
+  "judgements": [
+   {
+    "concern": "Palpitations, frequent PVCs",
+    "status": "established",
+    "status_words": "Palpitations, frequent PVCs",
+    "rule": "R5",
+    "reason": "Listed as a named diagnosis stated as fact, with no hedged or workup wording for this concern."
+   },
+   {
+    "concern": "Syncope workup incomplete",
+    "status": "investigating",
+    "status_words": "Syncope workup incomplete",
+    "rule": "R3",
+    "reason": "The block says the syncope workup is still incomplete, which is workup wording for this concern."
+   }
+  ]
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-12-12T15:15:17.675Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Palpitations with frequent PVCs; syncope workup incomplete",
+    "quote": "Discharge plan: Follow up with cardiology within 2 weeks for an echocardiogram and a 14-day heart monitor.",
+    "location": null,
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Follow up with cardiology within 2 weeks for an echocardiogram and a 14-day heart monitor.",
+     "modality": "cardiology follow-up with echocardiogram and 14-day heart monitor",
+     "body_site": "heart",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "within 2 weeks",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 2,
+      "max_value": null,
+      "unit": "weeks",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-12-12T15:17:31.133Z",
+ "output": {
+  "user_id": "usr_amara_chen",
+  "team": "Primary Care - Maple Street",
+  "reason": "The lab report's clinician note is authored by A. Chen, MD at Maple Street Primary Care, who wrote the recommendation to recheck A1c in 3 months and increased the metformin. She matches Dr. Amara Chen on the care team list.",
+  "quote": "Clinician note (A. Chen, MD 04/16/2026): A1c above goal. Metformin increased."
+ }
+}

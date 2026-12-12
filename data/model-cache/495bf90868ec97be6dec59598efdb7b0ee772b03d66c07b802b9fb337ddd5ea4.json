@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-12-12T15:18:40.867Z",
+ "output": {
+  "user_id": null,
+  "team": null,
+  "reason": "The ED discharge says to follow up with cardiology for the 14-day heart monitor, but it does not name anyone on the care team as responsible for ordering or arranging it. The ED physician, Mark Ellison, MD, is not on the care team list. Ownership is unclear, so this goes to the ownership-review queue.",
+  "quote": "Follow up with cardiology within 2 weeks for an"
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-12-12T15:14:05.488Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "GRANT, OLIVIA",
+  "patient_name_quote": "PATIENT: GRANT, OLIVIA",
+  "patient_dob": "1960-12-14",
+  "patient_dob_quote": "DOB: 12/14/1960",
+  "occurred": {
+   "date": "2026-05-06",
+   "quote": "EXAM DATE: 05/06/2026"
+  },
+  "documented": {
+   "date": "2026-05-06",
+   "quote": "Signed: Owen Park, MD 05/06/2026"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Owen Park, MD",
+  "author_quote": "Signed: Owen Park, MD 05/06/2026",
+  "organization": "LAKESIDE RADIOLOGY ASSOCIATES",
+  "organization_quote": "LAKESIDE RADIOLOGY ASSOCIATES",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

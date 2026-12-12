@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-12-12T15:13:46.441Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "Leon Fischer",
+  "patient_name_quote": "Patient: Leon Fischer",
+  "patient_dob": "1974-01-08",
+  "patient_dob_quote": "DOB: 1974-01-08",
+  "occurred": {
+   "date": "2026-02-10",
+   "quote": "Exam date: 2026-02-10"
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Helen Vargas, MD",
+  "author_quote": "Radiologist: Helen Vargas, MD",
+  "organization": "LAKESIDE RADIOLOGY ASSOCIATES",
+  "organization_quote": "LAKESIDE RADIOLOGY ASSOCIATES",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": true,
+  "incomplete_reason": "Fax header shows page P.06/26, so this is one page of a larger fax transmission; the report itself appears to be a single page but the transmission may be missing pages.",
+  "embedded_instructions": []
+ }
+}

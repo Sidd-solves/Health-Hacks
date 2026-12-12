@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-12-12T15:13:46.234Z",
+ "output": {
+  "detected_type": "patient_message",
+  "patient_name": "Samuel Adeyemi",
+  "patient_name_quote": "From: Samuel Adeyemi (DOB 02/14/1988)",
+  "patient_dob": "1988-02-14",
+  "patient_dob_quote": "DOB 02/14/1988",
+  "occurred": {
+   "date": "2026-09-22T23:40",
+   "quote": "Sent: 09/22/2026 23:40"
+  },
+  "documented": {
+   "date": "2026-09-22T23:40",
+   "quote": "Sent: 09/22/2026 23:40"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Samuel Adeyemi",
+  "author_quote": "From: Samuel Adeyemi (DOB 02/14/1988)",
+  "organization": "Maple Street Primary Care",
+  "organization_quote": "To: Maple Street Primary Care",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

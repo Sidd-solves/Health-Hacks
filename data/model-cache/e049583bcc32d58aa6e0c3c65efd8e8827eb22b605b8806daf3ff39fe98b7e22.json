@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-12-12T15:18:05.249Z",
+ "output": {
+  "user_id": null,
+  "team": null,
+  "reason": "The imaging report is authored by the radiologist (Samuel Okoro, MD), who is not on the care team list. It does not name an ordering clinician or anyone responsible for arranging the 12-month follow-up CT. The fax header mentions Maple St Primary Care as a recipient, but that does not identify a responsible person, so ownership is unclear.",
+  "quote": null
+ }
+}

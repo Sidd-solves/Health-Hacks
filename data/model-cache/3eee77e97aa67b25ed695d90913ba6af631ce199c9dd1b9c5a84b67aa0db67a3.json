@@ -1,0 +1,49 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-12-12T15:17:07.562Z",
+ "output": {
+  "descriptor": {
+   "modality": "ultrasound",
+   "body_site": "abdominal aorta",
+   "laterality": "none",
+   "exam_date": "2026-08-11",
+   "exam_date_quote": "Exam date: 08/11/2026",
+   "order_reference": "ABDOMINAL AORTA ULTRASOUND (SCREENING)",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Screening abdominal aorta ultrasound reports an infrarenal aorta maximal diameter of 3.4 cm, with an impression of small abdominal aortic aneurysm, 3.4 cm. Surveillance ultrasound in 3 years is recommended.",
+  "summary_quotes": [
+   "Impression: Small abdominal aortic aneurysm, 3.4 cm.",
+   "Recommend surveillance ultrasound in 3 years."
+  ],
+  "values": [
+   {
+    "name": "Infrarenal aorta maximal diameter",
+    "value": "3.4",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Infrarenal aorta maximal diameter 3.4 cm."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "Small abdominal aortic aneurysm, 3.4 cm. Recommend surveillance ultrasound in 3 years.",
+   "author": "Helen Vargas, MD",
+   "quote": "Impression: Small abdominal aortic aneurysm, 3.4 cm."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "medium",
+   "uncertainty": [
+    "unclear_timing"
+   ],
+   "would_resolve": "The fax header date (OCT-14-2026) differs from the exam date (08/11/2026); confirmation of the receipt and exam dates would clarify timing."
+  },
+  "embedded_instructions": []
+ }
+}

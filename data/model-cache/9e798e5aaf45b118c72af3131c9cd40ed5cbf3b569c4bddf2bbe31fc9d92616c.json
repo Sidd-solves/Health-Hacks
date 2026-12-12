@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-12-12T15:13:58.006Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "William Tran",
+  "patient_name_quote": "Patient: William Tran",
+  "patient_dob": "1949-08-12",
+  "patient_dob_quote": "DOB: 08/12/1949",
+  "occurred": {
+   "date": "2025-09-15",
+   "quote": "Study date: 09/15/2025"
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Raj Patel, MD",
+  "author_quote": "Reading cardiologist: Raj Patel, MD",
+  "organization": "Harbor Heart & Vascular",
+  "organization_quote": "HARBOR HEART & VASCULAR - ECHOCARDIOGRAM",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

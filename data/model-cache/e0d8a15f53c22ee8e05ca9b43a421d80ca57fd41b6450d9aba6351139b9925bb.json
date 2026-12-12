@@ -1,0 +1,17 @@
+{
+ "step": "judge_concern_status",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "judge_concern_status@2",
+ "recordedAt": "2026-12-12T15:17:41.090Z",
+ "output": {
+  "judgements": [
+   {
+    "concern": "Fatty liver",
+    "status": "established",
+    "status_words": "Fatty liver, normal liver enzymes.",
+    "rule": "R5",
+    "reason": "Fatty liver is stated as fact without hedging, with a plan of counseling and no further imaging."
+   }
+  ]
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-12-12T15:15:14.895Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "Palpitations, frequent PVCs",
+    "status": "established",
+    "status_words": "Diagnosis: Palpitations, frequent PVCs.",
+    "quote": "Diagnosis: Palpitations, frequent PVCs. Syncope workup incomplete.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   },
+   {
+    "label": "Syncope workup incomplete",
+    "status": "investigating",
+    "status_words": "Syncope workup incomplete",
+    "quote": "Syncope workup incomplete.",
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language"
+     ],
+     "would_resolve": "Clarify whether syncope is a confirmed event or near-syncope, and what workup remains"
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "Echocardiogram",
+    "kind": "test",
+    "quote": "Follow up with cardiology within 2 weeks for an\necho cardiogram and a 14-day heart monitor.",
+    "reason_quote": null,
+    "reason": null,
+    "concern_labels": [],
+    "ordered_date": null,
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   },
+   {
+    "label": "14-day heart monitor",
+    "kind": "test",
+    "quote": "a 14-day heart monitor",
+    "reason_quote": null,
+    "reason": null,
+    "concern_labels": [],
+    "ordered_date": null,
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   },
+   {
+    "label": "Cardiology follow up",
+    "kind": "referral",
+    "quote": "Follow up with cardiology within 2 weeks",
+    "reason_quote": null,
+    "reason": null,
+    "concern_labels": [],
+    "ordered_date": null,
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [],
+  "suggested_reasons": [
+   {
+    "order_label": "Echocardiogram",
+    "text": "Possibly to evaluate cardiac structure/function in the setting of palpitations, PVCs and near-fainting."
+   },
+   {
+    "order_label": "14-day heart monitor",
+    "text": "Possibly to characterize rhythm and PVC burden given palpitations and near-fainting."
+   },
+   {
+    "order_label": "Cardiology follow up",
+    "text": "Possibly to complete the incomplete syncope workup."
+   }
+  ],
+  "awaited_records": [],
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-12-12T15:13:53.080Z",
+ "output": {
+  "detected_type": "lab_report",
+  "patient_name": "Sofia Marquez",
+  "patient_name_quote": "Patient: Sofia Marquez DOB 01/25/1992",
+  "patient_dob": "1992-01-25",
+  "patient_dob_quote": "DOB 01/25/1992",
+  "occurred": {
+   "date": "2026-06-16",
+   "quote": "Collected 06/16/2026"
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Lisa Moreno, MD",
+  "author_quote": "Reviewed: Lisa Moreno, MD",
+  "organization": "Westfield Women's Health",
+  "organization_quote": "WESTFIELD WOMEN'S HEALTH",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": true,
+  "incomplete_reason": "Fax header shows page P.16/26, indicating this is one page of a larger transmission; the document may be missing pages.",
+  "embedded_instructions": []
+ }
+}

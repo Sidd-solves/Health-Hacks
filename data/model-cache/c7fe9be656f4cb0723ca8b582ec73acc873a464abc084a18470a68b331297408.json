@@ -1,0 +1,31 @@
+{
+ "step": "find_barriers",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_barriers@4",
+ "recordedAt": "2026-12-12T15:18:35.274Z",
+ "output": {
+  "barriers": [
+   {
+    "kind": "financial",
+    "quote": "I can't pay that right now.",
+    "speaker": "patient",
+    "task_id": "task_9151c510f82792a2",
+    "next_action": null
+   },
+   {
+    "kind": "insurance",
+    "quote": "I lost my coverage when I changed jobs.",
+    "speaker": "patient",
+    "task_id": "task_9151c510f82792a2",
+    "next_action": null
+   }
+  ],
+  "patient_says_already_done": [],
+  "patient_questions": [
+   {
+    "quote": "Can it wait until I have insurance again?"
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

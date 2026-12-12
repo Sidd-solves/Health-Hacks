@@ -1,0 +1,20 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-12-12T15:16:23.917Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "order",
+    "quote": "Metformin increased.",
+    "description": "Clinician documented a medication change (metformin dose increased) in response to A1c above goal; not captured in the extracted items."
+   },
+   {
+    "kind": "finding",
+    "quote": "Glucose, fasting 188 mg/dL H 70-99",
+    "description": "Fasting glucose is flagged high (188 mg/dL, ref 70-99) alongside the elevated A1c; not separately extracted."
+   }
+  ]
+ }
+}

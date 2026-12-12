@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-12-12T15:13:50.425Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "Rosa Delgado",
+  "patient_name_quote": "Patient: Rosa Delgado",
+  "patient_dob": "1968-04-17",
+  "patient_dob_quote": "DOB: 04/17/1968",
+  "occurred": {
+   "date": "2026-10-08",
+   "quote": "Exam date: 10/08/2026"
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Samuel Okoro, MD",
+  "author_quote": "Radiologist: Samuel Okoro, MD",
+  "organization": "LAKEVIEW IMAGING CENTER",
+  "organization_quote": "LAKEVIEW IMAGING CENTER",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}
