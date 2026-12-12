@@ -2,7 +2,7 @@
 import { Notifications } from "./Notifications";
 import { Tour, startTour } from "./Tour";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AlertTriangle, ChevronRight, Cable, CalendarClock, FilePlus2, CheckCircle2, ChevronDown, FastForward, FlaskConical, Inbox, Info, ListChecks, Mic, Play, Radar, RefreshCcw, RotateCcw, ShieldCheck, SlidersHorizontal, Smartphone, Sun, Users, X } from "lucide-react";
 import type { Actor, WorklistRow } from "@/shared/types";
@@ -30,6 +30,67 @@ const NAV = [
 const pageOf = (path: string) => NAV.find((n) => (n.href === "/app" ? path === "/app" : path.startsWith(n.href)));
 
 const ACTOR_KEY = "carethread.actor";
+const FIRST_RUN_KEY = "carethread.firstRun.v1";
+/** Pages that make sense before any records are read. */
+const BEFORE_RECORDS = new Set(["/app/upload", "/app/intake"]);
+
+/**
+ * The clinic as the sidebar sees it: empty until records are read, and "just built" for a few seconds
+ * after the first case appears, so every page can light up with what one file produced.
+ */
+function useClinic() {
+  const patients = useApi<{ id: string }[]>("/api/patients");
+  const n = patients.data?.length;
+  const prev = useRef<number | undefined>(undefined);
+  const [justBuilt, setJustBuilt] = useState(false);
+  useEffect(() => {
+    if (n === undefined) return;
+    const was = prev.current;
+    prev.current = n;
+    if (was === 0 && n > 0) {
+      const on = setTimeout(() => setJustBuilt(true), 0);
+      const off = setTimeout(() => setJustBuilt(false), 9000);
+      return () => {
+        clearTimeout(on);
+        clearTimeout(off);
+      };
+    }
+  }, [n]);
+  return { empty: n === 0, justBuilt };
+}
+
+/**
+ * A judge's first visit starts with an empty clinic on today's date and lands on Upload, so the first
+ * thing they do is read records and watch CareThread build the cases. Runs once per browser; "Start over" repeats it.
+ */
+function FirstRun() {
+  const { actor, bump } = useSession();
+  const router = useRouter();
+  const path = usePathname();
+  const { empty } = useClinic();
+  useEffect(() => {
+    let first = false;
+    try {
+      first = !localStorage.getItem(FIRST_RUN_KEY);
+      if (first) localStorage.setItem(FIRST_RUN_KEY, new Date().toISOString());
+    } catch {
+      /* private mode: behave like a returning visitor */
+    }
+    if (!first) return;
+    apiPost("/api/demo/reset", actor, { cases: [] })
+      .then(() => {
+        bump();
+        router.replace("/app/upload");
+      })
+      .catch(() => {});
+    // once per browser
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    if (empty && path === "/app") router.replace("/app/upload");
+  }, [empty, path, router]);
+  return null;
+}
 
 export function AppShell({ children }: { children: ReactNode }) {
   const [actor, setActorState] = useState<Actor>(STAFF[0].actor);
@@ -78,6 +139,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
         <Suspense>
           <Tour />
+          <FirstRun />
         </Suspense>
         <Toasts toasts={toasts} dismiss={(id) => setToasts((x) => x.filter((y) => y.id !== id))} />
       </div>
@@ -142,18 +204,21 @@ const isActive = (href: string, path: string) => (href === "/app" ? path === "/a
 /** Phones and tablets: every page as an icon row that scrolls; the current one shows its name. */
 function Nav() {
   const path = usePathname();
+  const { empty, justBuilt } = useClinic();
   return (
     <nav className="scroll-thin flex min-w-0 items-center gap-0.5 overflow-x-auto" aria-label="Pages">
-      {NAV.map((n) => {
+      {NAV.map((n, i) => {
         const active = isActive(n.href, path);
+        const dim = empty && !BEFORE_RECORDS.has(n.href);
         return (
           <Link
             key={n.href}
             href={n.href}
-            title={n.label}
             aria-current={active ? "page" : undefined}
             ref={active ? (el) => el?.scrollIntoView({ inline: "center", block: "nearest" }) : undefined}
-            className={`flex w-[62px] shrink-0 flex-col items-center gap-0.5 rounded-md px-1 py-1 text-[10px] leading-tight transition-colors ${active ? "bg-[var(--surface-3)] font-semibold text-ink" : "text-ink-3 hover:bg-[var(--surface-2)]"}`}
+            title={dim ? `${n.label}: fills in after you read records` : n.label}
+            style={justBuilt ? { animationDelay: `${i * 110}ms` } : undefined}
+            className={`flex w-[62px] shrink-0 flex-col items-center gap-0.5 rounded-md px-1 py-1 text-[10px] leading-tight transition-[colors,opacity] duration-500 ${active ? "bg-[var(--surface-3)] font-semibold text-ink" : "text-ink-3 hover:bg-[var(--surface-2)]"} ${dim ? "opacity-35" : ""} ${justBuilt && !BEFORE_RECORDS.has(n.href) ? "ct-light" : ""} ${empty && n.href === "/app/upload" && !active ? "ct-ring" : ""}`}
           >
             <n.icon size={15} strokeWidth={1.75} style={{ color: n.c }} />
             <span className="w-full truncate text-center">{n.label.replace("Lost Patients scan", "Scan").replace("Upload records", "Upload").replace("Record inbox", "Inbox").replace("Patient view", "Portal").replace("Clinic rules", "Rules").replace("Integrations", "Connect")}</span>
@@ -183,6 +248,7 @@ function Crumb() {
 /** The graphite left rail: every page, grouped, with live counts. */
 function Sidebar() {
   const path = usePathname();
+  const { empty, justBuilt } = useClinic();
   const wl = useApi<WorklistRow[]>("/api/worklist");
   const inbox = useApi<{ id: string }[]>("/api/documents");
   const open = (wl.data ?? []).filter((r) => !r.categories.includes("resolved"));
@@ -218,17 +284,24 @@ function Sidebar() {
             {NAV.filter((n) => n.group === g).map((n) => {
               const active = isActive(n.href, path);
               const ct = counts[n.href];
+              const k = NAV.indexOf(n);
+              const dim = empty && !BEFORE_RECORDS.has(n.href);
+              const lit = justBuilt && !BEFORE_RECORDS.has(n.href);
               return (
                 <Link
                   key={n.href}
                   href={n.href}
                   aria-current={active ? "page" : undefined}
-                  className={`group relative flex h-[30px] items-center gap-2.5 rounded-md px-2.5 text-[13px] transition-colors ${active ? "bg-[rgba(255,255,255,0.08)] font-medium text-white" : "text-[#c9c6c0] hover:bg-[rgba(255,255,255,0.045)] hover:text-white"}`}
+                  title={dim ? "Fills in after you read records" : undefined}
+                  style={lit ? { animationDelay: `${k * 110}ms` } : undefined}
+                  className={`group relative flex h-[30px] items-center gap-2.5 rounded-md px-2.5 text-[13px] transition-[colors,opacity] duration-500 ${active ? "bg-[rgba(255,255,255,0.08)] font-medium text-white" : "text-[#c9c6c0] hover:bg-[rgba(255,255,255,0.045)] hover:text-white"} ${dim ? "opacity-35" : ""} ${lit ? "ct-light" : ""}`}
                 >
                   {active && <span className="absolute top-1.5 bottom-1.5 left-0 w-[2px] rounded-full bg-[#c9a25e]" />}
                   <n.icon size={14} strokeWidth={1.75} className={`shrink-0 transition-[transform,color] group-hover:scale-110 ${active ? "text-[#c9a25e]" : "text-[#8f8c86] group-hover:text-[#e4e2dd]"}`} />
                   {n.label}
-                  {ct && <span className={`ml-auto rounded-full px-1.5 text-[11px] tabular-nums ${ct.hot ? "bg-[#a8323e] text-white" : "text-[#8f8c86]"}`}>{ct.n}</span>}
+                  {empty && n.href === "/app/upload" && <span className="ct-ring ml-auto rounded-full bg-[#1f6f67] px-1.5 text-[10px] font-semibold text-white">Start here</span>}
+                  {lit && !ct && <span className="ct-new ml-auto h-1.5 w-1.5 rounded-full bg-[#c9a25e]" style={{ animationDelay: `${k * 110 + 300}ms` }} />}
+                  {ct && <span className={`ml-auto rounded-full px-1.5 text-[11px] tabular-nums ${ct.hot ? "bg-[#a8323e] text-white" : "text-[#8f8c86]"} ${lit ? "ct-new" : ""}`} style={lit ? { animationDelay: `${k * 110 + 300}ms` } : undefined}>{ct.n}</span>}
                 </Link>
               );
             })}
@@ -306,6 +379,7 @@ function RoleSwitch({ current, onPick }: { current: Extract<Actor, { kind: "user
 
 function DemoMenu() {
   const { actor, bump, toast } = useSession();
+  const router = useRouter();
   const { open, setOpen, ref } = usePopover();
   const [busy, setBusy] = useState<string | null>(null);
   const fixtures = useApi<{ fixtureId: string; title: string; patient: string; caseId: string }[]>("/api/demo/inject");
@@ -328,8 +402,8 @@ function DemoMenu() {
   };
   return (
     <div ref={ref} className="relative">
-      <button className="btn h-8" aria-label="Demo controls" aria-expanded={open} onClick={() => setOpen(!open)}>
-        <FlaskConical size={13} className="text-amber" /> <span className="hidden sm:inline">Demo</span>
+      <button className="btn h-8" aria-label="Test tools: move the clock, add a document, start over" title="Test tools: move the clock, add a document, start over" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <FlaskConical size={13} className="text-amber" /> <span className="hidden sm:inline">Test tools</span>
       </button>
       {open && (
         <div className="card fade absolute right-0 z-50 mt-1 w-[320px] p-3 shadow-lg">
@@ -369,7 +443,7 @@ function DemoMenu() {
                   onClick={() => {
                     const which = confirm;
                     setConfirm(null);
-                    if (which === "empty") void go("empty", () => apiPost("/api/demo/reset", actor, { cases: [] }), "Emptied: no patients. Upload records to start.");
+                    if (which === "empty") void go("empty", () => apiPost("/api/demo/reset", actor, { cases: [] }), "Empty clinic. Read the clinic batch to start.").then(() => router.push("/app/upload"));
                     else if (which === "main") void go("main", () => apiPost("/api/demo/reset", actor, { cases: ["rosa-delgado", "daniel-okafor", "spoken-promise"] }), "Reset to the main demo (Rosa, Daniel, Dennis)");
                     else void go("all", () => apiPost("/api/demo/reset", actor, { cases: "all" }), "Loaded the full clinic: 25 patients");
                   }}
@@ -380,10 +454,10 @@ function DemoMenu() {
             </div>
           ) : (
           <div className="grid grid-cols-2 gap-1.5">
-            <button className="btn col-span-2 justify-center" disabled={!!busy} onClick={() => setConfirm("empty")}>
-              <RotateCcw size={12} /> Start empty (no patients)
+            <button className="btn btn-primary col-span-2 justify-center" disabled={!!busy} onClick={() => setConfirm("empty")}>
+              <RotateCcw size={12} /> Start over: empty clinic
             </button>
-            <button className="btn btn-primary justify-center" disabled={!!busy} onClick={() => setConfirm("all")}>
+            <button className="btn justify-center" disabled={!!busy} onClick={() => setConfirm("all")}>
               <RotateCcw size={12} /> Full clinic · 25
             </button>
             <button className="btn justify-center" disabled={!!busy} onClick={() => setConfirm("main")}>

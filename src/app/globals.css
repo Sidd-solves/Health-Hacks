@@ -631,3 +631,18 @@ body {
 .app-body .tbl th { color: var(--ink-3); font-weight: 600; letter-spacing: 0.04em; }
 .app-body .tbl td { color: var(--ink); }
 .app-body .text-ink-3 { color: var(--ink-3); }
+
+/* ---- Judge first run: point at the clinic batch, then light up every page it built ---- */
+@keyframes ct-point { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-7px); } }
+@keyframes ct-point-down { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+@keyframes ct-ring { 0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--teal) 45%, transparent); } 70% { box-shadow: 0 0 0 10px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+@keyframes ct-light { 0% { background: transparent; } 25% { background: rgba(201, 162, 94, 0.28); transform: translateX(3px); } 100% { background: transparent; transform: none; } }
+@keyframes ct-new { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+.ct-point { animation: ct-point 1.1s ease-in-out infinite; }
+.ct-point-down { animation: ct-point-down 1.1s ease-in-out infinite; }
+.ct-ring { animation: ct-ring 1.8s ease-out infinite; }
+.ct-light { animation: ct-light 1.1s ease-out; }
+.ct-new { animation: ct-new .35s cubic-bezier(.3, 1.6, .5, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .ct-point, .ct-point-down, .ct-ring { animation-duration: 3s; }
+}

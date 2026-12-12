@@ -8,7 +8,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type DragEvent } from "react";
 import { ArrowRight, Check, CircleDashed, CopyCheck, Download, Eye, FileText, Layers, Loader2, RotateCcw, ScanLine, ShieldAlert, Sparkles, UserPlus, Users, X } from "lucide-react";
 import type { CaseState, DocumentIssue, DocumentType } from "@/shared/types";
-import { apiGet, apiPost, useSession } from "@/ui/api";
+import { apiGet, apiPost, useApi, useSession } from "@/ui/api";
 import { DOC_TYPE, fmtDate } from "@/ui/labels";
 import { isClosed, isLate } from "@/ui/data";
 import { unanalyzedDocs } from "@/ui/caseGaps";
@@ -277,41 +277,70 @@ export function Upload() {
                 </div>
               </div>
             </label>
-            <div className="flex flex-col gap-3">
-              <div className="card p-4">
-                <div className="kicker mb-2" style={{ "--c": "var(--amber)" } as CSSProperties}>
-                  SAMPLE · NEVER SEEN BY CARETHREAD
-                </div>
-                <div className="text-[14px] font-semibold">Sample records</div>
-                <p className="mb-3 text-[12px] text-ink-3">Sample patients, delivered the way real records arrive. Download one and drag it in, or read it directly.</p>
-                <div className="flex flex-col gap-2">
-                  {SAMPLES.map((s, i) => (
-                    <div key={s.file} className="lift flex items-center gap-2.5 rounded-xl border border-[var(--line)] bg-[var(--surface-2)] p-2.5">
-                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg" style={{ background: `color-mix(in oklab, ${["var(--amber)", "var(--emerald)", "var(--violet)"][i]} 16%, transparent)` }}>
-                        <FileText size={16} style={{ color: ["var(--amber)", "var(--emerald)", "var(--violet)"][i] }} />
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <div className="truncate text-[12.5px] font-medium">{s.label}</div>
-                        <div className="truncate text-[11px] text-ink-3">{s.sub}</div>
+            <div className="order-first flex flex-col gap-3 lg:order-none">
+              {(() => {
+                const batch = SAMPLES[2];
+                return (
+                  <div className="relative" data-tour="start">
+                    <div className="ct-point-down pointer-events-none absolute -top-3 left-5 z-[2] flex items-center gap-1 rounded-full bg-[var(--teal)] px-2.5 py-0.5 text-[11px] font-semibold text-white shadow-md">
+                      <ArrowRight size={12} className="rotate-90" /> Start here
+                    </div>
+                    <button
+                      onClick={() => sample(batch)}
+                      className="ct-ring lift group relative w-full overflow-hidden rounded-2xl border-2 border-[var(--teal)] bg-[color-mix(in_oklab,var(--teal)_7%,var(--surface))] p-4 pt-5 text-left"
+                    >
+                      <div className="flex items-center gap-3">
+                        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[color-mix(in_oklab,var(--teal)_18%,transparent)]">
+                          <Layers size={20} className="text-[var(--teal)]" />
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <div className="text-[15px] font-semibold tracking-tight">Clinic batch fax</div>
+                          <div className="text-[11.5px] text-ink-3">26 pages · 20 patients · one file</div>
+                        </div>
+                        <span className="btn btn-primary h-8 shrink-0">
+                          Read it <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
+                        </span>
                       </div>
-                      <a href={s.file} download className="btn btn-ghost h-7 px-2" title="Download the PDF" aria-label={`Download ${s.name}`}>
-                        <Download size={13} />
+                      <ol className="mt-3 grid grid-cols-3 gap-1.5">
+                        {[
+                          { n: "1", t: "Reads every page", c: "var(--sky)" },
+                          { n: "2", t: "Sorts it by patient", c: "var(--violet)" },
+                          { n: "3", t: "Builds 20 cases", c: "var(--emerald)" },
+                        ].map((x, i) => (
+                          <li key={x.n} className="rise flex items-center gap-1.5 rounded-lg bg-[var(--surface)] px-2 py-1.5 text-[11px] font-medium text-ink-2" style={{ "--i": i } as CSSProperties}>
+                            <span className="grid h-4 w-4 shrink-0 place-items-center rounded-full text-[9.5px] font-bold text-white" style={{ background: x.c }}>
+                              {x.n}
+                            </span>
+                            {x.t}
+                          </li>
+                        ))}
+                      </ol>
+                      <div className="mt-2 text-[11px] text-ink-3">Then every page fills in: worklist, today, open loops, patients.</div>
+                    </button>
+                    <a href={batch.file} download className="absolute top-2 right-2 grid h-6 w-6 place-items-center rounded-md text-ink-3 hover:bg-[var(--surface-3)] hover:text-ink" title="Download the PDF" aria-label={`Download ${batch.name}`}>
+                      <Download size={12} />
+                    </a>
+                  </div>
+                );
+              })()}
+              <div className="card p-3">
+                <div className="mb-2 text-[11.5px] font-semibold text-ink-2">Or try a single patient</div>
+                <div className="flex flex-col gap-1.5">
+                  {SAMPLES.slice(0, 2).map((s, i) => (
+                    <div key={s.file} className="flex items-center gap-2.5 rounded-lg border border-[var(--line)] bg-[var(--surface-2)] px-2.5 py-1.5">
+                      <FileText size={14} style={{ color: ["var(--amber)", "var(--emerald)"][i] }} className="shrink-0" />
+                      <div className="min-w-0 flex-1 truncate text-[12px] font-medium">{s.label}</div>
+                      <a href={s.file} download className="btn btn-ghost h-6 px-1.5" title="Download the PDF" aria-label={`Download ${s.name}`}>
+                        <Download size={12} />
                       </a>
-                      <button className="btn h-7" onClick={() => sample(s)}>
+                      <button className="btn h-6 text-[11.5px]" onClick={() => sample(s)}>
                         Read it
                       </button>
                     </div>
                   ))}
                 </div>
               </div>
-              <Link href="/app" className="card lift group flex items-center gap-3 p-4">
-                <Users size={18} className="text-[var(--violet)]" />
-                <div className="flex-1">
-                  <div className="text-[13px] font-semibold">Or explore the sample clinic</div>
-                  <div className="text-[11.5px] text-ink-3">Patients already in CareThread</div>
-                </div>
-                <ArrowRight size={15} className="text-ink-3 transition-transform group-hover:translate-x-1" />
-              </Link>
+              <SampleClinic />
               <div className="flex items-start gap-2 px-1 text-[11.5px] text-ink-3">
                 <ShieldAlert size={13} className="mt-0.5 shrink-0 text-[var(--amber)]" /> De-identified records only. Text inside a record is treated as data, never as instructions.
               </div>
@@ -660,5 +689,43 @@ function Building({ built, cs, done, ms, readMs }: { built: Built; cs: CaseState
         )}
       </div>
     </div>
+  );
+}
+
+/** Skip the reading: open the 25-patient sample clinic (or go to it if it's already loaded). */
+function SampleClinic() {
+  const { actor, bump, toast } = useSession();
+  const patients = useApi<{ id: string }[]>("/api/patients");
+  const [busy, setBusy] = useState(false);
+  const n = patients.data?.length ?? 0;
+  const inner = (
+    <>
+      <Users size={16} className="text-[var(--violet)]" />
+      <div className="flex-1 text-left">
+        <div className="text-[12.5px] font-semibold">{n ? `Open the clinic · ${n} patients` : busy ? "Loading 25 patients…" : "Or load a ready-made clinic · 25 patients"}</div>
+      </div>
+      {busy ? <Loader2 size={14} className="animate-spin text-ink-3" /> : <ArrowRight size={14} className="text-ink-3 transition-transform group-hover:translate-x-1" />}
+    </>
+  );
+  if (n) return <Link href="/app" className="card lift group flex items-center gap-3 px-4 py-3">{inner}</Link>;
+  return (
+    <button
+      disabled={busy}
+      className="card lift group flex items-center gap-3 px-4 py-3"
+      onClick={async () => {
+        setBusy(true);
+        try {
+          await apiPost("/api/demo/reset", actor, { cases: "all" });
+          bump();
+          toast({ tone: "ok", text: "Loaded the sample clinic: 25 patients" });
+        } catch (e) {
+          toast({ tone: "error", text: e instanceof Error ? e.message : String(e) });
+        } finally {
+          setBusy(false);
+        }
+      }}
+    >
+      {inner}
+    </button>
   );
 }
