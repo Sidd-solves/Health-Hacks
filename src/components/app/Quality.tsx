@@ -127,7 +127,7 @@ export function Quality() {
           .map((m) => (
             <div key={m!.id} className="px-4 py-3">
               <div className="text-[11.5px] text-ink-3">{m!.name}</div>
-              <div className="text-[26px] leading-tight font-semibold tabular-nums" style={{ color: good(m!) ? "var(--emerald)" : "var(--amber)" }}>
+              <div className="stat-num text-[30px] leading-tight tabular-nums" style={{ color: good(m!) ? "var(--emerald)" : "var(--amber)" }}>
                 {pct(m!.value)}
               </div>
               <div className="text-[11px] text-ink-4">
@@ -223,7 +223,7 @@ function ConflictSuite() {
         ].map((t) => (
           <div key={t.k} className="bg-[var(--surface)] px-4 py-2.5">
             <div className="text-[11.5px] text-ink-3">{t.k}</div>
-            <div className="text-[20px] font-semibold tabular-nums" style={{ color: t.c }}>{t.v}</div>
+            <div className="stat-num text-[24px] tabular-nums" style={{ color: t.c }}>{t.v}</div>
           </div>
         ))}
       </div>
@@ -327,7 +327,7 @@ function RealReports() {
       <div className="grid grid-cols-2 gap-px bg-[var(--line)] md:grid-cols-4">
         {tiles.map((t) => (
           <div key={t.k} className="bg-[var(--surface)] px-4 py-2.5">
-            <div className="text-[22px] font-semibold tabular-nums" style={{ color: t.c }}>{t.v}</div>
+            <div className="stat-num text-[26px] tabular-nums" style={{ color: t.c }}>{t.v}</div>
             <div className="text-[11.5px] text-ink-3">{t.k}</div>
           </div>
         ))}

@@ -1,15 +1,16 @@
 "use client";
 import { useState, type ReactNode } from "react";
-import { BadgeCheck, Ban, Bot, CalendarClock, Check, ChevronDown, CircleDashed, Cog, HelpCircle, Lock, Scale, Send, ShieldCheck, Undo2, UserCheck, X } from "lucide-react";
+import { ArrowRightLeft, MoreHorizontal, BadgeCheck, Ban, Braces, Clock, MessageCircle, MessageSquareText, Phone, Bot, CalendarClock, Check, ChevronDown, CircleDashed, Cog, HelpCircle, Lock, Scale, Send, ShieldCheck, Undo2, UserCheck, X } from "lucide-react";
 import type { CaseState, ProposedAction, Task } from "@/shared/types";
 import { apiGet, apiPost, mcpCall, useAction, useSession, STAFF } from "@/ui/api";
-import { BARRIER, DUE, EVIDENCE, OUTCOME, PROVENANCE, STEP_LABEL, TASK_KIND, TONE_VAR, fmtDate, plainExplanation, relDays, plainWhy } from "@/ui/labels";
+import { BARRIER, DUE, EVIDENCE, OUTCOME, PROVENANCE, STEP_LABEL, TASK_KIND, TONE_VAR, currentStep, fmtDate, plainExplanation, relDays, plainWhy } from "@/ui/labels";
 import { spokenOnly } from "@/ui/clinical";
 import { dueWindow, timingWords } from "@/ui/timing";
 import { isClosed } from "@/ui/data";
 import { Avatar, Chip, Dropdown, Empty } from "../ui";
 import { Cite, useCase } from "./context";
 import { CallPanel, ExplainPanel } from "./PatientComms";
+import { BestChannel, CheckInPanel, DoneChecklist, GuidelineCard } from "./FollowUpExtras";
 
 export function TaskList({ selected, onSelect }: { selected: string | null; onSelect: (id: string) => void }) {
   const { state } = useCase();
@@ -168,7 +169,7 @@ export function TaskCard({ task, open, onToggle, flat = false }: { task: Task; o
   const questions = state.questions.filter((q) => q.about.includes(task.id) && !q.answer);
   const stripe = closed ? "var(--emerald)" : proven ? "var(--teal)" : TONE_VAR[due.tone];
   return (
-    <div className={`${flat ? "" : "card"} relative overflow-hidden`} id={`task-${task.id}`}>
+    <div className={`${flat ? "" : "card"} relative overflow-clip`} id={`task-${task.id}`}>
       {!flat && <span className="absolute top-0 bottom-0 left-0 w-[3px]" style={{ background: stripe }} />}
       <button className={`flex w-full items-start gap-2.5 text-left ${flat ? "pb-2" : "p-3 pl-4"}`} onClick={onToggle} disabled={!onToggle}>
         <div className="min-w-0 flex-1">
@@ -188,13 +189,23 @@ export function TaskCard({ task, open, onToggle, flat = false }: { task: Task; o
       </button>
       {open && (
         <div className={`fade flex flex-col gap-4 ${flat ? "" : "px-4 pb-4"}`}>
+          {!readOnly && <Decisions task={task} flat={flat} />}
           <div>
             <DueBar task={task} now={state.asOf} doneAt={proven ? state.documents.find((d) => d.id === task.evidence.find((e) => e.supports === "completion")?.documentId)?.occurredAt : undefined} />
             <p className="text-[12.5px] leading-relaxed text-ink-2">{plainWhy(task.due.why)}</p>
-            <p className="mt-1.5 rounded-md bg-[var(--surface-2)] px-2.5 py-1.5 text-[12px] leading-snug text-ink-2">
-              <b className="font-semibold text-ink">Done when: </b>
+            <p className="mt-1.5 text-[12px] leading-snug text-ink-3">
+              <b className="font-semibold text-ink-2">Closes when </b>
               {doneWhen(task)}
             </p>
+          </div>
+          <div className="@container">
+          <div className="grid gap-2 @[30rem]:grid-cols-2">
+            <DoneChecklist task={task} state={state} />
+            {(() => {
+              const f = task.recommendationOf ? state.findings.find((x) => x.id === task.recommendationOf) : undefined;
+              return f ? <GuidelineCard text={`${f.description} ${f.recommendation?.text ?? ""} ${task.title}`} timing={f.recommendation?.timing} /> : null;
+            })()}
+          </div>
           </div>
 
           {actions.length > 0 && (
@@ -206,24 +217,27 @@ export function TaskCard({ task, open, onToggle, flat = false }: { task: Task; o
           )}
 
           {task.evidence.length > 0 && (
-            <Block title="Evidence checked" icon={<ShieldCheck size={12} />}>
+            <Block title={`Evidence checked (${task.evidence.length})`} icon={<ShieldCheck size={12} />}>
               {task.evidence.map((e, k) => (
-                <div key={k} className="rounded-md border border-[var(--line)] p-2.5">
-                  <div className="mb-1 flex flex-wrap items-center gap-1.5">
+                <details key={k} className="group/ev rounded-md border border-[var(--line)] transition-colors open:bg-[var(--surface-2)] hover:border-[var(--line-2)]" open={e.supports !== "against"}>
+                  <summary className="flex cursor-pointer list-none items-center gap-1.5 p-2 [&::-webkit-details-marker]:hidden">
                     <Chip tone={EVIDENCE[e.supports].tone}>
                       {e.supports === "against" ? <X size={10} /> : <Check size={10} />}
                       {EVIDENCE[e.supports].label}
                     </Chip>
                     <Chip tone={PROVENANCE[e.provenance].tone}>{PROVENANCE[e.provenance].label}</Chip>
-                    <span className="text-[11px] text-ink-3">{state.documents.find((d) => d.id === e.documentId)?.title}</span>
+                    <span className="min-w-0 flex-1 truncate text-[11.5px] text-ink-2">{state.documents.find((d) => d.id === e.documentId)?.title}</span>
+                    <ChevronDown size={13} className="shrink-0 text-ink-3 transition-transform group-open/ev:rotate-180" />
+                  </summary>
+                  <div className="fade px-2.5 pb-2.5">
+                    <div className="mb-1.5 text-[12.5px] leading-snug">{plainExplanation(e.explanation)}</div>
+                    <div className="flex flex-col gap-1">
+                      {e.citations.slice(0, 2).map((c, j) => (
+                        <Cite key={j} c={c} tone={EVIDENCE[e.supports].tone} />
+                      ))}
+                    </div>
                   </div>
-                  <div className="mb-1.5 text-[12.5px] leading-snug">{plainExplanation(e.explanation)}</div>
-                  <div className="flex flex-col gap-1">
-                    {e.citations.slice(0, 2).map((c, j) => (
-                      <Cite key={j} c={c} tone={EVIDENCE[e.supports].tone} />
-                    ))}
-                  </div>
-                </div>
+                </details>
               ))}
             </Block>
           )}
@@ -237,7 +251,7 @@ export function TaskCard({ task, open, onToggle, flat = false }: { task: Task; o
                     <Chip tone={PROVENANCE[b.provenance].tone}>{PROVENANCE[b.provenance].label}</Chip>
                     {isClosed(task.outcome) ? <span className="text-[11px] text-ink-3">Affected this follow-up before it closed</span> : task.outcome === "evidence_found" ? <span className="text-[11px] text-ink-3">No longer blocking: the follow-up was done</span> : <span className="text-[11px] text-ink-3 capitalize">{b.status}</span>}
                   </div>
-                  {b.nextAction && !isClosed(task.outcome) && task.outcome !== "evidence_found" && <div className="mb-1.5 text-[12.5px]">Next: {b.nextAction}</div>}
+                  {b.nextAction && !isClosed(task.outcome) && task.outcome !== "evidence_found" && <div className="mb-1.5 text-[12.5px]">Next: {currentStep(b.nextAction, state.asOf)}</div>}
                   {b.nextAction && task.outcome === "evidence_found" && (
                     <div className="mb-1.5 text-[12px] text-ink-3">
                       <span className="line-through decoration-[var(--line-2)]">Next: {b.nextAction}</span> · no longer needed: a record shows the follow-up was done. Kept for the history.
@@ -279,7 +293,6 @@ export function TaskCard({ task, open, onToggle, flat = false }: { task: Task; o
             </div>
           </details>
 
-          {!readOnly && <Decisions task={task} />}
         </div>
       )}
     </div>
@@ -420,6 +433,7 @@ function AgentTrail({ task }: { task: Task }) {
           ))}
         </div>
       )}
+      <BestChannel task={task} state={state} />
     </div>
   );
 }
@@ -548,7 +562,7 @@ function Locked({ children }: { children: ReactNode }) {
 }
 
 /** Role-aware actions. Buttons a role can't use are shown locked with the reason; the engine enforces it anyway. */
-function Decisions({ task }: { task: Task }) {
+function Decisions({ task, flat = false }: { task: Task; flat?: boolean }) {
   const { patientId, state } = useCase();
   const { actor } = useSession();
   const { run, busy } = useAction();
@@ -574,7 +588,7 @@ function Decisions({ task }: { task: Task }) {
   ];
   const nameOf = (id: string | null) => people.find((p) => p.value === id)?.label ?? id ?? "";
   const [fhir, setFhir] = useState<string | null>(null);
-  const [comm, setComm] = useState<null | "explain" | "call">(null);
+  const [comm, setComm] = useState<null | "explain" | "call" | "checkin">(null);
   const finding = task.recommendationOf ? state.findings.find((f) => f.id === task.recommendationOf) : undefined;
   const report = finding ? state.documents.find((d) => d.id === finding.citations[0]?.documentId) : undefined;
   const alreadyToldRadiologist = state.actions.some((a) => a.taskId === task.id && a.kind === "message_clinic" && /radiologist/i.test(a.what));
@@ -616,8 +630,8 @@ function Decisions({ task }: { task: Task }) {
     );
 
   return (
-    <div className="border-t border-[var(--line)] pt-3">
-      <div className="flex flex-wrap items-center gap-1.5">
+    <div className="contents">
+      <div className={`action-bar @container sticky top-[95px] z-20 flex flex-wrap items-center gap-1.5 border-b border-[var(--line)] bg-[var(--surface)]/95 py-2 shadow-[0_8px_14px_-12px_rgba(15,23,42,.35)] backdrop-blur-sm lg:top-12 ${flat ? "" : "-mx-4 px-4"}`}>
         {!closed && spokenOrder && !orderDrafted && (
           <button className="btn btn-primary" disabled={!!busy} onClick={draftOrder}>
             Draft the order for signature
@@ -633,7 +647,7 @@ function Decisions({ task }: { task: Task }) {
           ))}
         {!closed && me && task.owner.state !== "acknowledged" && !transfer && (
           <button
-            className="btn"
+            className={`btn ${(spokenOrder && !orderDrafted) || (task.outcome === "evidence_found" && clinician) ? "" : "btn-primary"}`}
             disabled={!!busy}
             onClick={() =>
               run(
@@ -654,34 +668,6 @@ function Decisions({ task }: { task: Task }) {
             Accept transfer from {transfer.from}
           </button>
         )}
-        {!closed && (
-          <>
-            <button className="btn btn-ghost" onClick={() => setMode(mode === "transfer" ? null : "transfer")}>
-              Transfer
-            </button>
-            <button className="btn btn-ghost" onClick={() => setMode(mode === "barrier" ? null : "barrier")}>
-              Record barrier
-            </button>
-            {clinician ? (
-              <>
-                <button className="btn btn-ghost" onClick={() => setMode(mode === "timing" ? null : "timing")}>
-                  <CalendarClock size={12} /> Set timing
-                </button>
-                <button className="btn btn-ghost" onClick={() => setMode(mode === "defer" ? null : "defer")}>
-                  Defer
-                </button>
-                <button className="btn btn-ghost" onClick={() => setMode(mode === "declined" ? null : "declined")}>
-                  Patient declined
-                </button>
-                <button className="btn btn-ghost" onClick={() => setMode(mode === "undeterminable" ? null : "undeterminable")}>
-                  Records unclear
-                </button>
-              </>
-            ) : (
-              <Locked>Clinical decisions</Locked>
-            )}
-          </>
-        )}
         {closed && clinician && (
           <button className="btn btn-ghost" disabled={!!busy} onClick={() => review("open", { note: "Reopened for another look" }, "Reopened")}>
             <Undo2 size={12} /> Reopen
@@ -689,32 +675,62 @@ function Decisions({ task }: { task: Task }) {
         )}
         {!closed && (
           <>
-            <button className={`btn ${comm === "explain" ? "" : "btn-ghost"}`} onClick={() => setComm(comm === "explain" ? null : "explain")}>
-              Explain to patient
+            <button className={`btn ${comm === "explain" ? "" : "btn-ghost"}`} aria-pressed={comm === "explain"} onClick={() => setComm(comm === "explain" ? null : "explain")}>
+              <MessageSquareText size={12} /> Explain<span className="hidden @[40rem]:inline"> to patient</span>
             </button>
-            <button className={`btn ${comm === "call" ? "" : "btn-ghost"}`} onClick={() => setComm(comm === "call" ? null : "call")}>
-              Call patient
+            <button className={`btn ${comm === "call" ? "" : "btn-ghost"}`} aria-pressed={comm === "call"} onClick={() => setComm(comm === "call" ? null : "call")}>
+              <Phone size={12} /> Call<span className="hidden @[40rem]:inline"> patient</span>
+            </button>
+            <button className={`btn ${comm === "checkin" ? "" : "btn-ghost"}`} aria-pressed={comm === "checkin"} onClick={() => setComm(comm === "checkin" ? null : "checkin")}>
+              <MessageCircle size={12} /> <span className="hidden @[40rem]:inline">Text </span>Check-ins
             </button>
           </>
         )}
-        {!closed && finding?.recommendation && report?.author && !alreadyToldRadiologist && (task.due.state === "overdue" || task.due.state === "due") && (
-          <button className="btn btn-ghost" disabled={!!busy} onClick={tellRadiologist}>
-            Loop in the reporting radiologist
-          </button>
-        )}
-        <button
-          className="btn btn-ghost ml-auto"
-          onClick={async () => {
-            if (fhir) return setFhir(null);
-            const b = await apiGet<{ entry: { resource: { id: string } }[] }>(`/api/fhir/tasks/${patientId}`, actor);
-            setFhir(JSON.stringify(b.entry.find((e) => e.resource.id === task.id)?.resource ?? {}, null, 2));
-          }}
-        >
-          {fhir ? "Hide FHIR" : "FHIR Task"}
-        </button>
+        <MoreMenu
+          groups={[
+            {
+              title: "Hand off",
+              items: closed
+                ? []
+                : [
+                    { label: "Transfer to someone", icon: <ArrowRightLeft size={13} />, on: () => setMode("transfer") },
+                    { label: "Record a barrier", icon: <Ban size={13} />, on: () => setMode("barrier") },
+                    ...(finding?.recommendation && report?.author && !alreadyToldRadiologist && (task.due.state === "overdue" || task.due.state === "due")
+                      ? [{ label: "Loop in the reporting radiologist", icon: <Send size={13} />, on: tellRadiologist }]
+                      : []),
+                  ],
+            },
+            {
+              title: clinician ? "Clinical decision" : "Clinical decision (clinicians only)",
+              items: closed
+                ? []
+                : [
+                    { label: "Set the due date", icon: <CalendarClock size={13} />, on: () => setMode("timing"), locked: !clinician },
+                    { label: "Defer to a later date", icon: <Clock size={13} />, on: () => setMode("defer"), locked: !clinician },
+                    { label: "Patient declined", icon: <X size={13} />, on: () => setMode("declined"), locked: !clinician },
+                    { label: "Records unclear", icon: <HelpCircle size={13} />, on: () => setMode("undeterminable"), locked: !clinician },
+                  ],
+            },
+            {
+              title: "Share",
+              items: [
+                {
+                  label: fhir ? "Hide FHIR Task" : "Show as FHIR Task",
+                  icon: <Braces size={13} />,
+                  on: async () => {
+                    if (fhir) return setFhir(null);
+                    const b = await apiGet<{ entry: { resource: { id: string } }[] }>(`/api/fhir/tasks/${patientId}`, actor);
+                    setFhir(JSON.stringify(b.entry.find((e) => e.resource.id === task.id)?.resource ?? {}, null, 2));
+                  },
+                },
+              ],
+            },
+          ]}
+        />
       </div>
       {comm === "explain" && <ExplainPanel task={task} onDone={() => setComm(null)} />}
       {comm === "call" && <CallPanel task={task} onDone={() => setTimeout(() => setComm(null), 1500)} />}
+      {comm === "checkin" && <div className="mt-2"><CheckInPanel task={task} state={state} onBarrier={(kind, note) => run("ci", () => apiPost(`/api/barriers`, { kind: "patient", patientId }, { taskId: task.id, kind, note, patientId }), "Patient reply recorded as a barrier")} /></div>}
       {fhir && (
         <div className="fade mt-2">
           <div className="mb-1 text-[11px] text-ink-3">This follow-up as a standard FHIR R4 Task: any EHR or agent platform can track it.</div>
@@ -766,5 +782,48 @@ function Decisions({ task }: { task: Task }) {
         </p>
       )}
     </div>
+  );
+}
+
+/** Every action stays on screen, grouped under a small label so the row reads at a glance. */
+function MoreMenu({ groups }: { groups: { title: string; items: { label: string; icon: ReactNode; on: () => unknown; locked?: boolean }[] }[] }) {
+  const [open, setOpen] = useState(false);
+  const shown = groups.filter((g) => g.items.length);
+  if (!shown.length) return null;
+  const count = shown.reduce((n, g) => n + g.items.length, 0);
+  return (
+    <>
+    <button className={`btn ${open ? "" : "btn-ghost"}`} aria-expanded={open} onClick={() => setOpen(!open)}>
+      <MoreHorizontal size={12} /> More <span className="mono rounded bg-[var(--surface-3)] px-1 text-[10.5px] text-ink-3">{count}</span>
+      <ChevronDown size={12} className={`transition-transform ${open ? "rotate-180" : ""}`} />
+    </button>
+    {open && (
+    <div className="fade grid w-full gap-1.5 rounded-lg border border-[var(--line)] bg-[var(--surface-2)] p-2 sm:grid-cols-[auto_1fr]">
+      {shown.map((g) => (
+        <div key={g.title} className="contents">
+          <div className="pt-1 text-[10.5px] font-semibold tracking-wider whitespace-nowrap text-ink-3 uppercase">{g.title.replace(" (clinicians only)", "")}</div>
+          <div className="flex flex-wrap gap-1">
+            {g.items.map((it) => (
+              <button
+                key={it.label}
+                disabled={it.locked}
+                title={it.locked ? "Needs a clinician. Switch role at the top right." : undefined}
+                className="flex h-7 items-center gap-1.5 rounded-md border border-[var(--line)] px-2 text-[12px] text-ink-2 transition-colors hover:border-[var(--line-2)] hover:bg-[var(--surface-3)] hover:text-ink active:scale-95 disabled:cursor-not-allowed disabled:opacity-45"
+                onClick={() => {
+                  setOpen(false);
+                  it.on();
+                }}
+              >
+                <span className="text-ink-3">{it.icon}</span>
+                {it.label}
+                {it.locked && <Lock size={10} className="text-ink-3" />}
+              </button>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+    )}
+    </>
   );
 }

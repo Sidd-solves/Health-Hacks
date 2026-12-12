@@ -1,11 +1,13 @@
 "use client";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { Insights, shortTitle } from "./Worklist";
 import { useEffect, useState } from "react";
 import { ArrowRight, Check, Coffee, Sparkles } from "lucide-react";
 import type { CaseState, WorklistRow } from "@/shared/types";
-import { useApi, useSession } from "@/ui/api";
+import { apiPost, useAction, useApi, useSession } from "@/ui/api";
 import { QUEUES, isClosed, isLateRow, lateness, useAllCases, type RoleKey } from "@/ui/data";
-import { BARRIER, fmtDate } from "@/ui/labels";
+import { BARRIER, currentStep, fmtDate } from "@/ui/labels";
 import { Avatar, LoadError, Skeleton } from "./ui";
 
 interface Item {
@@ -27,7 +29,7 @@ function rank(row: WorklistRow, s: CaseState | undefined, role: RoleKey, now: st
   if (barrier) {
     score += barrier.provenance === "patient_reported" ? 400 : 250;
     why.push(barrier.provenance === "patient_reported" ? `The patient told us: ${BARRIER[barrier.kind].toLowerCase()}` : `Blocked: ${BARRIER[barrier.kind].toLowerCase()}`);
-    next = barrier.nextAction ?? "Remove the barrier";
+    next = barrier.nextAction ? currentStep(barrier.nextAction, now) : "Remove the barrier";
   }
   if (row.categories.includes("evidence_to_verify")) {
     // For a clinician, checking proof really does come first (the header promises it): it outranks
@@ -67,6 +69,7 @@ const KEY = (d: string) => `ct-today-${d}`;
 /** Morning briefing: the five things to do first today, for whoever is signed in, and why each is first. */
 export function Today() {
   const wl = useApi<WorklistRow[]>("/api/worklist");
+  const router = useRouter();
   const cases = useAllCases();
   const { actor } = useSession();
   const role = (actor.kind === "user" && ["clinician", "coordinator", "supervisor"].includes(actor.role) ? actor.role : "clinician") as RoleKey;
@@ -104,6 +107,7 @@ export function Today() {
     .sort((a, b) => b.score - a.score)
     .slice(0, 5);
   const count = items.filter((i) => done.has(i.row.taskId)).length;
+  const pick = (id: string) => router.push(`/app/cases/${(wl.data ?? []).find((r) => r.taskId === id)?.patientId ?? ""}?task=${id}`);
   const pct = items.length ? count / items.length : 0;
 
   return (
@@ -120,7 +124,7 @@ export function Today() {
           </span>
         </div>
         <div>
-          <h1 className="text-[20px] font-semibold tracking-tight">Good morning, {name}.</h1>
+          <h1 className="font-serif text-[26px] leading-tight tracking-tight">Good morning, {name}.</h1>
           <p className="text-[13px] text-ink-3">
             {items.length ? `Your ${items.length} most important follow-ups for ${fmtDate(day)}: from ${mine.length} in your queue (${open.length} across the team).${role === "clinician" ? " Proof to check comes first: it takes a minute and closes the loop." : role === "coordinator" ? " Things patients told us come first: they are why follow-ups fail." : " Biggest risks first."}` : "Nothing needs you today."}
           </p>
@@ -144,7 +148,7 @@ export function Today() {
               <Avatar id={it.row.patientId} name={it.row.patientName} size={30} />
               <div className="min-w-0 flex-1">
                 <div className="text-[13.5px] font-semibold">
-                  {it.row.patientName} <span className="font-normal text-ink-3">· {it.row.title}</span>
+                  {it.row.patientName} <span className="font-normal text-ink-3" title={it.row.title}>· {shortTitle(it.row.title)}</span>
                 </div>
                 <div className="mt-0.5 text-[12.5px] text-ink-2">
                   <b className="font-medium text-ink">Why first:</b> {it.why.join(" · ")}
@@ -166,16 +170,21 @@ export function Today() {
           See the full worklist
         </Link>
       </p>
+      <div className="mt-4">
+        <Insights variant="owners" rows={wl.data ?? []} onPick={pick} />
       </div>
-      <DayPanel open={open} cases={cases} now={now} />
+      </div>
+      <DayPanel rows={wl.data} open={open} cases={cases} now={now} onPick={pick} />
     </div>
   );
 }
 
 /** Right rail: the shape of the day, what patients said, and what is about to go overdue. */
-function DayPanel({ open, cases, now }: { open: WorklistRow[]; cases: Map<string, CaseState>; now: string }) {
+function DayPanel({ rows, open, cases, now, onPick }: { rows: WorklistRow[]; open: WorklistRow[]; cases: Map<string, CaseState>; now: string; onPick: (taskId: string) => void }) {
+  const later = open.filter((r) => !r.categories.includes("evidence_to_verify") && r.due.state === "upcoming").length;
+  const unclear = open.filter((r) => !r.categories.includes("evidence_to_verify") && (r.due.state === "needs_clarification" || r.due.state === "none")).length;
   const overdue = open.filter(isLateRow).length;
-  const due = open.filter((r) => r.due.state === "due").length;
+  const due = open.filter((r) => r.due.state === "due" && !r.categories.includes("evidence_to_verify")).length;
   const proof = open.filter((r) => r.categories.includes("evidence_to_verify")).length;
   const blocked = open.filter((r) => r.categories.includes("blocked")).length;
   const reported = [...cases.values()].flatMap((s) =>
@@ -194,26 +203,31 @@ function DayPanel({ open, cases, now }: { open: WorklistRow[]; cases: Map<string
     ["Overdue", overdue, "var(--rose)"],
     ["Due now", due, "var(--amber)"],
     ["Proof to check", proof, "var(--accent)"],
-    ["Blocked", blocked, "var(--violet)"],
+    ["Blocked", blocked, "var(--orange)"],
+    ["Upcoming", later, "var(--sky)"],
+    ["Unclear", unclear, "var(--violet)"],
+    ["Closed", rows.length - open.length, "var(--emerald)"],
   ];
   const max = Math.max(1, ...bars.map((b) => b[1]));
   return (
     <aside className="flex flex-col gap-3">
       <section className="card p-4">
-        <div className="mb-3 text-[13px] font-semibold">The team&apos;s day at a glance</div>
-        <div className="flex flex-col gap-2.5">
-          {bars.map(([k, n, c]) => (
+        <div className="mb-3 text-[13px] font-semibold">Where the team stands</div>
+        <div className="flex flex-col gap-2">
+          {bars.map(([k, n, c], i) => (
             <div key={k} className="grid grid-cols-[100px_minmax(0,1fr)_28px] items-center gap-2 text-[12.5px]">
               <span className="text-ink-2">{k}</span>
               <span className="h-2 overflow-hidden rounded-full bg-[var(--surface-3)]">
-                <span className="bar-grow block h-full rounded-full" style={{ width: `${(n / max) * 100}%`, background: c }} />
+                <span className="bar-grow block h-full rounded-full" style={{ width: `${n ? Math.max(4, (n / max) * 100) : 0}%`, background: c, animationDelay: `${i * 60}ms` }} />
               </span>
-              <span className="text-right font-semibold tabular-nums">{n}</span>
+              <span className="text-right font-semibold tabular-nums" style={{ color: n ? c : "var(--ink-4)" }}>{n}</span>
             </div>
           ))}
         </div>
         <div className="mt-3 border-t border-[var(--line)] pt-2 text-[11.5px] text-ink-3">{open.length} unfinished follow-ups across the team.</div>
       </section>
+      <SignQueue cases={cases} />
+      <Insights variant="barriers" rows={rows} onPick={onPick} />
       <section className="card">
         <div className="card-head">Patients told us</div>
         {reported.length === 0 ? (
@@ -245,7 +259,7 @@ function DayPanel({ open, cases, now }: { open: WorklistRow[]; cases: Map<string
                 <Link href={`/app/cases/${r.patientId}?task=${r.taskId}`} className="flex items-center gap-2.5 px-4 py-2.5 hover:bg-[var(--surface-2)]">
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-[12.5px] font-medium">{r.patientName}</span>
-                    <span className="block truncate text-[12px] text-ink-3">{r.title}</span>
+                    <span className="block truncate text-[12px] text-ink-3" title={r.title}>{shortTitle(r.title)}</span>
                   </span>
                   <span className="shrink-0 text-[12px] font-semibold text-amber tabular-nums">{-(l ?? 0)} d</span>
                 </Link>
@@ -257,3 +271,65 @@ function DayPanel({ open, cases, now }: { open: WorklistRow[]; cases: Map<string
     </aside>
   );
 }
+
+/**
+ * Orders waiting for a signature: drafts CareThread wrote from the clinician's own words (said in a
+ * visit, never ordered), plus spoken promises with no draft yet. Signing here is simulated.
+ */
+function SignQueue({ cases }: { cases: Map<string, CaseState> }) {
+  const { run, busy } = useAction();
+  const { actor } = useSession();
+  const clinician = actor.kind === "user" && actor.role === "clinician";
+  const drafts = [...cases.values()].flatMap((s) => s.actions.filter((a) => /^draft order/i.test(a.what) && (a.state === "proposed" || a.state === "edited")).map((a) => ({ s, a })));
+  const undrafted = [...cases.values()].flatMap((s) =>
+    s.tasks
+      .filter((t) => t.kind === "clarification" && /^said in the visit/i.test(t.title) && !isClosed(t.outcome) && t.outcome !== "evidence_found" && !s.actions.some((a) => a.taskId === t.id && /^draft order/i.test(a.what)))
+      .map((t) => ({ s, t })),
+  );
+  const n = drafts.length + undrafted.length;
+  return (
+    <section className="card">
+      <div className="card-head">
+        Orders to sign
+        <span className="badge" style={{ "--c": n ? "var(--orange)" : "var(--emerald)" } as React.CSSProperties}>{n}</span>
+      </div>
+      {n === 0 ? (
+        <div className="flex items-center gap-2 px-4 py-3 text-[12.5px] text-ink-3">
+          <Check size={14} className="text-[var(--emerald)]" /> Everything said in a visit has an order.
+        </div>
+      ) : (
+        <ul>
+          {drafts.map(({ s, a }) => (
+            <li key={a.id} className="flex items-center gap-2.5 border-b border-[var(--line)] px-4 py-2 last:border-0">
+              <Avatar id={s.patient.id} name={s.patient.name} size={22} />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[12.5px] font-medium">{a.what.replace(/^draft order for signature:\s*/i, "")}</span>
+                <span className="block truncate text-[11.5px] text-ink-3">{s.patient.name} · drafted from the visit</span>
+              </span>
+              {clinician ? (
+                <button className="btn btn-primary h-7 text-[11.5px]" disabled={!!busy} onClick={() => run(a.id, (x) => apiPost(`/api/actions/${a.id}`, x, { decision: "approve", patientId: s.patient.id }), "Signed (simulated). The order is recorded as approved; nothing was sent to a real EHR.")}>
+                  Sign
+                </button>
+              ) : (
+                <span className="text-[11px] text-ink-4">clinician signs</span>
+              )}
+            </li>
+          ))}
+          {undrafted.map(({ s, t }) => (
+            <li key={t.id} className="border-b border-[var(--line)] last:border-0">
+              <Link href={`/app/cases/${s.patient.id}?task=${t.id}`} className="flex items-center gap-2.5 px-4 py-2 hover:bg-[var(--surface-2)]">
+                <Avatar id={s.patient.id} name={s.patient.name} size={22} />
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[12.5px] font-medium">{t.title.replace(/^said in the visit,? never ordered:?\s*/i, "")}</span>
+                  <span className="block truncate text-[11.5px] text-[var(--orange)]">said in the visit · no order yet</span>
+                </span>
+                <span className="shrink-0 text-[11.5px] font-medium text-[var(--accent)]">Draft it</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+

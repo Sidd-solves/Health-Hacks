@@ -175,3 +175,38 @@ export function plainExplanation(text: string | undefined): string {
   if (dropped && /satisf|clinician_review|review/i.test(text) && !/clinician still needs/i.test(out)) out = `${out} A clinician still needs to review it.`.trim();
   return out || "See the record's own words below.";
 }
+
+/**
+ * A next step written with a date ("Retry the portal on 09/10") whose date has already passed.
+ * Returns the passed date so the UI can say so instead of showing a stale instruction as current.
+ */
+export function passedDate(text: string | undefined, now: string): string | null {
+  if (!text) return null;
+  const m = text.match(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/);
+  if (!m) return null;
+  const n = new Date(now);
+  const y = m[3] ? (m[3].length === 2 ? 2000 + Number(m[3]) : Number(m[3])) : n.getUTCFullYear();
+  const d = Date.UTC(y, Number(m[1]) - 1, Number(m[2]));
+  if (Number.isNaN(d) || Number(m[1]) > 12 || Number(m[2]) > 31) return null;
+  return d < n.getTime() - 86_400_000 ? new Date(d).toISOString() : null;
+}
+
+/** The next step as it should read today: a passed date becomes "planned for X, not done". */
+export function currentStep(text: string, now: string): string {
+  const p = passedDate(text, now);
+  const t = tidyStep(text);
+  return p ? `Date passed (${fmtDate(p, false)}). Confirm it happened or set a new date: ${t}` : t;
+}
+
+/** The worklist's barrier field joins raw kinds ("no appointment, cant contact clinic"): show each in plain words. */
+export function barrierWords(raw: string): string {
+  return raw
+    .split(/,\s*/)
+    .map((k) => BARRIER[k.trim().replace(/\s+/g, "_") as Barrier["kind"]] ?? k)
+    .join(" · ");
+}
+
+/** Light clean-up of model-written step text: a word typed twice in a row ("new new-patient"). */
+export function tidyStep(text: string): string {
+  return text.replace(/\b(\w+) (?=\1\b)/gi, "");
+}

@@ -5,10 +5,13 @@
  */
 import { Fragment, useMemo, useState, type CSSProperties } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useApi } from "@/ui/api";
+import { Insights } from "./Worklist";
 import { ArrowDown, ArrowRight, ArrowUp, Ban, ChevronDown, CircleCheck, Flag, UserRound } from "lucide-react";
-import type { CaseState } from "@/shared/types";
+import type { CaseState, WorklistRow } from "@/shared/types";
 import { fmtDate, plainExplanation } from "@/ui/labels";
-import { orderLoops, useAllCases, type OrderLoop } from "@/ui/data";
+import { lateness, orderLoops, useAllCases, type OrderLoop } from "@/ui/data";
 import { doneWhen } from "./case/TaskPanel";
 import { Avatar, Chip, Segmented, Skeleton } from "./ui";
 
@@ -54,15 +57,18 @@ export function LoopTracker() {
     });
   const waiting = loops.filter((l) => l.status === "waiting");
   const neverOrdered = loops.filter((l) => l.status === "not_ordered");
+  const fromReports = loops.filter((l) => l.source === "report" && l.status === "waiting" && !l.steps.ordered);
   const longest = [...waiting].sort((a, b) => (b.daysOpen ?? 0) - (a.daysOpen ?? 0))[0];
   const closedDays = loops.filter((l) => l.status === "resulted" || l.status === "reviewed").map((l) => l.daysOpen ?? 0);
+  // Same count as the Results page: every result no clinician has signed.
+  const unreviewed = [...cases.values()].reduce((n, s) => n + s.results.filter((r) => !r.reviewedBy).length, 0);
   const nobody = loops.filter((l) => isOpen(l) && !l.actor?.confirmed).length;
   const kpis = [
-    { label: "Waiting for a result", value: String(waiting.length), hint: "ordered, nothing back yet", c: "var(--rose)" },
+    { label: "Open loops", value: String(waiting.length + neverOrdered.length), hint: `${loops.filter((l) => isOpen(l) && l.late).length} late, counted per order`, c: "var(--rose)" },
     { label: "Longest open", value: longest ? `${longest.daysOpen ?? 0} d` : "—", hint: longest ? `${longest.patient.name.split(" ")[0]}: ${longest.order.label.replace(/^Service requested:\s*/i, "")}` : "nothing waiting", c: "var(--rose)" },
-    { label: "Said, never ordered", value: String(neverOrdered.length), hint: "promised in a visit", c: "var(--orange)" },
+    { label: "Never ordered", value: String(neverOrdered.length + fromReports.length), hint: `${fromReports.length} report recommendations · ${neverOrdered.length} visit promises`, c: "var(--orange)" },
     { label: "No confirmed owner", value: String(nobody), hint: "open loops nobody has accepted", c: "var(--amber)" },
-    { label: "Results not reviewed", value: String(loops.filter((l) => l.status === "resulted").length), hint: "back, nobody signed it yet", c: "var(--amber)" },
+    { label: "Results not reviewed", value: String(unreviewed), hint: `${loops.filter((l) => l.status === "resulted").length} of them answer an order on this page`, c: "var(--amber)" },
     { label: "Median days to result", value: median(closedDays) !== null ? `${median(closedDays)} d` : "—", hint: "orders whose result came back", c: "var(--teal)" },
   ];
   // How far every order got, across all patients: where loops leak.
@@ -89,9 +95,9 @@ export function LoopTracker() {
             onChange={setKind}
             options={[
               { value: "all", label: "All orders" },
-              { value: "test", label: "Labs" },
-              { value: "imaging", label: "Imaging" },
-              { value: "referral", label: "Referrals" },
+              { value: "test", label: `Labs ${loops.filter((l) => kindOf(l) === "test").length}` },
+              { value: "imaging", label: `Imaging ${loops.filter((l) => kindOf(l) === "imaging").length}` },
+              { value: "referral", label: `Referrals ${loops.filter((l) => kindOf(l) === "referral").length}` },
             ]}
           />
           <Segmented
@@ -99,7 +105,7 @@ export function LoopTracker() {
             onChange={setStatus}
             options={[
               { value: "open", label: `Open ${waiting.length + neverOrdered.length}` },
-              { value: "review", label: `To review ${loops.filter((l) => l.status === "resulted").length}` },
+              { value: "review", label: `Result back ${loops.filter((l) => l.status === "resulted").length}` },
               { value: "closed", label: "Closed" },
               { value: "all", label: "All" },
             ]}
@@ -112,7 +118,7 @@ export function LoopTracker() {
           {kpis.map((k, i) => (
             <div key={k.label} className="rise min-w-0 border-[var(--line)] px-3.5 py-2.5 [&:not(:nth-child(3n))]:sm:border-r [&:nth-child(-n+3)]:sm:border-b" style={{ "--i": i } as CSSProperties}>
               <div className="truncate text-[11.5px] text-ink-3">{k.label}</div>
-              <div key={k.value} className="count-pop text-[20px] leading-tight font-semibold tabular-nums" style={{ color: k.c }}>
+              <div key={k.value} className="count-pop stat-num text-[24px] leading-tight tabular-nums" style={{ color: k.c }}>
                 {k.value}
               </div>
               <div className="truncate text-[11px] text-ink-4" title={k.hint}>
@@ -149,17 +155,17 @@ export function LoopTracker() {
           <table className="tbl min-w-[620px]">
             <thead>
               <tr>
-                {head("patient", "Patient", "w-[170px]")}
-                <th>Order</th>
-                <th className="w-[190px]">Did it happen?</th>
-                {head("days", "Open", "w-[64px]")}
-                <th className="hidden w-[170px] lg:table-cell">Who acts now</th>
+                {head("patient", "Patient", "w-[150px]")}
+                <th>Follow-up</th>
+                <th className="w-[150px]">Did it happen?</th>
+                {head("days", "Open", "w-[70px]")}
+                <th className="hidden w-[140px] lg:table-cell">Who acts now</th>
                 <th className="w-[28px]" />
               </tr>
             </thead>
             <tbody>
               {rows.map((l, ri) => {
-                const late = l.status === "waiting" && (l.daysOpen ?? 0) > 21;
+                const late = l.late;
                 const stuck = stuckAt(l);
                 const expanded = openRow === l.order.id;
                 return (
@@ -172,16 +178,17 @@ export function LoopTracker() {
                         </span>
                       </td>
                       <td className="max-w-0">
-                        <div className="flex items-center gap-1.5">
-                          <span className="truncate font-medium">{l.order.label.replace(/^Service requested:\s*/i, "")}</span>
-                          {l.status === "not_ordered" && <Chip tone="orange">Never ordered</Chip>}
+                        <div className="line-clamp-2 font-medium leading-snug" title={l.order.label}>{l.order.label.replace(/^Service requested:\s*/i, "")}</div>
+                        <div className="mt-0.5 flex min-w-0 items-center gap-1.5">
+                          {l.source === "report" && isOpen(l) && <Chip tone="violet">From a report</Chip>}
+                          {l.status === "not_ordered" && <Chip tone="orange">Said, never ordered</Chip>}
                           {l.status === "resulted" && <Chip tone="amber">Review pending</Chip>}
                           {l.status === "reviewed" && <Chip tone="emerald">Closed</Chip>}
                           {l.status === "canceled" && <Chip tone="slate">{l.order.state === "replaced" ? "Replaced" : "Canceled"}</Chip>}
                         </div>
                         <div className="flex items-center gap-1 truncate text-[11px] text-ink-3">
                           {l.barrier && <Ban size={10} className="shrink-0 text-orange" />}
-                          <span className="truncate">{isOpen(l) ? (l.reason ?? "No result linked to this order yet") : (l.resultTitle ?? (l.order.reason ? `For: ${l.order.reason}` : "Reason not documented"))}</span>
+                          <span className="truncate">{isOpen(l) ? (l.reason ?? (l.source === "report" ? "Recommended in a report; no order or result yet" : "No result linked to this order yet")) : (l.resultTitle ?? (l.order.reason ? `For: ${l.order.reason}` : "Reason not documented"))}</span>
                         </div>
                       </td>
                       <td>
@@ -190,6 +197,10 @@ export function LoopTracker() {
                       <td className="font-semibold tabular-nums" style={{ color: late ? "var(--rose)" : isOpen(l) ? "var(--amber)" : "var(--ink-3)" }}>
                         {l.daysOpen ?? "—"}
                         {l.daysOpen !== null && <span className="font-normal text-ink-3"> d</span>}
+                        {(() => {
+                          const dl = l.task && isOpen(l) ? lateness(l.task, now) : null;
+                          return dl !== null && dl > 0 ? <span className="block text-[10.5px] font-medium text-[var(--rose)]">{dl} d late</span> : null;
+                        })()}
                       </td>
                       <td className="hidden lg:table-cell">
                         {l.actor ? (
@@ -227,8 +238,17 @@ export function LoopTracker() {
           </table>
         </div>
       </div>
+      <div className="mt-3">
+        <LoopInsights />
+      </div>
     </div>
   );
+}
+
+function LoopInsights() {
+  const wl = useApi<WorklistRow[]>("/api/worklist");
+  const router = useRouter();
+  return <Insights rows={wl.data ?? []} onPick={(id) => router.push(`/app/cases/${(wl.data ?? []).find((r) => r.taskId === id)?.patientId ?? ""}?task=${id}`)} />;
 }
 
 /** Five dots: each lights only when a record proves that step happened. The first missing one pulses. */
@@ -255,9 +275,11 @@ function Lifecycle({ l, stuck }: { l: OrderLoop; stuck: number }) {
 
 function LoopDetail({ l }: { l: OrderLoop }) {
   const stuck = stuckAt(l);
-  const next = l.status === "not_ordered" ? "Write the order (it was promised in the visit)" : l.status === "resulted" ? "A clinician reviews the result" : l.reason ?? "Chase the result";
+  const next = l.status === "not_ordered" ? "Write the order (it was promised in the visit)" : l.source === "report" && l.status === "waiting" && !l.steps.ordered ? "Order it: a report recommended it and nobody did" : l.status === "resulted" ? "A clinician reviews the result" : l.reason ?? "Chase the result";
   const trail: { at?: string; text: string; c: string; bad?: boolean }[] = [];
-  if (l.steps.ordered) trail.push({ at: l.order.orderedAt, text: `Ordered${l.order.reason ? ` for ${l.order.reason}` : ""}`, c: "var(--sky)" });
+  if (l.source === "report") trail.push({ at: l.order.orderedAt, text: `Recommended in a report${l.order.reason ? `: ${l.order.reason}` : ""}`, c: "var(--violet)" });
+  else if (l.source === "visit") trail.push({ at: l.order.orderedAt, text: "Said out loud in the visit", c: "var(--orange)" });
+  if (l.steps.ordered && l.source === "order") trail.push({ at: l.order.orderedAt, text: `Ordered${l.order.reason ? ` for ${l.order.reason}` : ""}`, c: "var(--sky)" });
   for (const a of l.appts) trail.push({ at: a.scheduledFor, text: `Appointment ${a.status.replace(/_/g, " ")}${a.purpose ? `: ${a.purpose}` : ""}`, c: a.status === "attended" ? "var(--violet)" : a.status === "no_show" || a.status === "canceled" ? "var(--rose)" : "var(--ice)", bad: a.status === "no_show" || a.status === "canceled" });
   if (l.steps.resulted) trail.push({ at: l.steps.resulted !== "yes" ? l.steps.resulted : undefined, text: `Result arrived: ${l.resultTitle ?? "linked record"}`, c: "var(--teal)" });
   if (l.steps.reviewed) trail.push({ at: l.steps.reviewed !== "yes" ? l.steps.reviewed : undefined, text: "Result reviewed by a clinician", c: "var(--emerald)" });
@@ -276,7 +298,7 @@ function LoopDetail({ l }: { l: OrderLoop }) {
         <ul className="flex flex-col gap-1">
           {trail.map((t, i) => (
             <li key={i} className="flex items-start gap-2 text-[11.5px]">
-              <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: t.c, boxShadow: `0 0 8px ${t.c}` }} />
+              <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: t.c }} />
               <span className={t.bad ? "text-[var(--violet)]" : "text-ink-2"}>
                 {t.at && <span className="mono mr-1 text-ink-3">{fmtDate(t.at)}</span>}
                 {t.text}
@@ -286,7 +308,7 @@ function LoopDetail({ l }: { l: OrderLoop }) {
           {stuck >= 0 && (
             <li className="flex items-center gap-2 text-[11.5px] font-medium" style={{ color: l.status === "not_ordered" ? "var(--orange)" : "var(--rose)" }}>
               <span className="loop-stuck h-1.5 w-1.5 shrink-0 rounded-full" style={{ "--c": "currentColor", background: "currentColor" } as CSSProperties} />
-              No record of &ldquo;{STEPS[stuck].label.toLowerCase()}&rdquo; yet{l.daysOpen !== null ? ` · ${l.daysOpen} days since the order` : ""}
+              No record of &ldquo;{STEPS[stuck].label.toLowerCase()}&rdquo; yet{l.daysOpen !== null ? ` · ${l.daysOpen} days since ${l.source === "order" ? "the order" : l.source === "report" ? "the report" : "the visit"}` : ""}
             </li>
           )}
         </ul>

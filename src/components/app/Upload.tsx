@@ -367,7 +367,7 @@ export function Upload() {
                 {log.map((l, i) => (
                   <li key={i} className="fade-up flex items-center gap-2.5 text-[13px]">
                     <span className="mono w-12 shrink-0 text-right text-[11px] text-ink-3">{secs(l.t)}</span>
-                    <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: l.c, boxShadow: `0 0 10px ${l.c}` }} />
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: l.c }} />
                     {l.text}
                   </li>
                 ))}
@@ -445,7 +445,7 @@ export function Upload() {
                   {packet.records.map((r, i) => (
                     <label key={i} className="rec-row rise flex cursor-pointer items-center gap-3 rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3 py-2" style={{ "--i": i, "--c": kc(r.type) } as CSSProperties}>
                       <input type="checkbox" className="accent-[var(--sky)]" checked={keep[i] ?? true} onChange={(e) => setKeep((k) => k.map((v, j) => (j === i ? e.target.checked : v)))} />
-                      <span className="h-8 w-1 shrink-0 rounded-full" style={{ background: kc(r.type), boxShadow: `0 0 12px ${kc(r.type)}` }} />
+                      <span className="h-8 w-1 shrink-0 rounded-full" style={{ background: kc(r.type) }} />
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="truncate text-[13px] font-medium">{r.title}</span>
@@ -633,9 +633,9 @@ function Building({ built, cs, done, ms, readMs }: { built: Built; cs: CaseState
       <div className="flex flex-col gap-2">
         {tiles.map((t, i) => (
           <div key={t.k} className="card rise flex items-center gap-3 px-3.5 py-2.5" style={{ "--i": i } as CSSProperties}>
-            <span className="h-6 w-1 rounded-full" style={{ background: t.c, boxShadow: `0 0 12px ${t.c}` }} />
+            <span className="h-6 w-1 rounded-full" style={{ background: t.c }} />
             <span className="flex-1 text-[12.5px] text-ink-2">{t.k}</span>
-            <span key={t.v} className="count-pop text-[20px] font-semibold tabular-nums" style={{ color: t.v ? t.c : "var(--ink-3)" }}>
+            <span key={t.v} className="count-pop stat-num text-[24px] tabular-nums" style={{ color: t.v ? t.c : "var(--ink-3)" }}>
               {t.v}
             </span>
           </div>

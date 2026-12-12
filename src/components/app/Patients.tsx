@@ -1,9 +1,12 @@
 "use client";
+import { shortTitle } from "./Worklist";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Search, UserPlus } from "lucide-react";
-import type { CaseState } from "@/shared/types";
+import type { CaseState, WorklistRow } from "@/shared/types";
+import { useApi } from "@/ui/api";
+import { Insights } from "./Worklist";
 import { DOC_TYPE, DUE, TONE_VAR, fmtDate } from "@/ui/labels";
 import { ageOf, isClosed, isLate, lateness, useAllCases } from "@/ui/data";
 import { unanalyzedDocs } from "@/ui/caseGaps";
@@ -108,7 +111,7 @@ export function Patients() {
                     {closed > 0 && <div className="text-[11px] text-ink-3">{closed} closed</div>}
                   </td>
                   <td className="max-w-0">
-                    {worst ? <div className="truncate font-medium">{worst.title}</div> : unread ? <div className="truncate text-[var(--violet)]">{unread} record{unread > 1 ? "s" : ""} saved but not read by AI yet, so nothing is tracked.</div> : <div className="text-ink-3">No open tracked follow-ups. CareThread raised no alert.</div>}
+                    {worst ? <div className="line-clamp-2 font-medium leading-snug" title={worst.title}>{shortTitle(worst.title)}</div> : unread ? <div className="truncate text-[var(--violet)]">{unread} record{unread > 1 ? "s" : ""} saved but not read by AI yet, so nothing is tracked.</div> : <div className="text-ink-3">No open tracked follow-ups. CareThread raised no alert.</div>}
                   </td>
                   <td>{worst ? <span style={{ color: TONE_VAR[DUE[worst.due.state].tone] }}>{dueWords(worst, s.asOf)}</span> : <span className="text-ink-4">—</span>}</td>
                   <td className="hidden max-w-0 lg:table-cell">
@@ -128,6 +131,15 @@ export function Patients() {
           </table>
         </div>
       </div>
+      <div className="mt-3">
+        <PatientInsights />
+      </div>
     </div>
   );
+}
+
+function PatientInsights() {
+  const wl = useApi<WorklistRow[]>("/api/worklist");
+  const router = useRouter();
+  return <Insights rows={wl.data ?? []} onPick={(id) => router.push(`/app/cases/${(wl.data ?? []).find((r) => r.taskId === id)?.patientId ?? ""}?task=${id}`)} />;
 }

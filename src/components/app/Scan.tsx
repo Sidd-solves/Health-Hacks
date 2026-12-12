@@ -16,13 +16,13 @@ import { Chip, CountUp, Segmented, Skeleton } from "./ui";
 type Size = "0" | "100" | "250" | "500" | "1000";
 type CellState = "idle" | "clear" | "closed" | "waiting" | "open" | "late" | "lost";
 const CELL: Record<CellState, { color: string; label: string }> = {
-  idle: { color: "#1d2852", label: "Not read yet" },
-  clear: { color: "#2a3768", label: "No follow-up needed" },
-  closed: { color: "#34d399", label: "Evidence it was done" },
-  waiting: { color: "#5b6896", label: "Not due yet" },
-  open: { color: "#fbbf24", label: "Open, due now" },
-  late: { color: "#fb7185", label: "Overdue" },
-  lost: { color: "#e11d48", label: "Over a year late" },
+  idle: { color: "#e9e3d7", label: "Not read yet" },
+  clear: { color: "#cfd8d3", label: "No follow-up needed" },
+  closed: { color: "#10b981", label: "Evidence it was done" },
+  waiting: { color: "#93a7c4", label: "Not due yet" },
+  open: { color: "#f59e0b", label: "Open, due now" },
+  late: { color: "#f43f5e", label: "Overdue" },
+  lost: { color: "#9f1239", label: "Over a year late" },
 };
 
 interface Result {
@@ -224,7 +224,7 @@ function Intro({ size }: { size: number }) {
       </div>
       <div className="grid gap-[3px] p-3" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }} aria-hidden>
         {Array.from({ length: size }, (_, i) => (
-          <span key={i} className="idle-breathe aspect-square rounded-[3px] bg-[#1d2852]" style={{ animationDelay: `${(i % cols) * 40 + Math.floor(i / cols) * 25}ms` }} />
+          <span key={i} className="idle-breathe aspect-square rounded-[3px] bg-[var(--surface-3)]" style={{ animationDelay: `${(i % cols) * 40 + Math.floor(i / cols) * 25}ms` }} />
         ))}
       </div>
     </section>
@@ -299,7 +299,7 @@ function Counters({ s, total, shown, running }: { s: ScanSummary; total: number;
       <div className="grid grid-cols-2 gap-px bg-[var(--line)]">
         {tiles.map((t) => (
           <div key={t.label} className="bg-white px-3 py-2.5">
-            <div className="text-[22px] leading-none font-semibold tabular-nums" style={{ color: t.c }}>
+            <div className="stat-num text-[26px] leading-none tabular-nums" style={{ color: t.c }}>
               {running ? t.n.toLocaleString() : <CountUp value={t.n} />}
             </div>
             <div className="mt-1 text-[11.5px] text-ink-3">{t.label}</div>
@@ -619,7 +619,7 @@ function ByTest({ result }: { result: Result }) {
               {k}
             </span>
             <span className="relative h-2.5 overflow-hidden rounded-full bg-[var(--surface-3)]">
-              <span className="bar-grow absolute inset-y-0 left-0 rounded-full bg-[#3a4778]" style={{ width: `${(v.total / max) * 100}%`, animationDelay: `${i * 70}ms` }} />
+              <span className="bar-grow absolute inset-y-0 left-0 rounded-full bg-[var(--line-2)]" style={{ width: `${(v.total / max) * 100}%`, animationDelay: `${i * 70}ms` }} />
               <span className="bar-grow absolute inset-y-0 left-0 rounded-full bg-[#f59e0b]" style={{ width: `${(v.open / max) * 100}%`, animationDelay: `${i * 70 + 120}ms` }} />
             </span>
             <span className="text-right text-ink-3 tabular-nums">

@@ -4,40 +4,30 @@ import { Tour, startTour } from "./Tour";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { AlertTriangle, Cable, CalendarClock, FilePlus2, CheckCircle2, ChevronDown, FastForward, FlaskConical, Inbox, Info, ListChecks, Mic, PanelLeft, PanelTop, Play, Radar, RefreshCcw, RotateCcw, ShieldCheck, Smartphone, Sun, Users, X } from "lucide-react";
+import { AlertTriangle, ChevronRight, Cable, CalendarClock, FilePlus2, CheckCircle2, ChevronDown, FastForward, FlaskConical, Inbox, Info, ListChecks, Mic, Play, Radar, RefreshCcw, RotateCcw, ShieldCheck, SlidersHorizontal, Smartphone, Sun, Users, X } from "lucide-react";
 import type { Actor, WorklistRow } from "@/shared/types";
 import { STAFF, SessionContext, apiGet, apiPost, useApi, useSession, type Session } from "@/ui/api";
 import { fmtDate } from "@/ui/labels";
 import { isLateRow } from "@/ui/data";
-import { Avatar } from "./ui";
+import { Avatar, CountUp } from "./ui";
 
-/** Every page owns one color, everywhere it appears (nav icon, underline, page kicker). */
+/** Every page, grouped, Records first. Each page owns one color for its icon. */
 const NAV = [
-  { href: "/app/upload", label: "Upload records", icon: FilePlus2, group: "Work", c: "#4cc9ff" },
-  { href: "/app/today", label: "Today", icon: Sun, group: "Work", c: "#ffb547" },
-  { href: "/app", label: "Worklist", icon: ListChecks, group: "Work", c: "#2de2c3" },
-  { href: "/app/scan", label: "Lost Patients scan", icon: Radar, group: "Work", c: "#ff8a3d" },
-  { href: "/app/visit", label: "Visit mode", icon: Mic, group: "Work", c: "#ff7ad9" },
-  { href: "/app/patients", label: "Patients", icon: Users, group: "Patients", c: "#a08cff" },
-  { href: "/app/patient-view", label: "Patient view", icon: Smartphone, group: "Patients", c: "#9fb4d8" },
-  { href: "/app/loops", label: "Open loops", icon: RefreshCcw, group: "Patients", c: "#4cc9ff" },
-  { href: "/app/intake", label: "Record inbox", icon: Inbox, group: "System", c: "#2de2c3" },
-  { href: "/app/quality", label: "Quality", icon: ShieldCheck, group: "System", c: "#3be48b" },
-  { href: "/app/integrations", label: "Integrations", icon: Cable, group: "System", c: "#a08cff" },
+  { href: "/app/upload", label: "Upload records", icon: FilePlus2, group: "Records", c: "#0284c7" },
+  { href: "/app/intake", label: "Record inbox", icon: Inbox, group: "Records", c: "#0d9488" },
+  { href: "/app", label: "Worklist", icon: ListChecks, group: "Follow-ups", c: "#059669" },
+  { href: "/app/today", label: "Today", icon: Sun, group: "Follow-ups", c: "#d97706" },
+  { href: "/app/loops", label: "Open loops", icon: RefreshCcw, group: "Follow-ups", c: "#2563eb" },
+  { href: "/app/results", label: "Results", icon: FlaskConical, group: "Follow-ups", c: "#1f6f67" },
+  { href: "/app/patients", label: "Patients", icon: Users, group: "Patients", c: "#7c3aed" },
+  { href: "/app/patient-view", label: "Patient view", icon: Smartphone, group: "Patients", c: "#64748b" },
+  { href: "/app/scan", label: "Lost Patients scan", icon: Radar, group: "Find gaps", c: "#ea580c" },
+  { href: "/app/visit", label: "Visit mode", icon: Mic, group: "Find gaps", c: "#db2777" },
+  { href: "/app/quality", label: "Quality", icon: ShieldCheck, group: "System", c: "#16a34a" },
+  { href: "/app/integrations", label: "Integrations", icon: Cable, group: "System", c: "#4f46e5" },
+  { href: "/app/rules", label: "Clinic rules", icon: SlidersHorizontal, group: "System", c: "#4f46e5" },
 ];
-const SUBTITLE: Record<string, string> = {
-  "/app/upload": "One patient or a whole clinic in one PDF: watch every case build",
-  "/app/today": "Your five most important follow-ups for today",
-  "/app": "Every unfinished follow-up, across every patient",
-  "/app/scan": "Find the follow-ups nobody finished",
-  "/app/visit": "What was said in the visit vs. what was ordered",
-  "/app/patients": "Everyone CareThread is watching",
-  "/app/patient-view": "Exactly what the patient sees",
-  "/app/loops": "Every order, and whether its result came back",
-  "/app/intake": "Single records and FHIR imports wait here for a person to confirm",
-  "/app/quality": "How accurate CareThread is, measured",
-  "/app/integrations": "MCP, FHIR and agent connections",
-};
+const pageOf = (path: string) => NAV.find((n) => (n.href === "/app" ? path === "/app" : path.startsWith(n.href)));
 
 const ACTOR_KEY = "carethread.actor";
 
@@ -72,34 +62,16 @@ export function AppShell({ children }: { children: ReactNode }) {
     setToasts((x) => [...x.slice(-3), { id, ...t }]);
     setTimeout(() => setToasts((x) => x.filter((y) => y.id !== id)), t.tone === "error" ? 6500 : 3800);
   }, []);
-  const [layout, setLayoutState] = useState<"side" | "tabs">("tabs");
-  useEffect(() => {
-    const t = setTimeout(() => {
-      try {
-        const v = localStorage.getItem("ct-layout");
-        if (v === "tabs" || v === "side") setLayoutState(v);
-      } catch {}
-    }, 0);
-    return () => clearTimeout(t);
-  }, []);
-  const setLayout = useCallback((v: "side" | "tabs") => {
-    setLayoutState(v);
-    try {
-      localStorage.setItem("ct-layout", v);
-    } catch {}
-  }, []);
   const session: Session = useMemo(() => ({ actor, setActor, version, bump, toast }), [actor, setActor, version, bump, toast]);
 
   return (
     <SessionContext.Provider value={session}>
       <div className="app-body min-h-screen text-[13px]">
-        {layout === "side" && (
-          <Suspense>
-            <Sidebar />
-          </Suspense>
-        )}
-        <div className={layout === "side" ? "lg:pl-[232px]" : ""}>
-          <TopBar layout={layout} setLayout={setLayout} />
+        <Suspense>
+          <Sidebar />
+        </Suspense>
+        <div className="lg:pl-[228px]">
+          <TopBar />
           <main id="main" className="mx-auto w-full max-w-[1600px] px-4 pt-4 pb-16 sm:px-6">
             {children}
           </main>
@@ -113,7 +85,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   );
 }
 
-function TopBar({ layout, setLayout }: { layout: "side" | "tabs"; setLayout: (v: "side" | "tabs") => void }) {
+function TopBar() {
   const { actor, setActor, version } = useSession();
   const [clock, setClock] = useState<{ now: string; simulated: boolean } | null>(null);
   const wl = useApi<WorklistRow[]>("/api/worklist");
@@ -128,41 +100,27 @@ function TopBar({ layout, setLayout }: { layout: "side" | "tabs"; setLayout: (v:
   }, [actor, version]);
   const current = STAFF.find((s) => actor.kind === "user" && s.actor.userId === actor.userId) ?? STAFF[0];
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[rgba(6,9,20,0.72)] backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[#f4f2ed]/90 backdrop-blur-md">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[70] focus:rounded-md focus:bg-white focus:px-3 focus:py-2 focus:shadow-lg">
         Skip to content
       </a>
-      <div className="mx-auto flex min-h-14 max-w-[1600px] flex-wrap items-center gap-x-4 px-4 sm:px-6 lg:h-14 lg:flex-nowrap">
-        <Link href="/" className={`flex shrink-0 items-center gap-2 ${layout === "tabs" ? "lg:mr-2 lg:border-r lg:border-[var(--line)] lg:pr-5" : "lg:hidden"}`}>
+      <div className="mx-auto flex h-12 max-w-[1600px] items-center gap-3 px-4 sm:px-5">
+        <Link href="/" className="flex shrink-0 items-center gap-2 lg:hidden">
           <Logo />
           <span className="text-[14px] font-semibold tracking-tight">CareThread</span>
         </Link>
         <Suspense>
-          <PageTitle />
+          <Crumb />
         </Suspense>
-        <div className="order-last -mx-4 w-[calc(100%+2rem)] border-t border-[var(--line)] px-3 py-1 [mask-image:linear-gradient(to_right,black_82%,transparent)] lg:hidden">
-          <Suspense>
-            <Nav />
-          </Suspense>
-        </div>
-        <div className="ml-auto flex h-14 shrink-0 items-center gap-2">
+        <div className="ml-auto flex shrink-0 items-center gap-1.5">
           {clock && (
-            <span className="hidden flex-col items-end leading-tight xl:flex" title="Every patient date in the demo is measured from this day">
-              <span className="font-mono text-[9.5px] tracking-[0.18em] text-ink-3">CASE CLOCK</span>
-              <span className="flex items-center gap-1 font-mono text-[11.5px] tracking-[0.08em] text-[var(--sky)]">
-                <CalendarClock size={11} /> {fmtDate(clock.now).toUpperCase()}
-              </span>
+            <span className="hidden h-7 items-center gap-1.5 rounded-md border border-[var(--line)] bg-[var(--surface)] px-2 text-[11.5px] text-ink-2 xl:flex" title="Every patient date in the demo is measured from this day">
+              <span className="live-dot" style={{ ["--c" as string]: "#16a34a" }} />
+              <CalendarClock size={12} className="text-ink-3" />
+              <span className="font-mono">{fmtDate(clock.now)}</span>
             </span>
           )}
-          <button
-            className="btn hidden h-8 lg:inline-flex"
-            onClick={() => setLayout(layout === "side" ? "tabs" : "side")}
-            title={layout === "side" ? "Show the pages as tabs across the top" : "Show the pages in a sidebar"}
-            aria-label="Switch layout"
-          >
-            {layout === "side" ? <PanelTop size={13} /> : <PanelLeft size={13} />} <span className="hidden xl:inline">{layout === "side" ? "Tabs" : "Sidebar"}</span>
-          </button>
-          <button className="btn h-8" onClick={startTour} title="A 60-second guided tour" aria-label="Start the 60-second tour">
+          <button className="btn h-7" onClick={startTour} title="A 60-second guided tour" aria-label="Start the 60-second tour">
             <Play size={12} /> <span className="hidden md:inline">Tour</span>
           </button>
           <Notifications rows={wl.data ?? []} />
@@ -170,26 +128,35 @@ function TopBar({ layout, setLayout }: { layout: "side" | "tabs"; setLayout: (v:
           <RoleSwitch current={current.actor} onPick={setActor} />
         </div>
       </div>
-      {layout === "tabs" && (
+      <div className="border-t border-[var(--line)] px-2 py-1 lg:hidden">
         <Suspense>
-          <TabBar />
+          <Nav />
         </Suspense>
-      )}
+      </div>
     </header>
   );
 }
 
 const isActive = (href: string, path: string) => (href === "/app" ? path === "/app" : path.startsWith(href) || (href === "/app/patients" && path.startsWith("/app/cases")));
 
+/** Phones and tablets: every page as an icon row that scrolls; the current one shows its name. */
 function Nav() {
   const path = usePathname();
   return (
-    <nav className="scroll-thin flex min-w-0 items-center gap-0.5 overflow-x-auto">
+    <nav className="scroll-thin flex min-w-0 items-center gap-0.5 overflow-x-auto" aria-label="Pages">
       {NAV.map((n) => {
         const active = isActive(n.href, path);
         return (
-          <Link key={n.href} href={n.href} title={n.label} aria-current={active ? "page" : undefined} className={`relative flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1.5 text-[13px] transition-colors ${active ? "bg-[var(--surface-3)] font-semibold text-ink" : "text-ink-3 hover:bg-[var(--surface-2)] hover:text-ink"}`}>
-            <n.icon size={14} style={{ color: n.c }} /> <span className={active ? "" : "sr-only"}>{n.label}</span>
+          <Link
+            key={n.href}
+            href={n.href}
+            title={n.label}
+            aria-current={active ? "page" : undefined}
+            ref={active ? (el) => el?.scrollIntoView({ inline: "center", block: "nearest" }) : undefined}
+            className={`flex w-[62px] shrink-0 flex-col items-center gap-0.5 rounded-md px-1 py-1 text-[10px] leading-tight transition-colors ${active ? "bg-[var(--surface-3)] font-semibold text-ink" : "text-ink-3 hover:bg-[var(--surface-2)]"}`}
+          >
+            <n.icon size={15} strokeWidth={1.75} style={{ color: n.c }} />
+            <span className="w-full truncate text-center">{n.label.replace("Lost Patients scan", "Scan").replace("Upload records", "Upload").replace("Record inbox", "Inbox").replace("Patient view", "Portal").replace("Clinic rules", "Rules").replace("Integrations", "Connect")}</span>
           </Link>
         );
       })}
@@ -197,121 +164,71 @@ function Nav() {
   );
 }
 
-/** Tabs layout: every page across the top, grouped, with a sliding underline on the active one. */
-function TabBar() {
+/** Group > page breadcrumb; case pages read Patients > Patient case. */
+function Crumb() {
   const path = usePathname();
-  const wl = useApi<WorklistRow[]>("/api/worklist");
-  const open = (wl.data ?? []).filter((r) => !r.categories.includes("resolved")).length;
-  const groups = [...new Set(NAV.map((n) => n.group))];
+  const n = pageOf(path);
+  const group = n?.group ?? (path.startsWith("/app/cases") ? "Patients" : "");
+  const label = n?.label ?? (path.startsWith("/app/cases") ? "Patient case" : "");
+  if (!label) return null;
   return (
-    <nav aria-label="Workspace" className="hidden border-t border-[var(--line)] lg:block">
-      <div className="scroll-thin mx-auto flex max-w-[1600px] items-stretch gap-1 overflow-x-auto px-4 sm:px-6">
-        {groups.map((g, gi) => (
-          <div key={g} className={`flex shrink-0 items-stretch gap-0.5 ${gi ? "ml-2 border-l border-[var(--line)] pl-3" : ""}`}>
-            {NAV.filter((n) => n.group === g).map((n) => {
-              const active = isActive(n.href, path);
-              return (
-                <Link key={n.href} href={n.href} title={n.label} aria-current={active ? "page" : undefined} className={`group/tab relative flex h-10 shrink-0 items-center gap-1.5 px-2.5 text-[13px] transition-colors ${active ? "font-semibold text-ink" : "text-ink-3 hover:text-ink"}`}>
-                  <n.icon size={15} className="transition-transform group-hover/tab:scale-110" style={{ color: n.c, opacity: active ? 1 : 0.8, filter: active ? `drop-shadow(0 0 6px ${n.c})` : undefined }} />
-                  <span className={active ? "" : "sr-only min-[1360px]:not-sr-only"}>{n.label}</span>
-                  {n.href === "/app" && wl.data && <span className="rounded bg-[var(--surface-3)] px-1.5 text-[11px] text-ink-2 tabular-nums">{open}</span>}
-                  {active && <span className="tab-glow absolute inset-x-2 bottom-0 h-[2px] rounded-full" style={{ background: n.c, boxShadow: `0 0 12px ${n.c}` }} />}
-                </Link>
-              );
-            })}
-          </div>
-        ))}
-      </div>
-    </nav>
-  );
-}
-
-function Logo() {
-  return (
-    <svg width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden>
-      <defs>
-        <linearGradient id="ct-logo" x1="0" x2="1">
-          <stop offset="0" stopColor="#2de2c3" />
-          <stop offset=".5" stopColor="#4cc9ff" />
-          <stop offset="1" stopColor="#a08cff" />
-        </linearGradient>
-      </defs>
-      <rect width="32" height="32" rx="9" fill="#0c1330" stroke="rgba(160,180,255,.22)" />
-      <path d="M7 19c3.5-8 7-8 9.5-3.2S23 21 25.5 13" stroke="url(#ct-logo)" strokeWidth="2.6" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function PageTitle() {
-  const path = usePathname();
-  const n = NAV.find((x) => (x.href === "/app" ? path === "/app" : path.startsWith(x.href))) ?? (path.startsWith("/app/cases") ? { label: "Patient case", href: "/app/cases", icon: Users } : null);
-  if (!n) return null;
-  const c = "c" in n ? n.c : "#a08cff";
-  const num = String(Math.max(1, NAV.findIndex((x) => x.href === n.href) + 1)).padStart(2, "0");
-  return (
-    <div key={n.href} className="stage-in hidden min-w-0 items-center gap-2.5 lg:flex">
-      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border" style={{ borderColor: `${c}55`, background: `${c}14`, boxShadow: `0 0 18px -6px ${c}` }}>
-        <n.icon size={15} style={{ color: c }} />
-      </span>
-      <div className="min-w-0 leading-tight">
-        <div className="flex items-center gap-2">
-          <span className="font-mono text-[9.5px] tracking-[0.18em]" style={{ color: c }}>
-            {num}
-          </span>
-          <span className="truncate text-[15px] font-semibold tracking-tight">{n.label}</span>
-        </div>
-        <div className="truncate text-[11.5px] text-ink-3">{SUBTITLE[n.href] ?? "One patient's whole story, with sources"}</div>
-      </div>
+    <div key={path} className="stage-in hidden min-w-0 items-center gap-1.5 text-[13px] lg:flex">
+      <span className="text-ink-3">{group}</span>
+      <ChevronRight size={13} className="text-ink-4" />
+      <span className="crumb-title truncate">{label}</span>
     </div>
   );
 }
 
-/** The workspace's left rail: grouped, iconed, with live counts. Desktop only; phones get the scrolling row. */
+/** The graphite left rail: every page, grouped, with live counts. */
 function Sidebar() {
   const path = usePathname();
   const wl = useApi<WorklistRow[]>("/api/worklist");
+  const inbox = useApi<{ id: string }[]>("/api/documents");
   const open = (wl.data ?? []).filter((r) => !r.categories.includes("resolved"));
-  const counts: Record<string, number | undefined> = {
-    "/app": wl.data ? open.length : undefined,
-    "/app/today": wl.data ? Math.min(5, open.length) : undefined,
+  const late = open.filter(isLateRow).length;
+  const counts: Record<string, { n: number; hot?: boolean } | undefined> = {
+    "/app": wl.data ? { n: open.length } : undefined,
+    "/app/today": wl.data ? { n: Math.min(5, open.length) } : undefined,
+    "/app/intake": inbox.data?.length ? { n: inbox.data.length, hot: true } : undefined,
   };
-  const overdue = open.filter(isLateRow).length;
   const groups = [...new Set(NAV.map((n) => n.group))];
   return (
-    <aside className="fixed inset-y-0 left-0 z-50 hidden w-[232px] flex-col bg-[#0b1220] text-[#c7cfe0] lg:flex">
-      <Link href="/" className="flex h-14 items-center gap-2.5 border-b border-white/[0.06] px-4">
+    <aside className="fixed inset-y-0 left-0 z-50 hidden w-[228px] flex-col bg-[#16171a] text-[#e4e2dd] lg:flex border-r border-black/20">
+      <Link href="/" className="flex h-12 shrink-0 items-center gap-2.5 px-4">
         <Logo />
-        <span className="text-[15px] font-semibold tracking-tight text-white">CareThread</span>
-        <span className="ml-auto rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-[9.5px] tracking-wider text-[#8b96b3]">DEMO</span>
+        <span className="font-serif text-[19px] leading-none tracking-tight text-white">CareThread</span>
       </Link>
-      <div className="mx-3 mt-3 rounded-lg border border-white/[0.06] bg-[#121a2e] p-3">
-        <div className="text-[10.5px] font-semibold tracking-wider text-[#8b96b3] uppercase">Unfinished follow-ups</div>
-        <div className="mt-1 flex items-baseline gap-2">
-          <span className="text-[26px] leading-none font-semibold text-white tabular-nums">{wl.data ? open.length : "—"}</span>
-          {wl.data && overdue > 0 && <span className="text-[12px] font-medium text-[#ff8fa3]">{overdue} overdue</span>}
+      <div className="mx-3 mb-1 rounded-lg border border-[rgba(255,255,255,0.07)] bg-[rgba(255,255,255,0.035)] p-2.5">
+        <div className="flex items-baseline justify-between">
+          <span className="text-[11px] font-medium text-[#a19f9a]">Unfinished follow-ups</span>
+          {late > 0 && <span className="rounded-full bg-[#a8323e] px-1.5 text-[10.5px] font-semibold text-white">{late} late</span>}
         </div>
-        <div className="mt-2 flex h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
-          <span className="bg-[#ff5c7a]" style={{ width: `${open.length ? (overdue / open.length) * 100 : 0}%` }} />
-          <span className="bg-[#ffb547]" style={{ width: `${open.length ? (open.filter((r) => r.due.state === "due").length / open.length) * 100 : 0}%` }} />
+        <div className="mt-0.5 font-serif text-[28px] leading-tight text-white tabular-nums">{wl.data ? <CountUp value={open.length} /> : "—"}</div>
+        <div className="mt-1.5 flex h-1.5 overflow-hidden rounded-full bg-[rgba(255,255,255,0.08)]">
+          <span className="bar-grow bg-[#c46a72]" style={{ width: `${open.length ? (late / open.length) * 100 : 0}%` }} />
+          <span className="bar-grow bg-[#c9a25e]" style={{ width: `${open.length ? (open.filter((r) => r.due.state === "due").length / open.length) * 100 : 0}%`, animationDelay: ".1s" }} />
+          <span className="bar-grow bg-[#7fa9a2]" style={{ width: `${open.length ? (open.filter((r) => r.due.state !== "due" && r.due.state !== "overdue").length / open.length) * 100 : 0}%`, animationDelay: ".2s" }} />
         </div>
       </div>
-      <nav className="scroll-thin mt-2 flex-1 overflow-y-auto px-2 pb-3" aria-label="Workspace">
+      <nav className="scroll-thin flex-1 overflow-y-auto px-2 pb-3" aria-label="Workspace">
         {groups.map((g) => (
-          <div key={g} className="mt-3">
-            <div className="px-2.5 pb-1 text-[10.5px] font-semibold tracking-wider text-[#7c88a6] uppercase">{g}</div>
+          <div key={g} className="mt-2.5">
+            <div className="px-2.5 pb-1 text-[10.5px] font-semibold tracking-[0.08em] text-[#7d7b77] uppercase">{g}</div>
             {NAV.filter((n) => n.group === g).map((n) => {
               const active = isActive(n.href, path);
+              const ct = counts[n.href];
               return (
                 <Link
                   key={n.href}
                   href={n.href}
                   aria-current={active ? "page" : undefined}
-                  className={`group relative flex h-8 items-center gap-2.5 rounded-md px-2.5 text-[13px] transition-colors ${active ? "bg-white/[0.08] font-medium text-white" : "hover:bg-white/[0.04] hover:text-white"}`}
+                  className={`group relative flex h-[30px] items-center gap-2.5 rounded-md px-2.5 text-[13px] transition-colors ${active ? "bg-[rgba(255,255,255,0.08)] font-medium text-white" : "text-[#c9c6c0] hover:bg-[rgba(255,255,255,0.045)] hover:text-white"}`}
                 >
-                  {active && <span className="absolute top-1.5 bottom-1.5 left-0 w-[3px] rounded-full bg-[#60a5fa]" />}
-                  <n.icon size={15} className={active ? "text-[#60a5fa]" : "text-[#7b87a6] group-hover:text-[#c7cfe0]"} />
+                  {active && <span className="absolute top-1.5 bottom-1.5 left-0 w-[2px] rounded-full bg-[#c9a25e]" />}
+                  <n.icon size={14} strokeWidth={1.75} className={`shrink-0 transition-[transform,color] group-hover:scale-110 ${active ? "text-[#c9a25e]" : "text-[#8f8c86] group-hover:text-[#e4e2dd]"}`} />
                   {n.label}
-                  {counts[n.href] !== undefined && <span className={`ml-auto rounded px-1.5 text-[11px] tabular-nums ${active ? "bg-[#60a5fa]/20 text-[#bcd7ff]" : "bg-white/[0.06] text-[#8b96b3]"}`}>{counts[n.href]}</span>}
+                  {ct && <span className={`ml-auto rounded-full px-1.5 text-[11px] tabular-nums ${ct.hot ? "bg-[#a8323e] text-white" : "text-[#8f8c86]"}`}>{ct.n}</span>}
                 </Link>
               );
             })}
@@ -319,6 +236,15 @@ function Sidebar() {
         ))}
       </nav>
     </aside>
+  );
+}
+
+function Logo() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden>
+      <rect width="32" height="32" rx="8" fill="#c9a25e" />
+      <path d="M7 19c3.5-8 7-8 9.5-3.2S23 21 25.5 13" stroke="#16171a" strokeWidth="2.8" strokeLinecap="round" />
+    </svg>
   );
 }
 
@@ -445,7 +371,7 @@ function DemoMenu() {
                     setConfirm(null);
                     if (which === "empty") void go("empty", () => apiPost("/api/demo/reset", actor, { cases: [] }), "Emptied: no patients. Upload records to start.");
                     else if (which === "main") void go("main", () => apiPost("/api/demo/reset", actor, { cases: ["rosa-delgado", "daniel-okafor", "spoken-promise"] }), "Reset to the main demo (Rosa, Daniel, Dennis)");
-                    else void go("all", () => apiPost("/api/demo/reset", actor, { cases: "all" }), "Loaded all 25 cases");
+                    else void go("all", () => apiPost("/api/demo/reset", actor, { cases: "all" }), "Loaded the full clinic: 25 patients");
                   }}
                 >
                   <RotateCcw size={12} /> Erase and reset
@@ -457,11 +383,11 @@ function DemoMenu() {
             <button className="btn col-span-2 justify-center" disabled={!!busy} onClick={() => setConfirm("empty")}>
               <RotateCcw size={12} /> Start empty (no patients)
             </button>
-            <button className="btn justify-center" disabled={!!busy} onClick={() => setConfirm("main")}>
-              <RotateCcw size={12} /> Main demo
+            <button className="btn btn-primary justify-center" disabled={!!busy} onClick={() => setConfirm("all")}>
+              <RotateCcw size={12} /> Full clinic · 25
             </button>
-            <button className="btn justify-center" disabled={!!busy} onClick={() => setConfirm("all")}>
-              <RotateCcw size={12} /> All 25 cases
+            <button className="btn justify-center" disabled={!!busy} onClick={() => setConfirm("main")}>
+              <RotateCcw size={12} /> Main 3 only
             </button>
           </div>
           )}

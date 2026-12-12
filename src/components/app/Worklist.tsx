@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { ArrowUpRight, BadgeCheck, Ban, Inbox, Search, Sparkles } from "lucide-react";
 import type { CaseState, Citation, WorklistRow } from "@/shared/types";
 import { apiPost, useAction, useApi, useSession } from "@/ui/api";
-import { BARRIER, DOC_TYPE, DUE, OUTCOME, TONE_VAR, fmtDate, type Tone } from "@/ui/labels";
+import { BARRIER, DOC_TYPE, DUE, OUTCOME, TONE_VAR, barrierWords, fmtDate, type Tone } from "@/ui/labels";
 import { QUEUES, ageOf, isLateRow, lateness, useAllCases, type RoleKey } from "@/ui/data";
 import { Avatar, Chip, CountUp, Empty, LoadError, Segmented, Skeleton } from "./ui";
 import { CaseContext, type CaseCtx } from "./case/context";
@@ -120,7 +120,7 @@ export function Worklist() {
                   <span className="dot" style={{ "--c": TONE_VAR[k.tone] } as CSSProperties} />
                   {k.label}
                 </div>
-                <div className="text-[22px] leading-tight font-semibold">
+                <div className="stat-num text-[26px] leading-tight">
                   {k.n < 0 ? <span className="text-ink-4">—</span> : <CountUp value={k.n} />}
                 </div>
                 <div className="text-[11px] leading-tight text-ink-4">{k.hint}</div>
@@ -155,6 +155,7 @@ export function Worklist() {
           </div>
 
           <div className="grid items-start gap-3 xl:grid-cols-[minmax(0,1fr)_400px] 2xl:grid-cols-[minmax(0,1fr)_480px]">
+            <div className="grid min-w-0 gap-3">
             <div className="card overflow-hidden">
               {!flat.length ? (
                 <Empty icon={<Sparkles size={22} />} title={view === "queue" ? "Your queue is clear" : "Nothing here"}>
@@ -192,6 +193,8 @@ export function Worklist() {
                 </div>
               )}
             </div>
+            <Insights rows={rows} onPick={(id) => setSel(id)} />
+            </div>
             <div className="card sticky top-[60px] hidden overflow-hidden xl:block" onPointerDownCapture={() => selected && sel !== selected.taskId && setSel(selected.taskId)}>{selected ? <Preview row={selected} state={cases?.get(selected.patientId)} /> : <Empty icon={<Inbox size={22} />} title="Select a follow-up" />}</div>
           </div>
           <p className="mt-2 hidden text-[11px] text-ink-4 xl:block">Tip: press j / k to move through the list; double-click a row to open the full case.</p>
@@ -218,12 +221,12 @@ function Row({ r, now, selected, onSelect, state, router }: { router: ReturnType
         </div>
       </td>
       <td className="max-w-0">
-        <div className="truncate font-medium text-ink">{r.title}</div>
+        <div className="line-clamp-2 font-medium leading-snug text-ink" title={r.title}>{shortTitle(r.title)}</div>
         <div className="flex items-center gap-1.5 truncate text-[11.5px] text-ink-3">
           {r.barrier && (
             <span className="inline-flex shrink-0 items-center gap-1 text-orange">
               <Ban size={10} />
-              {BARRIER[r.barrier as keyof typeof BARRIER] ?? r.barrier}
+              {barrierWords(r.barrier)}
               <span className="text-ink-4">·</span>
             </span>
           )}
@@ -439,14 +442,145 @@ function EmptyDemo() {
       <Empty icon={<Inbox size={24} />} title="No cases loaded">
         Load the demo records. Each one runs through the real pipeline.
         <span className="mt-3 flex justify-center gap-2">
-          <button className="btn btn-primary" disabled={!!busy} onClick={() => run("main", (a) => apiPost("/api/demo/reset", a, { cases: ["rosa-delgado", "daniel-okafor", "spoken-promise"] }), "Main demo loaded")}>
-            Main demo
+          <button className="btn btn-primary" disabled={!!busy} onClick={() => run("all", (a) => apiPost("/api/demo/reset", a, { cases: "all" }), "Full clinic loaded: 25 patients")}>
+            Full clinic · 25
           </button>
-          <button className="btn" disabled={!!busy} onClick={() => run("all", (a) => apiPost("/api/demo/reset", a, { cases: "all" }), "All 25 cases loaded")}>
-            All 25 cases
+          <button className="btn" disabled={!!busy} onClick={() => run("main", (a) => apiPost("/api/demo/reset", a, { cases: ["rosa-delgado", "daniel-okafor", "spoken-promise"] }), "Main demo loaded")}>
+            Main 3 only
           </button>
         </span>
       </Empty>
     </div>
   );
 }
+
+/** Three live panels under the list, all from the real worklist: where things stand, what's in the way, who owns them. */
+/** variant "row": the three panels side by side. "barriers": only what's in the way, as a rail card. "owners": who owns them, as one full-width strip. */
+export function Insights({ rows, onPick, variant = "row" }: { rows: WorklistRow[]; onPick: (taskId: string) => void; variant?: "row" | "barriers" | "owners" }) {
+  const open = rows.filter((r) => !r.categories.includes("resolved"));
+  const closed = rows.length - open.length;
+  const stand: { label: string; n: number; c: string }[] = [
+    { label: "Overdue", n: open.filter(isLateRow).length, c: "var(--rose)" },
+    { label: "Proof in", n: open.filter((r) => r.categories.includes("evidence_to_verify")).length, c: "var(--accent)" },
+    { label: "Due now", n: open.filter((r) => !r.categories.includes("evidence_to_verify") && r.due.state === "due").length, c: "var(--amber)" },
+    { label: "Upcoming", n: open.filter((r) => !r.categories.includes("evidence_to_verify") && r.due.state === "upcoming").length, c: "var(--sky)" },
+    { label: "Unclear", n: open.filter((r) => !r.categories.includes("evidence_to_verify") && (r.due.state === "needs_clarification" || r.due.state === "none")).length, c: "var(--violet)" },
+    { label: "Closed", n: closed, c: "var(--emerald)" },
+  ];
+  const max = Math.max(1, ...stand.map((x) => x.n));
+  const barriers = [...open.reduce((m, r) => (r.barrier ? m.set(barrierWords(r.barrier), [...(m.get(barrierWords(r.barrier)) ?? []), r]) : m), new Map<string, WorklistRow[]>())];
+  const owners = [...open.reduce((m, r) => m.set(r.owner.name ?? "Nobody named", [...(m.get(r.owner.name ?? "Nobody named") ?? []), r]), new Map<string, WorklistRow[]>())].sort((a, b) => b[1].length - a[1].length);
+  if (variant === "owners")
+    return (
+      <div className="card overflow-hidden p-3">
+        <div className="mb-2 flex items-center gap-2">
+          <h3 className="eyebrow">Who owns them</h3>
+          <span className="text-[11px] text-ink-3">{owners.length} people · {open.length} open</span>
+          <span className="ml-auto flex items-center gap-2.5 text-[10.5px] text-ink-3">
+            <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-[var(--rose)]" />overdue</span>
+            <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-[var(--amber)]" />due</span>
+            <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-[var(--sky)]" />later</span>
+          </span>
+        </div>
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(190px,1fr))] gap-1">
+          {owners.map(([name, rs], i) => (
+            <button key={name} onClick={() => onPick(rs[0].taskId)} className="fade-up flex items-center gap-1.5 rounded-md border border-transparent px-1.5 py-1 text-left transition-all hover:-translate-y-px hover:border-[var(--line)] hover:bg-[var(--surface-2)]" style={{ animationDelay: `${i * 30}ms` }} title={rs.map((r) => r.title).join("\n")}>
+              {name === "Nobody named" ? <span className="grid h-[22px] w-[22px] shrink-0 place-items-center rounded-full border border-dashed border-[var(--violet)] text-[11px] text-[var(--violet)]">?</span> : <Avatar id={rs[0].owner.userId ?? name} name={name} size={22} />}
+              <span className={`min-w-0 flex-1 truncate text-[11.5px] ${name === "Nobody named" ? "font-medium text-[var(--violet)]" : ""}`}>{name}</span>
+              <span className="flex shrink-0 gap-0.5">
+                {rs.slice(0, 4).map((r) => (
+                  <span key={r.taskId} className="h-1.5 w-1.5 rounded-full" style={{ background: r.due.state === "overdue" ? "var(--rose)" : r.due.state === "due" ? "var(--amber)" : "var(--sky)" }} />
+                ))}
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+    );
+  const barrierList = barriers.length ? (
+    <div className="grid gap-1.5">
+      {barriers.map(([b, rs], i) => (
+        <button key={b} onClick={() => onPick(rs[0].taskId)} className="group grid grid-cols-[1fr_auto] items-center gap-x-2 rounded-md px-1.5 py-1 text-left hover:bg-[var(--surface-2)]">
+          <span className="truncate text-[12px] font-medium first-letter:uppercase">{b}</span>
+          <span className="text-[11px] text-ink-3 tabular-nums">{rs.length}</span>
+          <span className="col-span-2 mt-1 h-1.5 overflow-hidden rounded-full bg-[var(--surface-3)]">
+            <span className="bar-grow block h-full rounded-full bg-[var(--orange)]" style={{ width: `${(rs.length / Math.max(...barriers.map(([, x]) => x.length))) * 100}%`, animationDelay: `${i * 80}ms` }} />
+          </span>
+          <span className="col-span-2 truncate text-[11px] text-ink-3 group-hover:text-ink-2">{rs.map((r) => r.patientName).join(", ")}</span>
+        </button>
+      ))}
+    </div>
+  ) : (
+    <p className="text-[12px] text-ink-3">No barriers recorded on open follow-ups.</p>
+  );
+  if (variant === "barriers")
+    return (
+      <section className="card">
+        <div className="card-head">
+          What&apos;s in the way <span className="ml-auto font-normal text-ink-3 tabular-nums">{barriers.reduce((n, [, rs]) => n + rs.length, 0)} blocked</span>
+        </div>
+        <div className="p-2.5">{barrierList}</div>
+      </section>
+    );
+  return (
+    <div className="card grid overflow-hidden md:grid-cols-3 md:divide-x md:divide-[var(--line)]">
+      <section className="p-3.5">
+        <h3 className="eyebrow mb-3">Where they stand</h3>
+        <div className="flex flex-col gap-1.5">
+          {stand.map((x, i) => (
+            <div key={x.label} className="grid grid-cols-[64px_minmax(0,1fr)_22px] items-center gap-2 text-[11.5px]" title={`${x.label}: ${x.n}`}>
+              <span className="truncate text-ink-2">{x.label}</span>
+              <span className="h-1.5 overflow-hidden rounded-full bg-[var(--surface-3)]">
+                <span className="bar-grow block h-full rounded-full" style={{ width: `${x.n ? Math.max(4, (x.n / max) * 100) : 0}%`, background: x.c, animationDelay: `${i * 70}ms` }} />
+              </span>
+              <span className="text-right font-semibold tabular-nums" style={{ color: x.n ? x.c : "var(--ink-4)" }}>{x.n}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section className="p-3.5">
+        <h3 className="eyebrow mb-3">What&apos;s in the way</h3>
+        {barriers.length ? (
+          <div className="grid gap-1.5">
+            {barriers.map(([b, rs], i) => (
+              <button key={b} onClick={() => onPick(rs[0].taskId)} className="group grid grid-cols-[1fr_auto] items-center gap-x-2 rounded-md px-1.5 py-1 text-left hover:bg-[var(--surface-2)]">
+                <span className="truncate text-[12px] font-medium first-letter:uppercase">{b}</span>
+                <span className="text-[11px] text-ink-3 tabular-nums">{rs.length}</span>
+                <span className="col-span-2 mt-1 h-1.5 overflow-hidden rounded-full bg-[var(--surface-3)]">
+                  <span className="bar-grow block h-full rounded-full bg-[var(--orange)]" style={{ width: `${(rs.length / Math.max(...barriers.map(([, x]) => x.length))) * 100}%`, animationDelay: `${i * 80}ms` }} />
+                </span>
+                <span className="col-span-2 truncate text-[11px] text-ink-3 group-hover:text-ink-2">{rs.map((r) => r.patientName).join(", ")}</span>
+              </button>
+            ))}
+          </div>
+        ) : (
+          <p className="text-[12px] text-ink-3">No barriers recorded on open follow-ups.</p>
+        )}
+      </section>
+      <section className="p-3.5">
+        <h3 className="eyebrow mb-3">Who owns them</h3>
+        <div className="grid gap-1">
+          {owners.map(([name, rs]) => (
+            <button key={name} onClick={() => onPick(rs[0].taskId)} className="flex items-center gap-2 rounded-md px-1.5 py-1 text-left hover:bg-[var(--surface-2)]">
+              {name === "Nobody named" ? <span className="grid h-[22px] w-[22px] place-items-center rounded-full border border-dashed border-[var(--violet)] text-[var(--violet)]">?</span> : <Avatar id={rs[0].owner.userId ?? name} name={name} size={22} />}
+              <span className={`min-w-0 flex-1 truncate text-[12px] ${name === "Nobody named" ? "font-medium text-[var(--violet)]" : ""}`}>{name}</span>
+              <span className="flex gap-0.5">
+                {rs.map((r) => (
+                  <span key={r.taskId} className="h-2 w-2 rounded-full" title={r.title} style={{ background: r.due.state === "overdue" ? "var(--rose)" : r.due.state === "due" ? "var(--amber)" : "var(--sky)" }} />
+                ))}
+              </span>
+            </button>
+          ))}
+          {!owners.length && <p className="text-[12px] text-ink-3">Nothing open.</p>}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+/** A row title without the report's long parenthetical ("… (The lesion is not simple: …)"); the full text stays on hover and in the case. */
+export function shortTitle(t: string): string {
+  const cut = t.replace(/\s*\((?:[^()]|\([^()]*\))*\)?…?\)?\s*$/, "").replace(/\s+from the date of this addendum/i, "");
+  return cut.length >= 12 ? cut : t;
+}
+

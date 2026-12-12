@@ -54,3 +54,28 @@ export function confidenceTally(s: CaseState) {
 export function spokenOnly(s: CaseState, orderId: string): boolean {
   return s.tasks.some((t) => t.orderId === orderId && /^said in the visit/i.test(t.title) && !["verified", "declined", "replaced", "deferred", "evidence_found"].includes(t.outcome));
 }
+
+/**
+ * Critical values: the common "call the clinician now" list labs publish (thresholds are the usual
+ * adult critical-call limits; a lab's own list wins when the report states one). Pure lookup, no inference.
+ */
+const CRITICAL: { test: RegExp; low?: number; high?: number }[] = [
+  { test: /^potassium|^k\b/i, low: 2.8, high: 6.0 },
+  { test: /^sodium|^na\b/i, low: 120, high: 160 },
+  { test: /^glucose/i, low: 50, high: 450 },
+  { test: /^h(?:a)?emoglobin|^hgb/i, low: 7 },
+  { test: /^platelet/i, low: 20, high: 1000 },
+  { test: /^inr\b/i, high: 5 },
+  { test: /^calcium/i, low: 6.5, high: 13 },
+  { test: /^wbc|white blood/i, low: 2, high: 30 },
+  { test: /^troponin/i, high: 0.04 },
+  { test: /^lactate/i, high: 4 },
+];
+export function criticalFlag(name: string, value: string): boolean {
+  const v = Number.parseFloat(value.replace(/[^\d.\-]/g, ""));
+  if (Number.isNaN(v)) return false;
+  const c = CRITICAL.find((x) => x.test.test(name.trim()));
+  return !!c && ((c.low !== undefined && v <= c.low) || (c.high !== undefined && v >= c.high));
+}
+const CRITICAL_LABELS = ["Potassium (mmol/L)", "Sodium (mmol/L)", "Glucose (mg/dL)", "Hemoglobin (g/dL)", "Platelets (10^3/uL)", "INR", "Calcium (mg/dL)", "WBC (10^3/uL)", "Troponin I (ng/mL)", "Lactate (mmol/L)"];
+export const CRITICAL_LIST = CRITICAL.map((c, i) => ({ test: CRITICAL_LABELS[i], low: c.low, high: c.high }));

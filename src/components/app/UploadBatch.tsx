@@ -127,7 +127,7 @@ export function BatchReview({ records, people, matches, setAside, readMs, onBuil
                   </div>
                   <span className="hidden items-center gap-1 sm:flex">
                     {recs.map((r, k) => (
-                      <span key={k} title={DOC_TYPE[r.type]?.label ?? r.type} className="h-5 w-1.5 rounded-full" style={{ background: kc(r.type), boxShadow: `0 0 8px ${kc(r.type)}` }} />
+                      <span key={k} title={DOC_TYPE[r.type]?.label ?? r.type} className="h-5 w-1.5 rounded-full" style={{ background: kc(r.type) }} />
                     ))}
                   </span>
                   <ChevronDown size={14} className="shrink-0 text-ink-3 transition-transform" style={{ transform: isOpen ? "rotate(180deg)" : undefined }} />
@@ -274,9 +274,9 @@ export function BatchBuilding({ built, total, onDone }: { built: Built[]; total:
       <div className="flex flex-col gap-2">
         {tiles.map((t, i) => (
           <div key={t.k} className="card rise flex items-center gap-3 px-3.5 py-2.5" style={{ "--i": i } as CSSProperties}>
-            <span className="h-6 w-1 rounded-full" style={{ background: t.c, boxShadow: `0 0 12px ${t.c}` }} />
+            <span className="h-6 w-1 rounded-full" style={{ background: t.c }} />
             <span className="flex-1 text-[12.5px] text-ink-2">{t.k}</span>
-            <span key={t.v} className="count-pop text-[20px] font-semibold tabular-nums" style={{ color: t.v ? t.c : "var(--ink-3)" }}>
+            <span key={t.v} className="count-pop stat-num text-[24px] tabular-nums" style={{ color: t.v ? t.c : "var(--ink-3)" }}>
               {t.v}
             </span>
           </div>

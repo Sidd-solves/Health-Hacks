@@ -8,7 +8,7 @@ export const toneStyle = (tone: Tone) => ({ "--c": TONE_VAR[tone] }) as CSSPrope
 /** Small status badge. Color only carries meaning; nothing glows. */
 export function Chip({ tone = "slate", children, dot = false, title }: { tone?: Tone; children: ReactNode; dot?: boolean; pulse?: boolean; title?: string }) {
   return (
-    <span className="badge" style={toneStyle(tone)} title={title}>
+    <span className="badge" style={toneStyle(tone)} title={title ?? (typeof children === "string" ? children : undefined)}>
       {dot && <span className="dot" />}
       {children}
     </span>
@@ -20,7 +20,7 @@ export function Avatar({ id, name, size = 24 }: { id: string; name: string; size
   return (
     <span
       className="inline-grid shrink-0 place-items-center rounded-full font-semibold"
-      style={{ width: size, height: size, fontSize: Math.max(9, size * 0.38), color: `hsl(${h} 45% 30%)`, background: `hsl(${h} 60% 92%)`, border: `1px solid hsl(${h} 45% 84%)` }}
+      style={{ width: size, height: size, fontSize: Math.max(9, size * 0.38), color: `hsl(${h} 22% 28%)`, background: `hsl(${h} 22% 93%)`, border: `1px solid hsl(${h} 18% 84%)` }}
       aria-hidden
     >
       {initials(name)}
@@ -165,6 +165,8 @@ export function Segmented<T extends string>({ value, options, onChange }: { valu
       {options.map((o) => (
         <button
           key={o.value}
+          type="button"
+          aria-pressed={value === o.value}
           onClick={() => onChange(o.value)}
           className={`flex h-6 items-center gap-1.5 rounded-md px-2.5 text-[12px] font-medium transition-all ${value === o.value ? "bg-white text-ink shadow-sm" : "text-ink-3 hover:text-ink-2"}`}
         >

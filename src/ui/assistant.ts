@@ -8,6 +8,7 @@ import type { CaseState, Citation, Task } from "@/shared/types";
 import { BARRIER, DUE, fmtDate, plainWhy } from "./labels";
 import { unanalyzedDocs } from "./caseGaps";
 import { isLate } from "./data";
+import { catchLine } from "./visitCatch";
 
 export interface AnswerLine {
   text: string;
@@ -104,7 +105,7 @@ function search(s: CaseState, q: string): AnswerLine[] {
 }
 
 type Part = { headline: string; lines: AnswerLine[]; basis: string; found: boolean; title?: string };
-const TITLE: Record<string, string> = { why: "Why it was needed, and where it stands", barrier: "What is in the way", status: "Open follow-ups", next: "Next steps", owner: "Owners", results: "Results", said: "What the patient said", conflict: "Disagreements", summary: "Summary" };
+const TITLE: Record<string, string> = { done: "Was it done?", when: "When it is due", recommend: "What the record recommended", visit: "What was said in the visit", why: "Why it was needed, and where it stands", barrier: "What is in the way", status: "Open follow-ups", next: "Next steps", owner: "Owners", results: "Results", said: "What the patient said", conflict: "Disagreements", summary: "Summary" };
 
 /** Why a follow-up is still needed: what the record recommended, and where it stands now. */
 function why(s: CaseState, q: string, first: string): Part {
@@ -143,15 +144,19 @@ function barriers(s: CaseState, q: string): Part {
 }
 
 const INTENTS: { id: string; re: RegExp }[] = [
+  { id: "visit", re: /\b(?:doctor|clinician|dr\.?|provider|i|we|you)\s+(?:say|said|tell|told|mention(?:ed)?|promise(?:d)?)\b.*\b(?:visit|room|conversation|appointment|transcript)|\b(?:in|during) (?:the|today'?s|that|my|our|the recorded) (?:visit|conversation)|recorded visit|visit conversation/ },
+  { id: "done", re: /\b(?:is|was|has|have|did)\b.*\b(?:done|complete[d]?|finished|performed|happen(?:ed)?|closed?|taken care of)\b|\bdid (?:she|he|they|the patient) (?:get|go|have|do)\b|\b(?:was|is) (?:the|that) .* (?:for|about|related to)\b|\bdid (?:anyone|someone|we|they|you|i|the doctor) (?:order|book|schedule|send|refer)\b|\bcount(?:s)? as\b|\bclose(?:s)? (?:it|the)\b/ },
+  { id: "when", re: /\bwhen\b|\bdue\b|deadline|\bby what date\b|how (?:long|soon)|time ?frame|window/ },
+  { id: "recommend", re: /recommend|advi[sc]e|suggest(?:ed|s)?\b|radiologist|what did the (?:report|ct|mri|scan|imaging)|report say/ },
   { id: "why", re: /\bwhy\b.*\b(need|still|open|have to|must|get|another|again)|\b(reason|purpose) for\b/ },
   { id: "status", re: /overdue|late|behind|still open|status|what.?s open|outstanding|unfinished/ },
   { id: "next", re: /\bnext\b|should (i|we)|to do\b|action|plan\b/ },
-  { id: "owner", re: /\bwho\b(?! is)|owner|\bown\b|responsib|assigned/ },
+  { id: "owner", re: /\bwho\b(?! is (?:she|he|this|the patient|they)\b)|owner|\bown\b|responsib|assigned|in charge/ },
   { id: "barrier", re: /block|barrier|ride|transport|insurance|cost|afford|language|can.?t|stuck|stopping|prevent|in the way|keeping (her|him|them)/ },
   { id: "results", re: /result|\blab|missing|pending|waiting|received/ },
   { id: "said", re: /patient (said|told|report)|told us|\bsaid\b|reported|\bcall/ },
   { id: "conflict", re: /conflict|disagree|contradict|mismatch/ },
-  { id: "summary", re: /summar|overview|history|tell me about|who is|background|concern/ },
+  { id: "summary", re: /summar|overview|history|tell me about|who is (?:she|he|this|the patient|they)\b|background|concern/ },
 ];
 
 function part(id: string, s: CaseState, q: string, first: string): Part {
@@ -161,6 +166,68 @@ function part(id: string, s: CaseState, q: string, first: string): Part {
       return why(s, q, first);
     case "barrier":
       return barriers(s, q);
+    case "done": {
+      const ts = scopeTasks(s, q, true);
+      const lines: AnswerLine[] = [];
+      let direct = "";
+      for (const t of ts) {
+        const state = CLOSED.has(t.outcome)
+          ? t.outcome === "verified" ? "Yes. Done, and verified by a clinician." : `Closed as ${t.outcome.replace(/_/g, " ")}.`
+          : t.outcome === "evidence_found" || t.outcome === "awaiting_review" ? "Evidence it was done was found; a clinician still has to verify it." : `Not yet. Nothing in the record shows it was done (${DUE[t.due.state].label.toLowerCase()}).`;
+        lines.push({ text: `${t.title}: ${state}`, cite: originCite(s, t), tone: t.outcome === "verified" ? "emerald" : CLOSED.has(t.outcome) ? "slate" : t.due.state === "overdue" ? "rose" : "amber" });
+        // Records the question names ("the knee appointment") first; otherwise every record checked.
+        const qw = expand(words(q));
+        // Score by the record's title first (it names the visit), then by the explanation.
+        const score = (e: (typeof t.evidence)[number]) => {
+          const title = (s.documents.find((d) => d.id === e.documentId)?.title ?? "").toLowerCase();
+          return qw.reduce((n, x) => n + (title.includes(x) ? 3 : e.explanation.toLowerCase().includes(x) ? 1 : 0), 0);
+        };
+        const top = Math.max(0, ...t.evidence.map(score));
+        const named = top > 0 ? t.evidence.filter((e) => score(e) === top) : [];
+        if (named.length === 1 && /\b(?:was|is|did) (?:the|that|this|her|his)\b.*\b(?:for|about|related to|count|close)/.test(q)) {
+          direct = named[0].supports === "against" ? "No. CareThread checked that record, and it does not count toward this follow-up:" : named[0].supports === "partial" ? "Only in part:" : "Yes, that record counts as completion evidence (a clinician still verifies it):";
+        }
+        for (const e of named.length && named.length < t.evidence.length ? named : t.evidence) {
+          const d = s.documents.find((x) => x.id === e.documentId);
+          const verdict = e.supports === "against" ? "Does not count" : e.supports === "partial" ? "Counts only in part" : "Counts as completion evidence";
+          lines.push({ text: `${verdict}: ${d?.title ?? "a record"}${d?.occurredAt ? `, ${fmtDate(d.occurredAt)}` : ""}. ${e.explanation}`, cite: e.citations[0], tone: e.supports === "against" ? "amber" : e.supports === "partial" ? "sky" : "emerald" });
+        }
+      }
+      const any = ts.some((t) => !CLOSED.has(t.outcome));
+      return { headline: direct || (!ts.length ? `No follow-up for that is recorded for ${first}.` : any ? `Not done yet, as far as the record shows. Here is what CareThread checked:` : `Yes, that is closed:`), lines, basis: "Each follow-up's status and every record checked as possible proof", found: ts.length > 0 };
+    }
+    case "when": {
+      const ts = scopeTasks(s, q, true);
+      const lines = ts.map<AnswerLine>((t) => ({ text: `${t.title}: ${CLOSED.has(t.outcome) ? "already closed" : DUE[t.due.state].label.toLowerCase()}. ${plainWhy(t.due.why)}`, cite: originCite(s, t), tone: CLOSED.has(t.outcome) ? "emerald" : t.due.state === "overdue" ? "rose" : t.due.state === "needs_clarification" ? "violet" : "amber" }));
+      return { headline: lines.length ? "When each is due, from the timing the record gives:" : `No follow-up for that is recorded for ${first}.`, lines, basis: "Timing taken from the record's own words; unclear timing is flagged, not guessed", found: lines.length > 0 };
+    }
+    case "recommend": {
+      const w = expand(words(q)).filter((x) => !["recommend", "recommended", "radiologist", "report", "say", "suggest"].includes(x));
+      const recs = s.findings.filter((f) => f.recommendation);
+      const named = recs.filter((f) => w.some((x) => `${f.description} ${f.recommendation!.text}`.toLowerCase().includes(x)));
+      const lines = (named.length ? named : recs).map<AnswerLine>((f) => {
+        const t = s.tasks.find((x) => x.recommendationOf === f.id);
+        return { text: `${f.description}: “${f.recommendation!.text}”${t ? ` Tracked as a follow-up (${CLOSED.has(t.outcome) ? "closed" : DUE[t.due.state].label.toLowerCase()}).` : ""}`, cite: f.recommendation!.citations[0] ?? f.citations[0], tone: "sky" };
+      });
+      return { headline: lines.length ? "What the record recommended, in its own words:" : `No recommendations are recorded for ${first}.`, lines, basis: "Recommendations found in reports and notes", found: lines.length > 0 };
+    }
+    case "visit": {
+      const convs = s.documents.filter((d) => /\b(conversation|transcript)\b/i.test(`${d.title} ${d.source.name}`));
+      const ids = new Set(convs.map((d) => d.id));
+      const lines: AnswerLine[] = [];
+      for (const o of s.orders) {
+        const c = o.citations.find((x) => ids.has(x.documentId));
+        if (c) lines.push({ text: `${o.label}${o.citations.some((x) => !ids.has(x.documentId)) ? " (also in the written record)" : " (said out loud; no order in the written record)"}`, cite: c, tone: o.citations.some((x) => !ids.has(x.documentId)) ? "emerald" : "amber" });
+      }
+      for (const f of s.findings) {
+        const c = f.recommendation?.citations.find((x) => ids.has(x.documentId));
+        if (c) lines.push({ text: `Plan: ${f.recommendation!.text}`, cite: c, tone: "sky" });
+      }
+      const unread = new Set(unanalyzedDocs(s).map((d) => d.id));
+      for (const d of convs.filter((x) => unread.has(x.id))) lines.push(...visitCatches(d));
+      dedupe(lines);
+      return { headline: lines.length ? "Tests and plans said in the visit:" : `No visit conversation with a test or plan is in ${first}'s record.`, lines, basis: "Visit conversations: orders and plans quoted from them, plus live catches from any not yet read", found: lines.length > 0 };
+    }
     case "status": {
       const lines = tasks.map<AnswerLine>((t) => ({ text: `${t.title}: ${DUE[t.due.state].label.toLowerCase()}. ${plainWhy(t.due.why)}`, cite: originCite(s, t), tone: t.due.state === "overdue" ? "rose" : "amber" }));
       const overdue = tasks.filter(isLate).length;
@@ -211,7 +278,15 @@ function unreadHits(s: CaseState, q: string, loose = true): AnswerLine[] {
   if (!unread.length) return [];
   const w = loose ? expand(words(q)) : words(q);
   const named = unread.filter((d) => w.some((x) => `${d.title} ${d.text}`.toLowerCase().includes(x)));
-  return named.map<AnswerLine>((d) => {
+  const seen = new Set<string>();
+  return named.flatMap<AnswerLine>((d) => {
+    if (/\b(conversation|transcript)\b/i.test(`${d.title} ${d.source.name}`)) {
+      const c = dedupe(visitCatches(d), seen).filter((l) => !w.length || w.some((x) => l.text.toLowerCase().includes(x) || (l.cite?.quote ?? "").toLowerCase().includes(x)));
+      if (c.length) return c;
+    }
+    const key = `${d.title}|${d.text.slice(0, 80)}`;
+    if (seen.has(key)) return [];
+    seen.add(key);
     const t = d.text.trim();
     const cut = t.length > 260 ? Math.max(t.lastIndexOf(".", 260) + 1, 120) : t.length;
     const start = d.text.indexOf(t);
@@ -247,4 +322,29 @@ export function answer(s: CaseState, raw: string): Answer {
   if (unreadLines.length)
     return { headline: `That appears only in a record CareThread has not analyzed yet, so it is not tracked as a follow-up.`, lines: unreadLines, basis: "Text search, including records waiting for analysis", found: true };
   return { headline: `I couldn't find that in ${first}'s records.`, lines: note, basis: `Searched all ${s.documents.length} records; nothing matched, so I'm not guessing`, found: false };
+}
+
+/** A visit conversation CareThread has not read yet: what the live rules catch in it, each quoting the line. */
+function visitCatches(d: CaseState["documents"][number]): AnswerLine[] {
+  const out: AnswerLine[] = [];
+  const re = /^\[(\d{1,2}:\d{2})\][^:\n]*:\s*(.+)$/gm;
+  let m: RegExpExecArray | null;
+  let n = 0;
+  while ((m = re.exec(d.text))) {
+    n++;
+    const said = m[2].trim();
+    const start = m.index + m[0].indexOf(said);
+    for (const c of catchLine(said, n, m[1])) {
+      out.push({ text: `${c.what}${c.when ? `, ${c.when}` : ", timing not said"} (said at ${m[1]}; caught by rules, not yet a tracked follow-up)`, cite: { documentId: d.id, start, end: start + said.length, quote: said }, tone: "violet" });
+    }
+  }
+  return out;
+}
+
+/** The same words caught in several recordings show once. */
+function dedupe(lines: AnswerLine[], seen = new Set<string>()): AnswerLine[] {
+  const key = (l: AnswerLine) => `${l.text.replace(/\(said at [^;]+;/, "(")}|${l.cite?.quote ?? ""}`;
+  for (let i = lines.length - 1; i >= 0; i--) if (seen.has(key(lines[i])) || lines.slice(0, i).some((x) => key(x) === key(lines[i]))) lines.splice(i, 1);
+  for (const l of lines) seen.add(key(l));
+  return lines;
 }

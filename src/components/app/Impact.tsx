@@ -2,7 +2,7 @@
 import type { CSSProperties } from "react";
 import { EyeOff, FileSearch, Megaphone, MessageSquareWarning, ShieldCheck, Timer } from "lucide-react";
 import type { CaseState } from "@/shared/types";
-import { useAllCases } from "@/ui/data";
+import { orderLoops, useAllCases } from "@/ui/data";
 import { relDays, TONE_VAR, type Tone } from "@/ui/labels";
 import { dueWindow } from "@/ui/timing";
 import { CountUp, Skeleton } from "./ui";
@@ -19,7 +19,6 @@ export function impactOf(cases: Map<string, CaseState>) {
   const lateDays: number[] = [];
   for (const s of cases.values()) {
     found += s.tasks.length;
-    buried += s.findings.filter((f) => f.incidental && f.recommendation).length;
     closedWithProof += s.tasks.filter((t) => t.outcome === "verified" && t.evidence.some((e) => e.supports === "completion")).length;
     falseCaught += s.tasks.filter((t) => t.evidence.some((e) => e.supports === "against")).length;
     spoken += s.tasks.filter((t) => /^said in the visit/i.test(t.title)).length;
@@ -31,9 +30,14 @@ export function impactOf(cases: Map<string, CaseState>) {
       if (w) lateDays.push(relDays(w.end, s.asOf));
     }
   }
+  // Same definition as Open loops: a follow-up a report recommended, tracked from the report.
+  const asOf = (cases.values().next().value as CaseState | undefined)?.asOf ?? new Date().toISOString();
+  const fromReports = orderLoops(cases, asOf).filter((l) => l.source === "report");
+  buried = fromReports.length;
+  const buriedOpen = fromReports.filter((l) => l.status === "waiting" && !l.steps.ordered).length;
   lateDays.sort((a, b) => a - b);
   const medianLate = lateDays.length ? lateDays[Math.floor(lateDays.length / 2)] : 0;
-  return { patients: cases.size, found, buried, closedWithProof, falseCaught, spoken, patientVoice, silent, medianLate, overdue: lateDays.length };
+  return { patients: cases.size, found, buried, buriedOpen, closedWithProof, falseCaught, spoken, patientVoice, silent, medianLate, overdue: lateDays.length };
 }
 
 export function Impact() {
@@ -41,7 +45,7 @@ export function Impact() {
   if (!cases) return <Skeleton className="mb-3 h-[132px]" />;
   const m = impactOf(cases);
   const tiles: { icon: typeof Timer; n: number; label: string; hint: string; tone: Tone; wide?: boolean }[] = [
-    { icon: FileSearch, n: m.buried, label: "Buried recommendations found", hint: "follow-ups written inside a report, not as an order", tone: "violet", wide: true },
+    { icon: FileSearch, n: m.buried, label: "Buried recommendations found", hint: `follow-ups a report recommended; ${m.buriedOpen} still never ordered`, tone: "violet", wide: true },
     { icon: ShieldCheck, n: m.closedWithProof, label: "Verified with proof", hint: "evidence found, then a clinician verified", tone: "emerald" },
     { icon: EyeOff, n: m.silent, label: "Closed with no alert", hint: "nobody was bothered", tone: "teal" },
     { icon: MessageSquareWarning, n: m.falseCaught, label: "False completions caught", hint: "a visit that wasn't the follow-up", tone: "orange" },
@@ -67,7 +71,7 @@ export function Impact() {
               <span className="grid h-6 w-6 place-items-center rounded-md" style={{ background: `color-mix(in srgb, ${TONE_VAR[t.tone]} 12%, white)`, color: TONE_VAR[t.tone] } as CSSProperties}>
                 <t.icon size={13} />
               </span>
-              <span className="text-[20px] leading-none font-semibold">
+              <span className="stat-num text-[24px] leading-none">
                 <CountUp value={t.n} />
               </span>
             </div>

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Bus, CalendarDays, CheckCircle2, CircleDollarSign, Clock3, Languages, PhoneOff, ClipboardList, Lock, MessageSquare, Phone, Volume2 } from "lucide-react";
+import { Bus, CalendarDays, FileWarning, Hourglass, CheckCircle2, CircleDollarSign, Clock3, Languages, PhoneOff, ClipboardList, Lock, MessageSquare, Phone, Volume2 } from "lucide-react";
 import { guessSpeech, say } from "./case/PatientComms";
 import Link from "next/link";
 import type { CaseState, Patient, PatientView } from "@/shared/types";
@@ -14,7 +14,21 @@ export function PatientViewScreen() {
   const [pid, setPid] = useState<string | null>(null);
   const [view, setView] = useState<PatientView | null>(null);
   const [err, setErr] = useState<string | null>(null);
-  const chosen = pid ?? patients.data?.find((p) => p.id === "pat_rosa_delgado")?.id ?? patients.data?.[0]?.id ?? null;
+  /** How many approved next steps each patient can see, asked AS that patient (same server filter). */
+  const [shared, setShared] = useState<Record<string, number> | null>(null);
+  useEffect(() => {
+    const list = patients.data;
+    if (!list?.length) return;
+    let live = true;
+    Promise.all(list.map((x) => apiGet<PatientView>(`/api/patient-view/${x.id}`, { kind: "patient", patientId: x.id }).then((v) => [x.id, v.nextSteps.length] as const).catch(() => [x.id, 0] as const))).then((pairs) => {
+      if (live) setShared(Object.fromEntries(pairs));
+    });
+    return () => {
+      live = false;
+    };
+  }, [patients.data]);
+  const firstShared = patients.data?.find((x) => (shared?.[x.id] ?? 0) > 0)?.id;
+  const chosen = pid ?? (shared ? (firstShared ?? patients.data?.find((p) => p.id === "pat_rosa_delgado")?.id ?? patients.data?.[0]?.id ?? null) : null);
   useEffect(() => {
     if (!chosen) return;
     let live = true;
@@ -43,7 +57,7 @@ export function PatientViewScreen() {
         </div>
         <div className="ml-auto flex items-center gap-2">
           <span className="text-[12px] text-ink-3">Preview as</span>
-          <Dropdown value={chosen} width={220} options={(patients.data ?? []).map((x) => ({ value: x.id, label: x.name, icon: <Avatar id={x.id} name={x.name} size={18} /> }))} onChange={setPid} />
+          <Dropdown value={chosen} width={260} options={[...(patients.data ?? [])].sort((a, b) => (shared?.[b.id] ?? 0) - (shared?.[a.id] ?? 0)).map((x) => ({ value: x.id, label: (shared?.[x.id] ?? 0) > 0 ? `${x.name} · ${shared![x.id]} shared` : x.name, icon: <Avatar id={x.id} name={x.name} size={18} /> }))} onChange={setPid} />
         </div>
       </div>
 
@@ -169,6 +183,8 @@ const REASONS = [
   { kind: "no_appointment", label: "The times don't work", icon: Clock3, note: "The appointment times don't work for me." },
   { kind: "referral_not_received", label: "Nobody called me", icon: PhoneOff, note: "Nobody has called me to set this up." },
   { kind: "language", label: "I need an interpreter", icon: Languages, note: "I need help in my language." },
+  { kind: "insurance", label: "Waiting on insurance", icon: FileWarning, note: "My insurance hasn't approved it yet." },
+  { kind: "patient_preference", label: "I'd rather wait", icon: Hourglass, note: "I want to put this off for now." },
 ] as const;
 
 /** The patient's side of the loop: one tap records a patient-reported barrier the staff worklist shows. */

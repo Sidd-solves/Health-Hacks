@@ -6,7 +6,7 @@
 import { useEffect, useState } from "react";
 import type { Actor, Appointment, CaseState, Order, Patient, Task, WorklistRow } from "@/shared/types";
 import { apiGet, useSession } from "./api";
-import { plainWhy, relDays } from "./labels";
+import { currentStep, plainWhy, relDays } from "./labels";
 import { dueWindow } from "./timing";
 
 export function useAllCases() {
@@ -60,7 +60,43 @@ export interface OrderLoop {
   /** Who has to act now, and whether a person confirmed it or CareThread only suggests it. */
   actor: { name: string; confirmed: boolean } | null;
   barrier?: string;
+  /** Where the loop came from: a signed order, a report's recommendation, or something said in a visit. */
+  source: "order" | "report" | "visit";
+  /** Past its documented window (follow-ups) or a long wait with nothing back (orders). */
+  late: boolean;
 }
+
+const ORDER_STEPS = ["ordered", "scheduled", "performed", "resulted", "reviewed"] as const;
+/** A later step proves the earlier ones: a result can't exist without the test being done. */
+function cumulative(steps: OrderLoop["steps"]): OrderLoop["steps"] {
+  const out = { ...steps };
+  let seen = false;
+  for (let i = ORDER_STEPS.length - 1; i >= 0; i--) {
+    const k = ORDER_STEPS[i];
+    if (out[k]) seen = true;
+    else if (seen) out[k] = "yes";
+  }
+  return out;
+}
+
+const STOP = new Set(["up", "in", "of", "to", "or", "at", "on", "by", "w", "follow", "followup", "with", "and", "the", "for", "repeat", "months", "month", "weeks", "week", "days", "year", "years", "within", "after", "from", "this", "date", "further", "evaluation", "outpatient", "referral", "full", "test", "tests"]);
+const things = (t: string) =>
+  new Set(
+    t.toLowerCase().replace(/\bhrct\b/g, "ct").replace(/\bpfts\b/g, "pft").replace(/pulmonary function/g, "pft").split(/[^a-z0-9]+/).filter((w) => w.length >= 2 && !STOP.has(w) && !/^\d+$/.test(w)),
+  );
+/** Do an order and a recommendation name the same thing (CT, PFT, GI, ...)? */
+function sharesThing(a: string, b: string) {
+  const A = things(a.split("(")[0]);
+  const B = things(b.split("(")[0]);
+  return [...A].some((w) => B.has(w));
+}
+
+const kindFromText = (t: string): Order["kind"] =>
+  /referr|consult|\bsee (?:a|an|the)\b|ologist|surgeon|specialist|clinic\b/i.test(t)
+    ? "referral"
+    : /\b(?:ct|mri|pet|x-?ray|ultrasound|imaging|scan|mammogra|echocardio|doppler|dexa|colonoscopy|endoscopy)\b/i.test(t)
+      ? "imaging"
+      : "test";
 
 /**
  * Late means past the documented window AND not done yet. A follow-up whose proof arrived (waiting
@@ -118,11 +154,64 @@ export function orderLoops(cases: Map<string, CaseState>, now: string): OrderLoo
         daysOpen: o.orderedAt ? Math.max(0, relDays(o.orderedAt, end ?? now)) : null,
         resultTitle: resultDoc?.title,
         task,
-        reason: barrier ? (barrier.nextAction ?? barrier.kind.replace(/_/g, " ")) : task && !isClosed(task.outcome) ? plainWhy(task.due.why).split(". ")[0] : undefined,
+        reason: barrier ? (barrier.nextAction ? currentStep(barrier.nextAction, now) : barrier.kind.replace(/_/g, " ")) : task && !isClosed(task.outcome) ? plainWhy(task.due.why).split(". ")[0] : undefined,
         steps,
         appts,
         actor: act,
         barrier: barrier ? barrier.kind.replace(/_/g, " ") : undefined,
+        source: spoken ? "visit" : "order",
+        late: (status === "waiting" || status === "not_ordered") && (task ? (lateness(task, now) ?? 0) > 0 || (o.orderedAt ? relDays(o.orderedAt, now) > 21 : false) : o.orderedAt ? relDays(o.orderedAt, now) > 21 : false),
+      });
+      out[out.length - 1].steps = cumulative(steps);
+    }
+    // Follow-ups with no order behind them: a report recommended it, or a doctor said it in a visit.
+    // These are the loops that slip most, so they belong here too.
+    for (const t of s.tasks) {
+      if (t.orderId || t.kind === "barrier" || t.kind === "result_review") continue;
+      const finding = t.recommendationOf ? s.findings.find((f) => f.id === t.recommendationOf) : undefined;
+      const tm = t.due.timing;
+      // Already ordered: a later order on the same concern for the same thing is this loop, shown once.
+      const recAt = s.documents.find((d) => d.id === finding?.citations[0]?.documentId)?.occurredAt;
+      const covered = s.orders.some(
+        (o) => (!o.concernIds.length || !t.concernIds.length || o.concernIds.some((c) => t.concernIds.includes(c))) && (!recAt || !o.orderedAt || o.orderedAt.slice(0, 10) >= recAt.slice(0, 10)) && sharesThing(o.label, t.title),
+      );
+      if (covered) continue;
+      const srcDoc = s.documents.find((d) => d.id === (finding?.citations[0]?.documentId ?? s.concerns.find((c) => t.concernIds.includes(c.id))?.citations?.[0]?.documentId));
+      const said = t.kind === "clarification" && /^said in the visit/i.test(t.title);
+      const proof = t.evidence.find((e) => e.supports === "completion");
+      const proofDoc = proof ? s.documents.find((d) => d.id === proof.documentId) : undefined;
+      const status: OrderLoop["status"] =
+        t.outcome === "verified" ? "reviewed"
+          : t.outcome === "declined" || t.outcome === "replaced" || t.outcome === "deferred" ? "canceled"
+            : PROVEN.has(t.outcome) ? "resulted"
+              : said ? "not_ordered" : "waiting";
+      const barrier = s.barriers.find((b) => b.taskId === t.id && b.status !== "addressed");
+      const startAt = srcDoc?.occurredAt ?? (tm.kind === "interval" ? (tm.anchor ?? undefined) : undefined);
+      const steps: OrderLoop["steps"] = cumulative({
+        performed: proof ? (proofDoc?.occurredAt ?? "yes") : undefined,
+        resulted: proof ? (proofDoc?.occurredAt ?? "yes") : undefined,
+        reviewed: t.outcome === "verified" ? "yes" : undefined,
+      });
+      const team = s.patient.careTeam;
+      const owner = t.owner.state !== "none" && t.owner.name ? { name: t.owner.name, confirmed: t.owner.state === "acknowledged" || t.owner.state === "assigned" } : null;
+      const clin = team.find((m) => m.role === "clinician")?.name;
+      const coord = team.find((m) => m.role === "coordinator")?.name;
+      const act = status === "canceled" || status === "reviewed" ? null : owner ?? (status === "resulted" ? (clin ? { name: clin, confirmed: false } : null) : coord ? { name: coord, confirmed: false } : clin ? { name: clin, confirmed: false } : null);
+      const label = t.title.replace(/^said in the visit,? never ordered:?\s*/i, "").replace(/\s*\((?:[^()]|\([^()]*\))*\)?\s*$/, "").replace(/…\)?$/, "").trim() || t.title;
+      out.push({
+        patient: s.patient,
+        order: { id: `task:${t.id}`, kind: kindFromText(t.title), label, reason: finding?.description, concernIds: t.concernIds, orderedAt: startAt, state: "requested", citations: finding?.citations ?? [] },
+        status,
+        daysOpen: startAt ? Math.max(0, relDays(startAt, proofDoc?.occurredAt ?? now)) : null,
+        resultTitle: proofDoc?.title,
+        task: t,
+        reason: barrier ? (barrier.nextAction ? currentStep(barrier.nextAction, now) : barrier.kind.replace(/_/g, " ")) : !isClosed(t.outcome) ? plainWhy(t.due.why).split(". ")[0] : undefined,
+        steps,
+        appts: s.appointments.filter((a) => t.evidence.some((e) => e.documentId === a.documentId)),
+        actor: act,
+        barrier: barrier ? barrier.kind.replace(/_/g, " ") : undefined,
+        source: said ? "visit" : "report",
+        late: (status === "waiting" || status === "not_ordered") && (lateness(t, now) ?? 0) > 0,
       });
     }
   }
