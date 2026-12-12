@@ -1,0 +1,11 @@
+{
+ "step": "propose_escalation",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_escalation@2",
+ "recordedAt": "2026-12-12T14:18:02.878Z",
+ "output": {
+  "what": "Ask Dr. Samir Chaudhry to confirm whether he owns follow-up of the outstanding fasting lipid panel, or to name who does.",
+  "why": "The fasting lipid panel ordered 2026-06-03 has no result, although other tests ordered with it have arrived. Ownership is only suggested (Dr. Samir Chaudhry), not confirmed.",
+  "draft": "Dr. Chaudhry, a fasting lipid panel ordered on 2026-06-03 has no result on file. Other tests ordered at the same time have results, but this one is not among them. You are listed as the suggested owner for this item. Could you confirm whether you will follow up on the missing result, or tell us who should? This draft is for review and has not been sent."
+ }
+}

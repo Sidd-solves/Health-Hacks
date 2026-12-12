@@ -1,0 +1,24 @@
+{
+ "step": "visit_catch",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "visit_catch@1",
+ "recordedAt": "2026-12-11T18:28:57.034Z",
+ "output": {
+  "items": [
+   {
+    "line": 1,
+    "kind": "imaging",
+    "what": "MRI of the left knee",
+    "when": "in one month",
+    "quote": "You need an MRI of your left knee in one month"
+   },
+   {
+    "line": 1,
+    "kind": "referral",
+    "what": "orthopedic surgeon",
+    "when": "after the MRI",
+    "quote": "I want you to see an orthopedic surgeon after that"
+   }
+  ]
+ }
+}

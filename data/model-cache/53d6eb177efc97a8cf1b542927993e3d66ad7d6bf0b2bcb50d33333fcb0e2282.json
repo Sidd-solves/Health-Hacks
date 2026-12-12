@@ -1,0 +1,25 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-12-11T18:32:56.160Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "date",
+    "quote": "You need an MRI of your left knee in one month",
+    "description": "MRI of left knee timed for one month after the visit (visit date 2026-10-15); the timing was not captured with the extracted MRI order."
+   },
+   {
+    "kind": "recommendation",
+    "quote": "I want you to see an orthopedic surgeon after that.",
+    "description": "Orthopedic surgeon referral is sequenced after the MRI; the sequencing was not captured with the extracted order."
+   },
+   {
+    "kind": "date",
+    "quote": "let's do blood work next week to check your sugar",
+    "description": "Blood work is timed for next week and its purpose is to check sugar; the timing and reason were not captured with the extracted order."
+   }
+  ]
+ }
+}

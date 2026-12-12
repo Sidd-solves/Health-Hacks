@@ -1,0 +1,11 @@
+{
+ "step": "propose_escalation",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_escalation@2",
+ "recordedAt": "2026-12-12T14:18:05.875Z",
+ "output": {
+  "what": "Ask Dr. Kofi Mensah to confirm whether he owns the follow-up left breast ultrasound due around Aug 11, 2026, or to name who does.",
+  "why": "The report recommends a follow-up left breast ultrasound in 6 months (BI-RADS 3 - Probably benign) after the Feb 11, 2026 diagnostic mammogram and ultrasound, which puts it at about Aug 11, 2026. Dr. Mensah is only the suggested owner, and no confirmed owner is documented.",
+  "draft": "Dr. Mensah, the Feb 11, 2026 diagnostic mammogram and ultrasound of the left breast recommends a follow-up left breast ultrasound in 6 months (ASSESSMENT: BI-RADS 3 - Probably benign), which falls around Aug 11, 2026. You are listed as the suggested owner of this follow-up, but ownership has not been confirmed. Please confirm whether you will own the order and scheduling, or tell us who should. Reply to this message or add it to the next team agenda."
+ }
+}
