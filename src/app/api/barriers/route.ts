@@ -3,6 +3,9 @@ import { recordBarrier, updateBarrier } from "@/engine/commands";
 import { handle, idempotencyKey, ok, parse, patientForEntity, readJson, withActor } from "@/engine/http";
 import { Barrier, BarrierKind, Citation } from "@/engine/schemas/contract";
 
+// One shared limit for every API route, so Vercel runs them all in one function that shares the demo clinic.
+export const maxDuration = 300;
+
 
 /** Record a barrier: { actor, taskId, kind, note, citations? }. Without a cited source it is recorded as a question to investigate. */
 export const POST = handle(async (req) => {

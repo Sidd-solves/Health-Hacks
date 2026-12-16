@@ -3,6 +3,9 @@ import { answerQuestion } from "@/engine/commands";
 import { EntityIdParam, handle, idempotencyKey, ok, parse, patientForEntity, readJson, withActor } from "@/engine/http";
 import { ClarifyingQuestion } from "@/engine/schemas/contract";
 
+// One shared limit for every API route, so Vercel runs them all in one function that shares the demo clinic.
+export const maxDuration = 300;
+
 
 /** Answer a clarifying question: { actor, answer }. The answer keeps its source (patient-reported stays patient-reported). */
 export const POST = handle(async (req, ctx: { params: Promise<{ id: string }> }) => {

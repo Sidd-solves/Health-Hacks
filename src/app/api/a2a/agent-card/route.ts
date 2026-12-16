@@ -1,6 +1,9 @@
 import { handle, ok } from "@/engine/http";
 import { agentCard } from "@/engine/mcp/server";
 
+// One shared limit for every API route, so Vercel runs them all in one function that shares the demo clinic.
+export const maxDuration = 300;
+
 /** The public origin a remote client should use: behind a proxy or tunnel that's the forwarded host, never localhost. */
 function publicOrigin(req: Request) {
   // Proxies can chain these headers ("https, https"): the first value is the client-facing one.

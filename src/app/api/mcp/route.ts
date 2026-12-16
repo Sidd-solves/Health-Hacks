@@ -1,6 +1,9 @@
 import { actorFromHeader, DEMO_DEFAULT_ACTOR, handle, readJson } from "@/engine/http";
 import { handleRpc } from "@/engine/mcp/server";
 
+// One shared limit for every API route, so Vercel runs them all in one function that shares the demo clinic.
+export const maxDuration = 300;
+
 /**
  * MCP (Streamable HTTP, stateless, JSON responses). POST a JSON-RPC message or
  * batch. The caller's actor comes from the x-carethread-actor header; write tools require it.

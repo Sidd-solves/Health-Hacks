@@ -3,7 +3,7 @@ import { handle, parse, readJson, withActor } from "@/engine/http";
 import { assertAllowed } from "@/engine/permissions";
 import { deepRead } from "@/ai/deepRead";
 
-export const maxDuration = 120;
+export const maxDuration = 300;
 
 const Doc = z.object({ id: z.string().max(80), type: z.string().max(40), title: z.string().max(200), date: z.string().max(20), text: z.string().max(8000) });
 

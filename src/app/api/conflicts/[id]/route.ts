@@ -3,6 +3,9 @@ import { resolveConflict } from "@/engine/commands";
 import { EntityIdParam, handle, idempotencyKey, ok, parse, patientForEntity, readJson, withActor } from "@/engine/http";
 import { Conflict } from "@/engine/schemas/contract";
 
+// One shared limit for every API route, so Vercel runs them all in one function that shares the demo clinic.
+export const maxDuration = 300;
+
 
 /** Resolve, request evidence, or leave a conflict explicitly unresolved: { actor, status, note }. */
 export const POST = handle(async (req, ctx: { params: Promise<{ id: string }> }) => {

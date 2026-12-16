@@ -4,6 +4,9 @@ import { actorFromHeader, handle, ok, parse, readJson, withActor } from "@/engin
 import { assertAllowed } from "@/engine/permissions";
 import { Patient } from "@/engine/schemas/contract";
 
+// One shared limit for every API route, so Vercel runs them all in one function that shares the demo clinic.
+export const maxDuration = 300;
+
 
 export const GET = handle(async (req) => {
   assertAllowed((await actorFromHeader(req)), "read_worklist");

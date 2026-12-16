@@ -2,6 +2,9 @@ import { connection } from "next/server";
 import { getStore } from "@/engine/db";
 import { handle, ok } from "@/engine/http";
 
+// One shared limit for every API route, so Vercel runs them all in one function that shares the demo clinic.
+export const maxDuration = 300;
+
 
 /** Current simulated date. `simulated: true` means the UI must label it as a simulation. */
 export const GET = handle(async () => {

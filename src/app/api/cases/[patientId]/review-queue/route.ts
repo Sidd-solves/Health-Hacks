@@ -4,6 +4,9 @@ import { resolveReviewItem } from "@/engine/commands";
 import { actorFromHeader, handle, ok, parse, PatientIdParam, readJson, withActor } from "@/engine/http";
 import { assertAllowed } from "@/engine/permissions";
 
+// One shared limit for every API route, so Vercel runs them all in one function that shares the demo clinic.
+export const maxDuration = 300;
+
 /** Everything waiting for a human: low-confidence/rejected extractions, failed steps, possible misses. Never silently dropped. */
 export const GET = handle(async (req, ctx: { params: Promise<{ patientId: string }> }) => {
   const patientId = parse(PatientIdParam, (await ctx.params).patientId, "patient id");

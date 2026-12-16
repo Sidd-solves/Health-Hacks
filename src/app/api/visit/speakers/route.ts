@@ -3,7 +3,7 @@ import { handle, parse, readJson, withActor } from "@/engine/http";
 import { assertAllowed } from "@/engine/permissions";
 import { labelSpeakers } from "@/ai/visitSpeakers";
 
-export const maxDuration = 60;
+export const maxDuration = 300;
 
 /** POST { actor, lines[] } -> { source: "model", turns[] } or { source: "unavailable" } (live AI off, no recording). */
 export const POST = handle(async (req) => {

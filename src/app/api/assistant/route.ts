@@ -4,7 +4,7 @@ import { handle, parse, readJson, withActor } from "@/engine/http";
 import { assertAllowed } from "@/engine/permissions";
 import { askClaude } from "@/ai/assistant";
 
-export const maxDuration = 120;
+export const maxDuration = 300;
 
 /**
  * POST { actor, patientId, question } -> { source: "model", headline, answered, lines[{ text, cite }], model, cached }

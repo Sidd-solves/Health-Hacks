@@ -5,6 +5,9 @@ import { handle, parse, patientForEntity, readJson, withActor } from "@/engine/h
 import { assertAllowed } from "@/engine/permissions";
 import { LANGUAGES, explainForPatient, type Lang } from "@/ai/patientExplanation";
 
+// One shared limit for every API route, so Vercel runs them all in one function that shares the demo clinic.
+export const maxDuration = 300;
+
 /**
  * POST { actor, taskId, language, patientId? } -> { title, text, language, source, needsReview }
  * A DRAFT for clinician approval. Nothing reaches the patient until a clinician approves it.

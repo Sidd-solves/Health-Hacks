@@ -4,6 +4,9 @@ import { getStore } from "@/engine/db";
 import { notFound } from "@/engine/errors";
 import { Document } from "@/engine/schemas/contract";
 
+// One shared limit for every API route, so Vercel runs them all in one function that shares the demo clinic.
+export const maxDuration = 300;
+
 
 export const GET = handle(async (req, ctx: { params: Promise<{ id: string }> }) => {
   const id = parse(EntityIdParam, (await ctx.params).id, "document id");
