@@ -43,7 +43,7 @@ const clone = <T>(v: T): T => structuredClone(v);
 
 export class MemoryStore implements Store {
   readonly kind: "memory" | "file";
-  private state: State;
+  protected state: State;
 
   constructor(private readonly filePath?: string) {
     this.kind = filePath ? "file" : "memory";
@@ -56,6 +56,14 @@ export class MemoryStore implements Store {
         this.state = empty();
       }
     }
+  }
+
+  /** Redis store: snapshot / restore the whole demo state. */
+  exportState(): string {
+    return JSON.stringify(this.state);
+  }
+  importState(json: string | null): void {
+    this.state = json ? { ...empty(), ...JSON.parse(json) } : empty();
   }
 
   private persist() {

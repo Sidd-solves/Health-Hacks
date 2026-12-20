@@ -9,7 +9,7 @@ import { unstable_rethrow } from "next/navigation";
 import type { Actor } from "@/shared/types";
 import { EngineError, STATUS_FOR_CODE } from "./errors";
 import * as S from "./schemas/contract";
-import { getStore } from "./db";
+import { getStore, withStoreRequest } from "./db";
 import { loadCase } from "./service/caseStore";
 
 /**
@@ -113,7 +113,7 @@ export function errorResponse(e: unknown): Response {
 export function handle<C>(fn: (req: Request, ctx: C) => Promise<Response>) {
   return async (req: Request, ctx: C) => {
     try {
-      return await fn(req, ctx);
+      return await withStoreRequest(() => fn(req, ctx));
     } catch (e) {
       // Let Next.js internal control-flow errors (prerender bailout, etc.) through.
       unstable_rethrow(e);

@@ -1,4 +1,5 @@
 import { after } from "next/server";
+import { withStoreRequest } from "@/engine/db";
 import { z } from "zod";
 import { handle, ok, parse, readJson, withActor } from "@/engine/http";
 import { importPacket, processImported } from "@/engine/packetImport";
@@ -27,6 +28,6 @@ const Body = withActor({
 export const POST = handle(async (req) => {
   const b = parse(Body, await readJson(req), "body");
   const r = await importPacket({ patient: b.patient, records: b.records, sourceName: b.sourceName }, b.actor);
-  after(() => processImported(r.patientId, r.documents, b.actor, b.filePages));
+  after(() => withStoreRequest(() => processImported(r.patientId, r.documents, b.actor, b.filePages)));
   return ok(r, undefined, 202);
 });
