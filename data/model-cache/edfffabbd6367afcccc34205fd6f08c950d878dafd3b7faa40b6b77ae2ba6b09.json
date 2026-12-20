@@ -1,0 +1,56 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-12-01T03:33:25.523Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "Suspected obstructive sleep apnea",
+    "status": "suspected",
+    "status_words": "Suspected obstructive sleep apnea",
+    "quote": "A/P: Suspected obstructive sleep apnea.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "Re-refer to sleep center",
+    "kind": "referral",
+    "quote": "Re-refer to sleep center.",
+    "reason_quote": null,
+    "reason": null,
+    "concern_labels": [
+     "Suspected obstructive sleep apnea"
+    ],
+    "ordered_date": "2026-07-28",
+    "status_words": "Re-refer",
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [
+   {
+    "quote": "Sleep study 7/21 was canceled, will re-refer.",
+    "date": null,
+    "status": "canceled",
+    "status_quote": "was canceled",
+    "purpose": "Sleep study",
+    "purpose_quote": "Sleep study 7/21",
+    "department": null,
+    "procedure_performed": null
+   }
+  ],
+  "suggested_reasons": [
+   {
+    "order_label": "Re-refer to sleep center",
+    "text": "Likely to evaluate suspected obstructive sleep apnea, given the note's assessment (interpretation, not written as the reason)."
+   }
+  ],
+  "awaited_records": [],
+  "embedded_instructions": []
+ }
+}

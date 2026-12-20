@@ -1,0 +1,21 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-28T18:29:56.966Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_638e2522b308f28c",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "Imaging of the left side only. No abnormality on the left."
+    ],
+    "explanation": "The task requires follow-up ultrasound of the right ovary cyst. This transvaginal pelvic ultrasound imaged the left side only, so it does not cover the right ovarian cyst and does not complete the requested follow-up.",
+    "performed_date": "2026-03-24",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

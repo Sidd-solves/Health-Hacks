@@ -1,0 +1,31 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-29T23:55:30.011Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_1a767cc8971e2fba",
+    "relation": "partially_satisfies",
+    "quotes": [
+     "CT chest 3/9 reviewed - CT negative for pneumonia, findings c/w bronchitis."
+    ],
+    "explanation": "The note says a chest CT dated 3/9 was reviewed, which suggests the CT was performed and a result exists. The note does not say whether the CT was with or without contrast, and it does not include the report itself. So it cannot be confirmed as the ordered CT chest without contrast.",
+    "performed_date": "2026-03-09",
+    "review_date": null
+   },
+   {
+    "task_id": "task_7a4d41366b39c151",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "CT chest 3/9 reviewed - CT negative for pneumonia, findings c/w bronchitis."
+    ],
+    "explanation": "The visit was for cough/bronchitis follow-up. The 3/9 CT was reviewed for pneumonia and the note does not mention the 8 mm right upper lobe nodule or a nodule follow-up. It is not documented as the 6-12 month surveillance chest CT, and it is not clear it falls after the recommendation date, so the nodule follow-up is not shown as done.",
+    "performed_date": "2026-03-09",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

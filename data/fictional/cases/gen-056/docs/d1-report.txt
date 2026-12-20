@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: KAUR, HIROSHI     MRN: FIC-732421     DOB: 10/08/1977
+
+RIVERBEND OUTPATIENT IMAGING - DEPARTMENT OF RADIOLOGY
+CT ABDOMEN AND PELVIS WITH IV CONTRAST
+Exam date/time: 04/21/2026 14:48
+Ordering: Sofia Marquez, MD
+Interpreting: Ellen Marchetti, MD
+
+CLINICAL INDICATION: Left lower quadrant pain, eval diverticulitis.
+COMPARISON: None.
+
+FINDINGS:
+Kidneys: 0.8 cm minimally complex cystic lesion in the left kidney with thin septations.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 0.8 cm minimally complex left renal cyst (Bosniak IIF). Recommend follow-up renal ultrasound in 1 year to document stability.
+
+Dictated/signed: Ellen Marchetti, MD   04/21/2026 14:34

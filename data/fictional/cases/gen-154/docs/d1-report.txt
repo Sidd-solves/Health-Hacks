@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: DIALLO, AISHA     MRN: FIC-125507     DOB: 11/20/1979
+
+BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY
+XR CHEST 2 VIEWS
+Exam date/time: 01/17/2026 10:35
+Ordering: Helen Osei, MD
+Interpreting: Omar Farouk, MD
+
+CLINICAL INDICATION: Cough and fever.
+COMPARISON: None.
+
+FINDINGS:
+Lungs: patchy airspace opacity in the right lower lobe.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. Right lower lobe airspace opacity. Recommend follow-up chest radiograph to ensure resolution.
+
+Dictated/signed: Omar Farouk, MD   01/17/2026 10:27

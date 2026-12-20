@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-28T18:27:44.449Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "FRIEDMAN, AISHA",
+  "patient_name_quote": "Patient: FRIEDMAN, AISHA",
+  "patient_dob": "1983-10-12",
+  "patient_dob_quote": "DOB: 10/12/1983",
+  "occurred": {
+   "date": "2026-01-26T17:05",
+   "quote": "Exam date/time: 01/26/2026 17:05"
+  },
+  "documented": {
+   "date": "2026-01-26T17:12",
+   "quote": "Dictated/signed: Omar Farouk, MD   01/26/2026 17:12"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Omar Farouk, MD",
+  "author_quote": "Interpreting: Omar Farouk, MD",
+  "organization": "BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY",
+  "organization_quote": "BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

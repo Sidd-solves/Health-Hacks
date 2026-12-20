@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-12-01T03:17:33.544Z",
+ "output": {
+  "detected_type": "visit_note",
+  "patient_name": "Denise Carter",
+  "patient_name_quote": "Patient: Denise Carter DOB: 07/22/1965",
+  "patient_dob": "1965-07-22",
+  "patient_dob_quote": "DOB: 07/22/1965",
+  "occurred": {
+   "date": "2026-04-20",
+   "quote": "Date of service: 04/20/2026"
+  },
+  "documented": {
+   "date": "2026-04-20T12:31",
+   "quote": "Amara Chen, MD 04/20/2026 12:31"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Amara Chen, MD",
+  "author_quote": "Provider: Amara Chen, MD",
+  "organization": "Northside Family Medicine",
+  "organization_quote": "NORTHSIDE FAMILY MEDICINE",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

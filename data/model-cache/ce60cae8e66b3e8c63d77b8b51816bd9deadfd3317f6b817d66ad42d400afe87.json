@@ -1,0 +1,26 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-12-01T03:34:08.236Z",
+ "output": {
+  "concerns": [],
+  "orders": [
+   {
+    "label": "Ultrasound-guided biopsy of the right breast",
+    "kind": "test",
+    "quote": "Plan: ultrasound-guided biopsy of the right breast.",
+    "reason_quote": "Mammogram 2/10 showed a 12 mm mass in the RIGHT breast.",
+    "reason": "12 mm mass in right breast on mammogram",
+    "concern_labels": [],
+    "ordered_date": null,
+    "status_words": "Plan:",
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [],
+  "suggested_reasons": [],
+  "awaited_records": [],
+  "embedded_instructions": []
+ }
+}

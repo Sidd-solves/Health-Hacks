@@ -1,0 +1,49 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-12-01T22:03:25.365Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Possible occult fracture (continued concern), with no acute bony abnormalities on this exam",
+    "quote": "If there is continued concern for occult fracture, consider dedicated rib series.",
+    "location": null,
+    "laterality": "unknown",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "If there is continued concern for occult fracture, consider dedicated rib series.",
+     "modality": "dedicated rib series",
+     "body_site": "ribs",
+     "timing": {
+      "kind": "conditional",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": "If there is continued concern for occult fracture"
+     },
+     "conditions": [
+      "If there is continued concern for occult fracture"
+     ]
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language",
+      "unclear_timing"
+     ],
+     "would_resolve": "Clinician's statement on whether concern for occult fracture persists"
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

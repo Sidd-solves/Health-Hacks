@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-28T18:29:51.002Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "PATEL, BEATRIZ",
+  "patient_name_quote": "Patient: PATEL, BEATRIZ",
+  "patient_dob": "1959-01-22",
+  "patient_dob_quote": "DOB: 01/22/1959",
+  "occurred": {
+   "date": "2025-09-24T14:05",
+   "quote": "Exam date/time: 09/24/2025 14:05"
+  },
+  "documented": {
+   "date": "2025-09-24T14:12",
+   "quote": "Dictated/signed: Ingrid Halvorsen, MD   09/24/2025 14:12"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Ingrid Halvorsen, MD",
+  "author_quote": "Interpreting: Ingrid Halvorsen, MD",
+  "organization": "Cedar Hollow Hospital - Department of Radiology",
+  "organization_quote": "CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

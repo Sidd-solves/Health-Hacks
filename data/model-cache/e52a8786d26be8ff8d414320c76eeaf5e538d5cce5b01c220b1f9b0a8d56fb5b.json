@@ -1,0 +1,36 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-28T18:29:28.511Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "hypertension",
+    "status": "established",
+    "status_words": "hypertension, controlled",
+    "quote": "Assessment: hypertension, controlled.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [],
+  "appointments": [
+   {
+    "quote": "Date of visit: 10/21/2026",
+    "date": "2026-10-21",
+    "status": "attended",
+    "status_quote": "Date of visit: 10/21/2026",
+    "purpose": "blood pressure follow-up",
+    "purpose_quote": "Reason for visit: blood pressure follow-up.",
+    "department": "OUTPATIENT CLINIC",
+    "procedure_performed": null
+   }
+  ],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ }
+}

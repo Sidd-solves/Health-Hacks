@@ -1,0 +1,43 @@
+{
+ "id": "gen-143",
+ "title": "Generated: overdue, thyroid",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2026-04-15T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen143_yilmaz",
+  "name": "Emeka Yilmaz",
+  "dob": "1968-04-25",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-143-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Ultrasound thyroid",
+   "author": "Naveen Rao, MD",
+   "organization": "Bayside Diagnostic Imaging",
+   "occurredAt": "2026-01-10T12:05:00.000Z",
+   "documentedAt": "2026-01-10T12:12:00.000Z",
+   "availableAt": "2026-01-10T12:12:00.000Z",
+   "receivedAt": "2026-01-10T12:12:30.000Z",
+   "sourceName": "Bayside Diagnostic Imaging (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: overdue. Follow-up kind: thyroid."
+}

@@ -1,0 +1,43 @@
+{
+ "id": "gen-016",
+ "title": "Generated: upcoming, liver",
+ "scenarios": [],
+ "split": "heldout",
+ "demoStartClock": "2026-04-06T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen016_kaur",
+  "name": "Raul Kaur",
+  "dob": "1981-03-21",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-016-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "CT abdomen and pelvis with contrast",
+   "author": "Julia Tanaka, MD",
+   "organization": "Cedar Hollow Hospital",
+   "occurredAt": "2026-01-29T16:48:00.000Z",
+   "documentedAt": "2026-01-29T16:34:00.000Z",
+   "availableAt": "2026-01-29T16:34:00.000Z",
+   "receivedAt": "2026-01-29T16:34:30.000Z",
+   "sourceName": "Cedar Hollow Hospital (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: upcoming. Follow-up kind: liver."
+}

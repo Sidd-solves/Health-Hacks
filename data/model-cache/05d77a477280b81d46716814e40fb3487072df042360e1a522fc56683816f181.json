@@ -1,0 +1,42 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-28T18:24:31.805Z",
+ "output": {
+  "descriptor": {
+   "modality": "Ultrasound-guided FNA",
+   "body_site": "thyroid",
+   "laterality": "right",
+   "exam_date": "2026-01-04",
+   "exam_date_quote": "Exam date/time: 01/04/2026 11:00",
+   "order_reference": "ULTRASOUND-GUIDED FNA, THYROID",
+   "comparison_dates": [
+    "2025-12-05"
+   ],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Report states ultrasound-guided fine needle aspiration of the right thyroid nodule was performed without complication. No pathology/cytology result is included in this report.",
+  "summary_quotes": [
+   "Ultrasound-guided fine needle aspiration of the right thyroid nodule performed without complication."
+  ],
+  "values": [],
+  "clinician_interpretation": {
+   "text": "Ultrasound-guided fine needle aspiration of the right thyroid nodule performed without complication. No further follow-up is needed.",
+   "author": "Julia Tanaka, MD",
+   "quote": "Ultrasound-guided fine needle aspiration of the right thyroid nodule performed without complication. No further follow-up is needed."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "medium",
+   "uncertainty": [
+    "ambiguous_language",
+    "missing_source_info"
+   ],
+   "would_resolve": "The cytology/pathology result of the FNA specimen, to clarify whether 'No further follow-up is needed' refers only to the procedure."
+  },
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-30T00:14:51.757Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_c315fb1d3179a786",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "Unable to retrieve outside MRI report, portal down (Summit Ridge Imaging). No fax received."
+    ],
+    "explanation": "The log documents that retrieval of the outside MRI report failed, so the report has not been obtained or reviewed. The task to review the outside MRI report remains open. A retry is planned for 09/10 but no review is documented.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

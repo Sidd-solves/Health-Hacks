@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-29T23:47:25.978Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "finding",
+    "quote": "4 mm obstructing left UVJ stone with mild left hydroureteronephrosis.",
+    "description": "Obstructing 4 mm left ureterovesical junction stone with mild hydroureteronephrosis and perinephric stranding. This is the acute cause of the patient's presentation and may need urology or stone management follow-up. The report does not state a plan."
+   }
+  ]
+ }
+}

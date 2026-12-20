@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: LARSEN, MARCUS     MRN: FIC-846159     DOB: 05/19/1955
+
+CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY
+XR CHEST 2 VIEWS
+Exam date/time: 02/23/2026 10:05
+Ordering: Helen Osei, MD
+Interpreting: Ellen Marchetti, MD
+
+CLINICAL INDICATION: Cough and fever.
+COMPARISON: None.
+
+FINDINGS:
+Lungs: patchy airspace opacity in the right lower lobe.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. Right lower lobe airspace opacity. Recommend follow-up chest radiograph in 6-8 weeks to ensure resolution.
+
+Dictated/signed: Ellen Marchetti, MD   02/23/2026 10:12

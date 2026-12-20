@@ -1,0 +1,15 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: PATEL, ARJUN     MRN: FIC-635596     DOB: 08/28/1958
+Exam date/time: 10/13/2026 11:00
+
+CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY
+CT CHEST WITHOUT CONTRAST
+Ordering: Sofia Marquez, MD
+
+COMPARISON: CT CHEST WITHOUT CONTRAST 10/12/2025.
+
+FINDINGS:
+Previously noted 6 mm right upper lobe nodule is unchanged.
+
+IMPRESSION:
+1. Previously noted 6 mm right upper lobe nodule is unchanged. No further follow-up is needed.

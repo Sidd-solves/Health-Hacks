@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: FISCHER, PRIYA     MRN: FIC-630293     DOB: 01/25/1978
+
+LAKEVIEW IMAGING CENTER - DEPARTMENT OF RADIOLOGY
+MAMMOGRAM, DIAGNOSTIC
+Exam date/time: 09/02/2025 08:20
+Ordering: Amara Chen, MD
+Interpreting: Renee Dubois, MD
+
+CLINICAL INDICATION: Callback from screening.
+COMPARISON: None.
+
+FINDINGS:
+Breast: probably benign focal asymmetry in the right breast, upper outer quadrant.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. Probably benign focal asymmetry, right breast (BI-RADS 3). Short-interval follow-up diagnostic mammogram of the right breast is recommended in 6 months.
+
+Dictated/signed: Renee Dubois, MD   09/02/2025 08:20

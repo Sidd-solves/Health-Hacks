@@ -1,0 +1,85 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-30T02:17:44.624Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Tubular adenoma, 6 mm, ascending colon polyp, negative for high-grade dysplasia",
+    "quote": "A. Tubular adenoma, 6 mm. Negative for high-grade dysplasia.",
+    "location": "ascending colon",
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Per current guidelines, reccomend sur",
+     "modality": null,
+     "body_site": null,
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "low",
+     "uncertainty": [
+      "missing_source_info",
+      "incomplete_extraction",
+      "ambiguous_language"
+     ],
+     "would_resolve": "The full text of the pathology comment; the recommendation sentence is cut off after 'reccomend sur'."
+    }
+   },
+   {
+    "description": "Tubular adenoma, 4 mm, sigmoid colon polyp, negative for high-grade dysplasia",
+    "quote": "B. Tubular adenoma, 4 mm. Negative for high-grade dysplasia.",
+    "location": "sigmoid colon",
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Per current guidelines, reccomend sur",
+     "modality": null,
+     "body_site": null,
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "low",
+     "uncertainty": [
+      "missing_source_info",
+      "incomplete_extraction",
+      "ambiguous_language"
+     ],
+     "would_resolve": "The full text of the pathology comment; the recommendation sentence is cut off after 'reccomend sur'."
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

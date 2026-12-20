@@ -1,0 +1,43 @@
+{
+ "id": "gen-183",
+ "title": "Generated: overdue, liver",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2026-05-06T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen183_costa",
+  "name": "Carmen Costa",
+  "dob": "1969-11-20",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-183-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "CT abdomen and pelvis with contrast",
+   "author": "Ellen Marchetti, MD",
+   "organization": "Pinecrest Regional Medical Center",
+   "occurredAt": "2026-01-23T09:48:00.000Z",
+   "documentedAt": "2026-01-23T09:34:00.000Z",
+   "availableAt": "2026-01-23T09:34:00.000Z",
+   "receivedAt": "2026-01-23T09:34:30.000Z",
+   "sourceName": "Pinecrest Regional Medical Center (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: overdue. Follow-up kind: liver."
+}

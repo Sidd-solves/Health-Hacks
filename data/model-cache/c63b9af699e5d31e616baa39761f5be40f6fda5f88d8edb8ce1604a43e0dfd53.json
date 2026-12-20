@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-29T23:37:36.873Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "decision",
+    "quote": "No further follow-up is needed.",
+    "description": "Radiologist states that no further follow-up imaging is needed after the left lower lobe opacity resolved. This closes the follow-up loop and is a documented decision."
+   }
+  ]
+ }
+}

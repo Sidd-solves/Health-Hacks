@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-28T22:39:32.701Z",
+ "output": {
+  "user_id": null,
+  "team": null,
+  "reason": "The ordering clinician on the ultrasound was Raj Patel, MD, who is not on the care team list. No document names Dr. Amara Chen or Jordan Pike as responsible for arranging the FNA biopsy, so responsibility is unclear and the task goes to ownership review.",
+  "quote": "Ordering: Raj Patel, MD"
+ }
+}

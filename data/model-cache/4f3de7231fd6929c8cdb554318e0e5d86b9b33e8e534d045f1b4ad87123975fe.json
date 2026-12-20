@@ -1,0 +1,33 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-29T23:45:01.632Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_9603c08994e94afb",
+    "relation": "clinician_reviewed_complete",
+    "quotes": [
+     "Reviewed MRI liver 7/8 with patient by phone.",
+     "Benign hemangioma confirmed; radiology recommends no further imaging.",
+     "No further follow-up needed for the liver lesion."
+    ],
+    "explanation": "The NP documents review of the MRI liver (done 7/8) with the patient, confirmation of benign hemangioma, and that no further follow-up is needed for the liver lesion. The MRI date is given only as 7/8, with no year.",
+    "performed_date": null,
+    "review_date": null
+   },
+   {
+    "task_id": "task_64e6323b1d24e93f",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "RUQ symptoms resolved on low-fat diet."
+    ],
+    "explanation": "The note says the RUQ symptoms resolved, but no RUQ ultrasound was performed, scheduled, declined or replaced. The note does not document any decision about the ultrasound, so the task is not satisfied.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

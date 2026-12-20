@@ -1,0 +1,49 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-29T23:52:24.424Z",
+ "output": {
+  "descriptor": {
+   "modality": "High-resolution CT",
+   "body_site": "chest",
+   "laterality": "bilateral",
+   "exam_date": "2026-01-20",
+   "exam_date_quote": "Date of exam: 01/20/2026",
+   "order_reference": "HIGH-RESOLUTION CT CHEST WITHOUT CONTRAST (with prone and expiratory images)",
+   "comparison_dates": [
+    "2025-11"
+   ],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "HRCT chest reports mild basilar-predominant fibrotic interstitial lung abnormality, pattern \"most suggestive of early NSIP\"; \"RA-associated ILD favored over drug toxicity, though methotrexate effect cannot be excluded.\" Follow-up HRCT and PFTs are recommended in 3 months.",
+  "summary_quotes": [
+   "Mild basilar-predominant fibrotic interstitial lung abnormality, pattern most suggestive of early NSIP; RA-associated ILD favored over drug toxicity, though methotrexate effect cannot be excluded.",
+   "Recommend follow-up high-resolution CT chest and pulmonary function tests (PFTs) in 3 months to assess for progression."
+  ],
+  "values": [
+   {
+    "name": "Subcarinal node",
+    "value": "10",
+    "unit": "mm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Mediastinal nodes upper limits of normal (10 mm subcarinal), likely reactive."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "Mild basilar-predominant fibrotic interstitial lung abnormality, pattern most suggestive of early NSIP; RA-associated ILD favored over drug toxicity, though methotrexate effect cannot be excluded.",
+   "author": "Hiroshi Bellamy, MD",
+   "quote": "Mild basilar-predominant fibrotic interstitial lung abnormality, pattern most suggestive of early NSIP; RA-associated ILD favored over drug toxicity, though methotrexate effect cannot be excluded."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

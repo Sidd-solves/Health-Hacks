@@ -39,6 +39,8 @@ export const CONFIG = {
 
   /** A result counts as "new" on the worklist for this many days after it was recorded. */
   newResultDays: 14,
+  /** A lab drawn in clinic at the visit ("drawn in clinic today"): the result is expected within this many days. */
+  inClinicDrawResultDays: 2,
 
   /** Matching: scores at/above this become accepted edges; below -> proposed for human review. */
   matchAcceptThreshold: 0.8,
@@ -70,10 +72,15 @@ export const CONFIG = {
   /** Pipeline: model call retries before a run is marked failed + needs review. */
   maxStepRetries: 2,
 
+  /** Pipeline: a single model call that takes longer than this is abandoned (and retried, then marked failed). */
+  stepTimeoutMs: Number(process.env.CARETHREAD_STEP_TIMEOUT_MS ?? 90_000),
+
   /** Upload limits. */
   upload: {
     maxBytes: 8 * 1024 * 1024,
     maxTextChars: 400_000,
+    /** Scanned PDFs longer than this are flagged to split instead of being sent to vision whole. */
+    maxVisionPages: 15,
     allowedMimeTypes: [
       "text/plain",
       "application/pdf",

@@ -1,0 +1,36 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-12-12T15:17:56.180Z",
+ "output": {
+  "descriptor": {
+   "modality": "fine needle aspiration",
+   "body_site": "right lobe 1.8 cm TR4 nodule",
+   "laterality": "right",
+   "exam_date": "2026-03-04",
+   "exam_date_quote": "Procedure date: 2026-03-04",
+   "order_reference": "THYROID FINE NEEDLE ASPIRATION",
+   "comparison_dates": [
+    "2026-02-10"
+   ],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Thyroid fine needle aspiration of the right lobe 1.8 cm TR4 nodule reports cytology of benign follicular nodule (Bethesda II). The report recommends repeat thyroid ultrasound in 12-24 months.",
+  "summary_quotes": [
+   "Cytology: Benign follicular nodule (Bethesda II).",
+   "Recommendation: Repeat thyroid ultrasound in 12-24 months."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

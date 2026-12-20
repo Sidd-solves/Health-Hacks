@@ -1,0 +1,26 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-28T22:41:24.757Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "viral pharyngitis",
+    "status": "established",
+    "status_words": "Assessment: viral pharyngitis.",
+    "quote": "Assessment: viral pharyngitis.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [],
+  "appointments": [],
+  "suggested_reasons": [],
+  "awaited_records": [],
+  "embedded_instructions": []
+ }
+}

@@ -3,6 +3,9 @@ import { correctExtraction } from "@/engine/commands";
 import { toContractEvent } from "@/engine/events/append";
 import { handle, idempotencyKey, ok, parse, patientForEntity, readJson, withActor } from "@/engine/http";
 
+// One shared limit for every API route, so Vercel runs them all in one function that shares the demo clinic.
+export const maxDuration = 300;
+
 
 /** Correct an extracted fact: { actor, targetId, field, value, note }. A new event supersedes the old value; nothing is deleted. */
 export const POST = handle(async (req) => {

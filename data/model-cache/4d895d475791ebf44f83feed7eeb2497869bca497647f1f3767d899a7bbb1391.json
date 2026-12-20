@@ -1,0 +1,22 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-28T18:25:05.298Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_81b9b08e3c4d6905",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "Reason for visit: itchy rash on both forearms.",
+     "Assessment: contact dermatitis. Plan: topical steroid for two weeks."
+    ],
+    "explanation": "Visit was a dermatology visit for an itchy forearm rash; the task requires a follow-up pelvic ultrasound for a right ovarian cyst. No pelvic imaging was performed or scheduled.",
+    "performed_date": "2025-10-08",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

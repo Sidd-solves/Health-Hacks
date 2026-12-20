@@ -1,4 +1,5 @@
 import { after } from "next/server";
+import { withStoreRequest } from "@/engine/db";
 import { z } from "zod";
 import { actorFromHeader, handle, ok, parse } from "@/engine/http";
 import { assertAllowed } from "@/engine/permissions";
@@ -48,13 +49,13 @@ export const POST = handle(async (req) => {
   }
   assertAllowed(input.actor, "upload_document", { patientId: input.patientId });
   const doc = await receiveDocument(input);
-  after(async () => {
+  after(() => withStoreRequest(async () => {
     try {
       await validateDocument(doc.id, input.actor);
     } catch (e) {
       console.error("[documents] validation failed", doc.id, e);
     }
-  });
+  }));
   return ok(doc, S.Document, 202);
 });
 

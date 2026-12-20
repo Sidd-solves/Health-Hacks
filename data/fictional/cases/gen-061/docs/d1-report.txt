@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: MENSAH, DIEGO     MRN: FIC-208260     DOB: 06/18/1970
+
+BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY
+XR CHEST 2 VIEWS
+Exam date/time: 01/06/2026 12:35
+Ordering: Amara Chen, MD
+Interpreting: Omar Farouk, MD
+
+CLINICAL INDICATION: Cough and fever.
+COMPARISON: None.
+
+FINDINGS:
+Lungs: patchy airspace opacity in the left lower lobe.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. Left lower lobe airspace opacity. Recommend follow-up chest radiograph in 8 weeks to ensure resolution.
+
+Dictated/signed: Omar Farouk, MD   01/06/2026 12:27

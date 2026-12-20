@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: YILMAZ, PRIYA     MRN: FIC-122818     DOB: 06/07/1958
+
+CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY
+ULTRASOUND THYROID
+Exam date/time: 04/19/2026 14:48
+Ordering: Helen Osei, MD
+Interpreting: Ingrid Halvorsen, MD
+
+CLINICAL INDICATION: Palpable neck lump.
+COMPARISON: None.
+
+FINDINGS:
+Thyroid: 1.2 cm solid hypoechoic nodule in the left lobe (TI-RADS 4).
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 1.2 cm TI-RADS 4 nodule, left thyroid lobe. Recommend ultrasound-guided FNA biopsy within 4-6 weeks.
+
+Dictated/signed: Ingrid Halvorsen, MD   04/19/2026 14:34

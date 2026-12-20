@@ -1,0 +1,56 @@
+{
+ "id": "gen-045",
+ "title": "Generated: false visit, lung",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2027-02-03T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen045_lindqvist",
+  "name": "Andre Lindqvist",
+  "dob": "1953-08-05",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-045-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Chest CT, noncontrast",
+   "author": "Renee Dubois, MD",
+   "organization": "Riverbend Outpatient Imaging",
+   "occurredAt": "2026-01-07T09:20:00.000Z",
+   "documentedAt": "2026-01-07T09:20:00.000Z",
+   "availableAt": "2026-01-07T09:20:00.000Z",
+   "receivedAt": "2026-01-07T09:20:30.000Z",
+   "sourceName": "Riverbend Outpatient Imaging (demo data)"
+  },
+  {
+   "fixtureId": "gen-045-d2",
+   "file": "docs/d2-visit.txt",
+   "type": "visit_note",
+   "title": "Primary care visit: blood pressure check",
+   "author": "Thomas Whitfield, MD",
+   "organization": "Riverbend Outpatient Imaging",
+   "occurredAt": "2026-06-09T11:00:00.000Z",
+   "documentedAt": "2026-06-09T13:00:00.000Z",
+   "availableAt": "2026-06-09T13:00:00.000Z",
+   "receivedAt": "2026-06-09T13:30:00.000Z",
+   "sourceName": "Riverbend Outpatient Imaging (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: false_visit. Follow-up kind: lung."
+}

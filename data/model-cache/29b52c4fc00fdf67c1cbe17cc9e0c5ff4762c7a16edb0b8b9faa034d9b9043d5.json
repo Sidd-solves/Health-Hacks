@@ -1,0 +1,22 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-28T18:30:22.903Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_ad516e3e27f8b238",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "ULTRASOUND PELVIS",
+     "Normal uterus and ovaries."
+    ],
+    "explanation": "The new document is a pelvic ultrasound, a different modality and body site. The task requires a follow-up diagnostic mammogram of the left breast, which this exam does not address.",
+    "performed_date": "2026-06-05",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

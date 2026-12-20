@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-12-12T15:13:46.334Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "Mei-Ling Zhou",
+  "patient_name_quote": "Patient: Mei-Ling Zhou",
+  "patient_dob": "1957-10-03",
+  "patient_dob_quote": "DOB: 10/03/1957",
+  "occurred": {
+   "date": "2026-03-18",
+   "quote": "Exam date: 03/18/2026"
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Owen Park, MD",
+  "author_quote": "Radiologist: Owen Park, MD",
+  "organization": "LAKESIDE RADIOLOGY ASSOCIATES",
+  "organization_quote": "LAKESIDE RADIOLOGY ASSOCIATES",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

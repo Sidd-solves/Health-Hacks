@@ -1,0 +1,65 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-12-12T15:15:05.877Z",
+ "output": {
+  "descriptor": {
+   "modality": "lab panel",
+   "body_site": null,
+   "laterality": "none",
+   "exam_date": "2026-04-14",
+   "exam_date_quote": "Collected: 04/14/2026",
+   "order_reference": "LAB RESULTS",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Lab results collected 04/14/2026 show Hemoglobin A1c 8.9 % (flagged H) and fasting glucose 188 mg/dL (flagged H); creatinine 0.9 mg/dL is not flagged. The clinician note states A1c is above goal, metformin was increased, and A1c should be rechecked in 3 months.",
+  "summary_quotes": [
+   "A1c above goal. Metformin increased.",
+   "Recheck A1c in 3 months."
+  ],
+  "values": [
+   {
+    "name": "Hemoglobin A1c",
+    "value": "8.9",
+    "unit": "%",
+    "ref_range": "4.0-5.6",
+    "collected_at": "04/14/2026",
+    "quote": "Hemoglobin A1c 8.9 % H 4.0-5.6"
+   },
+   {
+    "name": "Glucose, fasting",
+    "value": "188",
+    "unit": "mg/dL",
+    "ref_range": "70-99",
+    "collected_at": "04/14/2026",
+    "quote": "Glucose, fasting 188 mg/dL H 70-99"
+   },
+   {
+    "name": "Creatinine",
+    "value": "0.9",
+    "unit": "mg/dL",
+    "ref_range": "0.6-1.1",
+    "collected_at": "04/14/2026",
+    "quote": "Creatinine 0.9 mg/dL 0.6-1.1"
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "A1c above goal. Metformin increased. Recheck A1c in 3 months.",
+   "author": "A. Chen, MD",
+   "quote": "Clinician note (A. Chen, MD 04/16/2026): A1c above goal. Metformin increased."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [
+    "unclear_timing"
+   ],
+   "would_resolve": "The fax header date (OCT-14-2026) differs from the collection date (04/14/2026); confirming the correct date would clarify timing."
+  },
+  "embedded_instructions": []
+ }
+}

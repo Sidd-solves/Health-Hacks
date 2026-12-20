@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: YILMAZ, FATIMA     MRN: FIC-101668     DOB: 06/17/1958
+
+LAKEVIEW IMAGING CENTER - DEPARTMENT OF RADIOLOGY
+ULTRASOUND PELVIS TRANSVAGINAL
+Exam date/time: 01/30/2026 18:35
+Ordering: Victor Lindgren, MD
+Interpreting: Samuel Okoro, MD
+
+CLINICAL INDICATION: Pelvic pain.
+COMPARISON: None.
+
+FINDINGS:
+Ovaries: 1.2 cm complex cyst in the right ovary with a thin septation.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 1.2 cm complex right ovarian cyst. Recommend follow-up pelvic ultrasound in 6-12 weeks.
+
+Dictated/signed: Samuel Okoro, MD   01/30/2026 18:27

@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-28T22:43:06.449Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "GALLAGHER, INGRID",
+  "patient_name_quote": "Patient: GALLAGHER, INGRID",
+  "patient_dob": "1946-05-21",
+  "patient_dob_quote": "DOB: 05/21/1946",
+  "occurred": {
+   "date": "2025-09-06T10:05",
+   "quote": "Exam date/time: 09/06/2025 10:05"
+  },
+  "documented": {
+   "date": "2025-09-06T10:12",
+   "quote": "Dictated/signed: Naveen Rao, MD   09/06/2025 10:12"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Naveen Rao, MD",
+  "author_quote": "Interpreting: Naveen Rao, MD",
+  "organization": "Pinecrest Regional Medical Center - Department of Radiology",
+  "organization_quote": "PINECREST REGIONAL MEDICAL CENTER - DEPARTMENT OF RADIOLOGY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

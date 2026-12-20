@@ -156,7 +156,8 @@ const TOOLS: Tool[] = [
         for (const o of s.orders) {
           if (["canceled", "replaced"].includes(o.state)) continue;
           if (s.results.some((r) => r.orderId === o.id || s.edges.some((e) => e.kind === "result_of" && e.from === r.id && e.to === o.id && e.status === "accepted"))) continue;
-          const days = o.orderedAt ? Math.round((Date.parse(s.asOf) - Date.parse(o.orderedAt)) / 86_400_000) : null;
+          // Calendar days, the same way every screen counts them (not hours since a timestamp).
+          const days = o.orderedAt ? Math.round((Date.parse(s.asOf.slice(0, 10)) - Date.parse(o.orderedAt.slice(0, 10))) / 86_400_000) : null;
           out.push({ patientId: id, patientName: s.patient.name, orderId: o.id, label: o.label, kind: o.kind ?? null, orderedAt: o.orderedAt ?? null, daysOpen: days, reason: o.reason ?? "Reason not documented", task: s.tasks.find((t) => t.orderId === o.id)?.id ?? null });
         }
       }

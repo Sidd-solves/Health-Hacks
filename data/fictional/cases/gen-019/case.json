@@ -1,0 +1,56 @@
+{
+ "id": "gen-019",
+ "title": "Generated: false visit, lung",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2026-06-28T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen019_rossi",
+  "name": "Hiroshi Rossi",
+  "dob": "1961-08-20",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-019-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Chest CT, noncontrast",
+   "author": "Marcus Webb, MD",
+   "organization": "Cedar Hollow Hospital",
+   "occurredAt": "2025-11-06T09:35:00.000Z",
+   "documentedAt": "2025-11-06T09:27:00.000Z",
+   "availableAt": "2025-11-06T09:27:00.000Z",
+   "receivedAt": "2025-11-06T09:27:30.000Z",
+   "sourceName": "Cedar Hollow Hospital (demo data)"
+  },
+  {
+   "fixtureId": "gen-019-d2",
+   "file": "docs/d2-visit.txt",
+   "type": "visit_note",
+   "title": "Dermatology visit: rash",
+   "author": "Daniel Brooks, MD",
+   "organization": "Cedar Hollow Hospital",
+   "occurredAt": "2026-04-25T11:00:00.000Z",
+   "documentedAt": "2026-04-25T13:00:00.000Z",
+   "availableAt": "2026-04-25T13:00:00.000Z",
+   "receivedAt": "2026-04-25T13:30:00.000Z",
+   "sourceName": "Cedar Hollow Hospital (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: false_visit. Follow-up kind: lung."
+}

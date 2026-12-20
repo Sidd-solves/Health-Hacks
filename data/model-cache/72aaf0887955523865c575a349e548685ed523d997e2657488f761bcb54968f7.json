@@ -1,0 +1,44 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-28T18:29:02.456Z",
+ "output": {
+  "findings": [
+   {
+    "description": "3.6 cm infrarenal abdominal aortic aneurysm",
+    "quote": "2. 3.6 cm infrarenal abdominal aortic aneurysm. Recommend surveillance aortic ultrasound in 3 years.",
+    "location": "infrarenal abdominal aorta",
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend surveillance aortic ultrasound in 3 years.",
+     "modality": "surveillance aortic ultrasound",
+     "body_site": "aorta",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 3 years",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 3,
+      "max_value": null,
+      "unit": "years",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

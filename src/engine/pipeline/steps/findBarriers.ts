@@ -32,7 +32,7 @@ export const BARRIER_WORDS: Record<string, RegExp> = {
   prerequisite: /\b(before|first|prior to|until|need[s]? to|must|requires?|pending)\b/i,
 };
 
-export const PROMPT_VERSION = "find_barriers@3";
+export const PROMPT_VERSION = "find_barriers@4";
 
 const BARRIER_KINDS = [
   "no_appointment",
@@ -71,6 +71,15 @@ const SYSTEM = `${SHARED_RULES}
 
 Task: find practical obstacles that stop a recommended step from happening, as STATED in the text (no appointments available, referral not received, missing paperwork, insurance authorization, transportation, language/communication, cannot reach the clinic, patient preference or concern, financial difficulty the patient reports, unclear responsibility, outside records not arrived, an unmet prerequisite).
 Never infer a barrier from a name, age, address or any demographic detail. If the text does not state it, it is not a barrier.
+Pick the kind by what the text says, using these meanings (software checks your kind against the cited words):
+- referral_not_received: the referral or order never reached the place that should act, or nobody ever contacted the patient to set it up ("nobody ever called me", "no one reached out to schedule it", "they never got the referral").
+- no_appointment: the place was contacted but has no time to offer (fully booked, wait list, "earliest is months out", "no appointments available").
+- cant_contact_clinic: the patient or staff tried to reach the clinic and could not get through ("nobody picks up", "never called back").
+- insurance: coverage, authorization, denial, copay or deductible problems.
+- financial: the patient says they cannot afford it or worries about cost or lost work.
+- transportation: no way to get there (no ride, too far, no car, bus).
+- language: needs an interpreter or did not understand because of language.
+- missing_docs, outside_record_missing, unclear_owner, prerequisite, patient_preference: as named.
 Attach each barrier to the open task it blocks only when the text makes the link clear; otherwise task_id is null.
 patient_says_already_done: statements by the patient/caregiver that a test or visit already happened (e.g. "I had it done at another hospital").`;
 

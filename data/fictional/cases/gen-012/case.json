@@ -1,0 +1,43 @@
+{
+ "id": "gen-012",
+ "title": "Generated: no timing, liver",
+ "scenarios": [],
+ "split": "heldout",
+ "demoStartClock": "2026-02-14T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen012_andersen",
+  "name": "Mei Andersen",
+  "dob": "1959-10-01",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-012-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "CT abdomen and pelvis with contrast",
+   "author": "Omar Farouk, MD",
+   "organization": "Northgate Medical Center",
+   "occurredAt": "2025-12-16T08:48:00.000Z",
+   "documentedAt": "2025-12-16T08:34:00.000Z",
+   "availableAt": "2025-12-16T08:34:00.000Z",
+   "receivedAt": "2025-12-16T08:34:30.000Z",
+   "sourceName": "Northgate Medical Center (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: no_timing. Follow-up kind: liver."
+}

@@ -1,0 +1,56 @@
+{
+ "id": "gen-033",
+ "title": "Generated: wrong side, thyroid",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2025-12-05T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen033_haddad",
+  "name": "Andre Haddad",
+  "dob": "1950-11-23",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-033-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Ultrasound thyroid",
+   "author": "Naveen Rao, MD",
+   "organization": "Cedar Hollow Hospital",
+   "occurredAt": "2025-09-25T10:48:00.000Z",
+   "documentedAt": "2025-09-25T10:34:00.000Z",
+   "availableAt": "2025-09-25T10:34:00.000Z",
+   "receivedAt": "2025-09-25T10:34:30.000Z",
+   "sourceName": "Cedar Hollow Hospital (demo data)"
+  },
+  {
+   "fixtureId": "gen-033-d2",
+   "file": "docs/d2-later.txt",
+   "type": "imaging_report",
+   "title": "Ultrasound-guided FNA thyroid, right",
+   "author": "Renee Dubois, MD",
+   "organization": "Cedar Hollow Hospital",
+   "occurredAt": "2025-10-25T11:00:00.000Z",
+   "documentedAt": "2025-10-25T13:00:00.000Z",
+   "availableAt": "2025-10-25T13:00:00.000Z",
+   "receivedAt": "2025-10-25T13:30:00.000Z",
+   "sourceName": "Cedar Hollow Hospital (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: wrong_side. Follow-up kind: thyroid."
+}

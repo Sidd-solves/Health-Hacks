@@ -1,0 +1,41 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-29T23:38:47.049Z",
+ "output": {
+  "descriptor": {
+   "modality": "Mammogram, diagnostic",
+   "body_site": "left breast, upper outer quadrant",
+   "laterality": "left",
+   "exam_date": "2026-02-01",
+   "exam_date_quote": "Exam date/time: 02/01/2026 13:20",
+   "order_reference": "MAMMOGRAM, DIAGNOSTIC",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Diagnostic mammogram performed after a screening callback describes a probably benign focal asymmetry in the left breast, upper outer quadrant (BI-RADS 3). The report states no follow-up imaging is needed for this finding.",
+  "summary_quotes": [
+   "Probably benign focal asymmetry, left breast (BI-RADS 3). No follow-up imaging is needed for this finding.",
+   "No acute abnormality to explain the presenting symptoms."
+  ],
+  "values": [],
+  "clinician_interpretation": {
+   "text": "Probably benign focal asymmetry, left breast (BI-RADS 3). No follow-up imaging is needed for this finding.",
+   "author": "Ingrid Halvorsen, MD",
+   "quote": "Probably benign focal asymmetry, left breast (BI-RADS 3). No follow-up imaging is needed for this finding."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "medium",
+   "uncertainty": [
+    "ambiguous_language",
+    "conflicting_records"
+   ],
+   "would_resolve": "Clarification from the radiologist on follow-up recommendation, since BI-RADS 3 usually carries short-interval follow-up but the report states none is needed."
+  },
+  "embedded_instructions": []
+ }
+}

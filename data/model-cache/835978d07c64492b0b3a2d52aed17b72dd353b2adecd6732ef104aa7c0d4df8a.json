@@ -1,0 +1,11 @@
+{
+ "step": "propose_escalation",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_escalation@2",
+ "recordedAt": "2026-12-12T14:18:00.135Z",
+ "output": {
+  "what": "Ask Dr. Leah Goldstein-Ortiz to confirm ownership of reviewing the outside dermatology consult note from Summit Dermatology Group.",
+  "why": "The record documents \"Awaiting consult note.\" and Dr. Goldstein-Ortiz is only a suggested owner, not a confirmed one; CareThread's administrative check-back is 14 days later.",
+  "draft": "Dr. Goldstein-Ortiz: Our record shows the dermatology consult note from Summit Dermatology Group is still documented as \"Awaiting consult note.\" You are listed as the suggested owner for reviewing it once received. Can you confirm whether you will own this review, or let us know who should? CareThread will check back 14 days later (administrative). This is a draft for human approval; nothing has been sent."
+ }
+}

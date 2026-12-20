@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: MENSAH, LUCIA     MRN: FIC-302990     DOB: 01/28/1983
+
+NORTHGATE MEDICAL CENTER - DEPARTMENT OF RADIOLOGY
+ULTRASOUND PELVIS TRANSVAGINAL
+Exam date/time: 12/28/2025 12:05
+Ordering: Sofia Marquez, MD
+Interpreting: Naveen Rao, MD
+
+CLINICAL INDICATION: Pelvic pain.
+COMPARISON: None.
+
+FINDINGS:
+Ovaries: 2.4 cm complex cyst in the left ovary with a thin septation.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 2.4 cm complex left ovarian cyst. Recommend follow-up pelvic ultrasound in 6-12 weeks.
+
+Dictated/signed: Naveen Rao, MD   12/28/2025 12:12

@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-28T18:27:29.893Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "MBEKI, PATRICK",
+  "patient_name_quote": "Patient: MBEKI, PATRICK",
+  "patient_dob": "1957-03-05",
+  "patient_dob_quote": "DOB: 03/05/1957",
+  "occurred": {
+   "date": "2026-04-05T16:35",
+   "quote": "Exam date/time: 04/05/2026 16:35"
+  },
+  "documented": {
+   "date": "2026-04-05T16:27",
+   "quote": "Dictated/signed: Omar Farouk, MD   04/05/2026 16:27"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Omar Farouk, MD",
+  "author_quote": "Interpreting: Omar Farouk, MD",
+  "organization": "BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY",
+  "organization_quote": "BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

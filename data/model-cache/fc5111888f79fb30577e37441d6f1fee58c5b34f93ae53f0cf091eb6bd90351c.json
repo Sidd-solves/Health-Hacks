@@ -1,0 +1,44 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@5",
+ "recordedAt": "2026-11-30T00:13:05.808Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Two small (<10 mm) tubular adenomas (6 mm ascending colon, 4 mm sigmoid colon), completely removed by cold snare, no high-grade dysplasia",
+    "quote": "Two small (<10 mm) tubular adenomas, completely removed.",
+    "location": "ascending colon and sigmoid colon",
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Repeat colonoscopy for surveillance in 7-10 years.",
+     "modality": "colonoscopy",
+     "body_site": "colon",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 7-10 years",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 7,
+      "max_value": 10,
+      "unit": "years",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

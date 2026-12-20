@@ -1,0 +1,60 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-12-01T03:23:02.937Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Simple cyst, right thyroid lobe",
+    "quote": "Finding A: A simple cyst in the right thyroid lobe.",
+    "location": "right thyroid lobe",
+    "laterality": "right",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "No further imaging follow-up is needed for this cyst.",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   },
+   {
+    "description": "1.2 cm solid nodule, left thyroid lobe",
+    "quote": "Finding B: A separate 1.2 cm solid nodule in the LEFT thyroid lobe.",
+    "location": "left thyroid lobe",
+    "laterality": "left",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend repeat thyroid ultrasound in 6 weeks for this left nodule.",
+     "modality": "thyroid ultrasound",
+     "body_site": "left thyroid lobe",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 6 weeks",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 6,
+      "max_value": null,
+      "unit": "weeks",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

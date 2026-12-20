@@ -1,0 +1,22 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-29T23:48:26.803Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_bfd37d22844138e1",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "EXAM: ULTRASOUND RIGHT BREAST, TARGETED",
+     "COMPARISON: None for the right breast."
+    ],
+    "explanation": "The task requires a follow-up left breast ultrasound for a left 10 o'clock probable fibroadenoma. This exam was a targeted ultrasound of the right breast for a palpable right 7 o'clock lump, so the side and finding differ and the left breast follow-up was not performed.",
+    "performed_date": "2026-08-18",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-29T23:49:17.379Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_15d3f5204e03892b",
+    "relation": "patient_reports_done",
+    "quotes": [
+     "I can see my thyroid and the metabolic panel came back normal, thank you!",
+     "I did fast for it."
+    ],
+    "explanation": "The patient says the thyroid and metabolic panel results are visible and normal, and that she fasted for the cholesterol test. The lipid result is not visible to her, so completion of the lipid panel is unconfirmed. The message is a patient report, not a clinician-documented result, so it only partially covers the task and is not 'satisfies'.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

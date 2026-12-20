@@ -1,0 +1,81 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-29T23:52:43.888Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Mild basilar ILD, NSIP-ish pattern on HRCT 1/20",
+    "quote": "HRCT 1/20 reviewed with pt (images + report): mild basilar ILD, NSIP-ish pattern.",
+    "location": "basilar lungs",
+    "laterality": "bilateral",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Per radiology: repeat HRCT + full PFTs w/ DLCO in 3 months; front desk to schedule both for late April",
+     "modality": "repeat HRCT and full PFTs with DLCO",
+     "body_site": "chest",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 3 months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 3,
+      "max_value": null,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   },
+   {
+    "description": "Pulmonology referral for co-management of ILD (RA-ILD vs MTX pneumonitis); patient prefers to wait until after repeat testing",
+    "quote": "Pulm referral for co-management (Dr. Fenwick) - pt prefers to wait until after repeat testing, will revisit",
+    "location": "basilar lungs",
+    "laterality": "bilateral",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Pulm referral for co-management (Dr. Fenwick) - pt prefers to wait until after repeat testing, will revisit",
+     "modality": "pulmonology referral",
+     "body_site": "lungs",
+     "timing": {
+      "kind": "conditional",
+      "timing_words": "until after repeat testing",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": "after repeat testing",
+      "condition": "pt prefers to wait until after repeat testing, will revisit"
+     },
+     "conditions": [
+      "pt prefers to wait until after repeat testing, will revisit"
+     ]
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "unclear_timing"
+     ],
+     "would_resolve": "Confirmation of when the pulmonology referral will be placed"
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

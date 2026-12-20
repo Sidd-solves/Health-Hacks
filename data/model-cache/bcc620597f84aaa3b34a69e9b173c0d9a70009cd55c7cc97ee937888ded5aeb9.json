@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-29T23:55:09.408Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "Recommend follow-up chest CT in 6-12 months.",
+    "description": "Radiologist recommends a follow-up chest CT in 6-12 months for the incidental 8 mm right upper lobe nodule. The existing extraction recorded this only as a finding. The recommendation is not in the Impression, so it could be overlooked."
+   }
+  ]
+ }
+}

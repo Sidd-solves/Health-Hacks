@@ -1,0 +1,23 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-28T18:25:01.126Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_04a6478a9d0b9634",
+    "relation": "satisfies",
+    "quotes": [
+     "Exam date/time: 06/23/2028 11:00",
+     "ULTRASOUND AORTA",
+     "The infrarenal aneurysm measures 3.2 cm, unchanged."
+    ],
+    "explanation": "An aortic ultrasound was performed on 06/23/2028 and shows the infrarenal aneurysm unchanged at 3.2 cm. This is the same modality and site as the requested surveillance aortic ultrasound. The 'No further follow-up is needed' statement comes from the radiology report, not from a separate clinician review, so this is 'satisfies' rather than 'clinician_reviewed_complete'. The 03/16/2026 ultrasound is cited only as a comparison.",
+    "performed_date": "2028-06-23",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

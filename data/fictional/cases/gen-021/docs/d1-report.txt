@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: OBRIEN, INGRID     MRN: FIC-729170     DOB: 09/14/1962
+
+LAKEVIEW IMAGING CENTER - DEPARTMENT OF RADIOLOGY
+XR CHEST 2 VIEWS
+Exam date/time: 11/05/2025 10:48
+Ordering: Sofia Marquez, MD
+Interpreting: Omar Farouk, MD
+
+CLINICAL INDICATION: Cough and fever.
+COMPARISON: None.
+
+FINDINGS:
+Lungs: patchy airspace opacity in the right lower lobe.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. Right lower lobe airspace opacity. Recommend follow-up chest radiograph in 6-8 weeks to ensure resolution.
+
+Dictated/signed: Omar Farouk, MD   11/05/2025 10:34

@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-30T00:12:04.783Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "Aspiration can be performed if it remains symptomatic.",
+    "description": "Conditional recommendation: cyst aspiration may be performed if the cyst remains symptomatic. No specific follow-up is otherwise needed."
+   }
+  ]
+ }
+}

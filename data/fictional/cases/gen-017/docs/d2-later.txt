@@ -1,0 +1,15 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: PARK, MATEO     MRN: FIC-427586     DOB: 02/12/1958
+Exam date/time: 01/27/2029 11:00
+
+LAKEVIEW IMAGING CENTER - DEPARTMENT OF RADIOLOGY
+ULTRASOUND AORTA
+Ordering: Thomas Whitfield, MD
+
+COMPARISON: ULTRASOUND AORTA 04/06/2026.
+
+FINDINGS:
+The infrarenal aneurysm measures 3.6 cm, unchanged.
+
+IMPRESSION:
+1. The infrarenal aneurysm measures 3.6 cm, unchanged. No further follow-up is needed.

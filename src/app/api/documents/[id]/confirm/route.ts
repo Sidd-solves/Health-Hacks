@@ -1,4 +1,5 @@
 import { after } from "next/server";
+import { withStoreRequest } from "@/engine/db";
 import { z } from "zod";
 import { confirmDocument } from "@/engine/commands";
 import { processDocument } from "@/engine/pipeline/orchestrator";
@@ -22,12 +23,12 @@ export const POST = handle(async (req, ctx: { params: Promise<{ id: string }> })
   const { actor, ...body } = parse(Body, await readJson(req), "body");
   const r = await confirmDocument(id, body, actor, { idempotencyKey: idempotencyKey(req), runPipeline: "deferred" });
   if (!r.alreadyConfirmed && r.document.status === "extracting")
-    after(async () => {
+    after(() => withStoreRequest(async () => {
       try {
         await processDocument(id);
       } catch (e) {
         console.error("[confirm] pipeline failed", id, e);
       }
-    });
+    }));
   return ok(r.document, S.Document);
 });

@@ -1,0 +1,25 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-30T00:13:35.222Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "Increase nothing today; home BP log x2 wks",
+    "description": "Patient is to keep a home blood pressure log for 2 weeks. No medication change today."
+   },
+   {
+    "kind": "date",
+    "quote": "Return visit 4 weeks to review echo",
+    "description": "Cardiology return visit is planned about 4 weeks after the 03/12/2026 consult to review the echo results. No specific date is written."
+   },
+   {
+    "kind": "finding",
+    "quote": "ECG today: NSR 64, LVH by voltage, no ischemic changes.",
+    "description": "ECG shows LVH by voltage. It is not listed in the impression or plan, but it may be relevant to the BP and murmur evaluation."
+   }
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-30T03:57:34.308Z",
+ "output": {
+  "user_id": "usr_maria_alvarez",
+  "team": "Northgate Internal Medicine",
+  "reason": "Maria Alvarez, NP authored the referral letter to GI and wrote the request herself; she is the referring clinician responsible for the referral whose consult has not been received.",
+  "quote": "I am referring him for GI evaluation"
+ }
+}

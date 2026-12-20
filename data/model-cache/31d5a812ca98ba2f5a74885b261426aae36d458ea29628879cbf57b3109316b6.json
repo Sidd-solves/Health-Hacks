@@ -1,0 +1,20 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-29T23:59:17.977Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "decision",
+    "quote": "Will decide on f/u once report reviewed.",
+    "description": "Follow-up plan for the possible pancreatic finding is deferred until the outside report is reviewed; this is a pending decision that depends on the records request."
+   },
+   {
+    "kind": "order",
+    "quote": "records request faxed to Desert Vista Imaging for the March 2026 report and images",
+    "description": "Outside records request for the report and images is pending; the response needs to be tracked and reviewed."
+   }
+  ]
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "contextualize_result|Ultrasound abdominal aorta": {
+  "descriptor": {
+   "modality": "ultrasound",
+   "body_site": "abdominal aorta",
+   "laterality": "none",
+   "exam_date": "2025-09-17",
+   "exam_date_quote": "Exam date/time: 09/17/2025 16:35",
+   "order_reference": "ULTRASOUND AORTA",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; 3.6 cm infrarenal abdominal aortic aneurysm. Recommend surveillance aortic ultrasound in 2-3 years.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. 3.6 cm infrarenal abdominal aortic aneurysm. Recommend surveillance aortic ultrasound in 2-3 years."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Ultrasound abdominal aorta": {
+  "findings": [
+   {
+    "description": "3.6 cm infrarenal abdominal aortic aneurysm",
+    "quote": "Aorta: infrarenal aneurysm measuring 3.6 cm in maximal diameter.",
+    "location": "abdominal aorta",
+    "laterality": "none",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend surveillance aortic ultrasound in 2-3 years.",
+     "modality": "ultrasound",
+     "body_site": "aorta",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 2-3 years",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 2,
+      "max_value": 3,
+      "unit": "years",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "find_barriers|Portal message: follow-up scan": {
+  "barriers": [
+   {
+    "kind": "referral_not_received",
+    "quote": "Nobody ever called me to schedule it.",
+    "speaker": "patient",
+    "task_id": "$TASK[aortic]",
+    "next_action": null
+   }
+  ],
+  "patient_says_already_done": [],
+  "patient_questions": [],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Ultrasound abdominal aorta": "Patient: COSTA, BAO MRN: FIC-426865 DOB: 03/14/1976 LAKEVIEW IMAGING CENTER - DEPARTMENT OF RADIOLOGY ULTRASOUND AORTA E",
+  "Portal message: follow-up scan": "From: Bao Costa (patient, MRN FIC-426865) Sent: 09/20/2027 PATIENT PORTAL MESSAGE Subject: follow-up scan Hello, I got t"
+ }
+}

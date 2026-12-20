@@ -1,0 +1,45 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-29T23:43:27.190Z",
+ "output": {
+  "findings": [
+   {
+    "description": "6 mm RML nodule, completely resolved",
+    "quote": "The previously seen 6 mm RML nodule has completely resolved.",
+    "location": "right middle lobe",
+    "laterality": "right",
+    "incidental": false,
+    "previously_documented": true,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "No further imaging follow-up is recommended.",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   },
+   {
+    "description": "RML ground-glass and tree-in-bud opacities (bronchiolitis), resolved",
+    "quote": "The RML ground-glass and tree-in-bud opacities have also resolved.",
+    "location": "right middle lobe",
+    "laterality": "right",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "No further imaging follow-up is recommended.",
+    "recommendation": null,
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language"
+     ],
+     "would_resolve": "Confirmation that the no-follow-up statement applies to the bronchiolitis as well as the nodule"
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

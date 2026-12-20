@@ -1,0 +1,22 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-30T04:17:04.636Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_3734c8ebe84b6e67",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "We have not placed a GI referral or ordered an MRI from our office.",
+     "Please have the discharging physician place the GI referral."
+    ],
+    "explanation": "The PCP office message states no GI referral or MRI has been placed and asks the hospitalist team to place the referral. No GI visit or multiphase MRI liver was performed or scheduled. The 10/06 PCP visit is a routine HTN follow-up, not the requested GI follow-up.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

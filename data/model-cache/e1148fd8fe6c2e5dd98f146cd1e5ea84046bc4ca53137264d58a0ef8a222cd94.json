@@ -1,0 +1,27 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@5",
+ "recordedAt": "2026-11-30T00:12:03.406Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Simple cyst, right breast 7 o'clock, 11 x 8 x 9 mm, corresponding to the palpable lump (BI-RADS 2 - Benign)",
+    "quote": "Simple cyst, right breast 7 o'clock, corresponding to the palpable lump.",
+    "location": "right breast, 7 o'clock, 3 cm from the nipple",
+    "laterality": "right",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "No specific follow-up for this cyst.",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-29T23:44:21.235Z",
+ "output": {
+  "user_id": "usr_maria_alvarez",
+  "team": "Northgate Internal Medicine",
+  "reason": "The progress note was authored by Maria Alvarez, NP, who documented the impression and the plan for the RUQ ultrasound, with return to clinic after imaging. She is the ordering clinician.",
+  "quote": "Plan: RUQ ultrasound. Low-fat diet trial. RTC after imaging."
+ }
+}

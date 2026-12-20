@@ -1,0 +1,23 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-28T18:29:42.419Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_592e01bfe268debf",
+    "relation": "satisfies",
+    "quotes": [
+     "ULTRASOUND PELVIS TRANSVAGINAL",
+     "The previously seen left ovarian cyst has resolved.",
+     "Exam date/time: 02/09/2026 11:00"
+    ],
+    "explanation": "A transvaginal pelvic ultrasound was performed on 02/09/2026, after the prior 12/15/2025 exam, and showed the left ovarian cyst resolved. This is the requested follow-up pelvic ultrasound. The radiologist's statement that no further follow-up is needed is not a clinician review of the result, so the relation is satisfies rather than clinician_reviewed_complete.",
+    "performed_date": "2026-02-09",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

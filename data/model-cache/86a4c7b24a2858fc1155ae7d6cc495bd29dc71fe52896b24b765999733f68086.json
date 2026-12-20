@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-28T18:26:09.471Z",
+ "output": {
+  "detected_type": "visit_note",
+  "patient_name": "PARK, MARIA",
+  "patient_name_quote": "Patient: PARK, MARIA",
+  "patient_dob": "1985-08-27",
+  "patient_dob_quote": "DOB: 08/27/1985",
+  "occurred": {
+   "date": "2025-11-19",
+   "quote": "Date of visit: 11/19/2025"
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Victor Lindgren, MD",
+  "author_quote": "Signed: Victor Lindgren, MD",
+  "organization": "CEDAR HOLLOW HOSPITAL - OUTPATIENT CLINIC",
+  "organization_quote": "CEDAR HOLLOW HOSPITAL - OUTPATIENT CLINIC",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-12-01T01:39:41.096Z",
+ "output": {
+  "detected_type": "lab_report",
+  "patient_name": null,
+  "patient_name_quote": null,
+  "patient_dob": null,
+  "patient_dob_quote": null,
+  "occurred": {
+   "date": "2026-09-27T20:02",
+   "quote": "effectiveDateTime: 2026-09-27T20:02:34.838Z"
+  },
+  "documented": {
+   "date": "2026-09-27T20:02",
+   "quote": "issued: 2026-09-27T20:02:34.838Z"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": null,
+  "author_quote": null,
+  "organization": null,
+  "organization_quote": null,
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

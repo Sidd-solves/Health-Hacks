@@ -1,0 +1,56 @@
+{
+ "id": "gen-163",
+ "title": "Generated: wrong side, lung",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2027-07-14T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen163_park",
+  "name": "Zainab Park",
+  "dob": "1950-05-02",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-163-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Chest CT, noncontrast",
+   "author": "Omar Farouk, MD",
+   "organization": "Riverbend Outpatient Imaging",
+   "occurredAt": "2026-04-23T09:35:00.000Z",
+   "documentedAt": "2026-04-23T09:27:00.000Z",
+   "availableAt": "2026-04-23T09:27:00.000Z",
+   "receivedAt": "2026-04-23T09:27:30.000Z",
+   "sourceName": "Riverbend Outpatient Imaging (demo data)"
+  },
+  {
+   "fixtureId": "gen-163-d2",
+   "file": "docs/d2-later.txt",
+   "type": "imaging_report",
+   "title": "CT chest follow-up, right",
+   "author": "Ingrid Halvorsen, MD",
+   "organization": "Riverbend Outpatient Imaging",
+   "occurredAt": "2027-04-24T11:00:00.000Z",
+   "documentedAt": "2027-04-24T13:00:00.000Z",
+   "availableAt": "2027-04-24T13:00:00.000Z",
+   "receivedAt": "2027-04-24T13:30:00.000Z",
+   "sourceName": "Riverbend Outpatient Imaging (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: wrong_side. Follow-up kind: lung."
+}

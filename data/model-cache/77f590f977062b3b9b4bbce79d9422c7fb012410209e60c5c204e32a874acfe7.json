@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-28T18:29:26.325Z",
+ "output": {
+  "detected_type": "visit_note",
+  "patient_name": "KAUR, PRIYA",
+  "patient_name_quote": "Patient: KAUR, PRIYA",
+  "patient_dob": "1966-06-11",
+  "patient_dob_quote": "DOB: 06/11/1966",
+  "occurred": {
+   "date": "2026-10-21",
+   "quote": "Date of visit: 10/21/2026"
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Thomas Whitfield, MD",
+  "author_quote": "Signed: Thomas Whitfield, MD",
+  "organization": "CEDAR HOLLOW HOSPITAL - OUTPATIENT CLINIC",
+  "organization_quote": "CEDAR HOLLOW HOSPITAL - OUTPATIENT CLINIC",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

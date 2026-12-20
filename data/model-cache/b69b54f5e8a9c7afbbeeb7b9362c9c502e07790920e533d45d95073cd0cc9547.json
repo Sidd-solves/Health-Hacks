@@ -1,0 +1,17 @@
+{
+ "step": "judge_concern_status",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "judge_concern_status@2",
+ "recordedAt": "2026-11-30T04:46:41.354Z",
+ "output": {
+  "judgements": [
+   {
+    "concern": "contact dermatitis",
+    "status": "established",
+    "status_words": "Assessment: contact dermatitis.",
+    "rule": "R5",
+    "reason": "Stated as a named diagnosis without hedging, with a treatment plan."
+   }
+  ]
+ }
+}

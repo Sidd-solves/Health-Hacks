@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: FISCHER, GRACE     MRN: FIC-857050     DOB: 03/14/1970
+
+NORTHGATE MEDICAL CENTER - DEPARTMENT OF RADIOLOGY
+CT CHEST WITHOUT CONTRAST
+Exam date/time: 09/08/2025 15:20
+Ordering: Victor Lindgren, MD
+Interpreting: Omar Farouk, MD
+
+CLINICAL INDICATION: Cough and fever, eval pneumonia.
+COMPARISON: None.
+
+FINDINGS:
+Lungs: 9 mm solid nodule in the right upper lobe (series 3, image 76). No consolidation.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 9 mm solid nodule, right upper lobe. Recommend follow-up chest CT in 3 months.
+
+Dictated/signed: Omar Farouk, MD   09/08/2025 15:20

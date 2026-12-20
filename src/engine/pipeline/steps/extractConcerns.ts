@@ -10,6 +10,7 @@ import type { Appointment, Concern, Order } from "@/shared/types";
 import { MODELS } from "@/shared/ai";
 import { stableId } from "../../ids";
 import { examTraits } from "../../rules/matching";
+import { judgeConcerns, locateConcern, problemBlock, ruleStatus, RULE_TEXT, type JudgeItem } from "../concernStatus";
 import { runStep, SHARED_RULES, wrapDocument } from "../llm";
 import { checkConcernStatus, isUpgrade } from "../wording";
 import { clipWords, dateAppearsIn, groundLabel, negatedInContext, normalizeIsoDate, sentenceAround } from "../grounding";
@@ -96,14 +97,61 @@ export async function runExtractConcerns(input: StepInput): Promise<StepOutcome>
     },
     { patientId: input.patientId, trigger: input.trigger, inputDocumentIds: docs.map((d) => d.id) },
   );
-  return postCheck(res.output, input, res.runId, res.model);
+  // Status: the rulebook decides clear cases; the AI judge breaks ties on borderline ones (one small call).
+  const doc = docs[0];
+  const verdicts: Verdicts = new Map();
+  const judge: JudgeItem[] = [];
+  for (const c of res.output.concerns) {
+    const at = locateConcern(doc.text, c.quote);
+    if (at < 0) continue;
+    const block = problemBlock(doc.text, at, at + c.quote.trim().length);
+    const linked = res.output.orders.filter((o) => o.concern_labels.some((l) => l.toLowerCase() === c.label.toLowerCase())).map((o) => o.label);
+    const r = ruleStatus(block, linked.length > 0, c.label);
+    if (r) verdicts.set(c.label, { status: r.status, reason: RULE_TEXT[r.rule], by: "rules" });
+    else judge.push({ label: c.label, block, linkedOrders: linked });
+  }
+  if (judge.length) {
+    try {
+      const j = await judgeConcerns(judge, { patientId: input.patientId, trigger: input.trigger, documentId: doc.id });
+      for (const [label, v] of j) verdicts.set(label, { status: v.status, reason: `${RULE_TEXT[v.rule] ?? v.reason} (AI judge: "${v.words}")`, by: "ai" });
+    } catch {
+      // judge unavailable: the model's status stands, still checked by the wording guard below
+    }
+  }
+  return postCheck(res.output, input, res.runId, res.model, verdicts);
 }
 
-export function postCheck(out: Output, input: StepInput, runId: string, model: string): StepOutcome {
+/**
+ * A concern's condition without its hedge or workup words, for matching mentions across records:
+ * "Possible iron deficiency anemia" / "Iron deficiency anemia" / "Evaluate for iron deficiency anemia".
+ * Too short a remainder (a bare symptom word) never merges.
+ */
+/** The condition's own words without a leading hedge, keeping the original spelling ("Iron deficiency anemia"). */
+export function coreText(label: string): string {
+  return label.replace(/^(?:(?:possible|possibly|probable|probably|suspected|suspect|likely|presumed|presumptive|query|\?|evaluate for|evaluation for|evaluation of|rule out|r\/o|work-?up for|workup of|concern for|concerning for)\s+)+/i, "").trim();
+}
+
+export function coreKey(label: string): string {
+  const k = label
+    .toLowerCase()
+    .replace(/^(?:(?:possible|possibly|probable|probably|suspected|suspect|likely|presumed|presumptive|query|\?|evaluate for|evaluation for|evaluation of|rule out|r\/o|work-?up for|workup of|concern for|concerning for|known|history of|h\/o|new)\s+)+/, "")
+    .replace(/[^a-z0-9 ]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  return k.split(" ").filter((w) => w.length > 2).length >= 2 ? k : "";
+}
+
+export type Verdicts = Map<string, { status: Concern["status"]; reason: string; by: "rules" | "ai" }>;
+
+export function postCheck(out: Output, input: StepInput, runId: string, model: string, verdicts: Verdicts = new Map()): StepOutcome {
   const pc = new PostCheck(input.documents);
   const doc = input.documents[0];
   const concernIdByLabel = new Map<string, string>();
-  for (const c of input.state.concerns) concernIdByLabel.set(c.label.toLowerCase(), c.id);
+  const concernIdByCore = new Map<string, string>();
+  for (const c of input.state.concerns) {
+    concernIdByLabel.set(c.label.toLowerCase(), c.id);
+    if (coreKey(c.label)) concernIdByCore.set(coreKey(c.label), c.id);
+  }
 
   for (const c of out.concerns) {
     const cite = pc.cite(c.quote, doc.id);
@@ -116,19 +164,34 @@ export function postCheck(out: Output, input: StepInput, runId: string, model: s
     const anchor = wordsCite ?? cite;
     const ctx = sentenceAround(doc.text, anchor.start, anchor.end);
     const wording = checkConcernStatus(ctx.text, c.status);
-    let status: Concern["status"] = wording.ok ? c.status : wording.allowed.includes("investigating") ? "investigating" : "unclear";
+    // A concern already in the case (the model reused its label) keeps its grounded label, and keeps its
+    // status when this document's words don't support a new one: a later mention must not degrade it.
+    // The same condition written with or without its hedge ("Possible iron deficiency anemia" on Apr 6,
+    // "Iron deficiency anemia" on Apr 20) is ONE question whose status changed, not two concerns.
+    const reused = input.state.concerns.find((x) => x.label.toLowerCase() === c.label.toLowerCase()) ?? input.state.concerns.find((x) => coreKey(x.label) && coreKey(x.label) === coreKey(c.label));
+    let status: Concern["status"] = wording.ok ? c.status : reused ? reused.status : wording.allowed.includes("investigating") ? "investigating" : "unclear";
     const quoteSentence = sentenceAround(doc.text, cite.start, cite.end).text;
+    if (status === "established" && negatedInContext(cite.quote, quoteSentence)) status = "unclear";
+    const verdict = verdicts.get(c.label);
+    if (verdict) status = verdict.status;
+    // Safety net after any verdict: a negated diagnosis is never "established".
     if (status === "established" && negatedInContext(cite.quote, quoteSentence)) status = "unclear";
     const downgraded = status !== c.status;
     if (downgraded)
       pc.review({ documentId: doc.id, reason: `Wording guard: "${c.status}" is not supported by "${ctx.text.trim().slice(0, 120)}"; kept as "${status}"`, sources: ["ambiguous_language"] });
     // The label shown must be made of the document's words, and never upgrade them.
     const g = groundLabel(c.label, quoteSentence, cite.quote);
-    const label = isUpgrade(ctx.text, g.text) ? cite.quote : g.text;
-    const existing = concernIdByLabel.get(label.toLowerCase()) ?? concernIdByLabel.get(c.label.toLowerCase());
+    // A reused hedged label ("Possible iron deficiency anemia") whose condition this record states
+    // plainly becomes the condition itself, so the current heading matches the current evidence.
+    const plain = coreText(c.label);
+    const hedge = plain ? c.label.slice(0, c.label.length - plain.length).trim().toLowerCase() : "";
+    const plainHere = !!hedge && quoteSentence.toLowerCase().includes(plain.toLowerCase()) && !quoteSentence.toLowerCase().includes(hedge) && !isUpgrade(ctx.text, plain);
+    const label = plainHere ? plain.charAt(0).toUpperCase() + plain.slice(1) : reused && !g.grounded ? reused.label : isUpgrade(ctx.text, g.text) ? cite.quote : g.text;
+    const existing = concernIdByLabel.get(label.toLowerCase()) ?? concernIdByLabel.get(c.label.toLowerCase()) ?? concernIdByCore.get(coreKey(label)) ?? concernIdByCore.get(coreKey(c.label));
     const id = existing ?? stableId("concern", input.patientId, label.toLowerCase());
     concernIdByLabel.set(label.toLowerCase(), id);
     concernIdByLabel.set(c.label.toLowerCase(), id);
+    if (coreKey(label)) concernIdByCore.set(coreKey(label), id);
     const concern: Concern = {
       id,
       label,
@@ -138,7 +201,15 @@ export function postCheck(out: Output, input: StepInput, runId: string, model: s
       confidence: toConfidence(c.confidence, downgraded || !g.grounded ? ["ambiguous_language"] : []),
     };
     const prior = input.state.concerns.find((x) => x.id === id);
-    if (prior) concern.citations = dedupeCites([...prior.citations, cite]);
+    // When the status changes, the record that changed it is cited first; earlier words stay in the journey.
+    if (prior) concern.citations = prior.status !== status ? dedupeCites([cite, ...prior.citations]) : dedupeCites([...prior.citations, cite]);
+    // The question's journey: one step per record that spoke to it.
+    const reason = verdict?.reason ?? "Set from the note's own words (checked by the wording guard).";
+    concern.statusReason = { text: reason, by: verdict?.by ?? "ai" };
+    concern.history = [
+      ...(prior?.history ?? []).filter((h) => h.documentId !== doc.id),
+      { documentId: doc.id, at: (doc.occurredAt ?? doc.receivedAt).slice(0, 10), status, citation: wordsCite ?? cite, reason, by: verdict?.by ?? "ai" },
+    ];
     pc.add("concerns", concern);
   }
 
@@ -188,7 +259,9 @@ export function postCheck(out: Output, input: StepInput, runId: string, model: s
       order.citations = dedupeCites([...prior.citations, ...order.citations]);
       order.concernIds = [...new Set([...prior.concernIds, ...order.concernIds])];
       if (!order.reason && prior.reason) order.reason = prior.reason;
-      if (prior.orderedAt && !od) order.orderedAt = prior.orderedAt;
+      // An order is dated when it was first written. A later record that mentions the same test
+      // ("Data: ... ferritin 6") never moves that date (it would make the earlier result look early).
+      if (prior.orderedAt && (!order.orderedAt || prior.orderedAt.slice(0, 10) < order.orderedAt.slice(0, 10))) order.orderedAt = prior.orderedAt;
       pc.facts.orders = pc.facts.orders?.filter((x) => x.id !== id);
     }
     pc.add("orders", order);

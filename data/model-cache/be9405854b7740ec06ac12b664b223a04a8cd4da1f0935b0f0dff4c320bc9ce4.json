@@ -1,0 +1,20 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-29T23:47:54.108Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "Patient should be counseled on symptoms of rupture and continued smoking abstinence",
+    "description": "Counseling of the patient on rupture symptoms and continued smoking abstinence is a separate recommendation. It was only partly captured, folded into the vascular surgery finding."
+   },
+   {
+    "kind": "recommendation",
+    "quote": "Recommend follow-up aortic ultrasound in 12 months.",
+    "description": "The 12-month follow-up aortic ultrasound is a distinct recommendation with a timeframe. It was extracted only as the text of a finding, not as an order or recommendation."
+   }
+  ]
+ }
+}

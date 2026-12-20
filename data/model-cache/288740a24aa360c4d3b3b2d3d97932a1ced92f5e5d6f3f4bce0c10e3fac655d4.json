@@ -1,0 +1,23 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-28T18:25:10.713Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_44c1ac150a9be186",
+    "relation": "satisfies",
+    "quotes": [
+     "ULTRASOUND PELVIS TRANSVAGINAL",
+     "Exam date/time: 06/18/2026 11:00",
+     "The previously seen right ovarian cyst has resolved."
+    ],
+    "explanation": "A transvaginal pelvic ultrasound was performed on 06/18/2026, which is the same modality and body site as the requested follow-up pelvic ultrasound. It falls after the 04/05/2026 comparison exam, which is about 10 weeks later and within the 6-12 week window. The radiologist reports that the right ovarian cyst has resolved. The author is a radiologist, not a clinician documenting review of the result, so this is not clinician_reviewed_complete.",
+    "performed_date": "2026-06-18",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

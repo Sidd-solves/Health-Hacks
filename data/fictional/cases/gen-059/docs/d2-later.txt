@@ -1,0 +1,15 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: ROSSI, ROSALIND     MRN: FIC-538149     DOB: 10/01/1961
+Exam date/time: 11/02/2026 11:00
+
+RIVERBEND OUTPATIENT IMAGING - DEPARTMENT OF RADIOLOGY
+CT CHEST WITHOUT CONTRAST
+Ordering: Helen Osei, MD
+
+COMPARISON: None.
+
+FINDINGS:
+Imaging of the left side only. No abnormality on the left.
+
+IMPRESSION:
+1. Imaging of the left side only. No abnormality on the left. No follow-up imaging is needed.

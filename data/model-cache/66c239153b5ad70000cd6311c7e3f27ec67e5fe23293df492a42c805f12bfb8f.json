@@ -1,0 +1,54 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-29T23:56:38.263Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "Exertional chest tightness",
+    "status": "unclear",
+    "status_words": "Chest pain on exertion; abnormal ECG (nonspecific ST-T changes)",
+    "quote": "Diagnosis: Chest pain on exertion; abnormal ECG (nonspecific ST-T changes)",
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language"
+     ],
+     "would_resolve": "Clinic note stating whether chest pain on exertion is suspected, being investigated, or established."
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "Exercise stress echocardiogram via referral to Westside Cardiology",
+    "kind": "referral",
+    "quote": "Service requested: Exercise stress echocardiogram + cardiology consult",
+    "reason_quote": "Diagnosis: Chest pain on exertion; abnormal ECG (nonspecific ST-T changes)",
+    "reason": "Chest pain on exertion; abnormal ECG (nonspecific ST-T changes)",
+    "concern_labels": [
+     "Exertional chest tightness"
+    ],
+    "ordered_date": "2026-10-05",
+    "status_words": "submitted 10/05/2026",
+    "canceled_or_replaced": "no"
+   },
+   {
+    "label": "Cardiology consult",
+    "kind": "consult",
+    "quote": "Service requested: Exercise stress echocardiogram + cardiology consult",
+    "reason_quote": "Diagnosis: Chest pain on exertion; abnormal ECG (nonspecific ST-T changes)",
+    "reason": "Chest pain on exertion; abnormal ECG (nonspecific ST-T changes)",
+    "concern_labels": [
+     "Exertional chest tightness"
+    ],
+    "ordered_date": "2026-10-05",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ }
+}

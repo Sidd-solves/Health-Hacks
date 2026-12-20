@@ -1,0 +1,40 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-12-01T03:18:59.680Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_1474e61428d2df0b",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "I got a letter from Riverbend saying I'm overdue for an MRI of my",
+     "liver.",
+     "the MRI needs a",
+     "prior authorization first"
+    ],
+    "explanation": "Patient message says she received an overdue letter for a liver MRI and that prior authorization is needed. No MRI was performed or scheduled; it shows the MRI is still outstanding, with a stated cost/authorization barrier and weekend-only availability.",
+    "performed_date": null,
+    "review_date": null
+   },
+   {
+    "task_id": "task_cc7e9e389b778eb4",
+    "relation": "no_relation",
+    "quotes": [],
+    "explanation": "The message does not mention CBC or ferritin rechecks.",
+    "performed_date": null,
+    "review_date": null
+   },
+   {
+    "task_id": "task_b677fb7a100d18a4",
+    "relation": "no_relation",
+    "quotes": [],
+    "explanation": "The message does not mention a gynecology referral or consult.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

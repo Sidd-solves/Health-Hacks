@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-28T18:26:47.896Z",
+ "output": {
+  "user_id": "usr_amara_chen",
+  "team": "Primary Care",
+  "reason": "Dr. Amara Chen is documented as the ordering clinician on the CT abdomen and pelvis that produced the follow-up ultrasound recommendation.",
+  "quote": "Ordering: Amara Chen, MD"
+ }
+}

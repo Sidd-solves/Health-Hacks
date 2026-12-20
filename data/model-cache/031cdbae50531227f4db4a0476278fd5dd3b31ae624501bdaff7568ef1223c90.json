@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-28T18:30:36.810Z",
+ "output": {
+  "detected_type": "patient_message",
+  "patient_name": "Arjun Moreau",
+  "patient_name_quote": "From: Arjun Moreau (patient, MRN FIC-800740)",
+  "patient_dob": null,
+  "patient_dob_quote": null,
+  "occurred": {
+   "date": "2026-07-05",
+   "quote": "Sent: 07/05/2026"
+  },
+  "documented": {
+   "date": "2026-07-05",
+   "quote": "Sent: 07/05/2026"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Arjun Moreau",
+  "author_quote": "From: Arjun Moreau (patient, MRN FIC-800740)",
+  "organization": null,
+  "organization_quote": null,
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

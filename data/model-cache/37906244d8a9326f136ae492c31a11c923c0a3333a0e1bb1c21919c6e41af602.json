@@ -1,0 +1,47 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-12-01T22:04:58.281Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Nodular densities projecting over right 5th and 6th ribs, may represent healing rib fracture; recommended to rule out underlying pulmonary nodule",
+    "quote": "Nodular densities projecting over right 5th and 6th ribs may healing rib fracture; XXXX recommended to rule-out underlying pulmonary nodule.",
+    "location": "right 5th and 6th ribs",
+    "laterality": "right",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Nodular densities projecting over right 5th and 6th ribs may healing rib fracture; XXXX recommended to rule-out underlying pulmonary nodule.",
+     "modality": null,
+     "body_site": "right 5th and 6th ribs",
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "missing_source_info",
+      "ambiguous_language"
+     ],
+     "would_resolve": "The redacted (XXXX) recommended exam/modality and any timing are not readable in the report; the original unredacted text would clarify them."
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

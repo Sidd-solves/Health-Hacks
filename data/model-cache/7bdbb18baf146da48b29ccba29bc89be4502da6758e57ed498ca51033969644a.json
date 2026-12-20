@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-12-01T03:17:35.423Z",
+ "output": {
+  "detected_type": "appointment",
+  "patient_name": "Denise Carter",
+  "patient_name_quote": "Patient: Denise Carter",
+  "patient_dob": "1965-07-22",
+  "patient_dob_quote": "DOB: 07/22/1965",
+  "occurred": {
+   "date": "2026-06-02T09:15",
+   "quote": "Date/time: 06/02/2026 09:15"
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": null,
+  "author_quote": null,
+  "organization": "Riverbend Imaging Center",
+  "organization_quote": "RIVERBEND IMAGING CENTER - APPOINTMENT SUMMARY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": true,
+  "incomplete_reason": "Fax header shows page P.07/08, so this is page 7 of 8 and the document is part of a larger transmission with other pages missing.",
+  "embedded_instructions": []
+ }
+}

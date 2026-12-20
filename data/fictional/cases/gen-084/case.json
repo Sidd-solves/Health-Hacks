@@ -1,0 +1,43 @@
+{
+ "id": "gen-084",
+ "title": "Generated: no followup, lung",
+ "scenarios": [],
+ "split": "heldout",
+ "demoStartClock": "2025-11-02T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen084_lindqvist",
+  "name": "Theo Lindqvist",
+  "dob": "1961-09-22",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-084-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Chest CT, noncontrast",
+   "author": "Renee Dubois, MD",
+   "organization": "Lakeview Imaging Center",
+   "occurredAt": "2025-10-03T16:35:00.000Z",
+   "documentedAt": "2025-10-03T16:27:00.000Z",
+   "availableAt": "2025-10-03T16:27:00.000Z",
+   "receivedAt": "2025-10-03T16:27:30.000Z",
+   "sourceName": "Lakeview Imaging Center (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: no_followup. Follow-up kind: lung."
+}

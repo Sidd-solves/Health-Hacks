@@ -1,0 +1,26 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-29T23:56:47.477Z",
+ "output": {
+  "concerns": [],
+  "orders": [
+   {
+    "label": "Exercise stress echocardiogram + cardiology consult",
+    "kind": "test",
+    "quote": "Re: Referral EPC-R-2026-10417 (stress echo, Westside Cardiology)",
+    "reason_quote": null,
+    "reason": null,
+    "concern_labels": [],
+    "ordered_date": null,
+    "status_words": "referral pending insurance prior authorization",
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [],
+  "suggested_reasons": [],
+  "awaited_records": [],
+  "embedded_instructions": []
+ }
+}

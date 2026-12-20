@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: OBRIEN, AHMED     MRN: FIC-372978     DOB: 06/18/1976
+
+PINECREST REGIONAL MEDICAL CENTER - DEPARTMENT OF RADIOLOGY
+ULTRASOUND AORTA
+Exam date/time: 04/28/2026 11:05
+Ordering: Lena Ortiz, MD
+Interpreting: Naveen Rao, MD
+
+CLINICAL INDICATION: Screening, former smoker.
+COMPARISON: None.
+
+FINDINGS:
+Aorta: infrarenal aneurysm measuring 3.6 cm in maximal diameter.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 3.6 cm infrarenal abdominal aortic aneurysm. Recommend surveillance aortic ultrasound.
+
+Dictated/signed: Naveen Rao, MD   04/28/2026 11:12

@@ -1,0 +1,15 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: DUARTE, DESMOND     MRN: FIC-957361     DOB: 07/08/1979
+Exam date/time: 11/22/2026 11:00
+
+PINECREST REGIONAL MEDICAL CENTER - DEPARTMENT OF RADIOLOGY
+CT ADRENAL PROTOCOL
+Ordering: Thomas Whitfield, MD
+
+COMPARISON: CT ABDOMEN WITH IV CONTRAST 11/21/2025.
+
+FINDINGS:
+The 2.4 cm left adrenal nodule is stable, consistent with adenoma.
+
+IMPRESSION:
+1. The 2.4 cm left adrenal nodule is stable, consistent with adenoma. No further follow-up is needed.

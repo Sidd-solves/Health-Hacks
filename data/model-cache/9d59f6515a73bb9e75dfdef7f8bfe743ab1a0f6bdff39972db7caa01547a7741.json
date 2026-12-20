@@ -1,0 +1,24 @@
+{
+ "step": "judge_concern_status",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "judge_concern_status@2",
+ "recordedAt": "2026-11-30T04:39:51.007Z",
+ "output": {
+  "judgements": [
+   {
+    "concern": "RA-ILD vs MTX pneumonitis",
+    "status": "suspected",
+    "status_words": "Discussed RA-ILD vs MTX pneumonitis",
+    "rule": "R4",
+    "reason": "The cause is a differential the clinician discussed without a diagnosis, so it is a hedged impression rather than workup or a confirmed diagnosis."
+   },
+   {
+    "concern": "mild basilar ILD, NSIP-ish pattern",
+    "status": "established",
+    "status_words": "mild basilar ILD, NSIP-ish pattern",
+    "rule": "R5",
+    "reason": "The HRCT finding of ILD is stated as fact after the images and report were reviewed with the patient, with no hedging on the ILD itself."
+   }
+  ]
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-30T03:58:39.188Z",
+ "output": {
+  "descriptor": {
+   "modality": "Surgical pathology (colonoscopy with polypectomy specimens)",
+   "body_site": "Ascending colon and sigmoid colon polyps",
+   "laterality": "none",
+   "exam_date": "2026-07-10",
+   "exam_date_quote": "Procedure date: 07/10/2026 Procedure: Colonoscopy",
+   "order_reference": "Case: S26-08812",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Pathology from colonoscopy with polypectomy reports two small tubular adenomas (ascending colon 6 mm, sigmoid colon 4 mm), each negative for high-grade dysplasia, described as completely removed. The comment recommends surveillance colonoscopy in 7-10 years per current guidelines.",
+  "summary_quotes": [
+   "Two smal1 tubular adenomas, completely",
+   "removed. Per current guidelines, reccomend",
+   "surveil1ance colonoscopy in 7-10 years."
+  ],
+  "values": [
+   {
+    "name": "Specimen A, ascending colon polyp",
+    "value": "Tubu1ar adenoma, 6 mm. Negative for high-grade dysplasia.",
+    "unit": null,
+    "ref_range": null,
+    "collected_at": "07/10/2026",
+    "quote": "A. Tubu1ar adenoma, 6 mm. Negative for"
+   },
+   {
+    "name": "Specimen B, sigmoid colon polyp",
+    "value": "Tubular adenoma, 4 mm. Negative for high-grade dysplasia.",
+    "unit": null,
+    "ref_range": null,
+    "collected_at": "07/10/2026",
+    "quote": "B. Tubular adenoma, 4 mm. Negative for"
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "Two small tubular adenomas, completely removed; surveillance colonoscopy recommended in 7-10 years.",
+   "author": "Grace Liu, MD",
+   "quote": "Two smal1 tubular adenomas, completely"
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "medium",
+   "uncertainty": [
+    "poor_readability",
+    "unclear_timing"
+   ],
+   "would_resolve": "Confirmation of the colonoscopy indication and the ordering context; the fax text has OCR-like typos (e.g. 'Tubu1ar', 'reccomend') and the report was received weeks after signing."
+  },
+  "embedded_instructions": []
+ }
+}

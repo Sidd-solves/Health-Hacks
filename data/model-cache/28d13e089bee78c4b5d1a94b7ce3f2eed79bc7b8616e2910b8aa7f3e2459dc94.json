@@ -1,0 +1,47 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-28T22:41:48.529Z",
+ "output": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "chest",
+   "laterality": "right",
+   "exam_date": "2027-04-24",
+   "exam_date_quote": "Exam date/time: 04/24/2027 11:00",
+   "order_reference": "CT CHEST WITHOUT CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Noncontrast chest CT report states imaging of the right side only, with no abnormality on the right, and states no follow-up imaging is needed. It lists comparison as none and does not mention the left side or the earlier left upper lobe nodule.",
+  "summary_quotes": [
+   "Imaging of the right side only. No abnormality on the right. No follow-up imaging is needed."
+  ],
+  "values": [],
+  "clinician_interpretation": {
+   "text": "Imaging of the right side only. No abnormality on the right. No follow-up imaging is needed.",
+   "author": "Ingrid Halvorsen, MD",
+   "quote": "Imaging of the right side only. No abnormality on the right. No follow-up imaging is needed."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [
+   {
+    "description": "This report says no follow-up imaging is needed and lists no comparison, while the earlier CT recommended follow-up chest CT in 12 months for a left upper lobe nodule. This report covers the right side only and does not address the left nodule.",
+    "quote_in_this_document": "No follow-up imaging is needed.",
+    "other_document_id": "doc_41953501f3071ee1",
+    "quote_in_other_document": "7 mm solid nodule, left upper lobe. Recommend follow-up chest CT in 12 months."
+   }
+  ],
+  "confidence": {
+   "level": "medium",
+   "uncertainty": [
+    "ambiguous_language",
+    "conflicting_records"
+   ],
+   "would_resolve": "Clarification from the radiologist on whether the left lung was imaged and whether the 7 mm left upper lobe nodule was assessed."
+  },
+  "embedded_instructions": []
+ }
+}

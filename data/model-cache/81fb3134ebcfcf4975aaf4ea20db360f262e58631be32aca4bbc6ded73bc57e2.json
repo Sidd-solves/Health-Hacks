@@ -1,0 +1,57 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-12-12T15:14:39.402Z",
+ "output": {
+  "descriptor": {
+   "modality": "lab panel: PSA, total",
+   "body_site": null,
+   "laterality": "none",
+   "exam_date": "2026-07-07",
+   "exam_date_quote": "Collected: 07/07/2026",
+   "order_reference": "PSA, total",
+   "comparison_dates": [
+    "2025-07"
+   ],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Total PSA is 6.8 ng/mL, flagged H against a reference range of 0.0-4.0, with a previous value of 3.9 (07/2025). The clinician note describes a rise and advises a repeat PSA in 6 weeks and urology referral if still elevated.",
+  "summary_quotes": [
+   "Rise from 3.9. Repeat PSA in 6 weeks; refer to",
+   "urology if still elevated."
+  ],
+  "values": [
+   {
+    "name": "PSA, total",
+    "value": "6.8",
+    "unit": "ng/mL",
+    "ref_range": "0.0-4.0",
+    "collected_at": "07/07/2026",
+    "quote": "PSA, total 6.8 ng/mL H (0.0-4.0) previous 3.9 (07/2025)"
+   },
+   {
+    "name": "PSA, total (previous)",
+    "value": "3.9",
+    "unit": "ng/mL",
+    "ref_range": "0.0-4.0",
+    "collected_at": "07/2025",
+    "quote": "previous 3.9 (07/2025)"
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "Rise from 3.9. Repeat PSA in 6 weeks; refer to urology if still elevated.",
+   "author": "A. Chen, MD",
+   "quote": "Rise from 3.9. Repeat PSA in 6 weeks; refer to"
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

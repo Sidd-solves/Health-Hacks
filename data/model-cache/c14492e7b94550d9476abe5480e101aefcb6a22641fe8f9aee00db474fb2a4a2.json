@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-12-12T15:17:52.475Z",
+ "output": {
+  "user_id": "usr_amara_chen",
+  "team": "Primary Care - Maple Street",
+  "reason": "The lab note is authored by A. Chen, MD at Maple Street Primary Care, who wrote the recommendation to repeat the PSA and refer to urology if still elevated. This matches Dr. Amara Chen on the care team list.",
+  "quote": "Note (A. Chen, MD): Rise from 3.9. Repeat PSA in 6 weeks; refer to"
+ }
+}

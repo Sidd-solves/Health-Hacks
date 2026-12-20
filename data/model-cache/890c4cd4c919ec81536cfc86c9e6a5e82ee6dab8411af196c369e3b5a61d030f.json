@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-30T02:25:16.114Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "finding",
+    "quote": "Left adrenal nodlue, likely adenoma (see findings).",
+    "description": "Impression lists the left adrenal nodule as 'likely adenoma' (not a confirmed diagnosis). It is linked to the adrenal follow-up recommendation, but the impression itself was not captured."
+   }
+  ]
+ }
+}

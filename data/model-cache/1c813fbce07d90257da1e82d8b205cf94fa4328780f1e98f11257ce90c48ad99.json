@@ -1,0 +1,40 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-30T00:11:33.887Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "If PET avid -> navigational bronchoscopy w/ EBUS staging vs IR biopsy, to be discussed at thoracic tumor board",
+    "description": "Conditional next step if PET is avid: navigational bronchoscopy with EBUS staging versus IR biopsy, to be discussed at tumor board."
+   },
+   {
+    "kind": "decision",
+    "quote": "will proceed directly to PET-CT instead of interval CT",
+    "description": "Documented decision, discussed with patient and wife, to skip the 3-month interval CT and go directly to PET-CT."
+   },
+   {
+    "kind": "order",
+    "quote": "Started varenicline.",
+    "description": "Varenicline started for tobacco cessation (new medication)."
+   },
+   {
+    "kind": "order",
+    "quote": "COPD - add tiotropium.",
+    "description": "Tiotropium added for COPD (medication change)."
+   },
+   {
+    "kind": "finding",
+    "quote": "COPD (never had PFTs)",
+    "description": "COPD is documented without ever having had PFTs, a possible gap in workup. The note does not order PFTs."
+   },
+   {
+    "kind": "recommendation",
+    "quote": "Will see back after PET.",
+    "description": "Pulmonology follow-up visit planned after PET-CT, with no date given."
+   }
+  ]
+ }
+}

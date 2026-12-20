@@ -1,0 +1,43 @@
+{
+ "id": "gen-015",
+ "title": "Generated: due now, renal",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2026-10-09T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen015_castillo",
+  "name": "Gabriel Castillo",
+  "dob": "1971-05-14",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-015-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "CT abdomen and pelvis with contrast",
+   "author": "Renee Dubois, MD",
+   "organization": "Riverbend Outpatient Imaging",
+   "occurredAt": "2026-04-08T14:48:00.000Z",
+   "documentedAt": "2026-04-08T14:34:00.000Z",
+   "availableAt": "2026-04-08T14:34:00.000Z",
+   "receivedAt": "2026-04-08T14:34:30.000Z",
+   "sourceName": "Riverbend Outpatient Imaging (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: due_now. Follow-up kind: renal."
+}

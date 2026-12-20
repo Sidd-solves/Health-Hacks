@@ -1,0 +1,47 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-12-01T01:36:46.757Z",
+ "output": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "chest",
+   "laterality": "right",
+   "exam_date": "2026-06-03",
+   "exam_date_quote": "Exam date: 06/03/2026",
+   "order_reference": "CT CHEST WITHOUT CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "CT chest without contrast reports a 5 mm solid nodule in the right middle lobe with no adenopathy. The impression states a 5 mm solid pulmonary nodule in a low-risk patient and that per Fleischner Society guidelines no routine follow-up is needed.",
+  "summary_quotes": [
+   "IMPRESSION: 5 mm solid pulmonary nodule. Low-risk patient.",
+   "Per Fleischner Society guidelines, no routine follow-up is needed."
+  ],
+  "values": [
+   {
+    "name": "Nodule size, right middle lobe",
+    "value": "5 mm",
+    "unit": "mm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Findings: 5 mm solid nodule, right middle lobe. No adenopathy."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "5 mm solid pulmonary nodule, low-risk patient; no routine follow-up needed per Fleischner Society guidelines.",
+   "author": "Owen Park, MD",
+   "quote": "Per Fleischner Society guidelines, no routine follow-up is needed."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

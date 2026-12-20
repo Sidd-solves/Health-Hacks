@@ -1,0 +1,25 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-28T18:28:46.652Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "hypertension",
+    "status": "established",
+    "status_words": "hypertension, controlled",
+    "quote": "Assessment: hypertension, controlled.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [],
+  "appointments": [],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ }
+}

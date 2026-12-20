@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-29T23:55:56.399Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "Rosa Delgado",
+  "patient_name_quote": "Patient: Rosa Delgado",
+  "patient_dob": "1968-04-17",
+  "patient_dob_quote": "DOB: 04/17/1968",
+  "occurred": {
+   "date": "2026-10-20T13:05",
+   "quote": "Exam date: 10/20/2026 13:05"
+  },
+  "documented": {
+   "date": "2026-10-20T16:40",
+   "quote": "Electronically signed by Priya Raman, MD on 10/20/2026 16:40"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Priya Raman, MD",
+  "author_quote": "Radiologist: Priya Raman, MD",
+  "organization": "Lakeview Imaging Center",
+  "organization_quote": "Lakeview Imaging Center",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

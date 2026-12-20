@@ -1,0 +1,19 @@
+{
+ "step": "find_barriers",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_barriers@4",
+ "recordedAt": "2026-11-30T00:12:12.955Z",
+ "output": {
+  "barriers": [],
+  "patient_says_already_done": [],
+  "patient_questions": [
+   {
+    "quote": "But I don't see the cholesterol one anywhere?"
+   },
+   {
+    "quote": "Do I need to go back in?"
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

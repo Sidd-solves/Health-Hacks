@@ -1,0 +1,118 @@
+{
+ "contextualize_result|Chest x-ray, 2 views": {
+  "descriptor": {
+   "modality": "x-ray",
+   "body_site": "chest",
+   "laterality": "right",
+   "exam_date": "2025-11-05",
+   "exam_date_quote": "Exam date/time: 11/05/2025 10:48",
+   "order_reference": "XR CHEST 2 VIEWS",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; right lower lobe airspace opacity. Recommend follow-up chest radiograph in 6-8 weeks to ensure resolution.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. Right lower lobe airspace opacity. Recommend follow-up chest radiograph in 6-8 weeks to ensure resolution."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Chest x-ray, 2 views": {
+  "findings": [
+   {
+    "description": "right lower lobe airspace opacity",
+    "quote": "Lungs: patchy airspace opacity in the right lower lobe.",
+    "location": "chest",
+    "laterality": "right",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend follow-up chest radiograph in 6-8 weeks to ensure resolution.",
+     "modality": "x-ray",
+     "body_site": "chest",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 6-8 weeks",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 6,
+      "max_value": 8,
+      "unit": "weeks",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "contextualize_result|X-ray knee": {
+  "descriptor": {
+   "modality": "xr",
+   "body_site": "other",
+   "laterality": "none",
+   "exam_date": "2025-12-22",
+   "exam_date_quote": "Exam date/time: 12/22/2025 11:00",
+   "order_reference": "XR KNEE 3 VIEWS",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Mild medial compartment narrowing. No follow-up imaging is needed.",
+  "summary_quotes": [
+   "1. Mild medial compartment narrowing. No follow-up imaging is needed."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|X-ray knee": {
+  "findings": [],
+  "embedded_instructions": []
+ },
+ "review_completion|X-ray knee": {
+  "assessments": [
+   {
+    "task_id": "$TASK[chest radiograph]",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "XR KNEE 3 VIEWS"
+    ],
+    "explanation": "A different exam (other side or body part), not the requested follow-up.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Chest x-ray, 2 views": "Patient: OBRIEN, INGRID MRN: FIC-729170 DOB: 09/14/1962 LAKEVIEW IMAGING CENTER - DEPARTMENT OF RADIOLOGY XR CHEST 2 VIE",
+  "X-ray knee": "Patient: OBRIEN, INGRID MRN: FIC-729170 DOB: 09/14/1962 Exam date/time: 12/22/2025 11:00 LAKEVIEW IMAGING CENTER - DEPAR"
+ }
+}

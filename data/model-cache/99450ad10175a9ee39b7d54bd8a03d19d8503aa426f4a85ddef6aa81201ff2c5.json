@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-29T23:46:55.783Z",
+ "output": {
+  "detected_type": "visit_note",
+  "patient_name": "Yusuf Haddad",
+  "patient_name_quote": "Patient: Yusuf Haddad",
+  "patient_dob": "1983-03-17",
+  "patient_dob_quote": "DOB: 03/17/1983",
+  "occurred": {
+   "date": "2026-06-09T03:15",
+   "quote": "Arrived: 06/09/2026 03:15"
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Clara Lindholm, MD",
+  "author_quote": "Attending: Clara Lindholm, MD",
+  "organization": "Meadowbrook General Hospital - Emergency Dept",
+  "organization_quote": "Meadowbrook General Hospital - Emergency Dept",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

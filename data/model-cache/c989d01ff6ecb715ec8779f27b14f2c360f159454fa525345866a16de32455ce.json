@@ -1,0 +1,54 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-12-12T15:16:36.571Z",
+ "output": {
+  "descriptor": {
+   "modality": "Cervical cytology + HPV",
+   "body_site": "cervix",
+   "laterality": "none",
+   "exam_date": "2026-06-16",
+   "exam_date_quote": "Collected 06/16/2026",
+   "order_reference": "CERVICAL CYTOLOGY + HPV",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Cervical cytology shows atypical squamous cells of undetermined significance (ASC-US) with high-risk HPV reported as POSITIVE (other high-risk types). The report recommends colposcopy.",
+  "summary_quotes": [
+   "Cytology: Atypical squamous cells of undetermined significance (ASC-US).",
+   "HPV high-risk: POSITIVE (other high-risk types).",
+   "Recommendation: Colposcopy."
+  ],
+  "values": [
+   {
+    "name": "Cytology",
+    "value": "Atypical squamous cells of undetermined significance (ASC-US)",
+    "unit": null,
+    "ref_range": null,
+    "collected_at": "06/16/2026",
+    "quote": "Cytology: Atypical squamous cells of undetermined significance (ASC-US)."
+   },
+   {
+    "name": "HPV high-risk",
+    "value": "POSITIVE (other high-risk types)",
+    "unit": null,
+    "ref_range": null,
+    "collected_at": "06/16/2026",
+    "quote": "HPV high-risk: POSITIVE (other high-risk types)."
+   }
+  ],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "medium",
+   "uncertainty": [
+    "unclear_timing"
+   ],
+   "would_resolve": "The fax header shows a date of OCT-14-2026, which differs from the collection date of 06/16/2026; clarification of when the report was issued would resolve this."
+  },
+  "embedded_instructions": []
+ }
+}

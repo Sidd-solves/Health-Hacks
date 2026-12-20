@@ -1,0 +1,72 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-29T23:53:17.567Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "Systolic murmur - aortic sclerosis vs mild AS",
+    "status": "suspected",
+    "status_words": "suspect aortic sclerosis vs mild AS",
+    "quote": "Systolic murmur - suspect aortic sclerosis vs mild AS. Asymptomatic.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   },
+   {
+    "label": "HTN - slightly above goal",
+    "status": "established",
+    "status_words": "HTN - slightly above goal",
+    "quote": "HTN - slightly above goal.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   },
+   {
+    "label": "HLD on statin",
+    "status": "established",
+    "status_words": "HLD on statin",
+    "quote": "HLD on statin.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "Transthoracic echocardiogram (TTE)",
+    "kind": "imaging",
+    "quote": "Transthoracic echocardiogram (TTE) to evaluate murmur / aortic valve",
+    "reason_quote": "Transthoracic echocardiogram (TTE) to evaluate murmur / aortic valve",
+    "reason": "evaluate murmur / aortic valve",
+    "concern_labels": [
+     "Systolic murmur - aortic sclerosis vs mild AS"
+    ],
+    "ordered_date": "2026-03-12",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [
+   {
+    "quote": "Return visit 4 weeks to review echo",
+    "date": null,
+    "status": "scheduled",
+    "status_quote": "Return visit 4 weeks to review echo",
+    "purpose": "review echo",
+    "purpose_quote": "Return visit 4 weeks to review echo",
+    "department": null,
+    "procedure_performed": null
+   }
+  ],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ }
+}

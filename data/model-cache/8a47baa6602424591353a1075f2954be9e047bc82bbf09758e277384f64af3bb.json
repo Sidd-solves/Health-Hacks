@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-28T18:24:14.427Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "ABARA, LINH",
+  "patient_name_quote": "Patient: ABARA, LINH",
+  "patient_dob": "1966-01-28",
+  "patient_dob_quote": "DOB: 01/28/1966",
+  "occurred": {
+   "date": "2026-01-02T10:05",
+   "quote": "Exam date/time: 01/02/2026 10:05"
+  },
+  "documented": {
+   "date": "2026-01-02T10:12",
+   "quote": "Dictated/signed: Marcus Webb, MD   01/02/2026 10:12"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Marcus Webb, MD",
+  "author_quote": "Interpreting: Marcus Webb, MD",
+  "organization": "CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY",
+  "organization_quote": "CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

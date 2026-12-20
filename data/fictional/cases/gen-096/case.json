@@ -1,0 +1,56 @@
+{
+ "id": "gen-096",
+ "title": "Generated: completed, ovary",
+ "scenarios": [],
+ "split": "heldout",
+ "demoStartClock": "2026-04-30T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen096_diallo",
+  "name": "Aisha Diallo",
+  "dob": "1976-09-03",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-096-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Ultrasound pelvis",
+   "author": "Naveen Rao, MD",
+   "organization": "Cedar Hollow Hospital",
+   "occurredAt": "2026-02-23T09:05:00.000Z",
+   "documentedAt": "2026-02-23T09:12:00.000Z",
+   "availableAt": "2026-02-23T09:12:00.000Z",
+   "receivedAt": "2026-02-23T09:12:30.000Z",
+   "sourceName": "Cedar Hollow Hospital (demo data)"
+  },
+  {
+   "fixtureId": "gen-096-d2",
+   "file": "docs/d2-later.txt",
+   "type": "imaging_report",
+   "title": "Follow-up pelvic ultrasound",
+   "author": "Renee Dubois, MD",
+   "organization": "Cedar Hollow Hospital",
+   "occurredAt": "2026-04-20T11:00:00.000Z",
+   "documentedAt": "2026-04-20T13:00:00.000Z",
+   "availableAt": "2026-04-20T13:00:00.000Z",
+   "receivedAt": "2026-04-20T13:30:00.000Z",
+   "sourceName": "Cedar Hollow Hospital (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: completed. Follow-up kind: ovary."
+}

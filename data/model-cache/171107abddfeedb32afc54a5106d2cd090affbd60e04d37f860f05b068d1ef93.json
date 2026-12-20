@@ -1,0 +1,76 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-30T02:14:32.626Z",
+ "output": {
+  "findings": [
+   {
+    "description": "1.6 cm segment 6 hepatic lesion consistent with hemangioma, unchanged",
+    "quote": "No further imaging is needed for the liver lesion.",
+    "location": "liver, segment 6",
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": true,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "No further imaging is needed for the liver lesion.",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   },
+   {
+    "description": "Simple 9 mm cyst, right kidney",
+    "quote": "Kidneys: Simple 9 mm cyst in the right kidney, no follow-up needed for this cyst.",
+    "location": "right kidney",
+    "laterality": "right",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "no follow-up needed for this cyst",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   },
+   {
+    "description": "1.4 cm left adrenal nodule with signal loss on opposed-phase imaging, likely adenoma",
+    "quote": "There is a 1.4 cm left adrenal nodule with signal loss on opposed-phase",
+    "location": "left adrenal gland",
+    "laterality": "left",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Given its size and that no prior adrenal imaging is available, recommend dedicated adrenal protocol CT in 12 months to confirm stability.",
+     "modality": "adrenal protocol CT",
+     "body_site": "adrenal",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 12 months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 12,
+      "max_value": null,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

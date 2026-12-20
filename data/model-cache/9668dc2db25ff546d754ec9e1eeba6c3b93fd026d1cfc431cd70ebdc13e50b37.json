@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-12-12T15:13:46.118Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "BELL, MARCUS",
+  "patient_name_quote": "Patient: BELL, MARCUS",
+  "patient_dob": "1961-03-02",
+  "patient_dob_quote": "DOB: 03/02/1961",
+  "occurred": {
+   "date": "2025-08-21",
+   "quote": "Exam date: 08/21/2025"
+  },
+  "documented": {
+   "date": "2025-08-21",
+   "quote": "Signed: Helen Vargas, MD 08/21/2025"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Helen Vargas, MD",
+  "author_quote": "Signed: Helen Vargas, MD 08/21/2025",
+  "organization": "LAKESIDE RADIOLOGY ASSOCIATES",
+  "organization_quote": "LAKESIDE RADIOLOGY ASSOCIATES",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

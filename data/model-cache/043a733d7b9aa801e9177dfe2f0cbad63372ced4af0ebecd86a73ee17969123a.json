@@ -1,0 +1,27 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-29T23:40:29.250Z",
+ "output": {
+  "findings": [
+   {
+    "description": "3.1 cm right renal cyst, stable in size and appearance",
+    "quote": "The 3.1 cm right renal cyst is stable in size and appearance.",
+    "location": "right kidney",
+    "laterality": "right",
+    "incidental": false,
+    "previously_documented": true,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "No further follow-up is needed.",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

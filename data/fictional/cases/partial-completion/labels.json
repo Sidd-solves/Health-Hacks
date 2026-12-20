@@ -2,7 +2,7 @@
   "caseId": "partial-completion",
   "labeledBy": "human",
   "concerns": [
-    { "labelIncludes": "ILD", "status": "established", "quote": "Mild basilar-predominant fibrotic interstitial lung abnormality", "documentFixtureId": "val-d1" }
+    { "labelIncludes": "ILD", "status": "established", "quote": "mild basilar ILD, NSIP-ish pattern", "documentFixtureId": "val-d2", "note": "clinical questions come from clinicians' notes; the rheumatology note states the reviewed HRCT finding (ILD) as fact" }
   ],
   "orders": [],
   "resultLinks": [],

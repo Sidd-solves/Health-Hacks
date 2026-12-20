@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-29T23:52:55.826Z",
+ "output": {
+  "user_id": "usr_nkechi_obi",
+  "team": "Clearwater Rheumatology",
+  "reason": "Dr. Obi authored the progress note that documents the plan for the pulmonology referral for co-management (Dr. Fenwick) and noted the patient will revisit it after repeat testing. She is the documented clinician responsible for this referral.",
+  "quote": "Pulm referral for co-management (Dr. Fenwick) - pt prefers to wait until after repeat testing, will revisit"
+ }
+}

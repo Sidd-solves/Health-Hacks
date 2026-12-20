@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-29T23:50:37.336Z",
+ "output": {
+  "detected_type": "lab_report",
+  "patient_name": "Quintero-Vega, Marisol",
+  "patient_name_quote": "Patient: Quintero-Vega, Marisol",
+  "patient_dob": "1966-10-09",
+  "patient_dob_quote": "DOB: 10/09/1966",
+  "occurred": {
+   "date": null,
+   "quote": null
+  },
+  "documented": {
+   "date": "2026-02-03T14:20",
+   "quote": "Reported: 02/03/2026 14:20"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Adeyemi, Oluwaseun MD",
+  "author_quote": "Ordering: Adeyemi, Oluwaseun MD - Southbank Community Health",
+  "organization": "MERIDIAN CLINICAL LABS",
+  "organization_quote": "MERIDIAN CLINICAL LABS",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

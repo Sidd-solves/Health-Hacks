@@ -1,0 +1,24 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-12-01T03:33:22.629Z",
+ "output": {
+  "concerns": [],
+  "orders": [],
+  "appointments": [
+   {
+    "quote": "07/21/2026 20:00  In-lab polysomnography (sleep study)",
+    "date": "2026-07-21T20:00",
+    "status": "attended",
+    "status_quote": "Status: ATTENDED. Study completed; report to follow.",
+    "purpose": null,
+    "purpose_quote": null,
+    "department": "NORTHGATE SLEEP CENTER",
+    "procedure_performed": "In-lab polysomnography (sleep study)"
+   }
+  ],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,14 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+Northgate Internal Medicine
+REFERRAL LETTER
+
+Date: 07/10/2026
+To: Dr. Raj Patel, Gastroenterology, Riverside GI
+Re: Daniel Okafor, DOB 11/02/1979
+
+Dr Patel -
+Thank you for seeing Mr. Okafor. He has new iron deficiency anemia (hemoglobin 10.9, ferritin 6) without an obvious source. He has no GI bleeding symptoms. I am referring him for GI evaluation including upper endoscopy and colonoscopy. Please see him within 4 weeks if possible.
+
+thx
+Maria Alvarez, NP

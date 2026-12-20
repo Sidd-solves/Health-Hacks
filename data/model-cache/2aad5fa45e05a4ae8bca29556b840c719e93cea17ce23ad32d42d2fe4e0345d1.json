@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-28T18:29:35.385Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "WHITFIELD, ADAEZE",
+  "patient_name_quote": "Patient: WHITFIELD, ADAEZE",
+  "patient_dob": "1963-12-09",
+  "patient_dob_quote": "DOB: 12/09/1963",
+  "occurred": {
+   "date": "2026-02-23T15:35",
+   "quote": "Exam date/time: 02/23/2026 15:35"
+  },
+  "documented": {
+   "date": "2026-02-23T15:27",
+   "quote": "Dictated/signed: Renee Dubois, MD   02/23/2026 15:27"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Renee Dubois, MD",
+  "author_quote": "Interpreting: Renee Dubois, MD",
+  "organization": "Bayside Diagnostic Imaging",
+  "organization_quote": "BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

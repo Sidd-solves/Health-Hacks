@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-28T18:31:27.094Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "OKONKWO, ELENA",
+  "patient_name_quote": "Patient: OKONKWO, ELENA",
+  "patient_dob": "1948-04-23",
+  "patient_dob_quote": "DOB: 04/23/1948",
+  "occurred": {
+   "date": "2026-01-27T11:20",
+   "quote": "Exam date/time: 01/27/2026 11:20"
+  },
+  "documented": {
+   "date": "2026-01-27T11:20",
+   "quote": "Dictated/signed: Marcus Webb, MD   01/27/2026 11:20"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Marcus Webb, MD",
+  "author_quote": "Interpreting: Marcus Webb, MD",
+  "organization": "Northgate Medical Center - Department of Radiology",
+  "organization_quote": "NORTHGATE MEDICAL CENTER - DEPARTMENT OF RADIOLOGY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

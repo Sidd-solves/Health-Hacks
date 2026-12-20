@@ -1,0 +1,22 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-12-01T03:18:39.405Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_1474e61428d2df0b",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "CT chest 4/9 - no pneumonia.",
+     "Celiac panel (tTG-IgA) to evaluate for malabsorption."
+    ],
+    "explanation": "Visit was a primary care follow-up for cough, anemia and heavy menstrual bleeding. It mentions a chest CT and lab tests but no MRI abdomen with and without contrast, and does not address the left hepatic lobe lesion.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

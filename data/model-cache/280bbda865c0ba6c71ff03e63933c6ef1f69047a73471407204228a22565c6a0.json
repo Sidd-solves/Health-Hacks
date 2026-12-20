@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-29T23:58:46.506Z",
+ "output": {
+  "user_id": "usr_warren_holloway",
+  "team": "Kingsbridge Internal Medicine",
+  "reason": "The discharge summary states the PCP is to arrange the outpatient GI follow-up, and identifies Warren Holloway, MD as PCP at Kingsbridge Internal Medicine.",
+  "quote": "PCP to arrange."
+ }
+}

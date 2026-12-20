@@ -1,0 +1,40 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-28T18:26:20.054Z",
+ "output": {
+  "descriptor": {
+   "modality": "MRI",
+   "body_site": "liver",
+   "laterality": "none",
+   "exam_date": "2025-10-17",
+   "exam_date_quote": "Exam date/time: 10/17/2025 11:00",
+   "order_reference": "MRI LIVER WITH AND WITHOUT CONTRAST",
+   "comparison_dates": [
+    "2025-09-15"
+   ],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "MRI liver states the segment 8 lesion is a typical benign hemangioma and that no further follow-up is needed. It compares against the CT abdomen and pelvis of 09/15/2025.",
+  "summary_quotes": [
+   "The segment 8 lesion is a typical benign hemangioma.",
+   "No further follow-up is needed."
+  ],
+  "values": [],
+  "clinician_interpretation": {
+   "text": "The segment 8 lesion is a typical benign hemangioma. No further follow-up is needed.",
+   "author": "Samuel Okoro, MD",
+   "quote": "The segment 8 lesion is a typical benign hemangioma. No further follow-up is needed."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

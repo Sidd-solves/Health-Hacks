@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-12-01T01:36:32.312Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "OKONKWO, GRACE",
+  "patient_name_quote": "Patient: OKONKWO, GRACE",
+  "patient_dob": "1970-05-27",
+  "patient_dob_quote": "DOB: 05/27/1970",
+  "occurred": {
+   "date": "2026-06-03",
+   "quote": "Exam date: 06/03/2026"
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Owen Park, MD",
+  "author_quote": "Signed: Owen Park, MD",
+  "organization": "LAKESIDE RADIOLOGY ASSOCIATES",
+  "organization_quote": "LAKESIDE RADIOLOGY ASSOCIATES",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

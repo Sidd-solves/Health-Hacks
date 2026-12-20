@@ -1,0 +1,52 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-30T02:18:24.975Z",
+ "output": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "chest",
+   "laterality": "none",
+   "exam_date": "2026-07-10",
+   "exam_date_quote": "Exam date: 07/10/2026 Accession: LIC-7741203",
+   "order_reference": "CT CHEST WITHOUT CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Chest CT without contrast for chronic cough reports no bronchiectasis and a 7 mm solid left lower lobe nodule, described as not seen on prior imaging, with a recommendation for follow-up chest CT in 6-12 months.",
+  "summary_quotes": [
+   "1. No bronchiectasis to explain the",
+   "cough.",
+   "2. 7 mm solid left lower lobe nodule. Recommend folow-up",
+   "chest CT in 6-12 monhts."
+  ],
+  "values": [
+   {
+    "name": "Left lower lobe nodule size",
+    "value": "7 mm",
+    "unit": "mm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "There is a 7 mm solid nodlue in the left lower lobe"
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "No bronchiectasis to explain the cough. 7 mm solid left lower lobe nodule. Recommend follow-up chest CT in 6-12 months.",
+   "author": "Owen Park, MD",
+   "quote": "2. 7 mm solid left lower lobe nodule. Recommend folow-up"
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "medium",
+   "uncertainty": [
+    "poor_readability",
+    "unclear_timing"
+   ],
+   "would_resolve": "Clarify whether this chest CT relates to any listed concern; the fax is dated 07/14/2026 but was received 08/01/2026. Also, the report has typos and fax artifacts, and no prior chest imaging is identified for comparison."
+  },
+  "embedded_instructions": []
+ }
+}

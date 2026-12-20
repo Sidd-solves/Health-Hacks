@@ -1,0 +1,23 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-28T18:26:24.416Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_6e59f42c7671355f",
+    "relation": "satisfies",
+    "quotes": [
+     "MRI LIVER WITH AND WITHOUT CONTRAST",
+     "The segment 8 lesion is a typical benign hemangioma.",
+     "Exam date/time: 10/17/2025 11:00"
+    ],
+    "explanation": "An MRI of the liver was performed on 10/17/2025, after the CT of 09/15/2025 that prompted the recommendation. It characterizes the segment 8 lesion as a typical benign hemangioma. This is the same modality and site as requested. The radiologist states no further follow-up is needed, but this is a radiology report and not a separate clinician review, so it is marked satisfies rather than clinician_reviewed_complete.",
+    "performed_date": "2025-10-17",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

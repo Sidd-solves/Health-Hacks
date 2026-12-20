@@ -1,0 +1,27 @@
+{
+ "step": "ask",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "ask@1",
+ "recordedAt": "2026-11-30T04:04:37.751Z",
+ "output": {
+  "headline": "Only one follow-up is tracked, the follow-up chest CT, and CareThread lists Dr. Amara Chen as its owner.",
+  "answered": true,
+  "lines": [
+   {
+    "text": "The follow-up chest CT for the 8 mm right upper lobe nodule is open, due now, and owned by Dr. Amara Chen per CareThread's rules.",
+    "document_id": "doc_4585a57d1a8c0c86",
+    "quote": "Incidental 8 mm solid nodule, right upper lobe (series 3, image 41). Recommend follow-up chest CT in 6-12 months."
+   },
+   {
+    "text": "The patient wrote to Dr. Chen's team about the scan letter and said she has no way to get to the imaging center. This is the open transportation barrier.",
+    "document_id": "doc_1be99a06639c37e6",
+    "quote": "I don't really have a way to get there right now. My daughter used to drive me but she moved to Phoenix in August"
+   },
+   {
+    "text": "The orthopedics note mentions a PT referral, but the records name no owner for it. CareThread's case facts list it only as an order that was requested.",
+    "document_id": "doc_5fd1faaec85f2e76",
+    "quote": "Plan: PT referral, NSAIDs as needed, f/u 8 weeks."
+   }
+  ]
+ }
+}

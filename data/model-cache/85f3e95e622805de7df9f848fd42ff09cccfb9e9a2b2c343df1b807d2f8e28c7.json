@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-29T23:54:55.912Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "finding",
+    "quote": "Mild leukocytosis with neutrophil predominance.",
+    "description": "Abnormal CBC: WBC 11.8 (H), neutrophils 78% (H), lymphocytes 15% (L). The lab comment flags mild leukocytosis. The report states no follow-up recommendation, so the ordering clinician may need to review it."
+   }
+  ]
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-28T22:45:15.358Z",
+ "output": {
+  "detected_type": "patient_message",
+  "patient_name": "Carmen Kaur",
+  "patient_name_quote": "From: Carmen Kaur (patient, MRN FIC-329488)",
+  "patient_dob": null,
+  "patient_dob_quote": null,
+  "occurred": {
+   "date": "2025-12-27",
+   "quote": "Sent: 12/27/2025"
+  },
+  "documented": {
+   "date": "2025-12-27",
+   "quote": "Sent: 12/27/2025"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Carmen Kaur",
+  "author_quote": "From: Carmen Kaur (patient, MRN FIC-329488)",
+  "organization": null,
+  "organization_quote": null,
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

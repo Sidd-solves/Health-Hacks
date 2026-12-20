@@ -1,0 +1,15 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: THOMPSON, LUCIA     MRN: FIC-226238     DOB: 05/08/1971
+Exam date/time: 08/25/2026 11:00
+
+BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY
+ULTRASOUND RENAL
+Ordering: Amara Chen, MD
+
+COMPARISON: CT ABDOMEN AND PELVIS WITH IV CONTRAST 02/24/2026.
+
+FINDINGS:
+The 3.1 cm right renal cyst is stable in size and appearance.
+
+IMPRESSION:
+1. The 3.1 cm right renal cyst is stable in size and appearance. No further follow-up is needed.

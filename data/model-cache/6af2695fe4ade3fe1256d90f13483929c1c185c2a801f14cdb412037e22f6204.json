@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-28T18:26:05.922Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "BRENNAN, INGRID",
+  "patient_name_quote": "Patient: BRENNAN, INGRID",
+  "patient_dob": "1977-02-04",
+  "patient_dob_quote": "DOB: 02/04/1977",
+  "occurred": {
+   "date": "2025-09-15T16:20",
+   "quote": "Exam date/time: 09/15/2025 16:20"
+  },
+  "documented": {
+   "date": "2025-09-15T16:20",
+   "quote": "Dictated/signed: Renee Dubois, MD   09/15/2025 16:20"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Renee Dubois, MD",
+  "author_quote": "Interpreting: Renee Dubois, MD",
+  "organization": "CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY",
+  "organization_quote": "CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

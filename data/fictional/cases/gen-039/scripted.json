@@ -1,0 +1,71 @@
+{
+ "contextualize_result|CT abdomen with contrast": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "abdomen",
+   "laterality": "right",
+   "exam_date": "2025-12-05",
+   "exam_date_quote": "Exam date/time: 12/05/2025 18:05",
+   "order_reference": "CT ABDOMEN WITH IV CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; 1.2 cm indeterminate right adrenal nodule. Recommend dedicated adrenal protocol CT in 6-12 months.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. 1.2 cm indeterminate right adrenal nodule. Recommend dedicated adrenal protocol CT in 6-12 months."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|CT abdomen with contrast": {
+  "findings": [
+   {
+    "description": "1.2 cm indeterminate right adrenal nodule",
+    "quote": "Adrenals: 1.2 cm indeterminate nodule of the right adrenal gland.",
+    "location": "abdomen",
+    "laterality": "right",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend dedicated adrenal protocol CT in 6-12 months.",
+     "modality": "CT",
+     "body_site": "adrenal",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 6-12 months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 6,
+      "max_value": 12,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "CT abdomen with contrast": "Patient: ROSSI, YUKI MRN: FIC-523411 DOB: 04/26/1949 BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY CT ABDOMEN WIT"
+ }
+}

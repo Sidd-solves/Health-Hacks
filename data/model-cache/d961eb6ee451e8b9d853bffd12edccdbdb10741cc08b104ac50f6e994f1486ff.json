@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-12-01T01:39:49.427Z",
+ "output": {
+  "detected_type": "fhir_resource",
+  "patient_name": null,
+  "patient_name_quote": null,
+  "patient_dob": null,
+  "patient_dob_quote": null,
+  "occurred": {
+   "date": null,
+   "quote": null
+  },
+  "documented": {
+   "date": "2026-09-27T11:30",
+   "quote": "date: 2026-09-27T11:30:00-05:00"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Practitioner/example",
+  "author_quote": "author: reference: Practitioner/example",
+  "organization": null,
+  "organization_quote": null,
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": true,
+  "incomplete_reason": "The record is a DocumentReference metadata stub that only points to the discharge summary text (DocumentReference/example/summary.txt); the summary content itself is not included.",
+  "embedded_instructions": []
+ }
+}

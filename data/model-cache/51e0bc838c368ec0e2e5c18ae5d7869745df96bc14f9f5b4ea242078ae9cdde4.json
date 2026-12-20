@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-29T23:49:13.115Z",
+ "output": {
+  "detected_type": "patient_message",
+  "patient_name": "Rebecca Lindqvist",
+  "patient_name_quote": "From: Rebecca Lindqvist",
+  "patient_dob": null,
+  "patient_dob_quote": null,
+  "occurred": {
+   "date": "2026-06-12T10:41",
+   "quote": "Date: 06/12/2026 10:41"
+  },
+  "documented": {
+   "date": "2026-06-12T10:41",
+   "quote": "Date: 06/12/2026 10:41"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Rebecca Lindqvist",
+  "author_quote": "From: Rebecca Lindqvist",
+  "organization": "Northfield Family Medicine",
+  "organization_quote": "Northfield Family Medicine pool",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-29T23:48:11.054Z",
+ "output": {
+  "user_id": "usr_kofi_mensah",
+  "team": "Northlake Family Health",
+  "reason": "Dr. Kofi Mensah is documented as the referring provider who ordered the left diagnostic mammogram and ultrasound, and the report was faxed to him as the referring provider.",
+  "quote": "REFERRING: Kofi Mensah, MD"
+ }
+}

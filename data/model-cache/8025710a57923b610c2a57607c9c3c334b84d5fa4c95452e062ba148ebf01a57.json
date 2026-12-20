@@ -1,0 +1,47 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-12-01T03:33:59.572Z",
+ "output": {
+  "descriptor": {
+   "modality": "DIAGNOSTIC MAMMOGRAM",
+   "body_site": "breast",
+   "laterality": "bilateral",
+   "exam_date": "2026-02-10",
+   "exam_date_quote": "Exam date: 02/10/2026",
+   "order_reference": null,
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Bilateral diagnostic mammogram reports a 12 mm irregular mass in the left breast at 2 o'clock, with no suspicious findings in the right breast. Impression is BI-RADS 4 for the left breast, with a recommendation for ultrasound-guided biopsy of the left breast.",
+  "summary_quotes": [
+   "Impression: BI-RADS 4, left breast. Recommend ultrasound-guided biopsy of the left breast.",
+   "Findings: 12 mm irregular mass, LEFT breast, 2 o'clock."
+  ],
+  "values": [
+   {
+    "name": "Left breast mass size",
+    "value": "12",
+    "unit": "mm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "12 mm irregular mass, LEFT breast, 2 o'clock."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "BI-RADS 4, left breast. Recommend ultrasound-guided biopsy of the left breast.",
+   "author": "Owen Park, MD",
+   "quote": "Impression: BI-RADS 4, left breast. Recommend ultrasound-guided biopsy of the left breast."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

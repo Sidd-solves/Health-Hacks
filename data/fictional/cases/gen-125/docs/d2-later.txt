@@ -1,0 +1,15 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: GALLAGHER, GABRIEL     MRN: FIC-789438     DOB: 11/14/1952
+Exam date/time: 12/24/2026 11:00
+
+RIVERBEND OUTPATIENT IMAGING - DEPARTMENT OF RADIOLOGY
+CT CHEST WITHOUT CONTRAST
+Ordering: Raj Patel, MD
+
+COMPARISON: None.
+
+FINDINGS:
+No pulmonary nodule or consolidation.
+
+IMPRESSION:
+1. No pulmonary nodule or consolidation. No follow-up imaging is needed.

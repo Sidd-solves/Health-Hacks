@@ -308,6 +308,10 @@ export async function decideAction(actionId: string, patientId: string, decision
   if (decision.decision === "reject" && action.state === "rejected") return action;
   // Once sent (or rejected) an action is final: a draft cannot be rewritten after the fact.
   if (terminal) throw new EngineError("conflict", `This action is already ${action.state}; propose a new action instead.`);
+  // A patient explanation written before its follow-up changed is never sent: the patient would read
+  // something the case no longer says (e.g. "schedule your MRI" after the MRI was done).
+  if (decision.decision === "approve" && action.outdated)
+    throw new EngineError("conflict", `This draft was written before ${action.outdated}. Write a new draft; the patient has not seen this one.`);
   const at = await now();
   const events: Parameters<typeof appendEvents>[0] = [
     { patientId, type: "action.decided", actor, payload: { actionId, decision, by: decisionOf(actor, at, "note" in decision ? decision.note : undefined) }, idempotencyKey: idem(idempotencyKey, "decided") },
@@ -413,6 +417,39 @@ const CORRECTABLE: Record<string, string[]> = {
   bar_: ["kind", "taskId", "status"],
   task_: ["title"],
 };
+
+/**
+ * A person decides one review-queue item. "accepted" = yes, this matters; when it is a lab value or
+ * finding the reading missed in a result report, its exact words are added to that result's summary
+ * (a correction event, so it supersedes nothing and shows who added it). "corrected" keeps the
+ * person's note; "dismissed" records that it does not matter. The item leaves the queue for good.
+ */
+export async function resolveReviewItem(patientId: string, body: { key: string; decision: "accepted" | "corrected" | "dismissed"; note?: string }, actor: Actor, idempotencyKey?: string) {
+  const { loadCase: load } = await import("./service/caseStore");
+  const { extras, state } = await load(patientId);
+  assertAllowed(actor, "correct_extraction", { patientId });
+  const item = extras.reviewQueue.find((r) => r.key === body.key);
+  if (!item) {
+    if (extras.reviewResolved.some((r) => r.key === body.key)) return { already: true };
+    throw notFound("Review item", body.key);
+  }
+  if (body.decision !== "accepted" && !body.note?.trim()) throw new EngineError("validation_error", "Add a short note saying what was wrong or why it does not matter.");
+  const quote = /"([^"]{3,300})"/.exec(item.reason)?.[1];
+  const result = item.documentId ? state.results.find((r) => r.documentId === item.documentId) : undefined;
+  let updated: string | undefined;
+  if (body.decision === "accepted" && quote && result && /missed (finding|result|value)/i.test(item.reason) && !result.summary.includes(quote)) {
+    await correctExtraction(patientId, { targetId: result.id, field: "summary", value: `${result.summary} ${quote}`.trim(), note: `Reviewer accepted a value the reading missed: "${quote}"` }, actor);
+    updated = "result summary";
+  }
+  await appendEvent({
+    patientId,
+    type: "review.resolved",
+    actor,
+    payload: { key: item.key, documentId: item.documentId, reason: item.reason, decision: body.decision, note: body.note?.trim() || undefined, by: decisionOf(actor, await now(), body.note) },
+    idempotencyKey,
+  });
+  return { resolved: item.key, decision: body.decision, updated };
+}
 
 export async function correctExtraction(patientId: string, body: { targetId: string; field: string; value: unknown; note: string }, actor: Actor, idempotencyKey?: string) {
   return withPatientLock(patientId, async () => {

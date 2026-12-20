@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: HASSAN, CARLOS     MRN: FIC-934538     DOB: 03/13/1952
+
+PINECREST REGIONAL MEDICAL CENTER - DEPARTMENT OF RADIOLOGY
+ULTRASOUND AORTA
+Exam date/time: 12/25/2025 17:20
+Ordering: Lena Ortiz, MD
+Interpreting: Ingrid Halvorsen, MD
+
+CLINICAL INDICATION: Screening, former smoker.
+COMPARISON: None.
+
+FINDINGS:
+Aorta: infrarenal aneurysm measuring 3.6 cm in maximal diameter.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 3.6 cm infrarenal abdominal aortic aneurysm. Recommend surveillance aortic ultrasound in 2-3 years.
+
+Dictated/signed: Ingrid Halvorsen, MD   12/25/2025 17:20

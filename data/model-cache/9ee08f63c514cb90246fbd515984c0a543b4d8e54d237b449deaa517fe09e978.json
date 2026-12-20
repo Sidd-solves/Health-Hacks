@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-12-12T15:14:10.469Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "Kenji Watanabe",
+  "patient_name_quote": "Patient: Kenji Watanabe",
+  "patient_dob": "1953-05-05",
+  "patient_dob_quote": "DOB: 05/05/1953",
+  "occurred": {
+   "date": "2026-08-11",
+   "quote": "Exam date: 08/11/2026"
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Helen Vargas, MD",
+  "author_quote": "Radiologist: Helen Vargas, MD",
+  "organization": "Lakeside Radiology Associates",
+  "organization_quote": "LAKESIDE RADIOLOGY ASSOCIATES",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

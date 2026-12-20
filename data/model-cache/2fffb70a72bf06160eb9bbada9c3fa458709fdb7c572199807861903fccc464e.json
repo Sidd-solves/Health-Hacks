@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-28T18:28:37.669Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "PARK, MATEO",
+  "patient_name_quote": "Patient: PARK, MATEO",
+  "patient_dob": "1958-02-12",
+  "patient_dob_quote": "DOB: 02/12/1958",
+  "occurred": {
+   "date": "2029-01-27T11:00",
+   "quote": "Exam date/time: 01/27/2029 11:00"
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": null,
+  "author_quote": null,
+  "organization": "LAKEVIEW IMAGING CENTER - DEPARTMENT OF RADIOLOGY",
+  "organization_quote": "LAKEVIEW IMAGING CENTER - DEPARTMENT OF RADIOLOGY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

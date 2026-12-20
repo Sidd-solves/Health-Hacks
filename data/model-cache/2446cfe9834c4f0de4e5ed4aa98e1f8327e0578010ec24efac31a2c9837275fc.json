@@ -1,0 +1,31 @@
+{
+ "step": "visit_catch",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "visit_catch@1",
+ "recordedAt": "2026-12-12T14:17:30.743Z",
+ "output": {
+  "items": [
+   {
+    "line": 3,
+    "kind": "referral",
+    "what": "physical therapy referral for shoulder",
+    "when": null,
+    "quote": "I'm sending a referral to physical therapy."
+   },
+   {
+    "line": 5,
+    "kind": "imaging",
+    "what": "MRI of the right shoulder",
+    "when": null,
+    "quote": "I also want to get an MRI of your right shoulder"
+   },
+   {
+    "line": 10,
+    "kind": "lab",
+    "what": "recheck thyroid level",
+    "when": "in about three months",
+    "quote": "We'll recheck your thyroid level in about three months"
+   }
+  ]
+ }
+}

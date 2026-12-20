@@ -1,0 +1,22 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-29T23:38:02.163Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_7f28b409fd04505d",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "ULTRASOUND CAROTID",
+     "Mild plaque without significant stenosis. No follow-up imaging is needed."
+    ],
+    "explanation": "The document is a carotid ultrasound (neck arteries). The task requires a surveillance aortic ultrasound for an infrarenal abdominal aortic aneurysm. The body site differs, and the 'no follow-up imaging needed' statement applies only to the carotid findings.",
+    "performed_date": "2029-03-02",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

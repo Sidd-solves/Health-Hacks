@@ -1,0 +1,20 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-29T23:59:55.608Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "date",
+    "quote": "RTC 6 mo or prn.",
+    "description": "Return-to-clinic follow-up in 6 months or as needed is documented but was not extracted as a follow-up item."
+   },
+   {
+    "kind": "decision",
+    "quote": "HTN - stable, cont lisinopril 20 mg daily",
+    "description": "Documented decision to continue lisinopril 20 mg daily for stable hypertension."
+   }
+  ]
+ }
+}

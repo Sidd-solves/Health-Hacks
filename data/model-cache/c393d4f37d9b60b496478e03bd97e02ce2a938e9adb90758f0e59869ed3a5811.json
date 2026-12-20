@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-30T00:00:32.086Z",
+ "output": {
+  "user_id": "usr_tobias_engel",
+  "team": "Riverbend Women's & Family Clinic",
+  "reason": "Dr. Engel authored the visit note, ordered the CBC, wrote the conditional plan for ferritin/iron studies, iron and pelvic US, and stated he will call with results.",
+  "quote": "Will call w/ results."
+ }
+}

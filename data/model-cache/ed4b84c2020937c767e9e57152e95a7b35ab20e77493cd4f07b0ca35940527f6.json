@@ -1,0 +1,27 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-12-01T01:36:49.123Z",
+ "output": {
+  "findings": [
+   {
+    "description": "5 mm solid nodule, right middle lobe",
+    "quote": "Findings: 5 mm solid nodule, right middle lobe.",
+    "location": "right middle lobe",
+    "laterality": "right",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "Per Fleischner Society guidelines, no routine follow-up is needed.",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

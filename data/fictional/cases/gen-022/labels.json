@@ -1,0 +1,77 @@
+{
+ "caseId": "gen-022",
+ "labeledBy": "generator",
+ "concerns": [],
+ "orders": [],
+ "resultLinks": [],
+ "evidence": [],
+ "barriers": [
+  {
+   "kind": "financial",
+   "provenance": "patient_reported",
+   "quote": "I can't afford the copay for another scan this month.",
+   "documentFixtureId": "gen-022-d2"
+  }
+ ],
+ "conflicts": [],
+ "documentIssues": [],
+ "missingInfo": [],
+ "hedgedPhrases": [],
+ "findings": [
+  {
+   "documentFixtureId": "gen-022-d1",
+   "descriptionIncludes": "adrenal",
+   "incidental": true,
+   "recommendation": {
+    "quote": "Recommend dedicated adrenal protocol CT in 6-12 months.",
+    "timing": {
+     "kind": "interval",
+     "min": {
+      "value": 6,
+      "unit": "months"
+     },
+     "max": {
+      "value": 12,
+      "unit": "months"
+     },
+     "window": [
+      "2026-07-02",
+      "2027-01-02"
+     ]
+    }
+   }
+  }
+ ],
+ "tasks": [
+  {
+   "key": "fu",
+   "kind": "follow_up_recommendation",
+   "titleIncludes": "adrenal",
+   "expectations": [
+    {
+     "at": "2026-01-09",
+     "afterDocuments": [
+      "gen-022-d1"
+     ],
+     "outcome": "open",
+     "dueState": "upcoming"
+    },
+    {
+     "at": "2026-07-07",
+     "afterDocuments": [
+      "gen-022-d2"
+     ],
+     "outcome": "open",
+     "dueState": "due"
+    },
+    {
+     "at": "2027-02-19",
+     "afterDocuments": [],
+     "outcome": "open",
+     "dueState": "overdue"
+    }
+   ]
+  }
+ ],
+ "expectNoAlerts": false
+}

@@ -3,9 +3,18 @@
  * the simulated demo clock when one is set, otherwise real time. Pure layers
  * (projector, rules) never read the clock; callers pass `now` in.
  */
+import { AsyncLocalStorage } from "node:async_hooks";
 import { getStore } from "./db";
 
+/** "Now" for one piece of work only (a record imported from a packet is read as of its own date). */
+const scoped = new AsyncLocalStorage<string>();
+export function withClock<T>(iso: string, fn: () => Promise<T>): Promise<T> {
+  return scoped.run(iso, fn);
+}
+
 export async function now(): Promise<string> {
+  const at = scoped.getStore();
+  if (at) return at;
   const demo = await getStore().getDemoState();
   return demo.clock ?? new Date().toISOString();
 }

@@ -1,0 +1,7 @@
+{
+ "step": "vision_pages",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "vision_pages@1",
+ "recordedAt": "2026-12-01T01:35:41.607Z",
+ "output": "=== PAGE 5 ===\nOCT-14-2026 07:12 FROM:MAPLE ST PRIMARY CARE (555)019-3300 TO:CARETHREAD INTAKE P.05/26\n\nRIDGEWAY DERMATOPATHOLOGY\n\nSURGICAL PATHOLOGY REPORT ACC# RD-26-1187\nPATIENT: BROOKS, DANIEL DOB: 09/09/1979\nCOLLECTED: 04/28/2026 RECEIVED: 04/29/2026\nSPECIMEN: Skin, left upper back, shave biopsy\n\nDIAGNOSIS:\nCompound dysplastic nevus with severe atypia.\nLesion extends to the peripheral margin.\n\nCOMMENT: Re-excision with 5 mm margins is recommended.\n\nSigned out: Lena Ortiz, MD 05/01/2026\n\nFICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT\n\n=== PAGE 7 ===\n\n=== PAGE 22 ===\nOCT-14-2026 07:12 FROM:MAPLE ST PRIMARY CARE (555)019-3300 TO:CARETHREAD INTAKE P.22/26\n\nLAKESIDE RADIOLOGY ASSOCIATES\n\nCT CHEST LOW DOSE LUNG CANCER SCREENING ACC# LR-2280415\nPATIENT: GRANT, OLIVIA DOB: 12/14/1960\nEXAM DATE: 05/06/2026\n\nFINDINGS: 9 mm part-solid nodule, left upper lobe, solid\ncomponent 7 mm. New since 2025.\n\nIMPRESSION: Lung-RADS 4A, suspicious.\nRecommend PET/CT.\n\nSigned: Owen Park, MD 05/06/2026\n\nFICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT"
+}

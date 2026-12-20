@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-12-12T15:13:55.566Z",
+ "output": {
+  "detected_type": "patient_message",
+  "patient_name": "Sofia Marquez",
+  "patient_name_quote": "From: Sofia Marquez",
+  "patient_dob": null,
+  "patient_dob_quote": null,
+  "occurred": {
+   "date": "2026-08-02T14:05",
+   "quote": "Sent: 08/02/2026 14:05"
+  },
+  "documented": {
+   "date": "2026-08-02T14:05",
+   "quote": "Sent: 08/02/2026 14:05"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Sofia Marquez",
+  "author_quote": "From: Sofia Marquez",
+  "organization": "Maple St Primary Care",
+  "organization_quote": "FROM:MAPLE ST PRIMARY CARE (555)019-3300",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

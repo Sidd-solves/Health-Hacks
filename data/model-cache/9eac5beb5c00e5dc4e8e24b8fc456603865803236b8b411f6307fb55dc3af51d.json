@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-30T18:11:37.298Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "Recommend fine needle aspiration within 4 weeks.",
+    "description": "Radiologist recommends fine needle aspiration of the TI-RADS 4 left thyroid nodule within 4 weeks of the report (exam date 10/01/2026). No order or scheduling is documented. The extraction mentions this only as part of the finding and does not list it as a separate recommendation."
+   }
+  ]
+ }
+}

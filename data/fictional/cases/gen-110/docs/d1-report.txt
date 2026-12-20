@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: JENSEN, HIROSHI     MRN: FIC-515987     DOB: 01/24/1951
+
+PINECREST REGIONAL MEDICAL CENTER - DEPARTMENT OF RADIOLOGY
+ULTRASOUND AORTA
+Exam date/time: 02/28/2026 09:05
+Ordering: Helen Osei, MD
+Interpreting: Omar Farouk, MD
+
+CLINICAL INDICATION: Screening, former smoker.
+COMPARISON: None.
+
+FINDINGS:
+Aorta: infrarenal aneurysm measuring 3.6 cm in maximal diameter.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 3.6 cm infrarenal abdominal aortic aneurysm. Recommend surveillance aortic ultrasound in 2-3 years.
+
+Dictated/signed: Omar Farouk, MD   02/28/2026 09:12

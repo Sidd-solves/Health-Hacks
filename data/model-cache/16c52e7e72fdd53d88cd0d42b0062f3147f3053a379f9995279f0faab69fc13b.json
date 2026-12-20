@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-12-12T15:14:12.767Z",
+ "output": {
+  "detected_type": "visit_note",
+  "patient_name": "Elena Petrova",
+  "patient_name_quote": "Patient: Elena Petrova DOB 02/18/1981",
+  "patient_dob": "1981-02-18",
+  "patient_dob_quote": "DOB 02/18/1981",
+  "occurred": {
+   "date": "2026-09-29",
+   "quote": "Visit 09/29/2026"
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Amara Chen, MD",
+  "author_quote": "Amara Chen, MD",
+  "organization": "Maple Street Primary Care",
+  "organization_quote": "MAPLE STREET PRIMARY CARE - PROGRESS NOTE",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": true,
+  "incomplete_reason": "Fax header shows page P.25/26, indicating this is one page of a longer transmission; the note itself is brief.",
+  "embedded_instructions": []
+ }
+}

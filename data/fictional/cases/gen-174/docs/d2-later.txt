@@ -1,0 +1,15 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: BRENNAN, YUSUF     MRN: FIC-314553     DOB: 05/04/1965
+Exam date/time: 02/13/2026 11:00
+
+PINECREST REGIONAL MEDICAL CENTER - DEPARTMENT OF RADIOLOGY
+ULTRASOUND-GUIDED FNA, THYROID
+Ordering: Daniel Brooks, MD
+
+COMPARISON: ULTRASOUND THYROID 01/14/2026.
+
+FINDINGS:
+Ultrasound-guided fine needle aspiration of the left thyroid nodule performed without complication.
+
+IMPRESSION:
+1. Ultrasound-guided fine needle aspiration of the left thyroid nodule performed without complication. No further follow-up is needed.

@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-28T18:25:17.155Z",
+ "output": {
+  "detected_type": "visit_note",
+  "patient_name": "FISCHER, PRIYA",
+  "patient_name_quote": "Patient: FISCHER, PRIYA",
+  "patient_dob": "1978-01-25",
+  "patient_dob_quote": "DOB: 01/25/1978",
+  "occurred": {
+   "date": "2026-01-30",
+   "quote": "Date of visit: 01/30/2026"
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Amara Chen, MD",
+  "author_quote": "Signed: Amara Chen, MD",
+  "organization": "LAKEVIEW IMAGING CENTER - OUTPATIENT CLINIC",
+  "organization_quote": "LAKEVIEW IMAGING CENTER - OUTPATIENT CLINIC",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

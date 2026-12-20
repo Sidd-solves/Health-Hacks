@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: LINDQVIST, BEATRIZ     MRN: FIC-563037     DOB: 05/28/1954
+
+RIVERBEND OUTPATIENT IMAGING - DEPARTMENT OF RADIOLOGY
+CT CHEST WITHOUT CONTRAST
+Exam date/time: 03/14/2026 15:48
+Ordering: Amara Chen, MD
+Interpreting: Ellen Marchetti, MD
+
+CLINICAL INDICATION: Cough and fever, eval pneumonia.
+COMPARISON: None.
+
+FINDINGS:
+Lungs: 6 mm solid nodule in the left upper lobe (series 3, image 64). No consolidation.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 6 mm solid nodule, left upper lobe. Recommend follow-up chest CT.
+
+Dictated/signed: Ellen Marchetti, MD   03/14/2026 15:34

@@ -1,0 +1,50 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-29T23:49:33.406Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "Closed head injury, minor",
+    "status": "established",
+    "status_words": "Dx: Fall from standing; scalp hematoma; closed head injury, minor.",
+    "quote": "Dx: Fall from standing; scalp hematoma; closed head injury, minor.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   },
+   {
+    "label": "Small arachnoid cyst",
+    "status": "established",
+    "status_words": "Small arachnoid cyst noted, incidental and benign per radiology, no follow-up imaging needed",
+    "quote": "Small arachnoid cyst noted, incidental and benign per radiology, no follow-up imaging needed - discussed w/ pt and daughter.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "CT head w/o contrast",
+    "kind": "imaging",
+    "quote": "Elderly on ASA w/ head strike -> CT head w/o contrast ordered.",
+    "reason_quote": "Elderly on ASA w/ head strike -> CT head w/o contrast ordered.",
+    "reason": "Elderly on ASA with head strike",
+    "concern_labels": [
+     "Closed head injury, minor"
+    ],
+    "ordered_date": "2026-05-02",
+    "status_words": "ordered",
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ }
+}

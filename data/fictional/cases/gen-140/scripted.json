@@ -1,0 +1,54 @@
+{
+ "contextualize_result|CT abdomen and pelvis with contrast": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "abdomen and pelvis",
+   "laterality": "none",
+   "exam_date": "2025-11-25",
+   "exam_date_quote": "Exam date/time: 11/25/2025 08:20",
+   "order_reference": "CT ABDOMEN AND PELVIS WITH IV CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; 3.1 cm indeterminate hypodense liver lesion, segment 8. No follow-up needed.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. 3.1 cm indeterminate hypodense liver lesion, segment 8. No follow-up imaging is needed for this finding."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|CT abdomen and pelvis with contrast": {
+  "findings": [
+   {
+    "description": "3.1 cm indeterminate hypodense liver lesion, segment 8",
+    "quote": "Liver: 3.1 cm indeterminate hypodense lesion in hepatic segment 8.",
+    "location": "abdomen and pelvis",
+    "laterality": "none",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "No follow-up imaging is needed for this finding.",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "CT abdomen and pelvis with contrast": "Patient: BRENNAN, NOOR MRN: FIC-537045 DOB: 05/23/1964 RIVERBEND OUTPATIENT IMAGING - DEPARTMENT OF RADIOLOGY CT ABDOMEN"
+ }
+}

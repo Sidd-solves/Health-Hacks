@@ -1,0 +1,43 @@
+{
+ "id": "gen-144",
+ "title": "Generated: overdue, cxr",
+ "scenarios": [],
+ "split": "heldout",
+ "demoStartClock": "2026-02-14T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen144_okafor",
+  "name": "Gabriel Okafor",
+  "dob": "1957-09-05",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-144-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Chest x-ray, 2 views",
+   "author": "Renee Dubois, MD",
+   "organization": "Pinecrest Regional Medical Center",
+   "occurredAt": "2025-12-11T09:48:00.000Z",
+   "documentedAt": "2025-12-11T09:34:00.000Z",
+   "availableAt": "2025-12-11T09:34:00.000Z",
+   "receivedAt": "2025-12-11T09:34:30.000Z",
+   "sourceName": "Pinecrest Regional Medical Center (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: overdue. Follow-up kind: cxr."
+}

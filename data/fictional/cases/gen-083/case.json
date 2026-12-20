@@ -1,0 +1,56 @@
+{
+ "id": "gen-083",
+ "title": "Generated: completed, thyroid",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2026-03-25T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen083_kaur",
+  "name": "Gabriel Kaur",
+  "dob": "1966-04-06",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-083-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Ultrasound thyroid",
+   "author": "Marcus Webb, MD",
+   "organization": "Pinecrest Regional Medical Center",
+   "occurredAt": "2026-02-14T17:05:00.000Z",
+   "documentedAt": "2026-02-14T17:12:00.000Z",
+   "availableAt": "2026-02-14T17:12:00.000Z",
+   "receivedAt": "2026-02-14T17:12:30.000Z",
+   "sourceName": "Pinecrest Regional Medical Center (demo data)"
+  },
+  {
+   "fixtureId": "gen-083-d2",
+   "file": "docs/d2-later.txt",
+   "type": "imaging_report",
+   "title": "Ultrasound-guided FNA thyroid",
+   "author": "Renee Dubois, MD",
+   "organization": "Pinecrest Regional Medical Center",
+   "occurredAt": "2026-03-15T11:00:00.000Z",
+   "documentedAt": "2026-03-15T13:00:00.000Z",
+   "availableAt": "2026-03-15T13:00:00.000Z",
+   "receivedAt": "2026-03-15T13:30:00.000Z",
+   "sourceName": "Pinecrest Regional Medical Center (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: completed. Follow-up kind: thyroid."
+}

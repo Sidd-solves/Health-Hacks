@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-30T00:00:16.812Z",
+ "output": {
+  "detected_type": "visit_note",
+  "patient_name": "Naomi Feldstein",
+  "patient_name_quote": "Patient: Naomi Feldstein",
+  "patient_dob": "1985-05-19",
+  "patient_dob_quote": "DOB: 05/19/1985",
+  "occurred": {
+   "date": "2026-05-04",
+   "quote": "Date: 05/04/2026"
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Tobias Engel, MD",
+  "author_quote": "Clinician: Tobias Engel, MD",
+  "organization": "Riverbend Women's & Family Clinic",
+  "organization_quote": "Riverbend Women's & Family Clinic",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

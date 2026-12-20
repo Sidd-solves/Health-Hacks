@@ -1,0 +1,31 @@
+{
+ "step": "visit_catch",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "visit_catch@1",
+ "recordedAt": "2026-12-11T18:28:38.123Z",
+ "output": {
+  "items": [
+   {
+    "line": 3,
+    "kind": "imaging",
+    "what": "MRI of the left knee",
+    "when": "in one month",
+    "quote": "You need an MRI of your left knee in one month"
+   },
+   {
+    "line": 3,
+    "kind": "referral",
+    "what": "orthopedic surgeon",
+    "when": "after that",
+    "quote": "I want you to see an orthopedic surgeon after that"
+   },
+   {
+    "line": 5,
+    "kind": "lab",
+    "what": "blood work to check sugar",
+    "when": "next week",
+    "quote": "let's do blood work next week to check your sugar"
+   }
+  ]
+ }
+}

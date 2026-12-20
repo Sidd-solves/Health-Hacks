@@ -1,0 +1,21 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-12-01T03:34:12.634Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_6f0f840fdbc39ff9",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "Mammogram 2/10 showed a 12 mm mass in the RIGHT breast. Plan: ultrasound-guided biopsy of the right breast."
+    ],
+    "explanation": "The task requires an ultrasound-guided biopsy of the LEFT breast. This visit note describes a mass in the RIGHT breast and plans a biopsy of the right breast, so it is a different side. No left breast biopsy was performed or scheduled.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

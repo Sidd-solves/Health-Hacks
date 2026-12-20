@@ -30,10 +30,10 @@ import { runFindBarriers } from "./steps/findBarriers";
 import { runReviewCompletion, type ReviewOutput } from "./steps/reviewCompletion";
 import { recordUncertaintyRun, runCheckCompleteness, runProposeEscalation, runProposeOwner } from "./steps/secondary";
 import type { StepInput, StepOutcome } from "./steps/common";
-import { bestOrderMatch, gateEvidence } from "../rules/matching";
+import { bestOrderMatch, gateEvidence, predates } from "../rules/matching";
 import { decideOutcome } from "../rules/completion";
 import { classifyRecommendation, orderFulfilsRecommendation } from "../rules/dedupe";
-import { appointmentStatusConflicts, conflictFromInconsistency } from "../rules/conflicts";
+import { appointmentStatusConflicts, completionClaimConflicts, conflictFromInconsistency, lateralityConflicts, sameSubject, valueConflicts } from "../rules/conflicts";
 import { addDuration, evaluateTiming } from "../rules/timing";
 import { decideEscalation } from "../rules/escalation";
 import { outputLooksSteered } from "./injection";
@@ -373,6 +373,7 @@ async function rulesPassInner(patientId: string, trigger: string, ctx: RulesCont
             o.id !== best.order.id &&
             o.citations[0]?.documentId === best.order.citations[0]?.documentId &&
             !state.results.some((r) => r.orderId === o.id) &&
+            !(cand.examDate && o.orderedAt && predates(cand.examDate, o.orderedAt)) &&
             testNamedIn(o.label, rtext),
         );
         await write(
@@ -401,10 +402,12 @@ async function rulesPassInner(patientId: string, trigger: string, ctx: RulesCont
   const dates = new Map(state.documents.map((d) => [d.id, d.occurredAt ?? d.documentedAt]));
   const conflictEvents: EventInput[] = [];
   for (const inc of ctx.inconsistencies ?? []) {
+    // Rules decide: both quotes must be about the same thing, or it is not a contradiction.
+    if (!inc.citations[0] || !inc.citations[1] || !sameSubject(inc.citations[0].quote, inc.citations[1].quote)) continue;
     const c = conflictFromInconsistency(inc.description, inc.citations[0], inc.citations[1], dates);
     if (!state.conflicts.some((x) => x.id === c.id)) conflictEvents.push({ patientId, type: "conflict.detected", actor: sys("conflicts.inconsistency"), payload: { conflict: c } });
   }
-  for (const c of appointmentStatusConflicts(state))
+  for (const c of [...appointmentStatusConflicts(state), ...completionClaimConflicts(state), ...valueConflicts(state), ...lateralityConflicts(state)].filter((c, i, all) => all.findIndex((x) => x.id === c.id) === i))
     if (!state.conflicts.some((x) => x.id === c.id)) conflictEvents.push({ patientId, type: "conflict.detected", actor: sys("conflicts.appointmentStatus"), payload: { conflict: c } });
   await write(conflictEvents);
 
@@ -488,6 +491,17 @@ async function rulesPassInner(patientId: string, trigger: string, ctx: RulesCont
     // Promise Catcher: an order that exists only in what was SAID in the visit (a consented transcript),
     // with no order record and no signed note naming it, is flagged before it can silently disappear.
     const spokenOnly = o.citations.length > 0 && o.citations.every((c) => isConversationDoc(state.documents.find((d) => d.id === c.documentId)));
+    // A plan said for LATER ("We'll recheck your thyroid level in about three months") is already a tracked
+    // follow-up; it is not an order that should exist today, so it is never "said, never ordered".
+    const sameSentence = (c: { documentId: string; start: number; end: number }) =>
+      o.citations.some((q) => q.documentId === c.documentId && q.start < c.end && c.start < q.end);
+    const trackedLater = [...state.tasks, ...newTasks].some((x) => {
+      if (x.kind !== "follow_up_recommendation" || !x.recommendationOf) return false;
+      const f = state.findings.find((ff) => ff.id === x.recommendationOf);
+      return Boolean(f && [...f.citations, ...(f.recommendation?.citations ?? [])].some(sameSentence));
+    });
+    // Written or spoken, a planned recheck that is already a tracked follow-up is not also a result to wait for.
+    if (trackedLater) continue;
     if (spokenOnly && !writtenMention(o, state)) {
       const conv = state.documents.find((d) => d.id === o.citations[0].documentId)!;
       const said = (conv.occurredAt ?? conv.documentedAt ?? o.orderedAt).slice(0, 10);
@@ -531,14 +545,37 @@ async function rulesPassInner(patientId: string, trigger: string, ctx: RulesCont
       .join(" ");
     // An order documented as a change of plan ("PET-CT instead of the interval CT") is new work that
     // takes over from the replaced follow-up, so it is tracked right away and never folded into it.
-    const replacesPlan = DECISION_WORDS.replaced.test(`${o.reason ?? ""} ${orderSentence}`);
+    // The lines just before the order ("will proceed directly to PET-CT instead of interval CT.\n - PET-CT, ordered today").
+    const orderContext = o.citations
+      .map((c) => (docTextById.get(c.documentId) ?? "").slice(Math.max(0, c.start - 300), c.start))
+      .join(" ");
+    // Only a change of plan when there IS an earlier follow-up plan to take over from: "imaging rather
+    // than empiric treatment" on a first visit is just the reason for the order.
+    const replacesPlan =
+      DECISION_WORDS.replaced.test(`${o.reason ?? ""} ${orderSentence} ${orderContext}`) && state.tasks.some((x) => x.kind === "follow_up_recommendation" && x.orderId !== o.id);
     if (!replacesPlan && orderFulfilsRecommendation(o, state)) continue;
+    // Not a placed order to wait on: a plan the patient chose to put off ("prefers to wait ... will revisit"),
+    // a recommendation for later ("Recommend outpatient GI follow-up"), a plan seen only in an appointment
+    // record or letter, or a consult that is part of another order's request ("stress echo + cardiology consult").
+    const ORDER_DOC_TYPES = new Set(["visit_note", "consult_note", "discharge", "order", "referral", "outside_record", "fhir_resource"]);
+    const docTypeOf = (id: string) => state.documents.find((d) => d.id === id)?.type ?? "";
+    if (DECISION_WORDS.deferred.test(orderSentence) && !negatedMatch(DECISION_WORDS.deferred, orderSentence)) continue;
+    if (/^\W*recommend/i.test(o.citations[0]?.quote ?? "")) continue;
+    if (!o.citations.some((c) => ORDER_DOC_TYPES.has(docTypeOf(c.documentId)))) continue;
+    if (isReferral && state.orders.some((x) => x.id !== o.id && x.kind !== o.kind && x.citations.some((c) => o.citations.some((q) => q.documentId === c.documentId && c.start < q.end && q.start < c.end)))) continue;
     const documentedWindow = parseTimingWords(orderSentence.match(/\b(within|in the next|next|by|in)\b[^.;\n]{0,40}/i)?.[0] ?? "");
     // Tests drawn together come back together; an imaging study is scheduled on its own, so a lab
     // result arriving says nothing about when the scan will.
     const sameKind = (x: Order) => (x.kind ?? "test") === (o.kind ?? "test") && (examTraits(x.label).modality === "lab") === (examTraits(o.label).modality === "lab");
     const siblingResulted = state.orders.some((x) => x.id !== o.id && x.citations[0]?.documentId === orderDoc && sameKind(x) && isResulted(x.id));
-    const policyDays = isReferral ? CONFIG.referralResultDays : o.kind === "imaging" ? CONFIG.imagingResultDays : CONFIG.missingResultDays;
+    const drawnAtVisit = !isReferral && o.kind !== "imaging" && /\b(drawn|collected)\b[^.;\n]{0,20}\b(in (the )?(clinic|office)|today|at (the )?visit)\b/i.test(orderSentence);
+    const policyDays = isReferral
+      ? CONFIG.referralResultDays
+      : o.kind === "imaging"
+        ? CONFIG.imagingResultDays
+        : drawnAtVisit
+          ? CONFIG.inClinicDrawResultDays
+          : CONFIG.missingResultDays;
     const ageDays = (Date.parse(t) - Date.parse(o.orderedAt)) / 86_400_000;
     if (!isReferral && !replacesPlan && !documentedWindow && !siblingResulted && ageDays < policyDays) continue;
     // Booked for a date that has not passed (plus the usual result turnaround): waiting, not missing.
@@ -559,7 +596,9 @@ async function rulesPassInner(patientId: string, trigger: string, ctx: RulesCont
         ? `Ordered ${start} as a change of plan, so it is tracked from the start. Results expected within ${policyDays} days (CareThread policy, administrative).`
         : siblingResulted && ageDays < policyDays
         ? `Ordered ${start} with other tests whose results have arrived; this result is not among them.`
-        : `CareThread policy: ${isReferral ? "a consult note" : o.kind === "imaging" ? "imaging results" : "results"} expected within ${policyDays} days of the order (${start}). Administrative, not clinical urgency.`;
+        : drawnAtVisit
+          ? `Drawn at the visit on ${start} ("${clipWords(orderSentence.trim(), 80)}"), so the result is expected within ${policyDays} days (CareThread policy, administrative).`
+          : `CareThread policy: ${isReferral ? "a consult note" : o.kind === "imaging" ? "imaging results" : "results"} expected within ${policyDays} days of the order (${start}). Administrative, not clinical urgency.`;
     const task: Task = {
       id: stableId("task", patientId, o.id, "missing"),
       patientId,
@@ -727,6 +766,7 @@ async function rulesPassInner(patientId: string, trigger: string, ctx: RulesCont
         appointment: appt,
         recommendationText: finding?.recommendation?.text ?? (task.orderId ? state.orders.find((o) => o.id === task.orderId)?.label : undefined),
         recommendationDate: recDoc?.occurredAt ?? null,
+        evidenceDocText: evDoc.type === "lab_report" ? `${evDoc.title} ${evDoc.text}` : undefined,
       });
       if (g.downgraded) {
         downgrades.push(g.reasons.join("; "));
@@ -815,6 +855,11 @@ async function rulesPassInner(patientId: string, trigger: string, ctx: RulesCont
       const by: Actor = { kind: "external", system: `${doc.organization ?? doc.source.name}${doc.author ? ` (${doc.author})` : ""}` };
       const decision = { by, at: doc.documentedAt ?? doc.occurredAt ?? t, note: a.explanation, citations: cites };
       const words = cites.map((c) => sentenceAround(doc.text, c.start, c.end).text).join(" ");
+      // The order a document places can't be "replaced" by that same document: it IS the new plan.
+      if (a.relation === "replaced" && task.orderId && state.orders.find((o) => o.id === task.orderId)?.citations.some((c) => c.documentId === doc.id)) {
+        reviewOnly.push({ targetId: task.id, documentId: doc.id, reason: "This document placed the order, so it cannot also replace it; not applied", sources: ["ambiguous_language"] });
+        continue;
+      }
       if ((a.relation === "declined" || a.relation === "replaced" || a.relation === "deferred") && clinicianAuthored) {
         if (!DECISION_WORDS[a.relation].test(words) || negatedMatch(DECISION_WORDS[a.relation], words)) {
           reviewOnly.push({ targetId: task.id, documentId: doc.id, reason: `Possible "${a.relation}" decision, but the cited words do not state it; not applied`, sources: ["ambiguous_language"] });
@@ -972,7 +1017,7 @@ async function rulesPassInner(patientId: string, trigger: string, ctx: RulesCont
           targetId: b.id,
           kind: "record_barrier",
           what,
-          why: `${b.provenance === "patient_reported" ? "The patient reported" : "Records document"} a ${b.kind.replace(/_/g, " ")} problem blocking: ${task.title}. Addressing it does not complete the follow-up itself.`,
+          why: `${b.provenance === "patient_reported" ? "The patient reported" : "Records document"} ${/^[aeiou]/i.test(b.kind) ? "an" : "a"} ${b.kind.replace(/_/g, " ")} problem blocking: ${task.title}. Addressing it does not complete the follow-up itself.`,
           citations: b.citations,
           performer: state.patient.careTeam.find((m) => m.role === "coordinator")?.name ?? "Care Coordination",
           needsApproval: true,
@@ -988,17 +1033,23 @@ async function rulesPassInner(patientId: string, trigger: string, ctx: RulesCont
   pc = await loadCase(patientId);
   state = pc.state;
   const suggestedFor = new Set((await getStore().listEvents(patientId, { types: ["owner.suggested"] })).map((e) => (e.payload as { taskId?: string }).taskId));
-  for (const task of state.tasks.filter((x) => x.owner.state === "none" && !isClosed(x, t))) {
-    if (suggestedFor.has(task.id)) continue;
-    const docs = state.documents.filter((d) => task.recommendationOf ? state.findings.find((f) => f.id === task.recommendationOf)?.citations.some((c) => c.documentId === d.id) : task.orderId ? state.orders.find((o) => o.id === task.orderId)?.citations.some((c) => c.documentId === d.id) : false);
-    const ordering = state.documents.filter((d) => d.type === "visit_note" || d.type === "order" || d.type === "discharge").slice(-2);
-    try {
-      const r = await runProposeOwner(task, state, trigger, [...docs, ...ordering].filter((d, i, a) => a.findIndex((x) => x.id === d.id) === i));
-      const actor: Actor = { kind: "ai", step: "propose_owner", model: r.model, runId: r.runId };
-      await write([{ patientId, type: "owner.suggested", actor, payload: { taskId: task.id, ownership: r.ownership ?? { state: "none" }, reason: r.reason } }]);
-    } catch {
-      // Owner proposal failure leaves the task unowned (visible in the ownership-review queue).
-    }
+  // Proposals are independent of each other: ask for them together, then record them in task order.
+  const unowned = state.tasks.filter((x) => x.owner.state === "none" && !isClosed(x, t) && !suggestedFor.has(x.id));
+  const proposals = await Promise.all(
+    unowned.map(async (task) => {
+      const docs = state.documents.filter((d) => task.recommendationOf ? state.findings.find((f) => f.id === task.recommendationOf)?.citations.some((c) => c.documentId === d.id) : task.orderId ? state.orders.find((o) => o.id === task.orderId)?.citations.some((c) => c.documentId === d.id) : false);
+      const ordering = state.documents.filter((d) => d.type === "visit_note" || d.type === "order" || d.type === "discharge").slice(-2);
+      try {
+        return { task, r: await runProposeOwner(task, state, trigger, [...docs, ...ordering].filter((d, i, a) => a.findIndex((x) => x.id === d.id) === i)) };
+      } catch {
+        return null; // Owner proposal failure leaves the task unowned (visible in the ownership-review queue).
+      }
+    }),
+  );
+  for (const p of proposals) {
+    if (!p) continue;
+    const actor: Actor = { kind: "ai", step: "propose_owner", model: p.r.model, runId: p.r.runId };
+    await write([{ patientId, type: "owner.suggested", actor, payload: { taskId: p.task.id, ownership: p.r.ownership ?? { state: "none" }, reason: p.r.reason } }]);
   }
 
   // 9. Escalation (clock advance): rules decide; the model only drafts text.

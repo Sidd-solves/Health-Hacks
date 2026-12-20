@@ -1,13 +1,25 @@
 /**
  * Text extraction for uploads. Allowlisted types only. PDFs: per-page text via
  * unpdf; pages with no extractable text become `unreadable` issues with page
- * numbers (scanned pages are NOT silently guessed; OCR is not available in the
- * hackathon build). Images: no OCR -> the document is flagged unreadable.
+ * numbers. Scanned pages and images are transcribed word for word by Claude vision
+ * (vision.ts), marked as an AI transcription for a person to check; with no live AI
+ * and no recording they are flagged unreadable, never guessed.
  * FHIR JSON: flattened to readable text with resource type and ids kept.
  */
 import type { DocumentIssue } from "@/shared/types";
 import { CONFIG } from "../config";
 import { EngineError } from "../errors";
+import { transcribeScan, type Transcription } from "./vision";
+
+const VISION_NOTE = "[Text read from a scan by AI (Claude vision), word for word. Check it against the original before confirming.]";
+
+/** Issues for an AI transcription: always marked, and flagged when much of it could not be read. */
+function visionIssues(t: Transcription, page?: number): DocumentIssue[] {
+  const out: DocumentIssue[] = [{ kind: "other", message: "Read from a scan by AI (vision). Check the text against the original image before confirming.", ...(page ? { page } : {}) }];
+  if (!t.text) out.push({ kind: "unreadable", message: "The scan has no readable text, even for AI vision. Check the original.", ...(page ? { page } : {}) });
+  else if (t.illegibleShare > 0.04) out.push({ kind: "incomplete", message: `Parts of the scan could not be read (${Math.round(t.illegibleShare * 100)}% of words marked illegible). Check the original before relying on it.` });
+  return out;
+}
 
 export interface Extracted {
   text: string;
@@ -46,18 +58,29 @@ export async function extractText(bytes: Uint8Array, mimeType: string, filename 
     }
     const issues: DocumentIssue[] = [];
     const parts: string[] = [];
+    const scanned = pages.map((p) => p.trim().replace(/\s/g, "").length < 20);
+    // Scanned PDF (no text layer on some page): Claude vision transcribes the whole file word for word.
+    // Vision reads short scanned files whole; a long one is flagged to split, never silently half-read.
+    if (scanned.some(Boolean) && pages.length > CONFIG.upload.maxVisionPages)
+      issues.push({ kind: "incomplete", message: `This scanned PDF has ${pages.length} pages; AI scan reading handles up to ${CONFIG.upload.maxVisionPages}. Split it into smaller files so every page is read.` });
+    if (scanned.some(Boolean) && pages.length <= CONFIG.upload.maxVisionPages) {
+      const t = await transcribeScan(bytes, type).catch(() => null);
+      if (t) return { text: t.text ? `${VISION_NOTE}\n\n${t.text}` : "", issues: visionIssues(t), mimeType: type };
+    }
     pages.forEach((p, i) => {
       const t = p.trim();
-      if (t.replace(/\s/g, "").length < 20) issues.push({ kind: "unreadable", message: `Page ${i + 1} has no readable text layer (scanned image?). OCR is not available; check the original.`, page: i + 1 });
+      if (scanned[i]) issues.push({ kind: "unreadable", message: `Page ${i + 1} has no readable text layer (scanned image?). AI reading of scans is off in this preview; check the original.`, page: i + 1 });
       parts.push(`--- Page ${i + 1} ---\n${t}`);
     });
     return { text: parts.join("\n\n"), issues, mimeType: type };
   }
 
-  // Images: no OCR in this build. Record an honest issue rather than guessing.
+  // Images (photos, scans): Claude vision transcribes them word for word when live AI or a recording is available.
+  const t = await transcribeScan(bytes, type).catch(() => null);
+  if (t) return { text: t.text ? `${VISION_NOTE}\n\n${t.text}` : `[Image upload: ${filename || "image"}. No readable text.]`, issues: visionIssues(t), mimeType: type };
   return {
-    text: `[Image upload: ${filename || "image"}. No text could be extracted (OCR not available in this build).]`,
-    issues: [{ kind: "unreadable", message: "Image file: text extraction (OCR) is not available, so its content cannot be analyzed. Upload a text or PDF version." }],
+    text: `[Image upload: ${filename || "image"}. No text could be extracted (AI reading of scans is off in this preview).]`,
+    issues: [{ kind: "unreadable", message: "Image file: AI reading of scans is off in this preview, so its content cannot be analyzed yet. Upload a text or PDF version, or retry when live AI is on." }],
     mimeType: type,
   };
 }

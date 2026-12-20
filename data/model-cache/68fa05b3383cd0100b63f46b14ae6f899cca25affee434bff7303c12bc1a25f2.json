@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-28T18:24:52.192Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "Recommend follow-up pelvic ultrasound in 8 weeks.",
+    "description": "Radiologist recommends a follow-up pelvic ultrasound in 8 weeks for the complex right ovarian cyst. It was folded into the finding extraction but not captured as a separate recommendation or order, and the ordering clinician is not named as owner."
+   }
+  ]
+ }
+}

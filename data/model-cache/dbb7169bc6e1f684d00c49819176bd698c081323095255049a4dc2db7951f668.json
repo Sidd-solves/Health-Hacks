@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-29T23:48:13.915Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "ACHTERBERG, SIMONE",
+  "patient_name_quote": "PATIENT: ACHTERBERG, SIMONE",
+  "patient_dob": "1976-04-01",
+  "patient_dob_quote": "DOB: 04/01/1976",
+  "occurred": {
+   "date": "2026-08-18",
+   "quote": "DATE OF EXAM: 08/18/2026"
+  },
+  "documented": {
+   "date": "2026-08-18T11:05",
+   "quote": "Electronically signed: Thaddeus Moreau, MD 08/18/2026 11:05"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Thaddeus Moreau, MD",
+  "author_quote": "RADIOLOGIST: Thaddeus Moreau, MD",
+  "organization": "NORTHLAKE BREAST CENTER",
+  "organization_quote": "NORTHLAKE BREAST CENTER",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

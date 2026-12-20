@@ -1,0 +1,44 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-29T23:50:06.186Z",
+ "output": {
+  "descriptor": {
+   "modality": "X-ray",
+   "body_site": "chest",
+   "laterality": "none",
+   "exam_date": "2026-04-07",
+   "exam_date_quote": "DATE OF EXAM: 04-07-2026 15:02",
+   "order_reference": "XR CHEST 2 VIEWS PA AND LATERAL",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Chest X-ray reports a right lower lobe airspace opacity, \"consistent with pneumonia in the appropriate clinical setting\", and a \"possible trace right pleural effusion\". Follow-up imaging is recommended to ensure resolution. No comparison studies were available.",
+  "summary_quotes": [
+   "Right lower lobe airspace opacity, consistent with pneumonia in the appropriate clinical setting.",
+   "Possible trace right pleural effusion.",
+   "Recommend follow-up imaging to ensure resolution."
+  ],
+  "values": [],
+  "clinician_interpretation": {
+   "text": "Right lower lobe airspace opacity, consistent with pneumonia in the appropriate clinical setting. Possible trace right pleural effusion. Recommend follow-up imaging to ensure resolution.",
+   "author": "Pieter van Dam, MD",
+   "quote": "Right lower lobe airspace opacity, consistent with pneumonia in the appropriate clinical setting."
+  },
+  "answers_concerns": [
+   {
+    "concern_label": "Community-acquired pneumonia, RLL",
+    "report_words": "Patchy airspace opacity in the right lower lobe with air bronchograms."
+   }
+  ],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

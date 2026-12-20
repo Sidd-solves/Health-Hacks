@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-29T23:43:17.062Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "Pellerin, Graham",
+  "patient_name_quote": "Patient: Pellerin, Graham",
+  "patient_dob": "1958-06-06",
+  "patient_dob_quote": "DOB: 06/06/1958",
+  "occurred": {
+   "date": "2026-03-16T09:05",
+   "quote": "Exam date: 03/16/2026 09:05"
+  },
+  "documented": {
+   "date": "2026-03-16T12:40",
+   "quote": "Electronically signed by Mei-Lin Zhou, MD on 03/16/2026 12:40"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Mei-Lin Zhou, MD",
+  "author_quote": "Radiologist: Mei-Lin Zhou, MD",
+  "organization": "Fernwood Regional Imaging",
+  "organization_quote": "FERNWOOD REGIONAL IMAGING",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

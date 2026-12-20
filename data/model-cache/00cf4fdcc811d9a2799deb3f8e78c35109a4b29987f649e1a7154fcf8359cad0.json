@@ -1,0 +1,29 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-28T18:25:24.994Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Left thyroid nodule, status post ultrasound-guided fine needle aspiration performed without complication",
+    "quote": "Ultrasound-guided fine needle aspiration of the left thyroid nodule performed without complication.",
+    "location": "left thyroid",
+    "laterality": "left",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "No further follow-up is needed.",
+    "recommendation": null,
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language"
+     ],
+     "would_resolve": "Clarification of whether 'no further follow-up' covers the FNA pathology result or only the procedure itself."
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

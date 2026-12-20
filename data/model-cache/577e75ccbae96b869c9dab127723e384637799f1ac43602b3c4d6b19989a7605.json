@@ -1,0 +1,42 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-29T23:58:30.225Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_8f480a92780a6291",
+    "relation": "patient_reports_done",
+    "quotes": [
+     "I already had my first physical therapy session at Lakeside Physical Therapy last Thursday. I go again next week."
+    ],
+    "explanation": "The patient says by phone that he attended his first PT session at Lakeside Physical Therapy. This is a patient report, not a clinical record from Lakeside, so it is not confirmed as satisfied.",
+    "performed_date": null,
+    "review_date": null
+   },
+   {
+    "task_id": "task_633f8c0f78fce59a",
+    "relation": "patient_reports_done",
+    "quotes": [
+     "I already had my first physical therapy session at Lakeside Physical Therapy last Thursday.",
+     "We'll note it and ask Lakeside for the visit record so your chart is complete."
+    ],
+    "explanation": "The patient reports attending PT at Lakeside, but no consult record has been received. The care team plans to request the visit record, so the consult is still outstanding.",
+    "performed_date": null,
+    "review_date": null
+   },
+   {
+    "task_id": "task_1b9541b3db19d731",
+    "relation": "patient_reports_done",
+    "quotes": [
+     "Yes, I already had my first physical therapy session at Lakeside Physical Therapy last Thursday."
+    ],
+    "explanation": "The patient reports starting PT after the referral. This is a self-report only, with no PT documentation attached.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

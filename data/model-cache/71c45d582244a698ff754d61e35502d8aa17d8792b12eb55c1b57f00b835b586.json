@@ -1,0 +1,53 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-12-01T03:18:18.523Z",
+ "output": {
+  "descriptor": {
+   "modality": "CT with IV contrast",
+   "body_site": "chest",
+   "laterality": "none",
+   "exam_date": "2026-04-09",
+   "exam_date_quote": "DATE OF EXAM: 04/09/2026 10:42",
+   "order_reference": "CT CHEST WITH IV CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "CT chest reports no evidence of pneumonia with mild bronchial wall thickening. It also describes an indeterminate 1.6 cm left hepatic lobe lesion in the limited upper abdomen, with a recommendation for MRI abdomen with and without contrast in 3 months.",
+  "summary_quotes": [
+   "No evidence of pneumonia. Mild bronchial wall thickening.",
+   "Indeterminate 1.6 cm left hepatic lobe lesion.",
+   "Recommend MRI abdomen with and without contrast in 3 months."
+  ],
+  "values": [
+   {
+    "name": "Left hepatic lobe lesion size",
+    "value": "1.6",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "1.6 cm hypoattenuating lesion in segment 2"
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "No evidence of pneumonia. Mild bronchial wall thickening. Indeterminate 1.6 cm left hepatic lobe lesion. Recommend MRI abdomen with and without contrast in 3 months.",
+   "author": "Samuel Okoro, MD",
+   "quote": "Electronically signed: Samuel Okoro, MD 04/09/2026 14:05"
+  },
+  "answers_concerns": [
+   {
+    "concern_label": "Evaluate for community-acquired pneumonia",
+    "report_words": "No evidence of pneumonia. Mild bronchial wall thickening."
+   }
+  ],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-29T23:42:35.343Z",
+ "output": {
+  "user_id": "usr_leah_goldstein_ortiz",
+  "team": "Brightwater Community Clinic",
+  "reason": "Dr. Goldstein-Ortiz authored the visit note, assessed the atypical pigmented lesion, and placed the dermatology referral in her plan. No document assigns the referral to anyone else.",
+  "quote": "Referral to dermatology (Summit Dermatology Group) for evaluation and biopsy, urgent - seen within 2-4 wks"
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-29T23:57:12.834Z",
+ "output": {
+  "user_id": "usr_ilse_vandermeer",
+  "team": "Northbridge Neurology",
+  "reason": "The consult note is authored by Dr. Vandermeer, and the plan states in the first person that she will obtain and review the outside MRI report and images. She is documented as responsible.",
+  "quote": "Will obtain and review outside MRI report (and images) from Summit Ridge Imaging before deciding on further workup."
+ }
+}

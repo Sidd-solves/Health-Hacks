@@ -1,0 +1,11 @@
+{
+ "step": "propose_escalation",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_escalation@2",
+ "recordedAt": "2026-12-12T14:17:53.886Z",
+ "output": {
+  "what": "Ask Dr. Tobias Engel to confirm ownership of follow-up on the CBC w/ diff drawn in clinic on 2026-05-04, for which no result has been received.",
+  "why": "The record states the CBC w/ diff was \"drawn in clinic today\" at the 2026-05-04 visit, and no result has been received; under CareThread policy a result is expected within 2 days. Dr. Tobias Engel is only a suggested owner, not a confirmed one.",
+  "draft": "Dr. Engel, a CBC w/ diff was drawn in clinic at the 2026-05-04 visit (record: \"CBC w/ diff (drawn in clinic today)\"). No result has been received in the record. Under CareThread's administrative policy, a result would be expected within 2 days. You are listed as the suggested owner for this follow-up. Can you confirm whether you are the owner for tracking this result, or name who should be? If a result has already been received elsewhere, please let us know so the record can be updated."
+ }
+}

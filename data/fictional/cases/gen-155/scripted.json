@@ -1,0 +1,71 @@
+{
+ "contextualize_result|Ultrasound thyroid": {
+  "descriptor": {
+   "modality": "ultrasound",
+   "body_site": "thyroid",
+   "laterality": "left",
+   "exam_date": "2026-01-23",
+   "exam_date_quote": "Exam date/time: 01/23/2026 11:20",
+   "order_reference": "ULTRASOUND THYROID",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; 3.1 cm TI-RADS 4 nodule, left thyroid lobe. Recommend ultrasound-guided FNA biopsy.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. 3.1 cm TI-RADS 4 nodule, left thyroid lobe. Recommend ultrasound-guided FNA biopsy."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Ultrasound thyroid": {
+  "findings": [
+   {
+    "description": "3.1 cm TI-RADS 4 nodule, left thyroid lobe",
+    "quote": "Thyroid: 3.1 cm solid hypoechoic nodule in the left lobe (TI-RADS 4).",
+    "location": "thyroid",
+    "laterality": "left",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend ultrasound-guided FNA biopsy.",
+     "modality": "biopsy",
+     "body_site": "thyroid",
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Ultrasound thyroid": "Patient: OBRIEN, HIROSHI MRN: FIC-840591 DOB: 01/02/1950 BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY ULTRASOUND"
+ }
+}

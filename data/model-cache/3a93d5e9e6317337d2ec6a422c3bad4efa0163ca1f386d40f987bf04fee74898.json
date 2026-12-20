@@ -1,0 +1,27 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-28T18:26:32.078Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Mild medial compartment narrowing",
+    "quote": "Mild medial compartment narrowing. No follow-up imaging is needed.",
+    "location": "medial compartment, knee",
+    "laterality": "unknown",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "No follow-up imaging is needed.",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

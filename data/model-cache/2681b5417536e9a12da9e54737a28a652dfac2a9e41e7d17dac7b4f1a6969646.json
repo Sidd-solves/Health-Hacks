@@ -1,0 +1,22 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-30T00:10:22.997Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_4a4e074ccc523aef",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "Status: CANCELED",
+     "Reschedule status: Not rescheduled - next new-patient opening with Dr. Raines not yet released."
+    ],
+    "explanation": "The dermatology new-patient appointment at Summit Dermatology Group on 06/02/2026 was canceled by the clinic (provider out sick) and has not been rescheduled, so no dermatology consult took place and no consult result exists. The referral remains open.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

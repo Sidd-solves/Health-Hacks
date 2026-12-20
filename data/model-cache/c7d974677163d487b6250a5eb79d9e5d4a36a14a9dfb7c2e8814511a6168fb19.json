@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-28T18:26:01.137Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "Plan: physical therapy and NSAIDs as needed.",
+    "description": "Plan includes physical therapy and NSAIDs as needed for right knee osteoarthritis. No referral, start date, or follow-up timing is stated."
+   }
+  ]
+ }
+}

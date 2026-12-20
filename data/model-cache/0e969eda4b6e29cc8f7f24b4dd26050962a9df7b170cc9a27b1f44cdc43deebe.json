@@ -1,0 +1,46 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-12-12T15:17:03.225Z",
+ "output": {
+  "concerns": [],
+  "orders": [
+   {
+    "label": "TSH",
+    "kind": "test",
+    "quote": "Plan: TSH, free T4.",
+    "reason_quote": null,
+    "reason": null,
+    "concern_labels": [],
+    "ordered_date": "2026-09-02",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   },
+   {
+    "label": "free T4",
+    "kind": "test",
+    "quote": "Plan: TSH, free T4.",
+    "reason_quote": null,
+    "reason": null,
+    "concern_labels": [],
+    "ordered_date": "2026-09-02",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [],
+  "suggested_reasons": [
+   {
+    "order_label": "TSH",
+    "text": "Possibly to evaluate thyroid function given the documented fatigue and weight gain."
+   },
+   {
+    "order_label": "free T4",
+    "text": "Possibly to evaluate thyroid function given the documented fatigue and weight gain."
+   }
+  ],
+  "awaited_records": [],
+  "embedded_instructions": []
+ }
+}

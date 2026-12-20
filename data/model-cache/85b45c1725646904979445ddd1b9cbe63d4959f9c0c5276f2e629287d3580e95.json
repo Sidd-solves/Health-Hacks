@@ -1,0 +1,31 @@
+{
+ "step": "find_barriers",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_barriers@4",
+ "recordedAt": "2026-11-29T23:56:49.977Z",
+ "output": {
+  "barriers": [
+   {
+    "kind": "insurance",
+    "quote": "Status: referral pending insurance prior authorization - Lakemont has not responded yet, Westside says they cannot book the stress echo until the auth number is on file.",
+    "speaker": "staff",
+    "task_id": "task_85e690e5197d8d41",
+    "next_action": "Follow up with Lakemont on prior authorization request LHP-PA-883120 (call planned 10/27) and give the auth number to Westside Cardiology"
+   },
+   {
+    "kind": "no_appointment",
+    "quote": "Also, even once approved, no appointments available at Westside Cardiology until March for new stress echo patients; they offered to put him on the cancellation list.",
+    "speaker": "staff",
+    "task_id": "task_85e690e5197d8d41",
+    "next_action": "Put patient on Westside Cardiology cancellation list and ask Dr. Rahimi whether another in-network cardiology group is acceptable"
+   }
+  ],
+  "patient_says_already_done": [],
+  "patient_questions": [
+   {
+    "quote": "He asked if he could go somewhere sooner."
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

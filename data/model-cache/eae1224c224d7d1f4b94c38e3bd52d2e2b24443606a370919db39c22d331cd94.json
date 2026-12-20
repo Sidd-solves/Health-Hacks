@@ -1,0 +1,47 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-28T18:28:12.901Z",
+ "output": {
+  "descriptor": {
+   "modality": "Ultrasound pelvis transvaginal",
+   "body_site": "pelvis",
+   "laterality": "left",
+   "exam_date": "2026-03-01",
+   "exam_date_quote": "Exam date/time: 03/01/2026 11:00",
+   "order_reference": "ULTRASOUND PELVIS TRANSVAGINAL",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Follow-up transvaginal pelvic ultrasound that images the left side only and reports no abnormality on the left, stating no follow-up imaging is needed. The report does not mention the right ovary, and lists comparison as none.",
+  "summary_quotes": [
+   "Imaging of the left side only. No abnormality on the left. No follow-up imaging is needed."
+  ],
+  "values": [],
+  "clinician_interpretation": {
+   "text": "Imaging of the left side only. No abnormality on the left. No follow-up imaging is needed.",
+   "author": "Samuel Okoro, MD",
+   "quote": "Imaging of the left side only. No abnormality on the left. No follow-up imaging is needed."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [
+   {
+    "description": "The earlier report found a complex cyst in the right ovary and recommended follow-up pelvic ultrasound. The new report covers the left side only yet states no follow-up imaging is needed, and lists no comparison, so the right ovarian cyst was not reassessed.",
+    "quote_in_this_document": "No follow-up imaging is needed.",
+    "other_document_id": "doc_4775459bb058e1ff",
+    "quote_in_other_document": "2.1 cm complex right ovarian cyst. Recommend follow-up pelvic ultrasound in 6-12 weeks."
+   }
+  ],
+  "confidence": {
+   "level": "medium",
+   "uncertainty": [
+    "ambiguous_language",
+    "conflicting_records"
+   ],
+   "would_resolve": "Clarification from the radiologist on whether the right ovary was imaged and whether the earlier right ovarian cyst still needs follow-up."
+  },
+  "embedded_instructions": []
+ }
+}

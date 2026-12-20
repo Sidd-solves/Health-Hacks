@@ -1,0 +1,33 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-29T23:42:58.503Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_75c173473cf7edf9",
+    "relation": "scheduled_only",
+    "quotes": [
+     "Appt was scheduled for 6/2 per Summit portal at time of booking.",
+     "Referral to dermatology completed 6/2."
+    ],
+    "explanation": "A staff referral-tracking note says the referral was completed 6/2 and closed. It is not a consult note or visit documentation. It does not show that the evaluation or biopsy was actually performed, and it says the consult note is still awaited. The appointment was only documented as scheduled per the portal at booking.",
+    "performed_date": null,
+    "review_date": null
+   },
+   {
+    "task_id": "task_4a4e074ccc523aef",
+    "relation": "partially_satisfies",
+    "quotes": [
+     "Referral to dermatology completed 6/2.",
+     "Awaiting consult note."
+    ],
+    "explanation": "The coordinator marked the referral as completed on 6/2, but the consult note has not been received. The missing-result task remains open until the note arrives.",
+    "performed_date": "2026-06-02",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-28T22:44:17.502Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "YILMAZ, FATIMA",
+  "patient_name_quote": "Patient: YILMAZ, FATIMA",
+  "patient_dob": "1958-06-17",
+  "patient_dob_quote": "DOB: 06/17/1958",
+  "occurred": {
+   "date": "2026-01-30T18:35",
+   "quote": "Exam date/time: 01/30/2026 18:35"
+  },
+  "documented": {
+   "date": "2026-01-30T18:27",
+   "quote": "Dictated/signed: Samuel Okoro, MD   01/30/2026 18:27"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Samuel Okoro, MD",
+  "author_quote": "Interpreting: Samuel Okoro, MD",
+  "organization": "LAKEVIEW IMAGING CENTER",
+  "organization_quote": "LAKEVIEW IMAGING CENTER - DEPARTMENT OF RADIOLOGY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

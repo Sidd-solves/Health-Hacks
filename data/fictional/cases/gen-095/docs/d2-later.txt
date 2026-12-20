@@ -1,0 +1,15 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: OBRIEN, AISHA     MRN: FIC-282167     DOB: 07/19/1985
+Exam date/time: 11/25/2025 11:00
+
+LAKEVIEW IMAGING CENTER - DEPARTMENT OF RADIOLOGY
+ULTRASOUND-GUIDED FNA, THYROID
+Ordering: Sofia Marquez, MD
+
+COMPARISON: ULTRASOUND THYROID 10/24/2025.
+
+FINDINGS:
+Ultrasound-guided fine needle aspiration of the left thyroid nodule performed without complication.
+
+IMPRESSION:
+1. Ultrasound-guided fine needle aspiration of the left thyroid nodule performed without complication. No further follow-up is needed.

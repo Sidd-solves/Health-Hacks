@@ -1,0 +1,47 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-12-12T15:14:45.243Z",
+ "output": {
+  "descriptor": {
+   "modality": "Renal ultrasound",
+   "body_site": "kidney",
+   "laterality": "left",
+   "exam_date": "2026-03-18",
+   "exam_date_quote": "Exam date: 03/18/2026",
+   "order_reference": "RENAL ULTRASOUND",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Renal ultrasound reports a 2.1 cm complex cyst with one thin septation and minimal wall thickening in the left kidney upper pole, with an impression of Bosniak IIF complex cyst. Right kidney is described as normal. Follow-up renal CT or MRI in 6 months is recommended.",
+  "summary_quotes": [
+   "Impression: Bosniak IIF complex cyst, left kidney.",
+   "Recommend follow-up renal CT or MRI in 6 months."
+  ],
+  "values": [
+   {
+    "name": "Left kidney upper pole complex cyst size",
+    "value": "2.1 cm",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Left kidney upper pole 2.1 cm complex cyst with one thin septation"
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "Bosniak IIF complex cyst, left kidney. Recommend follow-up renal CT or MRI in 6 months.",
+   "author": "Owen Park, MD",
+   "quote": "Impression: Bosniak IIF complex cyst, left kidney."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

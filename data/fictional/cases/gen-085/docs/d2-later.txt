@@ -1,0 +1,15 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: CHEN, DESMOND     MRN: FIC-173741     DOB: 06/05/1952
+Exam date/time: 04/16/2026 11:00
+
+PINECREST REGIONAL MEDICAL CENTER - DEPARTMENT OF RADIOLOGY
+XR CHEST 2 VIEWS
+Ordering: Thomas Whitfield, MD
+
+COMPARISON: None.
+
+FINDINGS:
+Imaging of the right side only. No abnormality on the right.
+
+IMPRESSION:
+1. Imaging of the right side only. No abnormality on the right. No follow-up imaging is needed.

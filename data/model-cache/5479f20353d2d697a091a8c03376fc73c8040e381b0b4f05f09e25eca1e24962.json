@@ -1,0 +1,32 @@
+{
+ "step": "ask",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "ask@1",
+ "recordedAt": "2026-11-30T04:04:33.951Z",
+ "output": {
+  "headline": "Dr. Chen's team should get Rosa's follow-up chest CT for the 8 mm right upper lobe nodule done now, and first fix her transportation barrier. The follow-up is open and due.",
+  "answered": true,
+  "lines": [
+   {
+    "text": "The CT on 3/9/2026 found an incidental 8 mm nodule and recommended a repeat chest CT in 6-12 months.",
+    "document_id": "doc_4585a57d1a8c0c86",
+    "quote": "Incidental 8 mm solid nodule, right upper lobe (series 3, image 41). Recommend follow-up chest CT in 6-12 months."
+   },
+   {
+    "text": "The 3/12 follow-up visit covered bronchitis and the CBC but did not mention the nodule or a repeat CT. Nothing else in the record shows the CT was scheduled or done.",
+    "document_id": "doc_58443b0a234118a0",
+    "quote": "CT chest 3/9 reviewed - CT negative for pneumonia, findings c/w bronchitis."
+   },
+   {
+    "text": "The patient says nobody told her she needed another scan. She got a letter about it and asked if it matters.",
+    "document_id": "doc_1be99a06639c37e6",
+    "quote": "I didn't know I needed one, nobody told me at my visit. Is it important?"
+   },
+   {
+    "text": "She has no ride to the imaging center. Her daughter moved away, and she asked about other options. She needs a reply and help arranging transport.",
+    "document_id": "doc_1be99a06639c37e6",
+    "quote": "My daughter used to drive me but she moved to Phoenix in August and the imaging center is across town."
+   }
+  ]
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-29T23:49:24.105Z",
+ "output": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "head",
+   "laterality": "none",
+   "exam_date": "2026-05-02",
+   "exam_date_quote": "DATE: 05/02/2026  19:40",
+   "order_reference": "CT HEAD WITHOUT CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "CT head without contrast after a fall reports no acute intracranial abnormality and no fracture, a right parieto-occipital scalp hematoma, an incidental small arachnoid cyst in the left middle cranial fossa described as benign with no follow-up imaging needed, and chronic small vessel ischemic change.",
+  "summary_quotes": [
+   "1. No acute intracranial abnormality. No fracture.",
+   "2. Right parieto-occipital scalp hematoma.",
+   "3. Incidental small arachnoid cyst, left middle cranial fossa. This is a benign finding; no follow-up imaging is needed.",
+   "4. Chronic small vessel ischemic change."
+  ],
+  "values": [
+   {
+    "name": "Extra-axial collection (arachnoid cyst), anterior left middle cranial fossa",
+    "value": "1.4",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "A 1.4 cm CSF-density extra-axial collection at the anterior left middle cranial fossa, without mass effect, consistent with a small arachnoid cyst."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "No acute intracranial abnormality. No fracture. Right parieto-occipital scalp hematoma. Incidental small arachnoid cyst, left middle cranial fossa, benign, no follow-up imaging needed. Chronic small vessel ischemic change.",
+   "author": "Yuki Tanabe, MD",
+   "quote": "Final report e-signed by Yuki Tanabe, MD on 05/02/2026 at 20:05."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

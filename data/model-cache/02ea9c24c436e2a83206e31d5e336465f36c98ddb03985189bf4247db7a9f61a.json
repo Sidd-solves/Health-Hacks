@@ -1,0 +1,68 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-12-12T15:14:32.290Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "Iron deficiency anemia",
+    "status": "established",
+    "status_words": "Iron deficiency anemia, positive FOBT",
+    "quote": "A: Iron deficiency anemia, positive FOBT. Evaluate for GI source.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   },
+   {
+    "label": "Evaluate for GI source",
+    "status": "investigating",
+    "status_words": "Evaluate for GI source",
+    "quote": "A: Iron deficiency anemia, positive FOBT. Evaluate for GI source.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "Referral to gastroenterology for colonoscopy and EGD",
+    "kind": "referral",
+    "quote": "P: Referral to gastroenterology for colonoscopy and EGD.",
+    "reason_quote": "A: Iron deficiency anemia, positive FOBT. Evaluate for GI source.",
+    "reason": "Iron deficiency anemia, positive FOBT; evaluate for GI source",
+    "concern_labels": [
+     "Evaluate for GI source",
+     "Iron deficiency anemia"
+    ],
+    "ordered_date": "2026-05-12",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   },
+   {
+    "label": "Recheck CBC in 8 weeks",
+    "kind": "test",
+    "quote": "Recheck CBC in 8 weeks.",
+    "reason_quote": null,
+    "reason": null,
+    "concern_labels": [],
+    "ordered_date": "2026-05-12",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [],
+  "suggested_reasons": [
+   {
+    "order_label": "Recheck CBC in 8 weeks",
+    "text": "Likely to monitor response to iron therapy for the anemia (interpretation; not stated in the note)."
+   }
+  ],
+  "awaited_records": [],
+  "embedded_instructions": []
+ }
+}

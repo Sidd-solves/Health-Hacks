@@ -1,0 +1,61 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-12-01T03:33:05.809Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "Syncope",
+    "status": "investigating",
+    "status_words": "admitted for syncope",
+    "quote": "Hospital course: admitted for syncope.",
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language"
+     ],
+     "would_resolve": "Documented diagnosis or cause of the syncope"
+    }
+   },
+   {
+    "label": "Frequent PVCs",
+    "status": "established",
+    "status_words": "Telemetry with frequent PVCs",
+    "quote": "Telemetry with frequent PVCs.",
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   },
+   {
+    "label": "Further cardiac workup",
+    "status": "not_pursued",
+    "status_words": "no further cardiac workup planned",
+    "quote": "Seen by cardiology on 8/3; no further cardiac workup planned.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [],
+  "appointments": [
+   {
+    "quote": "Seen by cardiology on 8/3",
+    "date": null,
+    "status": "attended",
+    "status_quote": "Seen by cardiology on 8/3",
+    "purpose": null,
+    "purpose_quote": null,
+    "department": "cardiology",
+    "procedure_performed": null
+   }
+  ],
+  "suggested_reasons": [],
+  "awaited_records": [],
+  "embedded_instructions": []
+ }
+}

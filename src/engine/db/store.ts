@@ -51,7 +51,7 @@ export interface EventQuery {
 }
 
 export interface Store {
-  readonly kind: "memory" | "file" | "supabase";
+  readonly kind: "memory" | "file" | "supabase" | "redis";
 
   // patients
   listPatients(): Promise<Patient[]>;

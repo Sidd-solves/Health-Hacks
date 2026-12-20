@@ -1,0 +1,15 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: CASTILLO, MALIK     MRN: FIC-452175     DOB: 01/02/1980
+Exam date/time: 03/02/2029 11:00
+
+BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY
+ULTRASOUND CAROTID
+Ordering: Helen Osei, MD
+
+COMPARISON: None.
+
+FINDINGS:
+Mild plaque without significant stenosis.
+
+IMPRESSION:
+1. Mild plaque without significant stenosis. No follow-up imaging is needed.

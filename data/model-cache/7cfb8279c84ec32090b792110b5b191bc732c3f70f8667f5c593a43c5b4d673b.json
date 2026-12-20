@@ -1,0 +1,22 @@
+{
+ "step": "ask",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "ask@1",
+ "recordedAt": "2026-11-30T04:04:52.382Z",
+ "output": {
+  "headline": "The records do not contain any cholesterol result for Rosa Delgado.",
+  "answered": false,
+  "lines": [
+   {
+    "text": "The only lab report on file is a CBC with differential, with no lipid panel or cholesterol values.",
+    "document_id": "doc_d7676462a20f0381",
+    "quote": "Order: ORD-88214  CBC WITH DIFFERENTIAL"
+   },
+   {
+    "text": "The only orders listed are a chest CT and a CBC. No lipid test was ordered.",
+    "document_id": "doc_31b51027ce3f3d16",
+    "quote": "Test: CBC WITH DIFFERENTIAL"
+   }
+  ]
+ }
+}

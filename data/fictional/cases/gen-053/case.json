@@ -1,0 +1,43 @@
+{
+ "id": "gen-053",
+ "title": "Generated: overdue, liver",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2026-02-16T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen053_moreau",
+  "name": "Sergei Moreau",
+  "dob": "1960-06-28",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-053-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "CT abdomen and pelvis with contrast",
+   "author": "Ellen Marchetti, MD",
+   "organization": "Northgate Medical Center",
+   "occurredAt": "2025-10-20T09:05:00.000Z",
+   "documentedAt": "2025-10-20T09:12:00.000Z",
+   "availableAt": "2025-10-20T09:12:00.000Z",
+   "receivedAt": "2025-10-20T09:12:30.000Z",
+   "sourceName": "Northgate Medical Center (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: overdue. Follow-up kind: liver."
+}

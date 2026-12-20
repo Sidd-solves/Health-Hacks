@@ -1,0 +1,47 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-12-01T22:03:49.192Z",
+ "output": {
+  "findings": [
+   {
+    "description": "8mm nodule within the left lateral midlung partially overlying the posterior left 7th rib",
+    "quote": "There is an 8mm nodule identified within the left lateral midlung partially overlying the posterior left 7th rib.",
+    "location": "left lateral midlung, partially overlying posterior left 7th rib",
+    "laterality": "left",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Comparison to a previous XXXX would be most helpful alternatively a noncontrast chest CT could be performed in the nonemergent setting for further characterization.",
+     "modality": "noncontrast chest CT (alternatively comparison to a previous study)",
+     "body_site": "chest",
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language",
+      "unclear_timing"
+     ],
+     "would_resolve": "Identity of the previous study referenced as XXXX and whether comparison was done; whether the clinician wants CT ordered"
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

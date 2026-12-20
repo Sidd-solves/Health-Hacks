@@ -75,8 +75,17 @@ function writeRecorded(key: string, call: StepCall<unknown>, output: unknown) {
   );
 }
 
+/**
+ * The public Vercel demo replays recorded answers only: its files are read-only and its spending
+ * ledger would reset with every new server instance, so a budget cap could not hold there.
+ * Live calls on Vercel need an explicit CARETHREAD_ALLOW_LIVE=1 (and a key).
+ */
+export function publicReplayOnly(): boolean {
+  return Boolean(process.env.VERCEL) && process.env.CARETHREAD_ALLOW_LIVE !== "1";
+}
+
 export function liveCallsAllowed(): boolean {
-  if (process.env.CARETHREAD_OFFLINE === "1") return false;
+  if (process.env.CARETHREAD_OFFLINE === "1" || publicReplayOnly()) return false;
   return Boolean(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN);
 }
 
@@ -103,7 +112,56 @@ async function ensureDevInvoker() {
   setModelInvoker(scriptedInvoker);
 }
 
+// ---------------- cost ledger + budget stop (live calls only) ----------------
+/** USD per million tokens. Cache writes are billed at 1.25x input, cache reads at the listed rate. */
+const PRICES: Record<string, { in: number; out: number; cacheRead: number }> = {
+  "claude-sonnet-5-5": { in: 2, out: 10, cacheRead: 0.1 },
+  "claude-opus-5-5": { in: 4, out: 20, cacheRead: 0.2 },
+  "claude-haiku-5-5": { in: 0.1, out: 0.5, cacheRead: 0.01 },
+};
+const LEDGER = () => process.env.CARETHREAD_COST_LEDGER || path.join(process.cwd(), ".cost-ledger.jsonl");
+type Usage = { input_tokens: number; output_tokens: number; cache_creation_input_tokens?: number | null; cache_read_input_tokens?: number | null };
+
+export function costOf(model: string, u: Usage): number {
+  const p = PRICES[model] ?? PRICES["claude-sonnet-5-5"];
+  const write = u.cache_creation_input_tokens ?? 0;
+  const read = u.cache_read_input_tokens ?? 0;
+  return (u.input_tokens * p.in + write * p.in * 1.25 + read * p.cacheRead + u.output_tokens * p.out) / 1_000_000;
+}
+
+/** Total spent so far according to the local ledger (every live call appends one line). */
+export function ledgerTotal(phase?: string): number {
+  const f = LEDGER();
+  if (!fs.existsSync(f)) return 0;
+  return fs
+    .readFileSync(f, "utf8")
+    .split("\n")
+    .filter(Boolean)
+    .map((l) => JSON.parse(l) as { usd: number; phase?: string })
+    .filter((r) => !phase || r.phase === phase)
+    .reduce((n, r) => n + (r.usd ?? 0), 0);
+}
+
+export function recordCost(model: string, u: Usage) {
+  const usd = costOf(model, u);
+  fs.appendFileSync(LEDGER(), JSON.stringify({ at: new Date().toISOString(), phase: process.env.CARETHREAD_PHASE ?? "", model, input: u.input_tokens, output: u.output_tokens, cacheWrite: u.cache_creation_input_tokens ?? 0, cacheRead: u.cache_read_input_tokens ?? 0, usd }) + "\n");
+}
+
+/** The plain reason live calls are stopped by the spending limit, or null while there is budget left. */
+export function budgetReached(): string | null {
+  const cap = Number(process.env.CARETHREAD_BUDGET_USD ?? 60);
+  return ledgerTotal() >= cap ? "This deployment's live AI spending limit is reached, so new pages are not sent to Claude." : null;
+}
+
+/** Stops live calls once the budget (CARETHREAD_BUDGET_USD, default $60) is reached. */
+export function assertBudget() {
+  const cap = Number(process.env.CARETHREAD_BUDGET_USD ?? 60);
+  const spent = ledgerTotal();
+  if (spent >= cap) throw new ModelUnavailableError(`Budget reached: this deployment's live AI spending limit is used up ($${spent.toFixed(2)} of $${cap.toFixed(2)}), so nothing was sent to Claude. Recorded answers still replay. (Operators: raise CARETHREAD_BUDGET_USD.)`);
+}
+
 async function defaultInvoker(call: StepCall<unknown>) {
+  assertBudget();
   const { getClaude } = await import("@/shared/ai");
   const { zodOutputFormat } = await import("@anthropic-ai/sdk/helpers/zod");
   const client = getClaude();
@@ -116,6 +174,7 @@ async function defaultInvoker(call: StepCall<unknown>) {
     // structured outputs + caching recorded responses.
     output_config: { format: zodOutputFormat(call.schema as never), effort: call.effort },
   });
+  recordCost(call.model, res.usage);
   if (res.stop_reason === "refusal") throw new Error("Model declined the request (refusal)");
   if (res.stop_reason === "max_tokens") throw new Error("Model output was cut off (max_tokens)");
   if (res.parsed_output == null) throw new Error("Model returned no parseable structured output");
@@ -167,7 +226,9 @@ export async function runStep<O>(call: StepCall<O>, ctx: StepContext): Promise<S
   await store.insertRun({ ...base, status: "running", output: null, cacheHit: false });
 
   if (!liveCallsAllowed() && !invoker) {
-    const error = "No recorded response for this input and no model credentials configured (ANTHROPIC_API_KEY).";
+    const error = publicReplayOnly()
+      ? "No recorded response for this input: this public demo only replays recorded AI answers, so Claude was not called and nothing was guessed."
+      : "No recorded response for this input and no model credentials configured (ANTHROPIC_API_KEY).";
     await store.updateRun(runId, { status: "failed", error, finishedAt: await now(), needsHumanReview: true, latencyMs: Date.now() - wall0 });
     throw new ModelUnavailableError(error);
   }
@@ -176,7 +237,14 @@ export async function runStep<O>(call: StepCall<O>, ctx: StepContext): Promise<S
   let lastErr: unknown;
   for (let attempt = 0; attempt <= CONFIG.maxStepRetries; attempt++) {
     try {
-      const { output, inputTokens, outputTokens } = await invoke(call as StepCall<unknown>);
+      // A slow model never holds a document hostage: each attempt has a hard time limit.
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const { output, inputTokens, outputTokens } = await Promise.race([
+        invoke(call as StepCall<unknown>),
+        new Promise<never>((_, rej) => {
+          timer = setTimeout(() => rej(new Error(`Model call timed out after ${Math.round(CONFIG.stepTimeoutMs / 1000)}s`)), CONFIG.stepTimeoutMs);
+        }),
+      ]).finally(() => clearTimeout(timer));
       const parsed = call.schema.safeParse(output);
       if (!parsed.success) throw new Error(`Output failed schema validation: ${parsed.error.issues[0]?.message}`);
       if (!invoker) {
@@ -194,12 +262,25 @@ export async function runStep<O>(call: StepCall<O>, ctx: StepContext): Promise<S
       return { runId, output: parsed.data, cacheHit: false, model: modelLabel };
     } catch (e) {
       lastErr = e;
+      // Out of credits, budget reached, bad key, refused request: retrying can't help, so fail fast.
+      if (isPermanent(e)) break;
       if (attempt < CONFIG.maxStepRetries) await new Promise((r) => setTimeout(r, 500 * 2 ** attempt));
     }
   }
   const error = lastErr instanceof Error ? lastErr.message : String(lastErr);
   await store.updateRun(runId, { status: "failed", error, finishedAt: await now(), needsHumanReview: true, latencyMs: Date.now() - wall0 });
   throw new Error(`${call.step} failed: ${error}`);
+}
+
+/** Errors a retry cannot fix. */
+export function isPermanent(e: unknown): boolean {
+  const m = e instanceof Error ? e.message : String(e);
+  const status = (e as { status?: number })?.status;
+  return (
+    e instanceof ModelUnavailableError ||
+    status === 400 || status === 401 || status === 403 || status === 404 ||
+    /credit balance|budget reached|invalid x-api-key|authentication|permission|not_found_error|refusal/i.test(m)
+  );
 }
 
 /** Record the post-check verdict on a run (e.g. rejected facts -> needs review). */

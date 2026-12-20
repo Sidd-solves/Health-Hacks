@@ -1,0 +1,43 @@
+{
+ "id": "gen-070",
+ "title": "Generated: no followup, liver",
+ "scenarios": [],
+ "split": "heldout",
+ "demoStartClock": "2025-11-06T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen070_alvarez",
+  "name": "Ruth Alvarez",
+  "dob": "1967-03-07",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-070-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "CT abdomen and pelvis with contrast",
+   "author": "Ingrid Halvorsen, MD",
+   "organization": "Northgate Medical Center",
+   "occurredAt": "2025-10-07T09:48:00.000Z",
+   "documentedAt": "2025-10-07T09:34:00.000Z",
+   "availableAt": "2025-10-07T09:34:00.000Z",
+   "receivedAt": "2025-10-07T09:34:30.000Z",
+   "sourceName": "Northgate Medical Center (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: no_followup. Follow-up kind: liver."
+}

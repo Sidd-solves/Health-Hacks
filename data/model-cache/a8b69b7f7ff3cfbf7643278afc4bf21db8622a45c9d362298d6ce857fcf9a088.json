@@ -1,0 +1,46 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-29T23:47:03.091Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Incidental L adrenal nodule noted by radiology on CT abdomen/pelvis, with 12 month f/u CT recommended",
+    "quote": "Radiology also notes an incidental L adrenal nodule with a 12 month f/u CT recommendation - discussed w/ pt, told him PCP will need to arrange; copy of report given.",
+    "location": "left adrenal",
+    "laterality": "left",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Radiology also notes an incidental L adrenal nodule with a 12 month f/u CT recommendation - discussed w/ pt, told him PCP will need to arrange; copy of report given.",
+     "modality": "f/u CT",
+     "body_site": "left adrenal",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "12 month",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 12,
+      "max_value": null,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "missing_source_info"
+     ],
+     "would_resolve": "The original radiology report wording for the adrenal nodule recommendation (this is the ED physician's secondhand summary)."
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

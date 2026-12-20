@@ -1,0 +1,46 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-30T02:20:39.217Z",
+ "output": {
+  "findings": [
+   {
+    "description": "7 mm solid nodule, left lower lobe",
+    "quote": "There is a 7 mm solid nodule in the left lower lobe (series 4, image 88), not seen on prior imaging.",
+    "location": "left lower lobe",
+    "laterality": "left",
+    "incidental": true,
+    "previously_documented": false,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "7 mm solid left lower lobe nodule. Recommend follow-up chest CT in 6-12 months.",
+     "modality": "chest CT",
+     "body_site": "left lower lobe",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 6-12 months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 6,
+      "max_value": 12,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "conflicting_records"
+     ],
+     "would_resolve": "The ordering note gives the reason as a RUQ ultrasound, but the report is a CT chest for chronic cough. Confirming which exam the reason belongs to would settle whether the nodule is incidental."
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

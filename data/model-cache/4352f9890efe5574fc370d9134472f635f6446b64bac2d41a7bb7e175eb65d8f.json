@@ -1,0 +1,27 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-29T23:41:53.546Z",
+ "output": {
+  "findings": [
+   {
+    "description": "simple R ovarian cyst 2.8 cm, physiologic per radiology",
+    "quote": "Pelvic US 5/4 reviewed: simple R ovarian cyst 2.8 cm, physiologic per radiology, no f/u imaging needed.",
+    "location": "right ovary",
+    "laterality": "right",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "no f/u imaging needed",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

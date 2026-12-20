@@ -1,0 +1,71 @@
+{
+ "contextualize_result|CT abdomen and pelvis with contrast": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "abdomen and pelvis",
+   "laterality": "none",
+   "exam_date": "2026-01-26",
+   "exam_date_quote": "Exam date/time: 01/26/2026 10:35",
+   "order_reference": "CT ABDOMEN AND PELVIS WITH IV CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; 1.6 cm indeterminate hypodense liver lesion, segment 7. Recommend MRI of the liver in 3 months for characterization.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. 1.6 cm indeterminate hypodense liver lesion, segment 7. Recommend MRI of the liver in 3 months for characterization."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|CT abdomen and pelvis with contrast": {
+  "findings": [
+   {
+    "description": "1.6 cm indeterminate hypodense liver lesion, segment 7",
+    "quote": "Liver: 1.6 cm indeterminate hypodense lesion in hepatic segment 7.",
+    "location": "abdomen and pelvis",
+    "laterality": "none",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend MRI of the liver in 3 months for characterization.",
+     "modality": "MRI",
+     "body_site": "liver",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 3 months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 3,
+      "max_value": null,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "CT abdomen and pelvis with contrast": "Patient: FISCHER, KWAME MRN: FIC-532906 DOB: 07/06/1983 PINECREST REGIONAL MEDICAL CENTER - DEPARTMENT OF RADIOLOGY CT A"
+ }
+}

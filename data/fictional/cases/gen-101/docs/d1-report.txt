@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: MBEKI, PATRICK     MRN: FIC-760034     DOB: 03/05/1957
+
+BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY
+CT ABDOMEN AND PELVIS WITH IV CONTRAST
+Exam date/time: 04/05/2026 16:35
+Ordering: Lena Ortiz, MD
+Interpreting: Omar Farouk, MD
+
+CLINICAL INDICATION: Right upper quadrant pain.
+COMPARISON: None.
+
+FINDINGS:
+Liver: 1.6 cm indeterminate hypodense lesion in hepatic segment 8.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 1.6 cm indeterminate hypodense liver lesion, segment 8. Recommend MRI of the liver in 3 months for characterization.
+
+Dictated/signed: Omar Farouk, MD   04/05/2026 16:27

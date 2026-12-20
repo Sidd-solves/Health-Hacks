@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-12-01T03:32:59.616Z",
+ "output": {
+  "detected_type": "discharge",
+  "patient_name": "Andre Collier",
+  "patient_name_quote": "Patient: Andre Collier",
+  "patient_dob": "1971-11-30",
+  "patient_dob_quote": "DOB 11/30/1971",
+  "occurred": {
+   "date": "2026-08-05",
+   "quote": "Discharged 08/05/2026"
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Mark Ellison, MD",
+  "author_quote": "Discharge physician: Mark Ellison, MD",
+  "organization": "ST. BRIGID HOSPITAL",
+  "organization_quote": "ST. BRIGID HOSPITAL - DISCHARGE SUMMARY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

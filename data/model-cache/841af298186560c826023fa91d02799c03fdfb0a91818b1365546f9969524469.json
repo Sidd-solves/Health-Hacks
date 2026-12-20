@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-12-01T03:34:14.075Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "finding",
+    "quote": "Mammogram 2/10 showed a 12 mm mass in the RIGHT breast.",
+    "description": "Mammogram finding of a 12 mm right breast mass, which is the reason for the planned biopsy. No diagnosis is stated, and the biopsy result is still pending."
+   }
+  ]
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "caseId": "gen-120",
+ "labeledBy": "generator",
+ "concerns": [],
+ "orders": [],
+ "resultLinks": [],
+ "evidence": [],
+ "barriers": [],
+ "conflicts": [],
+ "documentIssues": [],
+ "missingInfo": [],
+ "hedgedPhrases": [],
+ "findings": [
+  {
+   "documentFixtureId": "gen-120-d1",
+   "descriptionIncludes": "renal cyst",
+   "incidental": true,
+   "recommendation": {
+    "quote": "Recommend follow-up renal ultrasound in 6 months to document stability.",
+    "timing": {
+     "kind": "interval",
+     "min": {
+      "value": 6,
+      "unit": "months"
+     },
+     "window": [
+      "2026-07-02",
+      "2026-07-02"
+     ]
+    }
+   }
+  }
+ ],
+ "tasks": [
+  {
+   "key": "fu",
+   "kind": "follow_up_recommendation",
+   "titleIncludes": "renal",
+   "expectations": [
+    {
+     "at": "2026-01-09",
+     "afterDocuments": [
+      "gen-120-d1"
+     ],
+     "outcome": "open",
+     "dueState": "upcoming"
+    },
+    {
+     "at": "2026-06-18",
+     "afterDocuments": [],
+     "outcome": "open",
+     "dueState": "upcoming"
+    }
+   ]
+  }
+ ],
+ "expectNoAlerts": false
+}

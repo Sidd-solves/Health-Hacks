@@ -76,6 +76,7 @@ export function describeDuration(d: Duration): string {
 }
 
 function describeSpan(min: Duration, max?: Duration): string {
+  if (max && min.value === 0) return `within ${describeDuration(max)}`;
   if (!max || (max.value === min.value && max.unit === min.unit)) return describeDuration(min);
   if (max.unit === min.unit) return `${min.value}–${max.value} ${max.unit}`;
   return `${describeDuration(min)} to ${describeDuration(max)}`;
@@ -124,7 +125,8 @@ const implausible = (d?: Duration) => Boolean(d) && (!(d!.value > 0) || d!.value
 /** Never throws: impossible timing becomes needs_clarification instead of crashing a case view. */
 export function evaluateTiming(timing: Timing, now: string, opts: EvaluateOptions = {}): TimingEvaluation {
   try {
-    if (timing.kind === "interval" && (implausible(timing.min) || implausible(timing.max))) {
+    // A deadline ("within 4 weeks") is stored as 0 to 4 weeks: a zero lower bound is fine only with an upper bound.
+    if (timing.kind === "interval" && ((timing.min.value === 0 && timing.max ? false : implausible(timing.min)) || implausible(timing.max))) {
       return {
         dueState: "needs_clarification",
         derivation: "The documented interval is not a plausible duration.",

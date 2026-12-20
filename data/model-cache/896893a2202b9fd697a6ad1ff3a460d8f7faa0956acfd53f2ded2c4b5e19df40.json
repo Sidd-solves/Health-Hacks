@@ -1,0 +1,63 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-12-01T03:17:48.634Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "Evaluate for community-acquired pneumonia",
+    "status": "investigating",
+    "status_words": "Evaluate for pneumonia",
+    "quote": "CT CHEST WITH CONTRAST Cough, fever. Evaluate for pneumonia.Routine Requested",
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language"
+     ],
+     "would_resolve": "A clinical note stating whether community-acquired pneumonia is the concern."
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "CT chest with contrast",
+    "kind": "imaging",
+    "quote": "CT CHEST WITH CONTRAST Cough, fever. Evaluate for pneumonia.Routine Requested",
+    "reason_quote": "Cough, fever. Evaluate for pneumonia.",
+    "reason": "Cough, fever; evaluate for pneumonia",
+    "concern_labels": [
+     "Evaluate for community-acquired pneumonia"
+    ],
+    "ordered_date": "2026-04-06",
+    "status_words": "Requested",
+    "canceled_or_replaced": "no"
+   },
+   {
+    "label": "CBC with differential",
+    "kind": "test",
+    "quote": "CBC WITH DIFFERENTIAL Fatigue, pallor. Routine Requested",
+    "reason_quote": "Fatigue, pallor.",
+    "reason": "Fatigue, pallor",
+    "concern_labels": [],
+    "ordered_date": "2026-04-06",
+    "status_words": "Requested",
+    "canceled_or_replaced": "no"
+   },
+   {
+    "label": "Ferritin",
+    "kind": "test",
+    "quote": "FERRITIN Fatigue, heavy menses. Routine Requested",
+    "reason_quote": "Fatigue, heavy menses.",
+    "reason": "Fatigue, heavy menses",
+    "concern_labels": [],
+    "ordered_date": "2026-04-06",
+    "status_words": "Requested",
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ }
+}

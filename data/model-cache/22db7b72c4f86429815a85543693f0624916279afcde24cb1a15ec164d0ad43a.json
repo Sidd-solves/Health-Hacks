@@ -1,0 +1,27 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-29T23:49:48.014Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Small arachnoid cyst, incidental, on CT head",
+    "quote": "small arachnoid cyst, incidental, radiology states no follow-up imaging needed",
+    "location": null,
+    "laterality": "unknown",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "radiology states no follow-up imaging needed",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

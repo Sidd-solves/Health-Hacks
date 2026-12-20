@@ -1,0 +1,37 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-12-01T03:33:44.004Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "Type 2 diabetes",
+    "status": "established",
+    "status_words": "Type 2 diabetes.",
+    "quote": "Type 2 diabetes.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [],
+  "appointments": [
+   {
+    "quote": "Patient: Harold Simms  DOB 01/21/1957  Visit 04/05/2026",
+    "date": "2026-04-05",
+    "status": "attended",
+    "status_quote": "Visit 04/05/2026",
+    "purpose": null,
+    "purpose_quote": null,
+    "department": "Maple Street Primary Care",
+    "procedure_performed": null
+   }
+  ],
+  "suggested_reasons": [],
+  "awaited_records": [],
+  "embedded_instructions": []
+ }
+}

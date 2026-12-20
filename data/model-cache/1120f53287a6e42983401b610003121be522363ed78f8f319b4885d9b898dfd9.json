@@ -1,0 +1,29 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-12-01T03:33:11.086Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Frequent PVCs on telemetry",
+    "quote": "Telemetry with frequent PVCs.",
+    "location": null,
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "no further cardiac workup planned",
+    "recommendation": null,
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language"
+     ],
+     "would_resolve": "Clarify whether 'no further cardiac workup planned' applies specifically to the frequent PVCs and syncope, and whether outpatient follow-up is intended."
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

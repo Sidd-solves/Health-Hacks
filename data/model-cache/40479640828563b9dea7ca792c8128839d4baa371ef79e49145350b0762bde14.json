@@ -1,0 +1,57 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-29T23:46:59.557Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "L ureterolithiasis, 4 mm",
+    "status": "established",
+    "status_words": "Dx: L ureterolithiasis, 4 mm.",
+    "quote": "Dx: L ureterolithiasis, 4 mm.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   },
+   {
+    "label": "Incidental L adrenal nodule",
+    "status": "established",
+    "status_words": "Radiology also notes an incidental L adrenal nodule with a 12 month f/u CT recommendation",
+    "quote": "Radiology also notes an incidental L adrenal nodule with a 12 month f/u CT recommendation - discussed w/ pt, told him PCP will need to arrange; copy of report given.",
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language"
+     ],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "CT abdomen/pelvis w/o contrast (stone protocol)",
+    "kind": "imaging",
+    "quote": "CT abdomen/pelvis w/o contrast (stone protocol) ordered.",
+    "reason_quote": null,
+    "reason": null,
+    "concern_labels": [
+     "L ureterolithiasis, 4 mm"
+    ],
+    "ordered_date": "2026-06-09",
+    "status_words": "ordered",
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [],
+  "suggested_reasons": [
+   {
+    "order_label": "CT abdomen/pelvis w/o contrast (stone protocol)",
+    "text": "Likely to evaluate sudden left flank pain with hematuria for a kidney stone (interpretation; no reason is written for the order)."
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

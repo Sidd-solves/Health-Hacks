@@ -1,0 +1,39 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-30T02:25:38.004Z",
+ "output": {
+  "descriptor": {
+   "modality": "Surgical pathology",
+   "body_site": "Ascending colon and sigmoid colon polyps",
+   "laterality": "none",
+   "exam_date": "2026-07-10",
+   "exam_date_quote": "Procedure date: 07/10/2026 Procedure: Colonoscopy with polypectomy",
+   "order_reference": "Case: S26-08812",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Pathology from colonoscopy with polypectomy reports two small tubular adenomas (ascending colon 6 mm, sigmoid 4 mm), each negative for high-grade dysplasia, stated as completely removed, with surveillance colonoscopy recommended in 7-10 years.",
+  "summary_quotes": [
+   "A. Tubular adenoma, 6 mm. Negative for high-grade dysplasia.",
+   "B. Tubular adenoma, 4 mm. Negative for high-grade dysplasia.",
+   "Comment: Two small tubular adenomas, completely removed."
+  ],
+  "values": [],
+  "clinician_interpretation": {
+   "text": "Two small tubular adenomas, completely removed. Per current guidelines, reccomend surveillance colonoscopy in 7-10 years.",
+   "author": "Grace Liu, MD",
+   "quote": "Comment: Two small tubular adenomas, completely removed. Per current guidelines, reccomend"
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

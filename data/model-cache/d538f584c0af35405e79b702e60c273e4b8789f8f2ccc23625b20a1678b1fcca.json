@@ -1,0 +1,11 @@
+{
+ "step": "propose_escalation",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_escalation@2",
+ "recordedAt": "2026-12-01T03:18:14.435Z",
+ "output": {
+  "what": "Ask Dr. Amara Chen to confirm ownership of the outstanding ferritin result, ordered 2026-04-06 and not yet received.",
+  "why": "No ferritin result has been received, and CareThread policy expects results within 21 days of the order (2026-04-06). Dr. Chen is only the suggested owner, so ownership needs confirmation; this is an administrative follow-up, not a clinical urgency.",
+  "draft": "Dr. Chen, CareThread shows no result received for the ferritin ordered on 2026-04-06. Under CareThread policy, results are expected within 21 days of the order. You are listed as the suggested owner of this item. Could you confirm whether you are the right person to follow up on it, or tell us who should be? This is an administrative check on follow-up ownership, not a clinical urgency flag."
+ }
+}

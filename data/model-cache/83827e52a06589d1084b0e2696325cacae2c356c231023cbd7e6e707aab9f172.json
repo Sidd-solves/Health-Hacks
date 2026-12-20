@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-28T18:26:28.471Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "ALVAREZ, RUTH",
+  "patient_name_quote": "Patient: ALVAREZ, RUTH",
+  "patient_dob": "1967-03-07",
+  "patient_dob_quote": "DOB: 03/07/1967",
+  "occurred": {
+   "date": "2025-10-07T09:48",
+   "quote": "Exam date/time: 10/07/2025 09:48"
+  },
+  "documented": {
+   "date": "2025-10-07T09:34",
+   "quote": "Dictated/signed: Ingrid Halvorsen, MD   10/07/2025 09:34"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Ingrid Halvorsen, MD",
+  "author_quote": "Interpreting: Ingrid Halvorsen, MD",
+  "organization": "NORTHGATE MEDICAL CENTER",
+  "organization_quote": "NORTHGATE MEDICAL CENTER - DEPARTMENT OF RADIOLOGY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

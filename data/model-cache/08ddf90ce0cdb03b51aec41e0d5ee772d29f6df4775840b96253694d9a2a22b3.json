@@ -1,0 +1,57 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-29T23:53:03.120Z",
+ "output": {
+  "descriptor": {
+   "modality": "HRCT",
+   "body_site": "chest",
+   "laterality": "bilateral",
+   "exam_date": "2026-04-27",
+   "exam_date_quote": "Date of exam: 04/27/2026",
+   "order_reference": "HIGH-RESOLUTION CT CHEST WITHOUT CONTRAST (with prone and expiratory images)",
+   "comparison_dates": [
+    "2026-01-20"
+   ],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "3-month follow-up HRCT reports stable mild basilar fibrotic interstitial lung abnormality (NSIP pattern) compared with 01/20/2026, with no radiographic progression.",
+  "summary_quotes": [
+   "Stable mild basilar fibrotic interstitial lung abnormality (NSIP pattern) compared with 01/20/2026. No radiographic progression."
+  ],
+  "values": [
+   {
+    "name": "Subcarinal node",
+    "value": "8 mm (previously 10 mm)",
+    "unit": "mm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Subcarinal node now 8 mm (previously 10 mm)."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "Stable mild basilar fibrotic interstitial lung abnormality (NSIP pattern) compared with 01/20/2026. No radiographic progression.",
+   "author": "Hiroshi Bellamy, MD",
+   "quote": "Stable mild basilar fibrotic interstitial lung abnormality (NSIP pattern) compared with 01/20/2026. No radiographic progression."
+  },
+  "answers_concerns": [
+   {
+    "concern_label": "mild basilar ILD, NSIP-ish pattern",
+    "report_words": "Subpleural reticulation and ground-glass opacity at both lung bases are unchanged in extent."
+   },
+   {
+    "concern_label": "RA-ILD vs MTX pneumonitis",
+    "report_words": "Clinical: RA-associated ILD, 3-month follow-up. Methotrexate discontinued 03/2026."
+   }
+  ],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

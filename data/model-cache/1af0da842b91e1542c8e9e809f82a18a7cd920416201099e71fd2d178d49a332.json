@@ -1,0 +1,47 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-28T18:31:40.301Z",
+ "output": {
+  "descriptor": {
+   "modality": "Ultrasound",
+   "body_site": "pelvis transvaginal",
+   "laterality": "right",
+   "exam_date": "2025-11-18",
+   "exam_date_quote": "Exam date/time: 11/18/2025 16:05",
+   "order_reference": "ULTRASOUND PELVIS TRANSVAGINAL",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Transvaginal pelvic ultrasound reports a 2.4 cm complex cyst in the right ovary with a thin septation, with no acute abnormality to explain the presenting symptoms. Follow-up pelvic ultrasound is recommended.",
+  "summary_quotes": [
+   "No acute abnormality to explain the presenting symptoms.",
+   "2.4 cm complex right ovarian cyst. Recommend follow-up pelvic ultrasound."
+  ],
+  "values": [
+   {
+    "name": "Right ovarian complex cyst size",
+    "value": "2.4",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Ovaries: 2.4 cm complex cyst in the right ovary with a thin septation."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "No acute abnormality to explain the presenting symptoms; 2.4 cm complex right ovarian cyst; follow-up pelvic ultrasound recommended.",
+   "author": "Samuel Okoro, MD",
+   "quote": "2.4 cm complex right ovarian cyst. Recommend follow-up pelvic ultrasound."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,118 @@
+{
+ "contextualize_result|Ultrasound thyroid": {
+  "descriptor": {
+   "modality": "ultrasound",
+   "body_site": "thyroid",
+   "laterality": "left",
+   "exam_date": "2025-11-25",
+   "exam_date_quote": "Exam date/time: 11/25/2025 10:48",
+   "order_reference": "ULTRASOUND THYROID",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; 3.1 cm TI-RADS 4 nodule, left thyroid lobe. Recommend ultrasound-guided FNA biopsy within 4-6 weeks.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. 3.1 cm TI-RADS 4 nodule, left thyroid lobe. Recommend ultrasound-guided FNA biopsy within 4-6 weeks."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Ultrasound thyroid": {
+  "findings": [
+   {
+    "description": "3.1 cm TI-RADS 4 nodule, left thyroid lobe",
+    "quote": "Thyroid: 3.1 cm solid hypoechoic nodule in the left lobe (TI-RADS 4).",
+    "location": "thyroid",
+    "laterality": "left",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend ultrasound-guided FNA biopsy within 4-6 weeks.",
+     "modality": "biopsy",
+     "body_site": "thyroid",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "within 4-6 weeks",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 4,
+      "max_value": 6,
+      "unit": "weeks",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "contextualize_result|Ultrasound abdomen": {
+  "descriptor": {
+   "modality": "ultrasound",
+   "body_site": "other",
+   "laterality": "none",
+   "exam_date": "2025-12-24",
+   "exam_date_quote": "Exam date/time: 12/24/2025 11:00",
+   "order_reference": "ULTRASOUND ABDOMEN",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Normal liver and gallbladder. No follow-up imaging is needed.",
+  "summary_quotes": [
+   "1. Normal liver and gallbladder. No follow-up imaging is needed."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Ultrasound abdomen": {
+  "findings": [],
+  "embedded_instructions": []
+ },
+ "review_completion|Ultrasound abdomen": {
+  "assessments": [
+   {
+    "task_id": "$TASK[FNA]",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "ULTRASOUND ABDOMEN"
+    ],
+    "explanation": "A different exam (other side or body part), not the requested follow-up.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Ultrasound thyroid": "Patient: OKONKWO, MARIA MRN: FIC-190847 DOB: 03/28/1954 PINECREST REGIONAL MEDICAL CENTER - DEPARTMENT OF RADIOLOGY ULTR",
+  "Ultrasound abdomen": "Patient: OKONKWO, MARIA MRN: FIC-190847 DOB: 03/28/1954 Exam date/time: 12/24/2025 11:00 PINECREST REGIONAL MEDICAL CENT"
+ }
+}

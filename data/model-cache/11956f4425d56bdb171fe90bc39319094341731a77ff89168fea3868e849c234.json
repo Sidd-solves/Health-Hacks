@@ -1,0 +1,91 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-29T23:53:43.763Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "Systolic murmur - aortic sclerosis vs mild AS",
+    "status": "investigating",
+    "status_words": "Murmur - awaiting TTE 4/14",
+    "quote": "Murmur - awaiting TTE 4/14.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   },
+   {
+    "label": "HTN - slightly above goal",
+    "status": "established",
+    "status_words": "HTN - home avg near goal. Add low-dose chlorthalidone 12.5 mg daily.",
+    "quote": "HTN - home avg near goal. Add low-dose chlorthalidone 12.5 mg daily.",
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language"
+     ],
+     "would_resolve": null
+    }
+   },
+   {
+    "label": "HLD on statin",
+    "status": "established",
+    "status_words": "HLD - continue atorva 40.",
+    "quote": "HLD - continue atorva 40.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "Transthoracic echocardiogram (TTE)",
+    "kind": "imaging",
+    "quote": "TTE not yet done - echo lab had no slot until 4/14 (first available).",
+    "reason_quote": "Here for f/u of murmur + BP.",
+    "reason": "follow-up of murmur",
+    "concern_labels": [
+     "Systolic murmur - aortic sclerosis vs mild AS"
+    ],
+    "ordered_date": null,
+    "status_words": "awaiting TTE 4/14",
+    "canceled_or_replaced": "no"
+   },
+   {
+    "label": "BMP",
+    "kind": "test",
+    "quote": "BMP in 2 wks (ordered).",
+    "reason_quote": null,
+    "reason": null,
+    "concern_labels": [],
+    "ordered_date": "2026-04-10",
+    "status_words": "ordered",
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [
+   {
+    "quote": "echo lab had no slot until 4/14 (first available)",
+    "date": "2026-04-14",
+    "status": "scheduled",
+    "status_quote": "awaiting TTE 4/14",
+    "purpose": "TTE",
+    "purpose_quote": "Murmur - awaiting TTE 4/14.",
+    "department": "echo lab",
+    "procedure_performed": null
+   }
+  ],
+  "suggested_reasons": [
+   {
+    "order_label": "BMP",
+    "text": "Likely monitoring electrolytes and renal function after starting chlorthalidone (interpretation, not documented)."
+   }
+  ],
+  "awaited_records": [],
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,12 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: PARK, MARIA     MRN: FIC-673401     DOB: 08/27/1985
+Date of visit: 11/19/2025
+
+CEDAR HOLLOW HOSPITAL - OUTPATIENT CLINIC
+VISIT NOTE
+
+Reason for visit: right knee pain, worse on stairs.
+
+Assessment: right knee osteoarthritis. Plan: physical therapy and NSAIDs as needed.
+
+Signed: Victor Lindgren, MD

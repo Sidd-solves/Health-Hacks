@@ -1,0 +1,44 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-12-12T15:16:32.565Z",
+ "output": {
+  "findings": [
+   {
+    "description": "8 mm solid nodule, right upper lobe, unchanged in size and appearance",
+    "quote": "Findings: 8 mm solid nodule, right upper lobe, unchanged in size and appearance.",
+    "location": "right upper lobe",
+    "laterality": "right",
+    "incidental": false,
+    "previously_documented": true,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend low-dose CT chest in 12 months to confirm 2-year stability.",
+     "modality": "low-dose CT chest",
+     "body_site": "chest",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 12 months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 12,
+      "max_value": null,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

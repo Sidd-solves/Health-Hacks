@@ -1,0 +1,24 @@
+{
+ "step": "find_barriers",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_barriers@3",
+ "recordedAt": "2026-11-28T18:27:25.052Z",
+ "output": {
+  "barriers": [
+   {
+    "kind": "no_appointment",
+    "quote": "I called twice and they had no appointments available.",
+    "speaker": "patient",
+    "task_id": "task_8a4b491a7adb3a6b",
+    "next_action": "Help the patient schedule the follow-up chest CT, or find an available appointment slot"
+   }
+  ],
+  "patient_says_already_done": [],
+  "patient_questions": [
+   {
+    "quote": "What should I do?"
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

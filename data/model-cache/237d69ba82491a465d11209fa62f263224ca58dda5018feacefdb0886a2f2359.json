@@ -1,0 +1,38 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-29T23:41:51.258Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "ovarian cyst / structural cause",
+    "status": "established",
+    "status_words": "simple R ovarian cyst 2.8 cm, physiologic per radiology, no f/u imaging needed",
+    "quote": "Pelvic US 5/4 reviewed: simple R ovarian cyst 2.8 cm, physiologic per radiology, no f/u imaging needed.",
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language"
+     ],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [],
+  "appointments": [
+   {
+    "quote": "RTC if bleeding pattern worsens or at annual in Oct.",
+    "date": null,
+    "status": "unknown",
+    "status_quote": "RTC if bleeding pattern worsens or at annual in Oct.",
+    "purpose": "annual visit",
+    "purpose_quote": "at annual in Oct",
+    "department": null,
+    "procedure_performed": null
+   }
+  ],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ }
+}

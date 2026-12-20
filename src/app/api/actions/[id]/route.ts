@@ -3,6 +3,9 @@ import { decideAction } from "@/engine/commands";
 import { EntityIdParam, handle, idempotencyKey, ok, parse, patientForEntity, readJson } from "@/engine/http";
 import { Actor, ActionDecision, ProposedAction } from "@/engine/schemas/contract";
 
+// One shared limit for every API route, so Vercel runs them all in one function that shares the demo clinic.
+export const maxDuration = 300;
+
 
 /** Body: { actor, decision: "approve" | "reject" | "defer" | "edit", ... }. Approval hands the action to the SIMULATED outbox. */
 export const POST = handle(async (req, ctx: { params: Promise<{ id: string }> }) => {

@@ -1,0 +1,26 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-29T23:43:36.659Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "RML nodule",
+    "status": "previously_considered",
+    "status_words": "RML nodule completely resolved - was inflammatory",
+    "quote": "RML nodule completely resolved - was inflammatory.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [],
+  "appointments": [],
+  "suggested_reasons": [],
+  "awaited_records": [],
+  "embedded_instructions": []
+ }
+}

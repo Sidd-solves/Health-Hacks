@@ -1,0 +1,43 @@
+{
+ "id": "gen-080",
+ "title": "Generated: due now, aorta",
+ "scenarios": [],
+ "split": "heldout",
+ "demoStartClock": "2027-11-21T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen080_silva",
+  "name": "Raul Silva",
+  "dob": "1950-03-13",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-080-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Ultrasound abdominal aorta",
+   "author": "Julia Tanaka, MD",
+   "organization": "Lakeview Imaging Center",
+   "occurredAt": "2025-11-20T12:35:00.000Z",
+   "documentedAt": "2025-11-20T12:27:00.000Z",
+   "availableAt": "2025-11-20T12:27:00.000Z",
+   "receivedAt": "2025-11-20T12:27:30.000Z",
+   "sourceName": "Lakeview Imaging Center (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: due_now. Follow-up kind: aorta."
+}

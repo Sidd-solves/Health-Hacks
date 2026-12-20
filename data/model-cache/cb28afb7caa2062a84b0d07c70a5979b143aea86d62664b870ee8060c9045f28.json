@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-29T23:58:10.923Z",
+ "output": {
+  "user_id": "usr_amara_chen",
+  "team": "Primary Care - Maple Street",
+  "reason": "Dr. Amara Chen saw the patient, documented the elevated TSH, and told the patient she would recheck the thyroid level in about three months. She is the clinician stating the plan.",
+  "quote": "We'll recheck your thyroid level in about three months, and if it's still up we'll talk about treatment."
+ }
+}

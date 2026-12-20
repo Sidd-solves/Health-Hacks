@@ -1,0 +1,44 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-30T03:57:04.349Z",
+ "output": {
+  "findings": [
+   {
+    "description": "7 mm solid nodule, left lower lobe, not seen on prior imaging",
+    "quote": "2. 7 mm solid left lower lobe nodule. Recommend folow-up\nchest CT in 6-12 monhts.",
+    "location": "left lower lobe",
+    "laterality": "left",
+    "incidental": true,
+    "previously_documented": false,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend folow-up\nchest CT in 6-12 monhts.",
+     "modality": "chest CT",
+     "body_site": "chest",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 6-12 monhts",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 6,
+      "max_value": 12,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

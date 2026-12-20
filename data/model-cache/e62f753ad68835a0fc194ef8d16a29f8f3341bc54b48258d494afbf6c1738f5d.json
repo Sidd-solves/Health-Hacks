@@ -1,0 +1,44 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-29T23:54:18.355Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Mild aortic stenosis (peak velocity 2.8 m/s, mean gradient 18 mmHg)",
+    "quote": "Mild aortic stenosis (peak velocity 2.8 m/s, mean gradient 18 mmHg).",
+    "location": "aortic valve",
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend repeat echocardiogram in 12 months to reassess aortic stenosis.",
+     "modality": "repeat echocardiogram",
+     "body_site": "aortic valve",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 12 months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 12,
+      "max_value": null,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

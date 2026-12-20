@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-12-11T18:33:58.127Z",
+ "output": {
+  "user_id": null,
+  "team": null,
+  "reason": "The orthopedic surgeon referral was only said aloud in the 10/15 transcript by an unnamed speaker, and no document says who ordered it or who is responsible for arranging it. The 10/14 note by Dr. Chen covers a right shoulder and a PT referral, not the left knee or an orthopedic referral, so ownership is unclear and should go to ownership review.",
+  "quote": "I want you to see an orthopedic surgeon after that."
+ }
+}

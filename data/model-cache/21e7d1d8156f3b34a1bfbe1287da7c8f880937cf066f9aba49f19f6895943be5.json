@@ -1,0 +1,17 @@
+{
+ "step": "judge_concern_status",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "judge_concern_status@2",
+ "recordedAt": "2026-12-01T03:34:52.099Z",
+ "output": {
+  "judgements": [
+   {
+    "concern": "Type 2 diabetes",
+    "status": "established",
+    "status_words": "Type 2 diabetes. A1c on 4/2 was 9.4 %, above goal. Increase metformin to 1000 mg twice daily.",
+    "rule": "R5",
+    "reason": "Named diagnosis stated as fact with its course (A1c above goal, metformin increased), with no hedging or workup words."
+   }
+  ]
+ }
+}

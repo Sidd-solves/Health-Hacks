@@ -167,8 +167,26 @@ export async function injectFixture(fixtureId: string) {
   if (!found) throw new EngineError("not_found", `No fictional fixture named ${fixtureId}`);
   const store = getStore();
   if (!(await store.getPatient(found.kase.manifest.patient.id))) await store.upsertPatient(found.kase.manifest.patient);
-  const doc = await ingestFixture(found.kase, found.doc, { useFixtureReceivedAt: false });
-  return { document: doc, simulated: true as const };
+  // A document can't arrive before it was written: if its receipt date is still in the demo's
+  // future, move the simulated clock forward to it first (and run the rules for the days skipped).
+  const clock = await now();
+  const due = found.doc.receivedAt;
+  let clockMovedTo: string | null = null;
+  if (due && Date.parse(due) > Date.parse(clock)) {
+    const days = Math.ceil((Date.parse(due) - Date.parse(clock)) / 86_400_000);
+    await advanceClock(days, { kind: "system", rule: "demo.injectAdvancesClock" });
+    await setClock(due);
+    clockMovedTo = due;
+  }
+  const past = !clockMovedTo && Date.parse(due ?? "") <= Date.parse(clock);
+  const doc = await ingestFixture(found.kase, found.doc, { useFixtureReceivedAt: Boolean(clockMovedTo) || past });
+  // A record dated in the past is stamped with its own date, but the demo clock never runs backwards
+  // (that would hide every later record in every case as "in the future").
+  if (past && (await now()) !== clock) {
+    await setClock(clock);
+    for (const p of await store.listPatients()) await rulesPass(p.id, "demo.inject: clock restored");
+  }
+  return { document: doc, simulated: true as const, clockMovedTo };
 }
 
 export function listInjectableFixtures() {

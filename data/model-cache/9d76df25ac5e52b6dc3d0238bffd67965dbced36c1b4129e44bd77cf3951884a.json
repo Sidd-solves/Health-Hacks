@@ -1,0 +1,46 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-28T22:39:18.603Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Right lower lobe airspace opacity (patchy)",
+    "quote": "Right lower lobe airspace opacity. Recommend follow-up chest radiograph to ensure resolution.",
+    "location": "right lower lobe",
+    "laterality": "right",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend follow-up chest radiograph to ensure resolution.",
+     "modality": "chest radiograph",
+     "body_site": "chest",
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [
+      "unclear_timing"
+     ],
+     "would_resolve": "Timing of the follow-up chest radiograph is not stated in the report."
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

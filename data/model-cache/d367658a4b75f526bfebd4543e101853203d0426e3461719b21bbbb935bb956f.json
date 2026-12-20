@@ -1,0 +1,27 @@
+{
+ "step": "find_barriers",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_barriers@4",
+ "recordedAt": "2026-11-29T23:45:35.863Z",
+ "output": {
+  "barriers": [
+   {
+    "kind": "patient_preference",
+    "quote": "Pt states the prep last time was \"the worst two days of my life,\" vomited twice, and she does not want to do it again.",
+    "speaker": "patient",
+    "task_id": "task_c07186d75fc2f10c",
+    "next_action": null
+   },
+   {
+    "kind": "patient_preference",
+    "quote": "She understands the risks, including that a stool test can miss polyps and cancer, and declines repeat colonoscopy.",
+    "speaker": "clinician",
+    "task_id": "task_c07186d75fc2f10c",
+    "next_action": "Follow up on the mt-sDNA stool kit ordered in place of repeat colonoscopy, and revisit repeat colonoscopy if the patient changes her mind"
+   }
+  ],
+  "patient_says_already_done": [],
+  "patient_questions": [],
+  "embedded_instructions": []
+ }
+}

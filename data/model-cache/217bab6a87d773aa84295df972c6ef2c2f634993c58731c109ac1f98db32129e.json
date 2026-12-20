@@ -1,0 +1,17 @@
+{
+ "step": "judge_concern_status",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "judge_concern_status@2",
+ "recordedAt": "2026-11-30T04:39:27.778Z",
+ "output": {
+  "judgements": [
+   {
+    "concern": "contact dermatitis",
+    "status": "established",
+    "status_words": "Assessment: contact dermatitis.",
+    "rule": "R5",
+    "reason": "Stated as an assessment without hedging and treated with a topical steroid, so it is documented as fact."
+   }
+  ]
+ }
+}

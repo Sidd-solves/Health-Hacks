@@ -1,0 +1,21 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-28T22:39:09.678Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_89b03f2fc164d861",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "My insurance denied the follow-up scan."
+    ],
+    "explanation": "The patient message says the follow-up scan was denied by insurance and asks what to do. It does not show that the right renal ultrasound was performed, scheduled, declined after discussion, or deferred by a clinician. The task is still open, and the message reports a barrier to completing it.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

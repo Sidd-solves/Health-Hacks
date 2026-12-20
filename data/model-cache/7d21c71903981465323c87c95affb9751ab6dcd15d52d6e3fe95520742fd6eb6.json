@@ -1,0 +1,23 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-29T23:36:44.832Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_95d523aee54a721f",
+    "relation": "satisfies",
+    "quotes": [
+     "MRI LIVER WITH AND WITHOUT CONTRAST",
+     "The segment 6 lesion is a typical benign hemangioma. No further follow-up is needed.",
+     "Exam date/time: 10/30/2025 11:00"
+    ],
+    "explanation": "An MRI of the liver was performed on 10/30/2025, after the CT of 09/18/2025 that prompted the recommendation. It characterized the segment 6 lesion as a typical benign hemangioma. This is the same modality and site as requested. The radiologist's statement about no further follow-up is part of the report, not a separate clinician review of the result, so this is classed as satisfies.",
+    "performed_date": "2025-10-30",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

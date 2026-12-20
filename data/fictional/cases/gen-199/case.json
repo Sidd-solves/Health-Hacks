@@ -1,0 +1,56 @@
+{
+ "id": "gen-199",
+ "title": "Generated: completed, renal",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2026-09-04T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen199_thompson",
+  "name": "Lucia Thompson",
+  "dob": "1971-05-08",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-199-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "CT abdomen and pelvis with contrast",
+   "author": "Ellen Marchetti, MD",
+   "organization": "Bayside Diagnostic Imaging",
+   "occurredAt": "2026-02-24T18:35:00.000Z",
+   "documentedAt": "2026-02-24T18:27:00.000Z",
+   "availableAt": "2026-02-24T18:27:00.000Z",
+   "receivedAt": "2026-02-24T18:27:30.000Z",
+   "sourceName": "Bayside Diagnostic Imaging (demo data)"
+  },
+  {
+   "fixtureId": "gen-199-d2",
+   "file": "docs/d2-later.txt",
+   "type": "imaging_report",
+   "title": "Renal ultrasound follow-up",
+   "author": "Julia Tanaka, MD",
+   "organization": "Bayside Diagnostic Imaging",
+   "occurredAt": "2026-08-25T11:00:00.000Z",
+   "documentedAt": "2026-08-25T13:00:00.000Z",
+   "availableAt": "2026-08-25T13:00:00.000Z",
+   "receivedAt": "2026-08-25T13:30:00.000Z",
+   "sourceName": "Bayside Diagnostic Imaging (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: completed. Follow-up kind: renal."
+}

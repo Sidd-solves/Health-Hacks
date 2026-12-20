@@ -1,0 +1,22 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-29T23:34:02.972Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_a70f185288a294b8",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "ULTRASOUND RENAL",
+     "Normal kidneys. No hydronephrosis."
+    ],
+    "explanation": "The new document is a renal ultrasound showing normal kidneys. The task requires a follow-up pelvic ultrasound of the right ovary, so a different body site and exam was performed and the ovarian cyst was not assessed.",
+    "performed_date": "2026-06-05",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

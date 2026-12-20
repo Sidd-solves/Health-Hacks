@@ -1,0 +1,43 @@
+{
+ "id": "gen-067",
+ "title": "Generated: due now, lung",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2027-04-22T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen067_garcia",
+  "name": "Ivan Garcia",
+  "dob": "1965-11-18",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-067-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Chest CT, noncontrast",
+   "author": "Renee Dubois, MD",
+   "organization": "Northgate Medical Center",
+   "occurredAt": "2026-04-21T12:48:00.000Z",
+   "documentedAt": "2026-04-21T12:34:00.000Z",
+   "availableAt": "2026-04-21T12:34:00.000Z",
+   "receivedAt": "2026-04-21T12:34:30.000Z",
+   "sourceName": "Northgate Medical Center (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: due_now. Follow-up kind: lung."
+}

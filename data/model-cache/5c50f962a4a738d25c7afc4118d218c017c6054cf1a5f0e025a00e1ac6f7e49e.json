@@ -1,0 +1,47 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-29T23:34:11.391Z",
+ "output": {
+  "descriptor": {
+   "modality": "Ultrasound",
+   "body_site": "aorta",
+   "laterality": "none",
+   "exam_date": "2025-11-06",
+   "exam_date_quote": "Exam date/time: 11/06/2025 15:48",
+   "order_reference": "ULTRASOUND AORTA",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Aortic ultrasound for screening in a former smoker reports an infrarenal aneurysm measuring 3.2 cm in maximal diameter, with the impression recommending surveillance aortic ultrasound in 3 years. The impression also states no acute abnormality to explain the presenting symptoms.",
+  "summary_quotes": [
+   "No acute abnormality to explain the presenting symptoms.",
+   "3.2 cm infrarenal abdominal aortic aneurysm. Recommend surveillance aortic ultrasound in 3 years."
+  ],
+  "values": [
+   {
+    "name": "Infrarenal aorta maximal diameter",
+    "value": "3.2",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Aorta: infrarenal aneurysm measuring 3.2 cm in maximal diameter."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "3.2 cm infrarenal abdominal aortic aneurysm. Recommend surveillance aortic ultrasound in 3 years.",
+   "author": "Renee Dubois, MD",
+   "quote": "3.2 cm infrarenal abdominal aortic aneurysm. Recommend surveillance aortic ultrasound in 3 years."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

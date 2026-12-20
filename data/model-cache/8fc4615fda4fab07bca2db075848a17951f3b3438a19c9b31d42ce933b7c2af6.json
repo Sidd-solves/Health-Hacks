@@ -1,0 +1,21 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-28T18:29:58.786Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_9be54b00c27e9153",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "Imaging of the right side only. No abnormality on the right."
+    ],
+    "explanation": "The task requires a follow-up ultrasound of the left kidney to document stability of a left renal cyst. This renal ultrasound imaged the right side only, so it is a different side and does not satisfy the task. The statement that no follow-up imaging is needed refers to the right side.",
+    "performed_date": "2026-10-21",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

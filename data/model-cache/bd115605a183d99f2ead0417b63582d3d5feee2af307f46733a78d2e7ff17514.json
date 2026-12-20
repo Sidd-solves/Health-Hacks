@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-29T23:51:23.548Z",
+ "output": {
+  "user_id": "usr_oluwaseun_adeyemi",
+  "team": "Southbank Community Health",
+  "reason": "Dr. Adeyemi is documented as the referring physician for the colonoscopy and sent the GI referral after the positive FIT. The outside report says to copy the referring physician.",
+  "quote": "REFERRING: Dr. O. Adeyemi, Southbank Community Health"
+ }
+}

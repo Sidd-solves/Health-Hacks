@@ -1,0 +1,56 @@
+{
+ "id": "gen-086",
+ "title": "Generated: wrong exam, ovary",
+ "scenarios": [],
+ "split": "heldout",
+ "demoStartClock": "2025-12-24T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen086_okafor",
+  "name": "Elena Okafor",
+  "dob": "1957-06-19",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-086-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Ultrasound pelvis",
+   "author": "Marcus Webb, MD",
+   "organization": "Cedar Hollow Hospital",
+   "occurredAt": "2025-09-10T14:20:00.000Z",
+   "documentedAt": "2025-09-10T14:20:00.000Z",
+   "availableAt": "2025-09-10T14:20:00.000Z",
+   "receivedAt": "2025-09-10T14:20:30.000Z",
+   "sourceName": "Cedar Hollow Hospital (demo data)"
+  },
+  {
+   "fixtureId": "gen-086-d2",
+   "file": "docs/d2-later.txt",
+   "type": "imaging_report",
+   "title": "Ultrasound renal",
+   "author": "Naveen Rao, MD",
+   "organization": "Cedar Hollow Hospital",
+   "occurredAt": "2025-11-06T11:00:00.000Z",
+   "documentedAt": "2025-11-06T13:00:00.000Z",
+   "availableAt": "2025-11-06T13:00:00.000Z",
+   "receivedAt": "2025-11-06T13:30:00.000Z",
+   "sourceName": "Cedar Hollow Hospital (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: wrong_exam. Follow-up kind: ovary."
+}

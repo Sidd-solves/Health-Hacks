@@ -1,0 +1,43 @@
+{
+ "id": "gen-140",
+ "title": "Generated: no followup, liver",
+ "scenarios": [],
+ "split": "heldout",
+ "demoStartClock": "2025-12-25T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen140_brennan",
+  "name": "Noor Brennan",
+  "dob": "1964-05-23",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-140-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "CT abdomen and pelvis with contrast",
+   "author": "Marcus Webb, MD",
+   "organization": "Riverbend Outpatient Imaging",
+   "occurredAt": "2025-11-25T08:20:00.000Z",
+   "documentedAt": "2025-11-25T08:20:00.000Z",
+   "availableAt": "2025-11-25T08:20:00.000Z",
+   "receivedAt": "2025-11-25T08:20:30.000Z",
+   "sourceName": "Riverbend Outpatient Imaging (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: no_followup. Follow-up kind: liver."
+}

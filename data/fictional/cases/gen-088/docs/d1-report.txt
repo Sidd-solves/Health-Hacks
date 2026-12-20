@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: DIALLO, DIEGO     MRN: FIC-798890     DOB: 06/09/1954
+
+NORTHGATE MEDICAL CENTER - DEPARTMENT OF RADIOLOGY
+XR CHEST 2 VIEWS
+Exam date/time: 02/11/2026 10:05
+Ordering: Victor Lindgren, MD
+Interpreting: Julia Tanaka, MD
+
+CLINICAL INDICATION: Cough and fever.
+COMPARISON: None.
+
+FINDINGS:
+Lungs: patchy airspace opacity in the left lower lobe.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. Left lower lobe airspace opacity. Recommend follow-up chest radiograph in 6-8 weeks to ensure resolution.
+
+Dictated/signed: Julia Tanaka, MD   02/11/2026 10:12

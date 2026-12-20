@@ -1,0 +1,91 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-30T00:10:11.001Z",
+ "output": {
+  "descriptor": {
+   "modality": "US pelvis transabdominal and transvaginal",
+   "body_site": "pelvis",
+   "laterality": "bilateral",
+   "exam_date": "2026-05-04",
+   "exam_date_quote": "EXAM DATE: 05/04/2026",
+   "order_reference": "EXAM: US PELVIS TRANSABDOMINAL AND TRANSVAGINAL",
+   "comparison_dates": [],
+   "is_amendment": true,
+   "amendment_quote": "*** AMENDED REPORT ***"
+  },
+  "summary": "Amended report states the 2.8 cm cystic lesion is in the LEFT ovary, not the right, and is not simple, with thin septation and a 4 mm nonvascular mural focus (O-RADS US 3). Possibly a hemorrhagic cyst with retracting clot, but a neoplasm cannot be excluded; pelvic MRI recommended in 3 months.",
+  "summary_quotes": [
+   "CORRECTION: the 2.8 cm cystic lesion is in the LEFT ovary, not the right.",
+   "The lesion is not simple: thin septation and a 4 mm nonvascular mural focus (O-RADS US 3).",
+   "Possibly a hemorrhagic cyst with retracting clot, but a neoplasm cannot be excluded.",
+   "Recommend pelvic MRI with and without contrast in 3 months from the date of this addendum."
+  ],
+  "values": [
+   {
+    "name": "Left ovary size",
+    "value": "3.9 x 2.7 x 2.9 cm",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Left ovary: 3.9 x 2.7 x 2.9 cm."
+   },
+   {
+    "name": "Cystic lesion size",
+    "value": "2.8 x 2.4 x 2.5 cm",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Contains a 2.8 x 2.4 x 2.5 cm cystic lesion."
+   },
+   {
+    "name": "Mural nodular focus",
+    "value": "4 mm",
+    "unit": "mm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "a 4 mm smooth nonvascular nodular focus along the posterior wall"
+   },
+   {
+    "name": "Right ovary size",
+    "value": "2.6 x 1.8 x 1.9 cm",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Right ovary: 2.6 x 1.8 x 1.9 cm, normal, with small follicles."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "Lesion not simple, O-RADS US 3, possibly hemorrhagic cyst with retracting clot, neoplasm cannot be excluded; MRI recommended.",
+   "author": "Owen Castellano, MD",
+   "quote": "Possibly a hemorrhagic cyst with retracting clot, but a neoplasm cannot be excluded."
+  },
+  "answers_concerns": [
+   {
+    "concern_label": "ovarian cyst / structural cause",
+    "report_words": "The lesion is not simple: thin septation and a 4 mm nonvascular mural focus (O-RADS US 3)."
+   }
+  ],
+  "inconsistencies": [
+   {
+    "description": "Amended report places the cystic lesion in the left ovary, not the right, contradicting the original report and the result note.",
+    "quote_in_this_document": "CORRECTION: the 2.8 cm cystic lesion is in the LEFT ovary, not the right.",
+    "other_document_id": "doc_f0af4a36d60ab054",
+    "quote_in_other_document": "1. 2.8 cm simple right ovarian cyst."
+   },
+   {
+    "description": "Amended report says the lesion is not simple and needs MRI; the original said simple and no follow-up imaging needed (also reflected in the result note).",
+    "quote_in_this_document": "Recommend pelvic MRI with and without contrast in 3 months from the date of this addendum.",
+    "other_document_id": "doc_8573ee4b46886063",
+    "quote_in_other_document": "simple R ovarian cyst 2.8 cm, physiologic per radiology, no f/u imaging needed."
+   }
+  ],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

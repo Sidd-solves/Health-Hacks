@@ -68,6 +68,15 @@ export const PAYLOADS = {
     documentStatus: S.ProcessingStatus.optional(),
     issues: z.array(z.object({ documentId: S.ID, issue: S.DocumentIssue })).optional(),
   }),
+  /** A person decided a review-queue item: accepted (it matters), corrected, or dismissed. */
+  "review.resolved": z.object({
+    key: z.string(),
+    documentId: S.ID.optional(),
+    reason: z.string(),
+    decision: z.enum(["accepted", "corrected", "dismissed"]),
+    note: z.string().max(1000).optional(),
+    by: S.Decision,
+  }),
   "extraction.corrected": z.object({
     targetId: S.ID,
     field: z.string().min(1),
@@ -172,6 +181,7 @@ export const MEANINGFUL_TYPES: ReadonlySet<CaseEventType> = new Set<CaseEventTyp
   "question.answered",
   "clinical.decision_recorded",
   "extraction.corrected",
+  "review.resolved",
   "concern.added",
   "concern.updated",
 ]);

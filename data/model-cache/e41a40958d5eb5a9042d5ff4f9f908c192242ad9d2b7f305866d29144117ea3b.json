@@ -1,0 +1,73 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-29T23:47:18.725Z",
+ "output": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "abdomen and pelvis",
+   "laterality": "none",
+   "exam_date": "2026-06-09",
+   "exam_date_quote": "Exam date: 06/09/2026 04:02",
+   "order_reference": "CT ABDOMEN AND PELVIS WITHOUT CONTRAST (RENAL STONE PROTOCOL)",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "CT abdomen/pelvis without contrast reports a 4 mm obstructing left UVJ stone with mild left hydroureteronephrosis, nonobstructing right renal calculi, and an incidental 1.9 cm indeterminate left adrenal nodule with follow-up adrenal protocol CT recommended in 12 months. This appears to be a forwarded HIE copy of the same report (same accession) as the earlier CT report.",
+  "summary_quotes": [
+   "4 mm obstructing left UVJ stone with mild left hydroureteronephrosis.",
+   "Nonobstructing right renal calculi.",
+   "Incidental 1.9 cm indeterminate left adrenal nodule. Recommend follow-up adrenal protocol CT in 12 months."
+  ],
+  "values": [
+   {
+    "name": "Left ureterovesical junction calculus size",
+    "value": "4 mm",
+    "unit": "mm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "4 mm calculus at the left ureterovesical junction with mild left hydroureteronephrosis and perinephric stranding."
+   },
+   {
+    "name": "Left adrenal nodule size",
+    "value": "1.9 cm",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "1.9 cm left adrenal nodule, homogeneous, attenuation 18 HU (indeterminate on noncontrast CT)."
+   },
+   {
+    "name": "Left adrenal nodule attenuation",
+    "value": "18",
+    "unit": "HU",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "attenuation 18 HU (indeterminate on noncontrast CT)"
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "1. 4 mm obstructing left UVJ stone with mild left hydroureteronephrosis. 2. Nonobstructing right renal calculi. 3. Incidental 1.9 cm indeterminate left adrenal nodule. Recommend follow-up adrenal protocol CT in 12 months.",
+   "author": "Ravi Subramaniam, MD",
+   "quote": "Incidental 1.9 cm indeterminate left adrenal nodule. Recommend follow-up adrenal protocol CT in 12 months."
+  },
+  "answers_concerns": [
+   {
+    "concern_label": "L ureterolithiasis, 4 mm",
+    "report_words": "4 mm obstructing left UVJ stone with mild left hydroureteronephrosis."
+   },
+   {
+    "concern_label": "Incidental L adrenal nodule",
+    "report_words": "Incidental 1.9 cm indeterminate left adrenal nodule. Recommend follow-up adrenal protocol CT in 12 months."
+   }
+  ],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

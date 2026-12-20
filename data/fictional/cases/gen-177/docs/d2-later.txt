@@ -1,0 +1,15 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: FISCHER, BEATRIZ     MRN: FIC-806618     DOB: 01/08/1977
+Exam date/time: 06/05/2026 11:00
+
+BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY
+ULTRASOUND RENAL
+Ordering: Sofia Marquez, MD
+
+COMPARISON: None.
+
+FINDINGS:
+Normal kidneys. No hydronephrosis.
+
+IMPRESSION:
+1. Normal kidneys. No hydronephrosis. No follow-up imaging is needed.

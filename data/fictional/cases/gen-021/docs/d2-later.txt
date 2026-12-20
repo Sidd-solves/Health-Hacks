@@ -1,0 +1,15 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: OBRIEN, INGRID     MRN: FIC-729170     DOB: 09/14/1962
+Exam date/time: 12/22/2025 11:00
+
+LAKEVIEW IMAGING CENTER - DEPARTMENT OF RADIOLOGY
+XR KNEE 3 VIEWS
+Ordering: Sofia Marquez, MD
+
+COMPARISON: None.
+
+FINDINGS:
+Mild medial compartment narrowing.
+
+IMPRESSION:
+1. Mild medial compartment narrowing. No follow-up imaging is needed.

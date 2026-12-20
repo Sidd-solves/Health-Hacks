@@ -1,0 +1,22 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-12-12T15:18:26.311Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_00643480aa1c0bde",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "Exam: DEXA bone density scan, hip and spine",
+     "Reason: osteoporosis screening"
+    ],
+    "explanation": "The completed visit was a DEXA bone density scan of the hip and spine for osteoporosis screening. The task requires a renal CT or MRI to follow up a left kidney complex cyst, so the modality and body site are different.",
+    "performed_date": "2026-09-24",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

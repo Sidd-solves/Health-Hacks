@@ -58,7 +58,8 @@ const TimingLabel = z.object({
 
 export const Labels = z.object({
   caseId: z.string(),
-  labeledBy: z.literal("human"),
+  // "generator": the answer key was written first and the documents were generated from it (Phase 1 large run)
+  labeledBy: z.enum(["human", "generator"]),
   concerns: z
     .array(z.object({ labelIncludes: z.string(), status: S.ConcernStatus, quote: Quote, documentFixtureId: z.string() }))
     .default([]),

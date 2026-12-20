@@ -1,0 +1,33 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-29T23:44:48.672Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_9603c08994e94afb",
+    "relation": "satisfies",
+    "quotes": [
+     "MRI LIVER WITH AND WITHOUT CONTRAST",
+     "Exam date: 07/08/2026",
+     "Indication: Follow-up of segment 6 liver lesion seen on ultrasound 04/06/2026."
+    ],
+    "explanation": "An MRI of the liver with and without contrast was performed on 2026-07-08, following up the segment 6 lesion. This is the same modality and site as the requested MRI liver with contrast. The radiologist's report is not a clinician review of the result for the task, so this is not clinician_reviewed_complete.",
+    "performed_date": "2026-07-08",
+    "review_date": null
+   },
+   {
+    "task_id": "task_64e6323b1d24e93f",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "Comparison: US abdomen 04/06/2026."
+    ],
+    "explanation": "The new document is an MRI liver. The task needs a RUQ ultrasound for RUQ pain. The report only mentions an earlier abdominal ultrasound as a comparison, so it does not show a RUQ ultrasound performed for this task.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

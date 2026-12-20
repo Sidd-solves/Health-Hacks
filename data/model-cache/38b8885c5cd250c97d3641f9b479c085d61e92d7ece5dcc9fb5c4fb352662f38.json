@@ -1,0 +1,25 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-29T23:45:15.010Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "High-fiber diet.",
+    "description": "Recommendation for a high-fiber diet, listed as recommendation 2 and not captured in the prior extraction."
+   },
+   {
+    "kind": "finding",
+    "quote": "small lesions cannot be excluded given prep quality",
+    "description": "No polyps or masses were seen in the visualized mucosa, but small lesions cannot be excluded because of the poor prep. This supports the need for the repeat exam."
+   },
+   {
+    "kind": "barrier",
+    "quote": "Patient reports taking only half of the split-dose prep due to nausea.",
+    "description": "Nausea led the patient to take only half of the prep, which is the stated cause of the poor prep and a barrier to adequate preparation."
+   }
+  ]
+ }
+}

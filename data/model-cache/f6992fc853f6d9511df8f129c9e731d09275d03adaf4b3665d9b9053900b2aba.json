@@ -1,0 +1,22 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-29T23:38:22.122Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_0fae9b823f9c1f14",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "I got the reminder about my follow-up ultrasound.",
+     "The letter about the scan was in English and I could not read it. What should I do?"
+    ],
+    "explanation": "The patient message only acknowledges a reminder for the follow-up ultrasound and asks what to do because she could not read the letter. It does not show a pelvic ultrasound was performed, scheduled, declined or deferred, so the task remains open.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

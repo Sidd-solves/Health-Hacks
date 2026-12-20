@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-28T18:29:47.119Z",
+ "output": {
+  "user_id": null,
+  "team": null,
+  "reason": "The CT report names Lena Ortiz, MD as the ordering clinician, but she is not on the care team list. No document assigns the follow-up ultrasound to Dr. Amara Chen or Jordan Pike, so responsibility is unclear and the task should go to ownership review.",
+  "quote": "Ordering: Lena Ortiz, MD"
+ }
+}

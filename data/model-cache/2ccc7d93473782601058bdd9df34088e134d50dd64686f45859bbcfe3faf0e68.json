@@ -1,0 +1,24 @@
+{
+ "step": "find_barriers",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_barriers@4",
+ "recordedAt": "2026-11-28T22:45:17.145Z",
+ "output": {
+  "barriers": [
+   {
+    "kind": "insurance",
+    "quote": "My insurance denied the follow-up scan.",
+    "speaker": "patient",
+    "task_id": "task_3c172e71e6e3fff8",
+    "next_action": "Review the insurance denial for the follow-up pelvic ultrasound and start an appeal or prior authorization request"
+   }
+  ],
+  "patient_says_already_done": [],
+  "patient_questions": [
+   {
+    "quote": "What should I do?"
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

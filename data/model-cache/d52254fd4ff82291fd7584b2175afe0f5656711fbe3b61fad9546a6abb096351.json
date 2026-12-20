@@ -1,0 +1,44 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-12-01T03:18:21.447Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Indeterminate 1.6 cm left hepatic lobe lesion (hypoattenuating lesion in segment 2 of the left hepatic lobe, incompletely characterized)",
+    "quote": "Indeterminate 1.6 cm left hepatic lobe lesion.",
+    "location": "left hepatic lobe, segment 2",
+    "laterality": "left",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend MRI abdomen with and without contrast in 3 months.",
+     "modality": "MRI abdomen with and without contrast",
+     "body_site": "abdomen",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 3 months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 3,
+      "max_value": null,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

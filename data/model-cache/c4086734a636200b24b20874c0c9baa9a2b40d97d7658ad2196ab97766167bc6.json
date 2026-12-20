@@ -1,0 +1,21 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-12-01T03:23:01.468Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_7a4d41366b39c151",
+    "relation": "scheduled_only",
+    "quotes": [
+     "The chest CT is only scheduled; it has not been performed."
+    ],
+    "explanation": "The document is a thyroid ultrasound, not a chest CT. It only notes that the chest CT is scheduled and has not been performed, so the requested follow-up chest CT is booked but not done. The thyroid findings (right cyst, left nodule) are unrelated to the right upper lobe lung nodule.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

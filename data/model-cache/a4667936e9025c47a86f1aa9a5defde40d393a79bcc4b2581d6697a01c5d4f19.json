@@ -1,0 +1,20 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-29T23:45:40.580Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "decision",
+    "quote": "declines repeat colonoscopy. She prefers a stool-based test. Shared decision documented",
+    "description": "Documented shared decision: patient declined repeat colonoscopy in favor of stool-based test after risks reviewed (inadequate 2025 exam could have missed polyps or cancer)."
+   },
+   {
+    "kind": "recommendation",
+    "quote": "Osteopenia - Ca/vit D, weight-bearing exercise.",
+    "description": "Plan for osteopenia: calcium/vitamin D supplementation and weight-bearing exercise."
+   }
+  ]
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-29T23:56:45.508Z",
+ "output": {
+  "detected_type": "correspondence",
+  "patient_name": "Aurelio Mendez",
+  "patient_name_quote": "Patient: Aurelio Mendez",
+  "patient_dob": "1964-05-08",
+  "patient_dob_quote": "DOB 05/08/1964",
+  "occurred": {
+   "date": "2026-10-20T14:05",
+   "quote": "Date/time: 10/20/2026 14:05"
+  },
+  "documented": {
+   "date": "2026-10-20T14:05",
+   "quote": "Date/time: 10/20/2026 14:05"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Jordan Pike, Care Coordinator",
+  "author_quote": "Author: Jordan Pike, Care Coordinator",
+  "organization": "Eastgate Primary Care",
+  "organization_quote": "Eastgate Primary Care - Care Coordination Note",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

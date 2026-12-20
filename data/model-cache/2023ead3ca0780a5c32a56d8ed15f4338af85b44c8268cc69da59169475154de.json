@@ -1,0 +1,57 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-29T23:55:02.798Z",
+ "output": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "chest",
+   "laterality": "none",
+   "exam_date": "2026-03-09",
+   "exam_date_quote": "Exam date: 03/09/2026 09:20",
+   "order_reference": "ORD-88213",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "CT chest without contrast reports no focal consolidation to suggest pneumonia and mild bronchial wall thickening that can be seen with bronchitis. The findings also describe an incidental 8 mm solid nodule in the right upper lobe with a recommendation for follow-up chest CT in 6-12 months; the impression does not mention the nodule.",
+  "summary_quotes": [
+   "No consolidation to suggest pneumonia. Mild bronchial wall thickening, can be seen with bronchitis.",
+   "Incidental 8 mm solid nodule, right upper lobe (series 3, image 41). Recommend follow-up chest CT in 6-12 months.",
+   "Otherwise no acute cardiopulmonary abnormality."
+  ],
+  "values": [
+   {
+    "name": "Right upper lobe solid nodule size",
+    "value": "8 mm",
+    "unit": "mm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Incidental 8 mm solid nodule, right upper lobe (series 3, image 41)."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "No consolidation to suggest pneumonia. Mild bronchial wall thickening, can be seen with bronchitis. Otherwise no acute cardiopulmonary abnormality.",
+   "author": "Samuel Okoro, MD",
+   "quote": "No consolidation to suggest pneumonia. Mild bronchial wall thickening, can be seen with bronchitis."
+  },
+  "answers_concerns": [
+   {
+    "concern_label": "Evaluate for community-acquired pneumonia",
+    "report_words": "No consolidation to suggest pneumonia."
+   },
+   {
+    "concern_label": "Evaluate for community-acquired pneumonia",
+    "report_words": "Mild bronchial wall thickening in the lower lobes bilaterally, compatible with bronchitis."
+   }
+  ],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

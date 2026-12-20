@@ -1,0 +1,44 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-30T18:11:32.630Z",
+ "output": {
+  "findings": [
+   {
+    "description": "1.4 cm solid hypoechoic nodule, left thyroid lobe, TI-RADS 4",
+    "quote": "Findings: 1.4 cm solid hypoechoic nodule in the left thyroid lobe, TI-RADS 4.",
+    "location": "left thyroid lobe",
+    "laterality": "left",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend fine needle aspiration within 4 weeks.",
+     "modality": "fine needle aspiration",
+     "body_site": "left thyroid lobe",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "within 4 weeks",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 4,
+      "max_value": null,
+      "unit": "weeks",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "contextualize_result|Ultrasound thyroid": {
+  "descriptor": {
+   "modality": "ultrasound",
+   "body_site": "thyroid",
+   "laterality": "right",
+   "exam_date": "2026-02-04",
+   "exam_date_quote": "Exam date/time: 02/04/2026 09:05",
+   "order_reference": "ULTRASOUND THYROID",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; 0.8 cm TI-RADS 4 nodule, right thyroid lobe. No follow-up needed.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. 0.8 cm TI-RADS 4 nodule, right thyroid lobe. No follow-up imaging is needed for this finding."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Ultrasound thyroid": {
+  "findings": [
+   {
+    "description": "0.8 cm TI-RADS 4 nodule, right thyroid lobe",
+    "quote": "Thyroid: 0.8 cm solid hypoechoic nodule in the right lobe (TI-RADS 4).",
+    "location": "thyroid",
+    "laterality": "right",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "No follow-up imaging is needed for this finding.",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Ultrasound thyroid": "Patient: HASSAN, AISHA MRN: FIC-517822 DOB: 09/22/1984 BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY ULTRASOUND T"
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "caseId": "gen-017",
+ "labeledBy": "generator",
+ "concerns": [],
+ "orders": [],
+ "resultLinks": [],
+ "evidence": [
+  {
+   "taskKey": "fu",
+   "documentFixtureId": "gen-017-d2",
+   "supports": "completion"
+  }
+ ],
+ "barriers": [],
+ "conflicts": [],
+ "documentIssues": [],
+ "missingInfo": [],
+ "hedgedPhrases": [],
+ "findings": [
+  {
+   "documentFixtureId": "gen-017-d1",
+   "descriptionIncludes": "aneurysm",
+   "incidental": true,
+   "recommendation": {
+    "quote": "Recommend surveillance aortic ultrasound in 2-3 years.",
+    "timing": {
+     "kind": "interval",
+     "min": {
+      "value": 2,
+      "unit": "years"
+     },
+     "max": {
+      "value": 3,
+      "unit": "years"
+     },
+     "window": [
+      "2028-04-06",
+      "2029-04-06"
+     ]
+    }
+   }
+  }
+ ],
+ "tasks": [
+  {
+   "key": "fu",
+   "kind": "follow_up_recommendation",
+   "titleIncludes": "aortic",
+   "expectations": [
+    {
+     "at": "2026-04-13",
+     "afterDocuments": [
+      "gen-017-d1"
+     ],
+     "outcome": "open",
+     "dueState": "upcoming"
+    },
+    {
+     "at": "2029-01-29",
+     "afterDocuments": [
+      "gen-017-d2"
+     ],
+     "outcome": "evidence_found"
+    },
+    {
+     "at": "2029-02-06",
+     "afterDocuments": [],
+     "outcome": "evidence_found"
+    }
+   ]
+  }
+ ],
+ "expectNoAlerts": false
+}

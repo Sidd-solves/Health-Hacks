@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-12-12T15:17:53.888Z",
+ "output": {
+  "user_id": null,
+  "team": null,
+  "reason": "The radiology report recommends follow-up imaging but does not name an ordering clinician or anyone responsible for arranging it. The radiologist, Owen Park, MD, is not on the care team list, and no other document assigns ownership.",
+  "quote": null
+ }
+}

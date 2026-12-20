@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-28T18:25:25.474Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "Plan: fluids, rest, acetaminophen.",
+    "description": "Documented supportive-care plan for viral pharyngitis (fluids, rest, acetaminophen). No follow-up, return precautions, or dates are stated."
+   }
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-29T23:55:45.273Z",
+ "output": {
+  "user_id": "usr_raj_patel",
+  "team": "Orthopedics",
+  "reason": "The PT referral was planned by Dr. Raj Patel at the orthopedics visit for right knee pain; he documented the plan, so he is the responsible clinician. Dr. Chen's records concern the unrelated cough work-up.",
+  "quote": "Plan: PT referral, NSAIDs as needed, f/u 8 weeks."
+ }
+}

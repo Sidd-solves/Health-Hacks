@@ -1,0 +1,82 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-29T23:57:09.051Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Reported \"small spot\" on outside brain MRI (8/20 at Summit Ridge Imaging); report and images not available",
+    "quote": "She was told by phone it was \"normal except a small spot that's probably nothing.\"",
+    "location": "brain",
+    "laterality": "unknown",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Will obtain and review outside MRI report (and images) from Summit Ridge Imaging before deciding on further workup.",
+     "modality": "obtain and review outside brain MRI report and images",
+     "body_site": "brain",
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "missing_source_info",
+      "unclear_timing"
+     ],
+     "would_resolve": "The outside MRI report from Summit Ridge Imaging describing the 'small spot'"
+    }
+   },
+   {
+    "description": "New daily-persistent pattern headache, most consistent with tension-type headache with medication overuse component",
+    "quote": "New daily-persistent pattern headache, most consistent with tension-type headache with medication overuse component.",
+    "location": null,
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "RTC 8 weeks, sooner if worse",
+     "modality": "return to clinic",
+     "body_site": null,
+     "timing": {
+      "kind": "interval",
+      "timing_words": "8 weeks",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 8,
+      "max_value": null,
+      "unit": "weeks",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": [
+      "sooner if worse"
+     ]
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

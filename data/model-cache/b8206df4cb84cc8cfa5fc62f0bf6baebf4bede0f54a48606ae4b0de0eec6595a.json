@@ -1,0 +1,39 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-28T22:40:02.841Z",
+ "output": {
+  "descriptor": {
+   "modality": "Mammogram, diagnostic",
+   "body_site": "left breast, upper outer quadrant",
+   "laterality": "left",
+   "exam_date": "2026-02-07",
+   "exam_date_quote": "Exam date/time: 02/07/2026 13:48",
+   "order_reference": "MAMMOGRAM, DIAGNOSTIC",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Diagnostic mammogram describes a probably benign focal asymmetry in the left breast, upper outer quadrant (BI-RADS 3), with short-interval follow-up diagnostic mammogram of the left breast recommended in 6 months.",
+  "summary_quotes": [
+   "Probably benign focal asymmetry, left breast (BI-RADS 3). Short-interval follow-up diagnostic mammogram of the left breast is recommended in 6 months."
+  ],
+  "values": [],
+  "clinician_interpretation": {
+   "text": "Probably benign focal asymmetry, left breast (BI-RADS 3); short-interval follow-up diagnostic mammogram of the left breast recommended in 6 months.",
+   "author": "Marcus Webb, MD",
+   "quote": "Probably benign focal asymmetry, left breast (BI-RADS 3). Short-interval follow-up diagnostic mammogram of the left breast is recommended in 6 months."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [
+    "unclear_timing"
+   ],
+   "would_resolve": "The 6-month follow-up has no stated start date or order; timing is relative to the exam date, which is not explicitly stated in the recommendation."
+  },
+  "embedded_instructions": []
+ }
+}

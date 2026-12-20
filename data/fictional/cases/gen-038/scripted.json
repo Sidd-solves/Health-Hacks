@@ -1,0 +1,71 @@
+{
+ "contextualize_result|CT abdomen and pelvis with contrast": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "abdomen and pelvis",
+   "laterality": "right",
+   "exam_date": "2025-11-08",
+   "exam_date_quote": "Exam date/time: 11/08/2025 09:05",
+   "order_reference": "CT ABDOMEN AND PELVIS WITH IV CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; 0.8 cm minimally complex right renal cyst (Bosniak IIF). Recommend follow-up renal ultrasound to document stability.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. 0.8 cm minimally complex right renal cyst (Bosniak IIF). Recommend follow-up renal ultrasound to document stability."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|CT abdomen and pelvis with contrast": {
+  "findings": [
+   {
+    "description": "0.8 cm minimally complex right renal cyst (Bosniak IIF)",
+    "quote": "Kidneys: 0.8 cm minimally complex cystic lesion in the right kidney with thin septations.",
+    "location": "abdomen and pelvis",
+    "laterality": "right",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend follow-up renal ultrasound to document stability.",
+     "modality": "ultrasound",
+     "body_site": "kidney",
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "CT abdomen and pelvis with contrast": "Patient: IVANOVA, BEATRIZ MRN: FIC-149329 DOB: 06/16/1953 BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY CT ABDOME"
+ }
+}

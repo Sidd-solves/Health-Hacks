@@ -1,0 +1,79 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-29T23:56:22.237Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Exertional chest tightness, c/w stable angina, intermediate-high pretest probability",
+    "quote": "Exertional chest tightness - c/w stable angina, intermediate-high pretest probability.",
+    "location": "chest",
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Exercise stress echocardiogram via referral to Westside Cardiology, ideally in the next 2-4 weeks",
+     "modality": "exercise stress echocardiogram",
+     "body_site": "heart",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in the next 2-4 weeks",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 2,
+      "max_value": 4,
+      "unit": "weeks",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   },
+   {
+    "description": "HTN above goal (BP 146/88)",
+    "quote": "HTN - above goal, recheck at f/u.",
+    "location": null,
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "HTN - above goal, recheck at f/u.",
+     "modality": "blood pressure recheck",
+     "body_site": null,
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": "at f/u",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "unclear_timing"
+     ],
+     "would_resolve": "Confirmation that the recheck is intended at the RTC 4 wks visit"
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

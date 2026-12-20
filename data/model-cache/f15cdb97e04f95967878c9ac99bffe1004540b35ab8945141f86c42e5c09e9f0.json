@@ -1,0 +1,46 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-28T18:30:14.967Z",
+ "output": {
+  "findings": [
+   {
+    "description": "3.6 cm infrarenal abdominal aortic aneurysm",
+    "quote": "3.6 cm infrarenal abdominal aortic aneurysm. Recommend surveillance aortic ultrasound.",
+    "location": "infrarenal abdominal aorta",
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend surveillance aortic ultrasound.",
+     "modality": "surveillance aortic ultrasound",
+     "body_site": "abdominal aorta",
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [
+      "unclear_timing"
+     ],
+     "would_resolve": "The report gives no interval for the surveillance ultrasound."
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

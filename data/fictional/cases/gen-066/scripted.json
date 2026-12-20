@@ -1,0 +1,71 @@
+{
+ "contextualize_result|Ultrasound abdominal aorta": {
+  "descriptor": {
+   "modality": "ultrasound",
+   "body_site": "abdominal aorta",
+   "laterality": "none",
+   "exam_date": "2025-11-13",
+   "exam_date_quote": "Exam date/time: 11/13/2025 16:35",
+   "order_reference": "ULTRASOUND AORTA",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; 3.9 cm infrarenal abdominal aortic aneurysm. Recommend surveillance aortic ultrasound in 2-3 years.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. 3.9 cm infrarenal abdominal aortic aneurysm. Recommend surveillance aortic ultrasound in 2-3 years."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Ultrasound abdominal aorta": {
+  "findings": [
+   {
+    "description": "3.9 cm infrarenal abdominal aortic aneurysm",
+    "quote": "Aorta: infrarenal aneurysm measuring 3.9 cm in maximal diameter.",
+    "location": "abdominal aorta",
+    "laterality": "none",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend surveillance aortic ultrasound in 2-3 years.",
+     "modality": "ultrasound",
+     "body_site": "aorta",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 2-3 years",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 2,
+      "max_value": 3,
+      "unit": "years",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Ultrasound abdominal aorta": "Patient: WHITFIELD, MALIK MRN: FIC-636238 DOB: 07/22/1982 PINECREST REGIONAL MEDICAL CENTER - DEPARTMENT OF RADIOLOGY UL"
+ }
+}

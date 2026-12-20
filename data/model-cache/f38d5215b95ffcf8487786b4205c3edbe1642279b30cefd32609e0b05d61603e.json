@@ -1,0 +1,23 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-29T23:55:07.571Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_1a767cc8971e2fba",
+    "relation": "satisfies",
+    "quotes": [
+     "Exam: CT CHEST WITHOUT CONTRAST",
+     "Exam date: 03/09/2026 09:20",
+     "Helical CT of the chest without intravenous contrast."
+    ],
+    "explanation": "The document is the final report of the requested CT chest without contrast, performed on 03/09/2026 and signed by the radiologist, so the missing result has arrived. It is a report only; no clinician review is documented.",
+    "performed_date": "2026-03-09",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

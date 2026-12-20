@@ -1,0 +1,49 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-12-01T22:05:25.499Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Interval placement of right humeral orthopedic prosthesis, incompletely evaluated",
+    "quote": "Interval placement of right humeral orthopedic XXXX, incompletely evaluated.",
+    "location": "right humerus / shoulder",
+    "laterality": "right",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "If attention is desired to this area, consider dedicated shoulder x-XXXX.",
+     "modality": "dedicated shoulder x-XXXX",
+     "body_site": "shoulder",
+     "timing": {
+      "kind": "conditional",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": "If attention is desired to this area"
+     },
+     "conditions": [
+      "If attention is desired to this area"
+     ]
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language",
+      "incomplete_extraction"
+     ],
+     "would_resolve": "The redacted (XXXX) text in the modality name, and whether further imaging is desired by the clinician."
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

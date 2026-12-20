@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: LARSEN, HANNAH     MRN: FIC-626821     DOB: 10/02/1967
+
+LAKEVIEW IMAGING CENTER - DEPARTMENT OF RADIOLOGY
+CT ABDOMEN AND PELVIS WITH IV CONTRAST
+Exam date/time: 10/14/2025 15:05
+Ordering: Amara Chen, MD
+Interpreting: Naveen Rao, MD
+
+CLINICAL INDICATION: Right upper quadrant pain.
+COMPARISON: None.
+
+FINDINGS:
+Liver: 2.4 cm indeterminate hypodense lesion in hepatic segment 6.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 2.4 cm indeterminate hypodense liver lesion, segment 6. Recommend MRI of the liver for characterization.
+
+Dictated/signed: Naveen Rao, MD   10/14/2025 15:12

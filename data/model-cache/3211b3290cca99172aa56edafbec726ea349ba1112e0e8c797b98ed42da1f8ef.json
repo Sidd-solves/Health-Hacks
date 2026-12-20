@@ -1,0 +1,35 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-29T23:51:20.220Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_6aeacd871d3c2275",
+    "relation": "satisfies",
+    "quotes": [
+     "DATE OF PROCEDURE: 03/27/2026",
+     "PROCEDURE: Colonoscopy with cold snare polypectomy",
+     "INDICATION: Positive fecal immunochemical test."
+    ],
+    "explanation": "The report from Copper Valley Gastroenterology Associates, the referred GI practice, shows a diagnostic colonoscopy was performed for positive FIT. This is the requested exam. No clinician review documenting that no further follow-up is needed appears in the document, so it is not clinician_reviewed_complete.",
+    "performed_date": "2026-03-27",
+    "review_date": null
+   },
+   {
+    "task_id": "task_8bd80279f09f08db",
+    "relation": "satisfies",
+    "quotes": [
+     "COPPER VALLEY GASTROENTEROLOGY ASSOCIATES, P.C.",
+     "REFERRING: Dr. O. Adeyemi, Southbank Community Health",
+     "Henrik Lund, MD    e-signed 04/01/2026 08:55"
+    ],
+    "explanation": "The missing GI consult/result has now arrived as a faxed procedure report from the referred GI practice, documenting the colonoscopy done on 03/27/2026.",
+    "performed_date": "2026-03-27",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

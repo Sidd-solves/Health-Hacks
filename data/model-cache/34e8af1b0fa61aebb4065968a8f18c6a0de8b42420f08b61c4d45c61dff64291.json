@@ -1,0 +1,20 @@
+{
+ "step": "find_barriers",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_barriers@4",
+ "recordedAt": "2026-11-29T23:47:05.098Z",
+ "output": {
+  "barriers": [
+   {
+    "kind": "unclear_owner",
+    "quote": "discussed w/ pt, told him PCP will need to arrange; copy of report given.",
+    "speaker": "clinician",
+    "task_id": "task_5ba0c0fb999f763e",
+    "next_action": "Confirm the PCP has received the report and will arrange the 12 month follow-up adrenal protocol CT"
+   }
+  ],
+  "patient_says_already_done": [],
+  "patient_questions": [],
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-28T18:31:40.590Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_8995b5c627fabd48",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "I called twice and they had no appointments available."
+    ],
+    "explanation": "The patient message refers to a follow-up biopsy and says she could not get an appointment. No biopsy was performed or scheduled, so the FNA is still outstanding. The message does not say a biopsy was booked, declined or deferred. It does not name the body site or modality.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

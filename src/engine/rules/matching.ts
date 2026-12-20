@@ -190,9 +190,9 @@ export function scoreResultToOrder(
     reasons.push(`Different side (${rt.laterality} vs ${ot.laterality})`);
   }
   if (result.examDate && order.orderedAt) {
-    if (Date.parse(result.examDate.slice(0, 10)) + 86_400_000 < Date.parse(order.orderedAt.slice(0, 10))) {
-      score -= 0.6;
-      reasons.push("Exam happened before the order");
+    if (predates(result.examDate, order.orderedAt)) {
+      // A result can never answer an order written after it (a recheck ordered later is still owed).
+      return { score: 0, reasons: [...reasons, "Result predates the order, so it cannot answer it"], confidence: { level: "low" as const, sources: ["uncertain_match" as const], wouldResolve: "A result dated on or after the order" } };
     } else {
       score += 0.1;
       reasons.push("Exam on/after the order date");
@@ -213,6 +213,11 @@ export function scoreResultToOrder(
       ...(level === "high" ? {} : { wouldResolve: "A clinician confirming which order this result answers" }),
     },
   };
+}
+
+/** True when a result's exam is more than a day before the order (time zones and same-day draws allowed). */
+export function predates(examDate: string, orderedAt: string): boolean {
+  return Date.parse(examDate.slice(0, 10)) + 86_400_000 < Date.parse(orderedAt.slice(0, 10));
 }
 
 export function bestOrderMatch(
@@ -263,6 +268,8 @@ export function gateEvidence(args: {
   appointment?: Appointment;
   recommendationText?: string;
   recommendationDate?: string | null;
+  /** Full text of a result report, so a lab panel can be checked for the requested test. */
+  evidenceDocText?: string;
 }): EvidenceGate {
   const reasons: string[] = [];
   if (args.claimed !== "completion" && args.claimed !== "partial") return { supports: args.claimed, reasons, downgraded: false };
@@ -281,6 +288,11 @@ export function gateEvidence(args: {
     }
     if (want.modality && got.modality && want.modality !== got.modality && !(want.modality === "biopsy" && got.modality === "ultrasound")) {
       reasons.push(`Different exam type (${got.modality}, requested ${want.modality})`);
+      return { supports: "against", reasons, downgraded: true };
+    }
+    // A lab report proves only the tests it contains: a TSH + CMP report is not a lipid panel.
+    if (want.modality === "lab" && got.modality === "lab" && TEST_ALIASES.some(([re]) => re.test(args.recommendationText!)) && !testNamedIn(args.recommendationText, args.evidenceDocText ?? args.evidenceText)) {
+      reasons.push("The lab report does not contain the requested test");
       return { supports: "against", reasons, downgraded: true };
     }
     if (sitesOverlap(want.sites, got.sites) === false) {

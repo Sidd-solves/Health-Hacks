@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-30T04:01:54.625Z",
+ "output": {
+  "user_id": "usr_maria_alvarez",
+  "team": "Northgate Internal Medicine",
+  "reason": "The chest CT report lists Maria Alvarez, NP as the ordering clinician, so she is the best owner for the follow-up chest CT recommendation. No document names a different person responsible for arranging it.",
+  "quote": "Ordering: Maria Alvarez, NP"
+ }
+}

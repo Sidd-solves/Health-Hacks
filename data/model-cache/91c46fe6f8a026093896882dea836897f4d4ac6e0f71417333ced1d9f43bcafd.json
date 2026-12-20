@@ -1,0 +1,40 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-28T18:28:55.315Z",
+ "output": {
+  "descriptor": {
+   "modality": "X-ray",
+   "body_site": "chest",
+   "laterality": "none",
+   "exam_date": "2026-01-19",
+   "exam_date_quote": "Exam date/time: 01/19/2026 16:48",
+   "order_reference": "XR CHEST 2 VIEWS",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Chest x-ray report describes a patchy airspace opacity in the right lower lobe and states 'No acute abnormality to explain the presenting symptoms.' It recommends a follow-up chest radiograph in 6-8 weeks to ensure resolution.",
+  "summary_quotes": [
+   "No acute abnormality to explain the presenting symptoms.",
+   "Right lower lobe airspace opacity. Recommend follow-up chest radiograph in 6-8 weeks to ensure resolution."
+  ],
+  "values": [],
+  "clinician_interpretation": {
+   "text": "No acute abnormality to explain the presenting symptoms. Right lower lobe airspace opacity. Recommend follow-up chest radiograph in 6-8 weeks to ensure resolution.",
+   "author": "Julia Tanaka, MD",
+   "quote": "Right lower lobe airspace opacity. Recommend follow-up chest radiograph in 6-8 weeks to ensure resolution."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "medium",
+   "uncertainty": [
+    "ambiguous_language"
+   ],
+   "would_resolve": "Clarification from the radiologist on whether the right lower lobe opacity is considered acute, since the impression states both no acute abnormality and an opacity."
+  },
+  "embedded_instructions": []
+ }
+}

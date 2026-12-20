@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-28T18:27:24.409Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "ANDERSEN, MEI",
+  "patient_name_quote": "Patient: ANDERSEN, MEI",
+  "patient_dob": "1959-10-01",
+  "patient_dob_quote": "DOB: 10/01/1959",
+  "occurred": {
+   "date": "2025-12-16T08:48",
+   "quote": "Exam date/time: 12/16/2025 08:48"
+  },
+  "documented": {
+   "date": "2025-12-16T08:34",
+   "quote": "Dictated/signed: Omar Farouk, MD   12/16/2025 08:34"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Omar Farouk, MD",
+  "author_quote": "Interpreting: Omar Farouk, MD",
+  "organization": "NORTHGATE MEDICAL CENTER - DEPARTMENT OF RADIOLOGY",
+  "organization_quote": "NORTHGATE MEDICAL CENTER - DEPARTMENT OF RADIOLOGY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

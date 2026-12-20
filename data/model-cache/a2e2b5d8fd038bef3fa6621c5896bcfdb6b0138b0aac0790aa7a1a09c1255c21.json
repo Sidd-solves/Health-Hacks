@@ -1,0 +1,14 @@
+{
+ "step": "deep_read",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "deep_read@1",
+ "recordedAt": "2026-12-01T03:23:33.707Z",
+ "output": {
+  "verdict": "confirmed_open",
+  "summary": "The 2024-07-31 ultrasound recommends an ultrasound-guided breast biopsy within 2-4 weeks; that window began long before the 2026-10-23 scan date. The later patient message says no one scheduled it, and no record shows a biopsy was performed.",
+  "recommendation_quote": "Recommend ultrasound-guided biopsy within 2-4 weeks.",
+  "timing_words": "within 2-4 weeks",
+  "completion_quote": null,
+  "barrier_quote": "Nobody ever called me to schedule it."
+ }
+}

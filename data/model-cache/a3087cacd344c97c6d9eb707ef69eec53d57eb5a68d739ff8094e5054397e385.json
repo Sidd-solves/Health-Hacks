@@ -1,0 +1,22 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-28T18:30:21.875Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_c93eeaffc0c71d18",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "XR KNEE 3 VIEWS",
+     "Mild medial compartment narrowing. No follow-up imaging is needed."
+    ],
+    "explanation": "The new document is a 3-view knee X-ray. The open task requires a follow-up chest radiograph for a right lower lobe airspace opacity. The modality is the same (radiograph), but the body site is different, so the task is not satisfied. The 'no follow-up imaging is needed' statement applies only to the knee finding.",
+    "performed_date": "2025-12-22",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

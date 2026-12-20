@@ -1,0 +1,56 @@
+{
+ "id": "gen-006",
+ "title": "Generated: false visit, liver",
+ "scenarios": [],
+ "split": "heldout",
+ "demoStartClock": "2026-06-03T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen006_costa",
+  "name": "Sofia Costa",
+  "dob": "1946-04-19",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-006-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "CT abdomen and pelvis with contrast",
+   "author": "Ingrid Halvorsen, MD",
+   "organization": "Northgate Medical Center",
+   "occurredAt": "2025-12-13T08:35:00.000Z",
+   "documentedAt": "2025-12-13T08:27:00.000Z",
+   "availableAt": "2025-12-13T08:27:00.000Z",
+   "receivedAt": "2025-12-13T08:27:30.000Z",
+   "sourceName": "Northgate Medical Center (demo data)"
+  },
+  {
+   "fixtureId": "gen-006-d2",
+   "file": "docs/d2-visit.txt",
+   "type": "visit_note",
+   "title": "Orthopedics visit: knee pain",
+   "author": "Helen Osei, MD",
+   "organization": "Northgate Medical Center",
+   "occurredAt": "2026-02-23T11:00:00.000Z",
+   "documentedAt": "2026-02-23T13:00:00.000Z",
+   "availableAt": "2026-02-23T13:00:00.000Z",
+   "receivedAt": "2026-02-23T13:30:00.000Z",
+   "sourceName": "Northgate Medical Center (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: false_visit. Follow-up kind: liver."
+}

@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: SILVA, YUKI     MRN: FIC-738955     DOB: 06/22/1948
+
+LAKEVIEW IMAGING CENTER - DEPARTMENT OF RADIOLOGY
+CT ABDOMEN AND PELVIS WITH IV CONTRAST
+Exam date/time: 10/06/2025 08:35
+Ordering: Raj Patel, MD
+Interpreting: Ingrid Halvorsen, MD
+
+CLINICAL INDICATION: Right upper quadrant pain.
+COMPARISON: None.
+
+FINDINGS:
+Liver: 0.8 cm indeterminate hypodense lesion in hepatic segment 7.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 0.8 cm indeterminate hypodense liver lesion, segment 7. Recommend MRI of the liver for characterization.
+
+Dictated/signed: Ingrid Halvorsen, MD   10/06/2025 08:27

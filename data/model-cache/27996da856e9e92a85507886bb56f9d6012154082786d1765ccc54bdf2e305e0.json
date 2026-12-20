@@ -1,0 +1,20 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-12-01T03:34:54.194Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "finding",
+    "quote": "A1c on 4/2 was 9.4 %, above goal.",
+    "description": "A1c result of 9.4% on 4/2, documented as above goal; needs follow-up on glycemic control."
+   },
+   {
+    "kind": "order",
+    "quote": "Increase metformin to 1000 mg twice daily.",
+    "description": "Medication change ordered: metformin increased to 1000 mg twice daily. No follow-up A1c or recheck timing is documented."
+   }
+  ]
+ }
+}

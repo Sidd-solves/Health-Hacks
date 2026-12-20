@@ -1,0 +1,15 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: GALLAGHER, ANDRE     MRN: FIC-405379     DOB: 06/03/1956
+Exam date/time: 11/28/2025 11:00
+
+BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY
+ULTRASOUND-GUIDED FNA, THYROID
+Ordering: Lena Ortiz, MD
+
+COMPARISON: ULTRASOUND THYROID 10/21/2025.
+
+FINDINGS:
+Ultrasound-guided fine needle aspiration of the right thyroid nodule performed without complication.
+
+IMPRESSION:
+1. Ultrasound-guided fine needle aspiration of the right thyroid nodule performed without complication. No further follow-up is needed.

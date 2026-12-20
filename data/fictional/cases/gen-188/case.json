@@ -1,0 +1,56 @@
+{
+ "id": "gen-188",
+ "title": "Generated: false visit, cxr",
+ "scenarios": [],
+ "split": "heldout",
+ "demoStartClock": "2026-01-19T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen188_yilmaz",
+  "name": "Ruth Yilmaz",
+  "dob": "1975-02-04",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-188-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Chest x-ray, 2 views",
+   "author": "Ellen Marchetti, MD",
+   "organization": "Riverbend Outpatient Imaging",
+   "occurredAt": "2025-09-27T10:48:00.000Z",
+   "documentedAt": "2025-09-27T10:34:00.000Z",
+   "availableAt": "2025-09-27T10:34:00.000Z",
+   "receivedAt": "2025-09-27T10:34:30.000Z",
+   "sourceName": "Riverbend Outpatient Imaging (demo data)"
+  },
+  {
+   "fixtureId": "gen-188-d2",
+   "file": "docs/d2-visit.txt",
+   "type": "visit_note",
+   "title": "Dermatology visit: rash",
+   "author": "Amara Chen, MD",
+   "organization": "Riverbend Outpatient Imaging",
+   "occurredAt": "2025-10-31T11:00:00.000Z",
+   "documentedAt": "2025-10-31T13:00:00.000Z",
+   "availableAt": "2025-10-31T13:00:00.000Z",
+   "receivedAt": "2025-10-31T13:30:00.000Z",
+   "sourceName": "Riverbend Outpatient Imaging (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: false_visit. Follow-up kind: cxr."
+}

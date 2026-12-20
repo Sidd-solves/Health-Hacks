@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-29T23:45:16.819Z",
+ "output": {
+  "user_id": "usr_jiwoo_park",
+  "team": "Sycamore Grove Family Medicine",
+  "reason": "The colonoscopy report lists Ji-woo Park, MD as the referring clinician who ordered the study. The endoscopist, Rafael Ostrowski, is not on the care team list. No document names anyone else as responsible for arranging the repeat.",
+  "quote": "Referring: Ji-woo Park, MD"
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "caseId": "gen-116",
+ "labeledBy": "generator",
+ "concerns": [],
+ "orders": [],
+ "resultLinks": [],
+ "evidence": [],
+ "barriers": [],
+ "conflicts": [],
+ "documentIssues": [],
+ "missingInfo": [],
+ "hedgedPhrases": [],
+ "findings": [
+  {
+   "documentFixtureId": "gen-116-d1",
+   "descriptionIncludes": "ovarian cyst",
+   "incidental": true,
+   "recommendation": {
+    "quote": "Recommend follow-up pelvic ultrasound.",
+    "timing": {
+     "kind": "unspecified"
+    }
+   }
+  }
+ ],
+ "tasks": [
+  {
+   "key": "fu",
+   "kind": "follow_up_recommendation",
+   "titleIncludes": "pelvic ultrasound",
+   "expectations": [
+    {
+     "at": "2025-11-25",
+     "afterDocuments": [
+      "gen-116-d1"
+     ],
+     "outcome": "open",
+     "dueState": "needs_clarification"
+    },
+    {
+     "at": "2026-01-17",
+     "afterDocuments": [],
+     "outcome": "open",
+     "dueState": "needs_clarification"
+    }
+   ]
+  }
+ ],
+ "expectNoAlerts": false
+}

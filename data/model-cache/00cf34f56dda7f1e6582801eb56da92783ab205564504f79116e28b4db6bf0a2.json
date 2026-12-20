@@ -1,0 +1,81 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-29T23:45:33.379Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Colonoscopy 3/2025 with poor prep (inadequate exam); GI recommended repeat in 1 year with 2-day prep. Patient declines repeat colonoscopy.",
+    "quote": "colonoscopy 3/2025 had poor prep; GI recommended repeat in 1 yr with 2-day prep.",
+    "location": "colon",
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "GI recommended repeat in 1 yr with 2-day prep.",
+     "modality": "repeat colonoscopy with 2-day prep",
+     "body_site": "colon",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 1 yr",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 1,
+      "max_value": null,
+      "unit": "years",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language"
+     ],
+     "would_resolve": "Whether the repeat colonoscopy recommendation remains active given the patient declined it and chose a stool-based test instead."
+    }
+   },
+   {
+    "description": "Stool-based screening (mt-sDNA stool DNA-FIT kit) ordered in place of repeat colonoscopy; diagnostic colonoscopy if result is positive.",
+    "quote": "If positive -> diagnostic colonoscopy (pt aware)",
+    "location": "colon",
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "If positive -> diagnostic colonoscopy (pt aware)",
+     "modality": "diagnostic colonoscopy",
+     "body_site": "colon",
+     "timing": {
+      "kind": "conditional",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": "If positive"
+     },
+     "conditions": [
+      "If positive"
+     ]
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

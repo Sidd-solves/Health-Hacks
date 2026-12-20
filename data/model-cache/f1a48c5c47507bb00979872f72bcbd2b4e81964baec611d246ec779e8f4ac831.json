@@ -1,0 +1,49 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-12-01T22:05:36.980Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Prominent bilateral hilar/pulmonary structures (text partly redacted), right greater than left, slightly increased from prior studies; could be hilar lymph nodes or enlarged pulmonary arteries",
+    "quote": "Prominent bilateral XXXX, right greater than left. This appears slightly increased from the prior studies.",
+    "location": "bilateral hila/pulmonary arteries",
+    "laterality": "bilateral",
+    "incidental": false,
+    "previously_documented": true,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "If clinically indicated, further evaluation with contrast-enhanced CT of the thorax could be performed.",
+     "modality": "contrast-enhanced CT of the thorax",
+     "body_site": "thorax",
+     "timing": {
+      "kind": "conditional",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": "If clinically indicated"
+     },
+     "conditions": [
+      "If clinically indicated"
+     ]
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language",
+      "poor_readability"
+     ],
+     "would_resolve": "Unredacted report text identifying the prominent structure; clarification of whether CT is actually recommended."
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

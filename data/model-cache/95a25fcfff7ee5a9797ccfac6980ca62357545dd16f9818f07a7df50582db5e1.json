@@ -1,0 +1,27 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-29T23:43:38.848Z",
+ "output": {
+  "findings": [
+   {
+    "description": "RML nodule completely resolved, felt to be inflammatory",
+    "quote": "RML nodule completely resolved - was inflammatory.",
+    "location": "right middle lobe",
+    "laterality": "right",
+    "incidental": false,
+    "previously_documented": true,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "Radiology recommends no further imaging.",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

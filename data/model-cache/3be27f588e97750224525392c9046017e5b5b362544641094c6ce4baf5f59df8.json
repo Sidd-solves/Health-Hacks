@@ -1,0 +1,79 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-30T00:00:07.009Z",
+ "output": {
+  "descriptor": {
+   "modality": "ultrasound",
+   "body_site": "THYROID / SOFT TISSUE NECK",
+   "laterality": "bilateral",
+   "exam_date": "2026-07-22",
+   "exam_date_quote": "Date of service: 07/22/2026 09:40",
+   "order_reference": "US THYROID / SOFT TISSUE NECK",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Thyroid ultrasound reports a mildly and diffusely enlarged gland with mildly heterogeneous echotexture and several subcentimeter cystic nodules consistent with colloid cysts. Impression is mild multinodular goiter with benign appearance; no FNA or follow-up imaging is recommended.",
+  "summary_quotes": [
+   "Mild multinodular goiter with small colloid cysts. Benign appearance. No FNA or follow-up imaging is recommended."
+  ],
+  "values": [
+   {
+    "name": "Right lobe",
+    "value": "6.2 x 2.4 x 2.3",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Right lobe 6.2 x 2.4 x 2.3 cm."
+   },
+   {
+    "name": "Left lobe",
+    "value": "6.5 x 2.6 x 2.4",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Left lobe 6.5 x 2.6 x 2.4 cm."
+   },
+   {
+    "name": "Isthmus",
+    "value": "6",
+    "unit": "mm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Isthmus 6 mm."
+   },
+   {
+    "name": "Largest cystic nodule (left mid lobe)",
+    "value": "7",
+    "unit": "mm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "the largest 7 mm in the left mid lobe"
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "Mild multinodular goiter with small colloid cysts. Benign appearance. No FNA or follow-up imaging is recommended.",
+   "author": "Joanne Kessler, MD",
+   "quote": "Mild multinodular goiter with small colloid cysts. Benign appearance. No FNA or follow-up imaging is recommended."
+  },
+  "answers_concerns": [
+   {
+    "concern_label": "Thyroid enlargement / ? goiter",
+    "report_words": "The gland is mildly and diffusely enlarged with mildly heterogeneous echotexture."
+   },
+   {
+    "concern_label": "Thyroid enlargement / ? goiter",
+    "report_words": "Mild multinodular goiter with small colloid cysts."
+   }
+  ],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

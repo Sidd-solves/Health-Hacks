@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: SILVA, RAUL     MRN: FIC-290621     DOB: 01/26/1959
+
+NORTHGATE MEDICAL CENTER - DEPARTMENT OF RADIOLOGY
+XR CHEST 2 VIEWS
+Exam date/time: 03/28/2026 09:20
+Ordering: Amara Chen, MD
+Interpreting: Samuel Okoro, MD
+
+CLINICAL INDICATION: Cough and fever.
+COMPARISON: None.
+
+FINDINGS:
+Lungs: patchy airspace opacity in the right lower lobe.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. Right lower lobe airspace opacity. Recommend follow-up chest radiograph in 8 weeks to ensure resolution.
+
+Dictated/signed: Samuel Okoro, MD   03/28/2026 09:20

@@ -1,0 +1,54 @@
+{
+ "contextualize_result|Diagnostic mammogram": {
+  "descriptor": {
+   "modality": "mammogram",
+   "body_site": "breast",
+   "laterality": "right",
+   "exam_date": "2026-01-27",
+   "exam_date_quote": "Exam date/time: 01/27/2026 11:20",
+   "order_reference": "MAMMOGRAM, DIAGNOSTIC",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; probably benign focal asymmetry, right breast (BI-RADS 3). No follow-up needed.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. Probably benign focal asymmetry, right breast (BI-RADS 3). No follow-up imaging is needed for this finding."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Diagnostic mammogram": {
+  "findings": [
+   {
+    "description": "probably benign focal asymmetry, right breast (BI-RADS 3)",
+    "quote": "Breast: probably benign focal asymmetry in the right breast, upper outer quadrant.",
+    "location": "breast",
+    "laterality": "right",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "No follow-up imaging is needed for this finding.",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Diagnostic mammogram": "Patient: OKONKWO, ELENA MRN: FIC-768305 DOB: 04/23/1948 NORTHGATE MEDICAL CENTER - DEPARTMENT OF RADIOLOGY MAMMOGRAM, DI"
+ }
+}

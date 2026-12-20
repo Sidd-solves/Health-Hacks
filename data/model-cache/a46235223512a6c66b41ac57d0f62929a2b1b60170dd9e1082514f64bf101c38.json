@@ -1,0 +1,44 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@5",
+ "recordedAt": "2026-11-30T00:11:20.695Z",
+ "output": {
+  "findings": [
+   {
+    "description": "11 mm solid nodule, right upper lobe, posterior segment, with mildly spiculated margins; Lung-RADS 4A (suspicious)",
+    "quote": "Recommend follow-up low-dose CT chest in 3 months; PET/CT may be considered as an alternative per clinical judgment.",
+    "location": "right upper lobe, posterior segment",
+    "laterality": "right",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend follow-up low-dose CT chest in 3 months; PET/CT may be considered as an alternative per clinical judgment.",
+     "modality": "low-dose CT chest",
+     "body_site": "chest",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 3 months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 3,
+      "max_value": null,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

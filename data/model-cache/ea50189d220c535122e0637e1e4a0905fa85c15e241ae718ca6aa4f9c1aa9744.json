@@ -1,0 +1,24 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-29T23:44:33.191Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_64e6323b1d24e93f",
+    "relation": "satisfies",
+    "quotes": [
+     "ULTRASOUND ABDOMEN, RIGHT UPPER QUADRANT",
+     "Exam date: 04/06/2026",
+     "Indication: RUQ pain, evaluate for cholelithiasis.",
+     "No cholelithiasis or cholecystitis."
+    ],
+    "explanation": "The report documents that a right upper quadrant abdominal ultrasound was performed on 2026-04-06 for RUQ pain, matching the requested RUQ ultrasound. No gallstones were found. The new MRI recommendation for a liver lesion is a separate follow-up and not part of this task.",
+    "performed_date": "2026-04-06",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

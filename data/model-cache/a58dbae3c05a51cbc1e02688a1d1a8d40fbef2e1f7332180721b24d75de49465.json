@@ -1,0 +1,49 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-12-01T22:08:00.029Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Small bilateral pulmonary nodules, approximately 5 mm, right midlung and left upper lung; new compared with prior study; may represent sequela of infection but could represent neoplastic process",
+    "quote": "There are small bilateral pulmonary nodules measure approximately 5 mm in size in the right midlung and left upper lung XXXX.",
+    "location": "right midlung and left upper lung",
+    "laterality": "bilateral",
+    "incidental": false,
+    "previously_documented": false,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Correlation with history of primary malignancy is recommended. Further evaluation XXXX of the thorax could be performed, if clinically indicated.",
+     "modality": null,
+     "body_site": "thorax",
+     "timing": {
+      "kind": "conditional",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": "if clinically indicated"
+     },
+     "conditions": [
+      "if clinically indicated"
+     ]
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "missing_source_info",
+      "ambiguous_language"
+     ],
+     "would_resolve": "The recommended modality for further evaluation is redacted (XXXX) in the report text."
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

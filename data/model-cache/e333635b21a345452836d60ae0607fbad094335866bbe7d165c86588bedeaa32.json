@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-28T18:30:54.097Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "MOREAU, SERGEI",
+  "patient_name_quote": "Patient: MOREAU, SERGEI",
+  "patient_dob": "1960-06-28",
+  "patient_dob_quote": "DOB: 06/28/1960",
+  "occurred": {
+   "date": "2025-10-20T09:05",
+   "quote": "Exam date/time: 10/20/2025 09:05"
+  },
+  "documented": {
+   "date": "2025-10-20T09:12",
+   "quote": "Dictated/signed: Ellen Marchetti, MD   10/20/2025 09:12"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Ellen Marchetti, MD",
+  "author_quote": "Interpreting: Ellen Marchetti, MD",
+  "organization": "Northgate Medical Center",
+  "organization_quote": "NORTHGATE MEDICAL CENTER - DEPARTMENT OF RADIOLOGY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

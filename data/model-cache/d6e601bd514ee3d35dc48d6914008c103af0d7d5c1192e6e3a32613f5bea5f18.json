@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-28T18:29:46.989Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "JENSEN, HIROSHI",
+  "patient_name_quote": "Patient: JENSEN, HIROSHI",
+  "patient_dob": "1951-01-24",
+  "patient_dob_quote": "DOB: 01/24/1951",
+  "occurred": {
+   "date": "2026-02-28T09:05",
+   "quote": "Exam date/time: 02/28/2026 09:05"
+  },
+  "documented": {
+   "date": "2026-02-28T09:12",
+   "quote": "Dictated/signed: Omar Farouk, MD   02/28/2026 09:12"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Omar Farouk, MD",
+  "author_quote": "Interpreting: Omar Farouk, MD",
+  "organization": "Pinecrest Regional Medical Center - Department of Radiology",
+  "organization_quote": "PINECREST REGIONAL MEDICAL CENTER - DEPARTMENT OF RADIOLOGY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

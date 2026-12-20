@@ -1,0 +1,51 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-29T23:53:09.244Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_9142cdc09e5c3999",
+    "relation": "partially_satisfies",
+    "quotes": [
+     "HIGH-RESOLUTION CT CHEST WITHOUT CONTRAST (with prone and expiratory images)",
+     "Date of exam: 04/27/2026",
+     "Stable mild basilar fibrotic interstitial lung abnormality (NSIP pattern) compared with 01/20/2026. No radiographic progression."
+    ],
+    "explanation": "The HRCT chest portion of the recommendation was performed on 04/27/2026, about 3 months after the 01/20/2026 study. The task also requires PFTs, and this document does not mention PFTs, so only part of it is done.",
+    "performed_date": "2026-04-27",
+    "review_date": null
+   },
+   {
+    "task_id": "task_06138f88497f3141",
+    "relation": "partially_satisfies",
+    "quotes": [
+     "Date of exam: 04/27/2026",
+     "Clinical: RA-associated ILD, 3-month follow-up.",
+     "Comparison: HRCT 01/20/2026."
+    ],
+    "explanation": "The repeat HRCT was performed on 04/27/2026, in the late April window. The full PFTs with DLCO are not documented here, so that part remains open.",
+    "performed_date": "2026-04-27",
+    "review_date": null
+   },
+   {
+    "task_id": "task_8735d1be8b1d3330",
+    "relation": "no_relation",
+    "quotes": [],
+    "explanation": "The imaging report does not mention a pulmonology referral, co-management, or any revisit decision.",
+    "performed_date": null,
+    "review_date": null
+   },
+   {
+    "task_id": "task_a8610968272e2112",
+    "relation": "no_relation",
+    "quotes": [],
+    "explanation": "The imaging report is not a pulmonology consult note and does not mention Dr. Fenwick or a pulmonology consult.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

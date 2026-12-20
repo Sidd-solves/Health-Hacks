@@ -1,0 +1,44 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-12-12T15:16:45.663Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Moderate aortic stenosis; calcified aortic valve, peak velocity 3.4 m/s, mean gradient 26 mmHg, AVA 1.2 cm2",
+    "quote": "Conclusion: Moderate aortic stenosis.",
+    "location": "aortic valve",
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend repeat echocardiogram in 1 year.",
+     "modality": "repeat echocardiogram",
+     "body_site": "heart",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 1 year",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 1,
+      "max_value": null,
+      "unit": "years",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

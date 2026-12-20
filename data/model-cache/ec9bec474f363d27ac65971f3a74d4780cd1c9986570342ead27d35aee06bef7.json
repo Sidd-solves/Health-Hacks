@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-29T23:42:37.110Z",
+ "output": {
+  "user_id": "usr_leah_goldstein_ortiz",
+  "team": "Brightwater Community Clinic",
+  "reason": "Dr. Goldstein-Ortiz authored the visit note and placed the dermatology referral to Summit Dermatology Group, so she is the ordering clinician responsible for the referral.",
+  "quote": "Referral to dermatology (Summit Dermatology Group) for evaluation and biopsy, urgent - seen within 2-4 wks"
+ }
+}

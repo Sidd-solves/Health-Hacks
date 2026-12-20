@@ -1,0 +1,44 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-28T18:25:12.702Z",
+ "output": {
+  "findings": [
+   {
+    "description": "1.6 cm solid hypoechoic nodule, left thyroid lobe (TI-RADS 4)",
+    "quote": "2. 1.6 cm TI-RADS 4 nodule, left thyroid lobe. Recommend ultrasound-guided FNA biopsy.",
+    "location": "left thyroid lobe",
+    "laterality": "left",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend ultrasound-guided FNA biopsy.",
+     "modality": "ultrasound-guided FNA biopsy",
+     "body_site": "left thyroid lobe",
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

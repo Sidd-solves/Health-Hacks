@@ -246,7 +246,19 @@ async function validateOnce(id: string, actor: Actor): Promise<Document> {
   try {
     v = (await runValidateInput(doc, { patientId: doc.patientId ?? "_intake", trigger: `document.received ${id}` })).output;
   } catch (e) {
-    doc.issues.push({ kind: "other", message: `AI validation unavailable (${e instanceof Error ? e.message : String(e)}). Checks below are deterministic only.` });
+    {
+      const msg = e instanceof Error ? e.message : String(e);
+      const off = /no recorded response|no model credentials|credit balance|budget reached/i.test(msg);
+      const broke = /budget reached/i.test(msg);
+      doc.issues.push({
+        kind: "other",
+        message: broke
+          ? "Saved, not read: this deployment's live AI spending limit is reached, so Claude was not called. Nothing was guessed; the deterministic checks below still ran. It will be read when the limit is raised (retry then)."
+          : off
+          ? "Not analyzed yet: live AI is off in this preview, so this new document is held. The deterministic checks below still ran. It will be read when live analysis is on (re-upload or retry then)."
+          : `AI check failed (${msg.slice(0, 160)}). The deterministic checks below still ran; retry the upload to analyze it.`,
+      });
+    }
   }
   if (v) applyValidation(doc, v);
 

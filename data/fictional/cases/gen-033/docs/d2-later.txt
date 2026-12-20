@@ -1,0 +1,15 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: HADDAD, ANDRE     MRN: FIC-789234     DOB: 11/23/1950
+Exam date/time: 10/25/2025 11:00
+
+CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY
+ULTRASOUND-GUIDED FNA, THYROID
+Ordering: Raj Patel, MD
+
+COMPARISON: None.
+
+FINDINGS:
+Imaging of the right side only. No abnormality on the right.
+
+IMPRESSION:
+1. Imaging of the right side only. No abnormality on the right. No follow-up imaging is needed.

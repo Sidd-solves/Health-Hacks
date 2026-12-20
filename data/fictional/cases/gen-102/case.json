@@ -1,0 +1,43 @@
+{
+ "id": "gen-102",
+ "title": "Generated: no followup, liver",
+ "scenarios": [],
+ "split": "heldout",
+ "demoStartClock": "2026-04-03T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen102_iqbal",
+  "name": "Teresa Iqbal",
+  "dob": "1979-07-14",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-102-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "CT abdomen and pelvis with contrast",
+   "author": "Marcus Webb, MD",
+   "organization": "Riverbend Outpatient Imaging",
+   "occurredAt": "2026-03-04T12:48:00.000Z",
+   "documentedAt": "2026-03-04T12:34:00.000Z",
+   "availableAt": "2026-03-04T12:34:00.000Z",
+   "receivedAt": "2026-03-04T12:34:30.000Z",
+   "sourceName": "Riverbend Outpatient Imaging (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: no_followup. Follow-up kind: liver."
+}

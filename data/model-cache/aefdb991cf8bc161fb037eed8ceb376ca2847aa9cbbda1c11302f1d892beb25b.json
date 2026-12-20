@@ -1,0 +1,21 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-29T23:50:29.821Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_73ffc6d3cf8463e7",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "CAP, RLL - clinically resolving. Return precautions."
+    ],
+    "explanation": "The visit was a clinical follow-up with exam only; no follow-up imaging (e.g., chest X-ray or CT) was performed, ordered, or scheduled. Clinical improvement is documented but this does not substitute for the requested imaging, and no decision to decline, defer, or replace imaging is written.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: GALLAGHER, HANNAH     MRN: FIC-708613     DOB: 03/27/1956
+
+BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY
+CT CHEST WITHOUT CONTRAST
+Exam date/time: 04/28/2026 16:20
+Ordering: Victor Lindgren, MD
+Interpreting: Ellen Marchetti, MD
+
+CLINICAL INDICATION: Cough and fever, eval pneumonia.
+COMPARISON: None.
+
+FINDINGS:
+Lungs: 6 mm solid nodule in the left upper lobe (series 3, image 73). No consolidation.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 6 mm solid nodule, left upper lobe. Recommend follow-up chest CT in 6 months.
+
+Dictated/signed: Ellen Marchetti, MD   04/28/2026 16:20

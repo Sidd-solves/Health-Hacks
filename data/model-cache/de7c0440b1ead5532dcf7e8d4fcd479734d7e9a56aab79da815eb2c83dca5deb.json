@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-12-11T18:33:59.803Z",
+ "output": {
+  "user_id": null,
+  "team": null,
+  "reason": "The live transcript says blood work will be done next week, but the speaker is unnamed and no document says who ordered it or who is responsible for arranging it. The 10/14 office note by Dr. Chen records a TSH drawn that day and never mentions the blood sugar work, so responsibility is unclear and this goes to ownership review.",
+  "quote": null
+ }
+}

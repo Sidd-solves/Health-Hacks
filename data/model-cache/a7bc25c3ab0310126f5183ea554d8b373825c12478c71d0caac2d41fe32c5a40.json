@@ -1,0 +1,47 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-12-01T22:06:00.212Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Worsening bibasilar subpleural interstitial opacities suggestive of interstitial lung disease",
+    "quote": "Worsening bibasilar subpleural interstitial opacities suggestive of interstitial lung disease.",
+    "location": "bilateral lung bases, subpleural",
+    "laterality": "bilateral",
+    "incidental": false,
+    "previously_documented": true,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "High-resolution XXXX would be recommended to evaluate these findings",
+     "modality": "High-resolution XXXX (text partially redacted)",
+     "body_site": "lung bases",
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "missing_source_info",
+      "incomplete_extraction"
+     ],
+     "would_resolve": "The redacted word after 'High-resolution' (likely the imaging modality) and the reason the exam was ordered."
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

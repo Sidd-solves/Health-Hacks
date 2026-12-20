@@ -1,0 +1,96 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-29T23:42:10.894Z",
+ "output": {
+  "descriptor": {
+   "modality": "ultrasound",
+   "body_site": "pelvis, transabdominal and transvaginal",
+   "laterality": "bilateral",
+   "exam_date": "2026-05-04",
+   "exam_date_quote": "EXAM DATE: 05/04/2026",
+   "order_reference": "US PELVIS TRANSABDOMINAL AND TRANSVAGINAL",
+   "comparison_dates": [],
+   "is_amendment": true,
+   "amendment_quote": "*** AMENDED REPORT ***\nThis report supersedes the report signed 05/04/2026 16:02."
+  },
+  "summary": "Amended pelvic US report corrects laterality: the 2.8 cm cystic lesion is in the LEFT ovary, not the right, and is described as not simple (thin septation and 4 mm nonvascular mural focus, O-RADS US 3). Possibly a hemorrhagic cyst with retracting clot, but a neoplasm cannot be excluded; pelvic MRI with and without contrast recommended in 3 months from the date of the addendum.",
+  "summary_quotes": [
+   "CORRECTION: the 2.8 cm cystic lesion is in the LEFT ovary, not the right.",
+   "The lesion is not simple: thin septation and a 4 mm nonvascular mural focus (O-RADS US 3). Possibly a hemorrhagic cyst with retracting clot, but a neoplasm cannot be excluded.",
+   "Recommend pelvic MRI with and without contrast in 3 months from the date of this addendum."
+  ],
+  "values": [
+   {
+    "name": "Left ovary lesion size",
+    "value": "2.8 x 2.4 x 2.5",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Contains a 2.8 x 2.4 x 2.5 cm cystic lesion."
+   },
+   {
+    "name": "Mural nodular focus",
+    "value": "4",
+    "unit": "mm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "a 4 mm smooth nonvascular nodular focus along the posterior wall"
+   },
+   {
+    "name": "Left ovary size",
+    "value": "3.9 x 2.7 x 2.9",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Left ovary: 3.9 x 2.7 x 2.9 cm."
+   },
+   {
+    "name": "Right ovary size",
+    "value": "2.6 x 1.8 x 1.9",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Right ovary: 2.6 x 1.8 x 1.9 cm, normal, with small follicles."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "Lesion in left ovary, not simple, O-RADS US 3; possibly a hemorrhagic cyst with retracting clot, but a neoplasm cannot be excluded; recommend pelvic MRI with and without contrast in 3 months.",
+   "author": "Owen Castellano, MD",
+   "quote": "Possibly a hemorrhagic cyst with retracting clot, but a neoplasm cannot be excluded."
+  },
+  "answers_concerns": [
+   {
+    "concern_label": "Pelvic US 5/4 reviewed: simple R ovarian cyst 2.8 cm, physiologic per radiology, no f/u imaging needed.",
+    "report_words": "CORRECTION: the 2.8 cm cystic lesion is in the LEFT ovary, not the right."
+   },
+   {
+    "concern_label": "Pelvic US 5/4 reviewed: simple R ovarian cyst 2.8 cm, physiologic per radiology, no f/u imaging needed.",
+    "report_words": "The lesion is not simple: thin septation and a 4 mm nonvascular mural focus (O-RADS US 3)."
+   }
+  ],
+  "inconsistencies": [
+   {
+    "description": "Amended report places the cyst in the left ovary and says it is not simple; the result note states a simple right ovarian cyst.",
+    "quote_in_this_document": "CORRECTION: the 2.8 cm cystic lesion is in the LEFT ovary, not the right.",
+    "other_document_id": "doc_8573ee4b46886063",
+    "quote_in_other_document": "simple R ovarian cyst 2.8 cm, physiologic per radiology, no f/u imaging needed"
+   },
+   {
+    "description": "Amended report recommends pelvic MRI in 3 months; original report said no follow-up imaging is needed.",
+    "quote_in_this_document": "Recommend pelvic MRI with and without contrast in 3 months from the date of this addendum.",
+    "other_document_id": "doc_f0af4a36d60ab054",
+    "quote_in_other_document": "No follow-up imaging is needed."
+   }
+  ],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [
+    "unclear_timing"
+   ],
+   "would_resolve": "Confirmation that the referring clinician received the amended report (message left with front desk staff only)."
+  },
+  "embedded_instructions": []
+ }
+}

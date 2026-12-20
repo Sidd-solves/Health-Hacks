@@ -1,0 +1,47 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-12-01T22:05:04.990Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Vague area of focal airspace disease within the right midlung, raises concern for pneumonia",
+    "quote": "Vague area of focal airspace disease within the right midlung.",
+    "location": "right midlung",
+    "laterality": "right",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend followup after appropriate treatment to document complete resolution.",
+     "modality": "followup",
+     "body_site": "right midlung",
+     "timing": {
+      "kind": "conditional",
+      "timing_words": "after appropriate treatment",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": "after appropriate treatment",
+      "condition": "after appropriate treatment"
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "unclear_timing",
+      "missing_source_info"
+     ],
+     "would_resolve": "Specification of the follow-up modality and time interval after treatment"
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

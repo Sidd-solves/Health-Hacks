@@ -1,0 +1,22 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-29T23:40:31.665Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_3595b06e47146acb",
+    "relation": "satisfies",
+    "quotes": [
+     "ULTRASOUND RENAL",
+     "The 3.1 cm right renal cyst is stable in size and appearance."
+    ],
+    "explanation": "A renal ultrasound was performed on 08/25/2026, about 6 months after the 02/24/2026 CT comparison. It shows the 3.1 cm right renal cyst is stable, which is the requested follow-up exam of the same site. The radiologist states no further follow-up is needed, but this is the report itself and not a separate clinician review, so it is classed as satisfies.",
+    "performed_date": "2026-08-25",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

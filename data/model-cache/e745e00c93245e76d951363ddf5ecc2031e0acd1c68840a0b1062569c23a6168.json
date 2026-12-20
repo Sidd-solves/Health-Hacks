@@ -1,0 +1,47 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-12-01T22:04:09.731Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Interface along the left hemidiaphragm, may represent attenuation artifact",
+    "quote": "In addition, there is a interface along the left hemidiaphragm.",
+    "location": "left hemidiaphragm",
+    "laterality": "left",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "This may represent attenuation artifact however further evaluation with right lateral decubitus views would better evaluate.",
+     "modality": "right lateral decubitus views",
+     "body_site": "left hemidiaphragm",
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language",
+      "unclear_timing"
+     ],
+     "would_resolve": "Clarification from the radiologist on whether decubitus views are required and when."
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

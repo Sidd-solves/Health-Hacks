@@ -1,0 +1,34 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-29T23:54:21.070Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_a4272b7cb0d32d5a",
+    "relation": "satisfies",
+    "quotes": [
+     "TRANSTHORACIC ECHOCARDIOGRAM REPORT",
+     "Study date: 04/14/2026",
+     "Mild aortic stenosis (peak velocity 2.8 m/s, mean gradient 18 mmHg)."
+    ],
+    "explanation": "A transthoracic echocardiogram was performed on 04/14/2026 for the systolic murmur and evaluated the aortic valve, matching the requested TTE. No clinician review documenting that no further follow-up is needed is present in this document.",
+    "performed_date": "2026-04-14",
+    "review_date": null
+   },
+   {
+    "task_id": "task_c57e9e0e335b9f76",
+    "relation": "satisfies",
+    "quotes": [
+     "Study date: 04/14/2026",
+     "Indication: Systolic murmur."
+    ],
+    "explanation": "The task is awaiting the TTE on 4/14; this report shows the TTE for the murmur was performed on 04/14/2026.",
+    "performed_date": "2026-04-14",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

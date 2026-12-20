@@ -1,0 +1,47 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-12-01T22:07:34.796Z",
+ "output": {
+  "findings": [
+   {
+    "description": "interstitial infiltrate in the left lung, less on the right lung; may represent lymphangitic spread of carcinoma, other etiologies may include mycoplasma pneumonia or viral pneumonia",
+    "quote": "XXXX interstitial infiltrate in the left lung. Less XXXX on the right lung. This may represent lymphangitic spread of carcinoma.",
+    "location": "left lung, right lung",
+    "laterality": "bilateral",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Further evaluation may require CT with IV contrast and high-resolution scans.",
+     "modality": "CT with IV contrast and high-resolution scans",
+     "body_site": "chest",
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language",
+      "unclear_timing"
+     ],
+     "would_resolve": "Clarification of whether CT is actually recommended (wording is 'may require') and its timing; redacted text (XXXX) obscures the description of the infiltrate."
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

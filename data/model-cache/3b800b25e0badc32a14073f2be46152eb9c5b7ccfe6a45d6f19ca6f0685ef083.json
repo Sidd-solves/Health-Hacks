@@ -1,0 +1,47 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-12-01T22:04:37.652Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Findings consistent with worsening interstitial lung disease; increasing primarily basilar interstitial reticular opacity",
+    "quote": "Findings consistent with worsening interstitial lung disease.",
+    "location": "basilar lungs",
+    "laterality": "bilateral",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "High resolution XXXX is recommended to confirm this.",
+     "modality": null,
+     "body_site": null,
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "missing_source_info",
+      "ambiguous_language"
+     ],
+     "would_resolve": "The modality name is redacted (XXXX) in the report; the original text would show the exact exam recommended (likely high resolution imaging)."
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-30T03:57:50.215Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Two tubular adenomas, 6 mm ascending colon and 4 mm sigmoid colon, negative for high-grade dysplasia, completely removed",
+    "quote": "Two small tubular adenomas, completely removed.",
+    "location": "ascending colon and sigmoid colon",
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Per current guidelines, reccomend surveillance colonoscopy in 7-10 years.",
+     "modality": "surveillance colonoscopy",
+     "body_site": "colon",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 7-10 years",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 7,
+      "max_value": 10,
+      "unit": "years",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "conflicting_records"
+     ],
+     "would_resolve": "The stated exam reason (RUQ ultrasound, r/o cholelithiasis) does not match this colonoscopy pathology report; confirming the correct order would clarify."
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

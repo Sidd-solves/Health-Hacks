@@ -1,0 +1,48 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-12-01T22:04:04.061Z",
+ "output": {
+  "findings": [
+   {
+    "description": "6 mm nodular opacity, right upper lobe; may be artifactual secondary to overlapping vascular structures, true pulmonary nodule is a possibility",
+    "quote": "There is a 6 mm nodular opacity in the right upper lobe.",
+    "location": "right upper lobe",
+    "laterality": "right",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Consider further evaluation with dedicated PA and lateral chest radiographs XXXX the patient is XXXX.",
+     "modality": "dedicated PA and lateral chest radiographs",
+     "body_site": "chest",
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "missing_source_info",
+      "ambiguous_language",
+      "unclear_timing"
+     ],
+     "would_resolve": "The redacted (XXXX) words in the recommendation sentence and in the comparison statement would show whether the recommendation is conditional and whether the opacity is new or unchanged from the prior study."
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

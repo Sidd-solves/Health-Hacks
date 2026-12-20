@@ -1,0 +1,46 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-28T18:26:46.674Z",
+ "output": {
+  "findings": [
+   {
+    "description": "0.8 cm minimally complex right renal cyst (Bosniak IIF)",
+    "quote": "0.8 cm minimally complex right renal cyst (Bosniak IIF). Recommend follow-up renal ultrasound to document stability.",
+    "location": "right kidney",
+    "laterality": "right",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend follow-up renal ultrasound to document stability.",
+     "modality": "renal ultrasound",
+     "body_site": "kidney",
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [
+      "unclear_timing"
+     ],
+     "would_resolve": "The report gives no interval for the follow-up renal ultrasound."
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

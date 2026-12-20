@@ -1,0 +1,67 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-29T23:54:31.014Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "Evaluate for community-acquired pneumonia",
+    "status": "investigating",
+    "status_words": "Will evaluate for community-acquired pneumonia",
+    "quote": "Will evaluate for community-acquired pneumonia.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   },
+   {
+    "label": "Fatigue",
+    "status": "suspected",
+    "status_words": "likely related to #1",
+    "quote": "Fatigue - likely related to #1.",
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "CT chest without contrast",
+    "kind": "imaging",
+    "quote": "CT chest without contrast",
+    "reason_quote": "Exam findings on the R are equivocal and she has had symptoms long enough that I want imaging rather than empiric treatment alone.",
+    "reason": "equivocal right-sided exam findings, symptoms of 3 weeks; evaluate for pneumonia",
+    "concern_labels": [
+     "Evaluate for community-acquired pneumonia"
+    ],
+    "ordered_date": "2026-03-02",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   },
+   {
+    "label": "CBC with differential",
+    "kind": "test",
+    "quote": "CBC with differential",
+    "reason_quote": null,
+    "reason": null,
+    "concern_labels": [],
+    "ordered_date": "2026-03-02",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [],
+  "suggested_reasons": [
+   {
+    "order_label": "CBC with differential",
+    "text": "Possibly to assess for infection as part of the pneumonia evaluation (interpretation; no reason written)."
+   }
+  ],
+  "awaited_records": [],
+  "embedded_instructions": []
+ }
+}

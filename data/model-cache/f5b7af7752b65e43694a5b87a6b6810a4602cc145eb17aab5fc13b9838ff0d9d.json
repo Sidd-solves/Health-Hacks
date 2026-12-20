@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-30T02:19:25.812Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "Per current guidelines, reccomend\nsurveillance colonoscopy in 7-10 years.",
+    "description": "Surveillance colonoscopy recommended in 7-10 years; the existing extraction recorded it only as part of the finding, not as a separate recommendation with its timeframe."
+   }
+  ]
+ }
+}

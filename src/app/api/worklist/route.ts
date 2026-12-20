@@ -4,6 +4,9 @@ import { actorFromHeader, handle, ok, parse } from "@/engine/http";
 import { assertAllowed } from "@/engine/permissions";
 import { TaskKind, TaskOutcome, WorklistCategory, WorklistRow } from "@/engine/schemas/contract";
 
+// One shared limit for every API route, so Vercel runs them all in one function that shares the demo clinic.
+export const maxDuration = 300;
+
 
 const Query = z.object({
   owner: z.string().max(200).optional(),

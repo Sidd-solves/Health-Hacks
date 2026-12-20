@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-30T02:20:05.032Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "Daniel Okafor",
+  "patient_name_quote": "Patient: Daniel Okafor",
+  "patient_dob": "1979-11-02",
+  "patient_dob_quote": "11/02/1979",
+  "occurred": {
+   "date": "2026-07-10",
+   "quote": "Exam date: 07/10/2026"
+  },
+  "documented": {
+   "date": "2026-07-10T17:40",
+   "quote": "Electronically signed: He1en Brandt, MD 07/10/2026"
+  },
+  "available": {
+   "date": "2026-07-14T09:46",
+   "quote": "FAX 07/14/2026 09:46 FROM: 555-0143 TO: NORTHGATE IM P.1/3"
+  },
+  "author": "Helen Brandt, MD",
+  "author_quote": "Radio1ogist: Helen Brandt, MD",
+  "organization": "Northgate Radiology",
+  "organization_quote": "Northgate Radiology - MRI ABDOMEN WITH",
+  "readability": "partly_unreadable",
+  "unreadable_reason": "OCR noise in some words (e.g., 'nodlue', 'Radio1ogist', 'FR0M') and inconsistent fax page numbering",
+  "incomplete": true,
+  "incomplete_reason": "Fax page labels are inconsistent (page 2 stamped P.3/3, duplicate P.3/3 stamps, findings text split across pages), and the comparison cites an MRI dated 07/08/2026 while the report says no prior adrenal imaging is available; page sequence may be missing or out of order.",
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: MBEKI, YUKI     MRN: FIC-738983     DOB: 08/23/1951
+
+CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY
+ULTRASOUND PELVIS TRANSVAGINAL
+Exam date/time: 10/14/2025 13:20
+Ordering: Thomas Whitfield, MD
+Interpreting: Ellen Marchetti, MD
+
+CLINICAL INDICATION: Pelvic pain.
+COMPARISON: None.
+
+FINDINGS:
+Ovaries: 1.6 cm complex cyst in the right ovary with a thin septation.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 1.6 cm complex right ovarian cyst. Recommend follow-up pelvic ultrasound in 6-12 weeks.
+
+Dictated/signed: Ellen Marchetti, MD   10/14/2025 13:20

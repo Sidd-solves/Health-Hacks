@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-29T23:42:21.509Z",
+ "output": {
+  "detected_type": "visit_note",
+  "patient_name": "Rafael Montenegro",
+  "patient_name_quote": "Patient: Rafael Montenegro",
+  "patient_dob": "1990-12-03",
+  "patient_dob_quote": "DOB: 12/03/1990",
+  "occurred": {
+   "date": "2026-05-11",
+   "quote": "Date: 05/11/2026"
+  },
+  "documented": {
+   "date": "2026-05-11",
+   "quote": "Date: 05/11/2026"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Leah Goldstein-Ortiz, MD",
+  "author_quote": "Provider: Leah Goldstein-Ortiz, MD",
+  "organization": "Brightwater Community Clinic",
+  "organization_quote": "Brightwater Community Clinic",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

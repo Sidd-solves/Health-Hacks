@@ -1,0 +1,44 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-29T23:57:41.000Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Right shoulder pain - suspect rotator cuff tendinopathy",
+    "quote": "Right shoulder pain - suspect rotator cuff tendinopathy.",
+    "location": "right shoulder",
+    "laterality": "right",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Referral to physical therapy (Lakeside Physical Therapy) placed today.",
+     "modality": "physical therapy referral",
+     "body_site": "right shoulder",
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

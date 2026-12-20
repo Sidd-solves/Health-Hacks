@@ -1,0 +1,135 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-12-01T03:18:30.537Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "Evaluate for community-acquired pneumonia",
+    "status": "not_pursued",
+    "status_words": "CT negative for pneumonia. No further w/u.",
+    "quote": "Acute bronchitis, resolving. CT negative for pneumonia. No further w/u.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   },
+   {
+    "label": "Possible iron deficiency anemia",
+    "status": "established",
+    "status_words": "Iron deficiency anemia, likely from heavy menstrual bleeding.",
+    "quote": "Iron deficiency anemia, likely from heavy menstrual bleeding.",
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language"
+     ],
+     "would_resolve": null
+    }
+   },
+   {
+    "label": "Malabsorption",
+    "status": "investigating",
+    "status_words": "to evaluate for malabsorption",
+    "quote": "Celiac panel (tTG-IgA) to evaluate for malabsorption.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   },
+   {
+    "label": "Menorrhagia",
+    "status": "established",
+    "status_words": "Menorrhagia.",
+    "quote": "3. Menorrhagia. Refer to gynecology (Dr. Lisa Moreno).",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "Celiac panel (tTG-IgA)",
+    "kind": "test",
+    "quote": "Celiac panel (tTG-IgA) to evaluate for malabsorption.",
+    "reason_quote": "Celiac panel (tTG-IgA) to evaluate for malabsorption.",
+    "reason": "evaluate for malabsorption",
+    "concern_labels": [
+     "Malabsorption"
+    ],
+    "ordered_date": "2026-04-20",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   },
+   {
+    "label": "CBC with differential",
+    "kind": "test",
+    "quote": "Recheck CBC and ferritin in 3 months.",
+    "reason_quote": null,
+    "reason": null,
+    "concern_labels": [
+     "Possible iron deficiency anemia"
+    ],
+    "ordered_date": "2026-04-20",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   },
+   {
+    "label": "Ferritin",
+    "kind": "test",
+    "quote": "Recheck CBC and ferritin in 3 months.",
+    "reason_quote": null,
+    "reason": null,
+    "concern_labels": [
+     "Possible iron deficiency anemia"
+    ],
+    "ordered_date": "2026-04-20",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   },
+   {
+    "label": "Gynecology referral (Dr. Lisa Moreno)",
+    "kind": "referral",
+    "quote": "Menorrhagia. Refer to gynecology (Dr. Lisa Moreno).",
+    "reason_quote": "Menorrhagia. Refer to gynecology (Dr. Lisa Moreno).",
+    "reason": "Menorrhagia",
+    "concern_labels": [
+     "Menorrhagia"
+    ],
+    "ordered_date": "2026-04-20",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [
+   {
+    "quote": "Date of service: 04/20/2026 Provider: Amara Chen, MD",
+    "date": "2026-04-20",
+    "status": "attended",
+    "status_quote": "S: f/u cough. Finished doxy.",
+    "purpose": "f/u cough",
+    "purpose_quote": "S: f/u cough.",
+    "department": "NORTHSIDE FAMILY MEDICINE",
+    "procedure_performed": null
+   },
+   {
+    "quote": "RTC 3 months.",
+    "date": null,
+    "status": "scheduled",
+    "status_quote": "RTC 3 months.",
+    "purpose": null,
+    "purpose_quote": null,
+    "department": "NORTHSIDE FAMILY MEDICINE",
+    "procedure_performed": null
+   }
+  ],
+  "suggested_reasons": [],
+  "awaited_records": [],
+  "embedded_instructions": []
+ }
+}

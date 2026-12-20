@@ -1,0 +1,21 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-12-01T03:21:27.224Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_633f8c0f78fce59a",
+    "relation": "patient_reports_done",
+    "quotes": [
+     "Yes, I already had my first physical therapy session at Lakeside Physical Therapy last Thursday. I go again next week."
+    ],
+    "explanation": "The patient says by phone that he attended his first PT session at Lakeside Physical Therapy. This is a patient report only, with no visit record or consult note from Lakeside. The care team plans to request that record.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

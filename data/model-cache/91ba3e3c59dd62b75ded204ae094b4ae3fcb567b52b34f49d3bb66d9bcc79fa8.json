@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-12-01T03:33:52.439Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "OKORO, DENISE",
+  "patient_name_quote": "Patient: OKORO, DENISE",
+  "patient_dob": "1975-09-17",
+  "patient_dob_quote": "DOB 09/17/1975",
+  "occurred": {
+   "date": "2026-02-10",
+   "quote": "Exam date: 02/10/2026"
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Owen Park, MD",
+  "author_quote": "Owen Park, MD",
+  "organization": "NORTHGATE BREAST IMAGING",
+  "organization_quote": "NORTHGATE BREAST IMAGING",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-29T23:35:24.705Z",
+ "output": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "abdomen and pelvis",
+   "laterality": "none",
+   "exam_date": "2026-01-23",
+   "exam_date_quote": "Exam date/time: 01/23/2026 09:48",
+   "order_reference": "CT ABDOMEN AND PELVIS WITH IV CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "CT abdomen and pelvis with IV contrast for right upper quadrant pain shows no acute abnormality to explain the presenting symptoms and a 3.1 cm indeterminate hypodense liver lesion in segment 7, with a recommendation for MRI of the liver in 1-3 months for characterization.",
+  "summary_quotes": [
+   "No acute abnormality to explain the presenting symptoms.",
+   "3.1 cm indeterminate hypodense liver lesion, segment 7. Recommend MRI of the liver in 1-3 months for characterization."
+  ],
+  "values": [
+   {
+    "name": "Liver lesion size, hepatic segment 7",
+    "value": "3.1",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Liver: 3.1 cm indeterminate hypodense lesion in hepatic segment 7."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "No acute abnormality to explain the presenting symptoms; 3.1 cm indeterminate hypodense liver lesion in segment 7, MRI of the liver recommended in 1-3 months for characterization.",
+   "author": "Ellen Marchetti, MD",
+   "quote": "3.1 cm indeterminate hypodense liver lesion, segment 7. Recommend MRI of the liver in 1-3 months for characterization."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

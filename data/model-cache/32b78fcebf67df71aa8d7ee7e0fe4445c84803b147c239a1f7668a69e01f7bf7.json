@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-29T23:43:03.241Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "Pellerin, Graham",
+  "patient_name_quote": "Patient: Pellerin, Graham",
+  "patient_dob": "1958-06-06",
+  "patient_dob_quote": "DOB: 06/06/1958",
+  "occurred": {
+   "date": "2025-09-10T11:15",
+   "quote": "Exam date: 09/10/2025 11:15"
+  },
+  "documented": {
+   "date": "2025-09-10T14:02",
+   "quote": "Electronically signed by Lars Pettersen, MD on 09/10/2025 14:02"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Lars Pettersen, MD",
+  "author_quote": "Radiologist: Lars Pettersen, MD",
+  "organization": "Fernwood Regional Imaging",
+  "organization_quote": "FERNWOOD REGIONAL IMAGING",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

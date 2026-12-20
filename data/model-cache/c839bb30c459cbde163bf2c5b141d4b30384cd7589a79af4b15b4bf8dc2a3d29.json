@@ -1,0 +1,40 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-29T23:42:24.700Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "Atypical pigmented lesion, L upper back",
+    "status": "established",
+    "status_words": "Atypical pigmented lesion, L upper back (asymmetry, border irregularity, color variation, evolving) - concerning",
+    "quote": "Atypical pigmented lesion, L upper back (asymmetry, border irregularity, color variation, evolving) - concerning, needs dermatology eval + biopsy.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "Referral to dermatology (Summit Dermatology Group)",
+    "kind": "referral",
+    "quote": "Referral to dermatology (Summit Dermatology Group) for evaluation and biopsy, urgent - seen within 2-4 wks",
+    "reason_quote": "Referral to dermatology (Summit Dermatology Group) for evaluation and biopsy",
+    "reason": "evaluation and biopsy of atypical pigmented lesion",
+    "concern_labels": [
+     "Atypical pigmented lesion, L upper back"
+    ],
+    "ordered_date": "2026-05-11",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [],
+  "suggested_reasons": [],
+  "awaited_records": [],
+  "embedded_instructions": []
+ }
+}

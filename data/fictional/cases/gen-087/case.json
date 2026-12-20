@@ -1,0 +1,56 @@
+{
+ "id": "gen-087",
+ "title": "Generated: barrier, thyroid",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2026-06-19T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen087_yilmaz",
+  "name": "Priya Yilmaz",
+  "dob": "1958-06-07",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-087-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Ultrasound thyroid",
+   "author": "Ingrid Halvorsen, MD",
+   "organization": "Cedar Hollow Hospital",
+   "occurredAt": "2026-04-19T14:48:00.000Z",
+   "documentedAt": "2026-04-19T14:34:00.000Z",
+   "availableAt": "2026-04-19T14:34:00.000Z",
+   "receivedAt": "2026-04-19T14:34:30.000Z",
+   "sourceName": "Cedar Hollow Hospital (demo data)"
+  },
+  {
+   "fixtureId": "gen-087-d2",
+   "file": "docs/d2-message.txt",
+   "type": "patient_message",
+   "title": "Portal message: follow-up scan",
+   "author": "Priya Yilmaz (patient)",
+   "organization": "Cedar Hollow Hospital",
+   "occurredAt": "2026-05-29T11:00:00.000Z",
+   "documentedAt": "2026-05-29T13:00:00.000Z",
+   "availableAt": "2026-05-29T13:00:00.000Z",
+   "receivedAt": "2026-05-29T13:30:00.000Z",
+   "sourceName": "Cedar Hollow Hospital (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: barrier. Follow-up kind: thyroid."
+}

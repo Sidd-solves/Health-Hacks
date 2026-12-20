@@ -1,0 +1,20 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-29T23:50:53.912Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "Asked pt to call us if she does not hear from GI within 2 wks",
+    "description": "Patient was asked to call the clinic if GI has not contacted her within 2 weeks of the 02/06/2026 call. This is a follow-up checkpoint for confirming the referral was received and scheduled."
+   },
+   {
+    "kind": "decision",
+    "quote": "Pt asked about seeing Dr. Lund's group because her sister went there - fine, outside our system.",
+    "description": "Patient asked to be seen by Dr. Lund's group. The note accepts this as outside the system, but it does not say whether the referral went there or to Copper Valley Gastroenterology Associates."
+   }
+  ]
+ }
+}

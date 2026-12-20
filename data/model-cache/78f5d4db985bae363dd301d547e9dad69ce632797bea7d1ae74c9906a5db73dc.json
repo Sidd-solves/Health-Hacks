@@ -1,0 +1,27 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-28T22:40:40.950Z",
+ "output": {
+  "findings": [
+   {
+    "description": "3.9 cm infrarenal aneurysm, unchanged",
+    "quote": "The infrarenal aneurysm measures 3.9 cm, unchanged.",
+    "location": "infrarenal aorta",
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": true,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "No further follow-up is needed.",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

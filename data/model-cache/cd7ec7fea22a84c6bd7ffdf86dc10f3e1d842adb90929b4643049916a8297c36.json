@@ -1,0 +1,24 @@
+{
+ "step": "judge_concern_status",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "judge_concern_status@2",
+ "recordedAt": "2026-11-30T04:40:01.992Z",
+ "output": {
+  "judgements": [
+   {
+    "concern": "HTN - slightly above goal",
+    "status": "unclear",
+    "status_words": "home avg near goal",
+    "rule": "R5",
+    "reason": "The block gives no diagnosis wording, hedged impression, workup, or finding with a test to answer it; it only describes a treatment adjustment, so no rule's words clearly apply."
+   },
+   {
+    "concern": "HLD on statin",
+    "status": "unclear",
+    "status_words": "continue atorva 40",
+    "rule": "R5",
+    "reason": "The block only says to continue the statin and has no established-diagnosis wording such as 'known' or 'history of', so no rule's words clearly apply."
+   }
+  ]
+ }
+}

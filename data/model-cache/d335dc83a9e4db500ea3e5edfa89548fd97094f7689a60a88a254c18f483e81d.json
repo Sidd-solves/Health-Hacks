@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-29T23:36:37.128Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "JENSEN, ADAEZE",
+  "patient_name_quote": "Patient: JENSEN, ADAEZE",
+  "patient_dob": "1962-05-02",
+  "patient_dob_quote": "DOB: 05/02/1962",
+  "occurred": {
+   "date": "2025-10-30T11:00",
+   "quote": "Exam date/time: 10/30/2025 11:00"
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": null,
+  "author_quote": null,
+  "organization": "CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY",
+  "organization_quote": "CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

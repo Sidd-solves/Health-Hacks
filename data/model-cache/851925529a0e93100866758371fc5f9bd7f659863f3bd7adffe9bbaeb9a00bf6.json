@@ -1,0 +1,39 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-29T23:50:48.922Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "Positive FIT",
+    "status": "investigating",
+    "status_words": "a positive FIT needs a diagnostic colonoscopy and does not mean she has cancer",
+    "quote": "Explained that a positive FIT needs a diagnostic colonoscopy and does not mean she has cancer.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "Referral to GI for diagnostic colonoscopy",
+    "kind": "referral",
+    "quote": "Referral to GI for diagnostic colonoscopy (positive FIT) - sent to Copper Valley Gastroenterology Associates",
+    "reason_quote": "Referral to GI for diagnostic colonoscopy (positive FIT)",
+    "reason": "positive FIT",
+    "concern_labels": [
+     "Positive FIT"
+    ],
+    "ordered_date": "2026-02-06",
+    "status_words": "sent to Copper Valley Gastroenterology Associates",
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ }
+}

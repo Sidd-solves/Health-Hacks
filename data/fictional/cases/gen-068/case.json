@@ -1,0 +1,43 @@
+{
+ "id": "gen-068",
+ "title": "Generated: upcoming, ovary",
+ "scenarios": [],
+ "split": "heldout",
+ "demoStartClock": "2025-10-18T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen068_mbeki",
+  "name": "Ruth Mbeki",
+  "dob": "1973-09-22",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-068-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Ultrasound pelvis",
+   "author": "Naveen Rao, MD",
+   "organization": "Bayside Diagnostic Imaging",
+   "occurredAt": "2025-09-20T13:05:00.000Z",
+   "documentedAt": "2025-09-20T13:12:00.000Z",
+   "availableAt": "2025-09-20T13:12:00.000Z",
+   "receivedAt": "2025-09-20T13:12:30.000Z",
+   "sourceName": "Bayside Diagnostic Imaging (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: upcoming. Follow-up kind: ovary."
+}

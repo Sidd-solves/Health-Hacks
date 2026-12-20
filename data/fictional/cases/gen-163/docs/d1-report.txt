@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: PARK, ZAINAB     MRN: FIC-102047     DOB: 05/02/1950
+
+RIVERBEND OUTPATIENT IMAGING - DEPARTMENT OF RADIOLOGY
+CT CHEST WITHOUT CONTRAST
+Exam date/time: 04/23/2026 09:35
+Ordering: Raj Patel, MD
+Interpreting: Omar Farouk, MD
+
+CLINICAL INDICATION: Cough and fever, eval pneumonia.
+COMPARISON: None.
+
+FINDINGS:
+Lungs: 7 mm solid nodule in the left upper lobe (series 3, image 76). No consolidation.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 7 mm solid nodule, left upper lobe. Recommend follow-up chest CT in 12 months.
+
+Dictated/signed: Omar Farouk, MD   04/23/2026 09:27

@@ -1,0 +1,11 @@
+{
+ "step": "propose_escalation",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_escalation@2",
+ "recordedAt": "2026-12-12T14:17:33.009Z",
+ "output": {
+  "what": "Ask Dr. Ji-woo Park to confirm ownership of follow-up on the outstanding mt-sDNA (stool DNA-FIT) kit result.",
+  "why": "No result has been received for the mt-sDNA (stool DNA-FIT) kit ordered 2026-04-02, and CareThread policy expects results within 21 days of the order. Dr. Park is only the suggested owner; this is an administrative check, not a clinical urgency.",
+  "draft": "Dr. Park, our records show the mt-sDNA (stool DNA-FIT) kit ordered on 2026-04-02 has no result received. CareThread policy expects results within 21 days of the order. You are listed as the suggested owner for this follow-up. Could you please confirm whether you will be responsible for tracking this result, or let us know who should be? This is an administrative ownership check only."
+ }
+}

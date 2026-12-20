@@ -1,0 +1,11 @@
+{
+ "step": "propose_escalation",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_escalation@2",
+ "recordedAt": "2026-12-12T14:17:35.869Z",
+ "output": {
+  "what": "Ask Dr. Nkechi Obi to confirm ownership of the follow-up HRCT chest and PFTs recommended after the Jan 20, 2026 HRCT chest.",
+  "why": "The report recommends follow-up HRCT chest and PFTs in 3 months (about Apr 20, 2026), and the owner is only listed as suggested (Dr. Nkechi Obi), not confirmed.",
+  "draft": "Dr. Obi: The Jan 20, 2026 HRCT chest report recommends follow-up high-resolution CT chest and pulmonary function tests (PFTs) in 3 months, which would be about Apr 20, 2026. You are listed as the suggested owner, but ownership has not been confirmed. Please confirm whether you will own arranging this follow-up, or advise who should. Draft for human review; nothing has been sent."
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-30T03:59:10.182Z",
+ "output": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "chest",
+   "laterality": "none",
+   "exam_date": "2026-07-10",
+   "exam_date_quote": "Exam date: 07/10/2026",
+   "order_reference": "Accession: LIC-7741203",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "CT chest without contrast reports no bronchiectasis and a 7 mm solid nodule in the left lower lobe, not seen on prior imaging. The impression is truncated (\"remainder of page not received\"), so any recommendation for the nodule is not present in this copy.",
+  "summary_quotes": [
+   "No bronchiectasis to explain the cough.",
+   "There is a 7 mm solid nodule in the left lower lobe (series 4, image 88), not seen on prior imaging."
+  ],
+  "values": [
+   {
+    "name": "Left lower lobe nodule size",
+    "value": "7 mm",
+    "unit": "mm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "There is a 7 mm solid nodule in the left lower lobe (series 4, image 88), not seen on prior imaging."
+   }
+  ],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "medium",
+   "uncertainty": [
+    "incomplete_extraction",
+    "missing_source_info"
+   ],
+   "would_resolve": "The complete report with the full impression, including the follow-up recommendation for the 7 mm nodule (the earlier copy doc_c0b5370777b94bc8 appears to contain it)."
+  },
+  "embedded_instructions": []
+ }
+}

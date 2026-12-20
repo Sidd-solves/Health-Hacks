@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-28T18:28:27.853Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "Recommend follow-up chest CT in 3 months.",
+    "description": "Radiologist recommends follow-up chest CT in 3 months for the 6 mm solid left upper lobe nodule. The earlier extraction recorded this only as a finding, so the recommendation itself was missed as a separate item. No specific due date is stated beyond 3 months."
+   }
+  ]
+ }
+}

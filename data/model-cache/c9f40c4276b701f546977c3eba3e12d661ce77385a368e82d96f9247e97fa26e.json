@@ -1,0 +1,31 @@
+{
+ "step": "judge_concern_status",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "judge_concern_status@2",
+ "recordedAt": "2026-12-01T03:33:13.635Z",
+ "output": {
+  "judgements": [
+   {
+    "concern": "Syncope",
+    "status": "not_pursued",
+    "status_words": "no further cardiac workup planned",
+    "rule": "R2",
+    "reason": "Block states cardiology planned no further cardiac workup, so the syncope cause is no longer being pursued."
+   },
+   {
+    "concern": "Frequent PVCs",
+    "status": "not_pursued",
+    "status_words": "no further cardiac workup planned",
+    "rule": "R2",
+    "reason": "Cardiology saw the patient and planned no further cardiac workup for the telemetry finding."
+   },
+   {
+    "concern": "Further cardiac workup",
+    "status": "not_pursued",
+    "status_words": "no further cardiac workup planned",
+    "rule": "R2",
+    "reason": "The block explicitly says no further cardiac workup is planned."
+   }
+  ]
+ }
+}

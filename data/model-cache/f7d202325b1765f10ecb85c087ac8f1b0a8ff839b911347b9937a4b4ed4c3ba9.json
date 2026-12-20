@@ -1,0 +1,33 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-29T23:56:42.583Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_85e690e5197d8d41",
+    "relation": "scheduled_only",
+    "quotes": [
+     "Service requested: Exercise stress echocardiogram + cardiology consult",
+     "Please call pt directly to schedule, cell preferred."
+    ],
+    "explanation": "The document is an outgoing referral for the exercise stress echocardiogram. It shows the referral was sent and prior authorization submitted, but no exam was performed and no appointment date is documented.",
+    "performed_date": null,
+    "review_date": null
+   },
+   {
+    "task_id": "task_2c3b6d71276f9991",
+    "relation": "scheduled_only",
+    "quotes": [
+     "Referred to: Westside Cardiology Group, 4100 W. Alder St, Suite 210",
+     "Prior authorization required by plan: YES - submitted 10/05/2026"
+    ],
+    "explanation": "The referral to Westside Cardiology was issued and prior authorization submitted, but there is no consult note or result. The consult has not been received.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

@@ -3,6 +3,9 @@ import { decideEdge } from "@/engine/commands";
 import { EntityIdParam, handle, idempotencyKey, ok, parse, patientForEntity, readJson, withActor } from "@/engine/http";
 import { CaseEdge } from "@/engine/schemas/contract";
 
+// One shared limit for every API route, so Vercel runs them all in one function that shares the demo clinic.
+export const maxDuration = 300;
+
 
 /** Accept or reject a proposed relationship: { actor, status, note? }. */
 export const POST = handle(async (req, ctx: { params: Promise<{ id: string }> }) => {

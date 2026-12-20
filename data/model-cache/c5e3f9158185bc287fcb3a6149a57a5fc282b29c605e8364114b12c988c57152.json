@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-29T23:54:36.749Z",
+ "output": {
+  "user_id": "usr_amara_chen",
+  "team": "Primary Care - Maple Street",
+  "reason": "Dr. Amara Chen authored the visit note and ordered the CT chest without contrast as part of her assessment/plan, so she is the documented ordering clinician responsible for the result.",
+  "quote": "I want imaging rather than empiric treatment alone."
+ }
+}

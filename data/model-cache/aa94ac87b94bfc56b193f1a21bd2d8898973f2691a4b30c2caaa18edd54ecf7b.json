@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-30T03:57:53.572Z",
+ "output": {
+  "user_id": null,
+  "team": null,
+  "reason": "The pathology report was submitted by Raj Patel, MD (Gastroenterology), who is not on the care team list. It was faxed to Northgate IM, but no document says who is responsible for arranging surveillance colonoscopy. Maria Alvarez's notes cover RUQ pain and the liver MRI only, not the colonoscopy, so ownership is unclear.",
+  "quote": null
+ }
+}

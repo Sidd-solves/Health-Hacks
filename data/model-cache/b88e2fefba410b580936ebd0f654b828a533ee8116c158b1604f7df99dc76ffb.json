@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-29T23:52:53.055Z",
+ "output": {
+  "user_id": "usr_nkechi_obi",
+  "team": "Clearwater Rheumatology",
+  "reason": "Dr. Obi authored the progress note that documents this plan item (repeat HRCT + full PFTs w/ DLCO in 3 months) and reviewed the HRCT with the patient. The note assigns scheduling to the 'front desk', which is not a listed care team member, so the clinician who documented the plan is the best owner.",
+  "quote": "Per radiology: repeat HRCT + full PFTs w/ DLCO in 3 months; front desk to schedule both for late April"
+ }
+}

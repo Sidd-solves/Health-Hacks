@@ -1,0 +1,43 @@
+{
+ "id": "gen-171",
+ "title": "Generated: due now, ovary",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2026-02-09T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen171_mensah",
+  "name": "Lucia Mensah",
+  "dob": "1983-01-28",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-171-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Ultrasound pelvis",
+   "author": "Naveen Rao, MD",
+   "organization": "Northgate Medical Center",
+   "occurredAt": "2025-12-28T12:05:00.000Z",
+   "documentedAt": "2025-12-28T12:12:00.000Z",
+   "availableAt": "2025-12-28T12:12:00.000Z",
+   "receivedAt": "2025-12-28T12:12:30.000Z",
+   "sourceName": "Northgate Medical Center (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: due_now. Follow-up kind: ovary."
+}

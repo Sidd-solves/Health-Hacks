@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-28T18:30:54.019Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "Recommend surveillance aortic ultrasound in 2-3 years.",
+    "description": "Surveillance aortic ultrasound recommended in 2-3 years for the 3.6 cm infrarenal AAA. It was captured only as part of the finding, not as a separate follow-up recommendation."
+   }
+  ]
+ }
+}

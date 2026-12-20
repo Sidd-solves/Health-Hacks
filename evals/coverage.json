@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-11-24",
-  "honestyNote": "Status reflects what tests prove TODAY. 'proof' names the test or script. Model accuracy on new inputs is NOT yet measured: no live model run has happened (no ANTHROPIC_API_KEY configured yet). Engine logic is proven with a labeled scripted test double.",
+  "updatedAt": "2026-11-30",
+  "honestyNote": "Existing cases use recorded Claude Sonnet 5.5 answers from live runs (225 fictional cases, Nov 2026; see Quality). Live analysis of brand-new documents is off in this preview (no API key), so new uploads are held with a clear notice. Patient explanations use reviewed templates. The engine's rules are proven by tests either way.",
   "legend": {
     "status": "working = proven by tests on the engine; working_offline = logic proven, needs a live model run to measure accuracy; simulated = deliberately simulated; partial = some parts missing; not_started",
     "externalDependency": "real | sandbox | simulated | none"
@@ -10,27 +10,27 @@
       "capability": "Hypothesis / concern extraction with documented status (no wording upgrade)",
       "whereUserSeesIt": "Case summary, concerns list, map",
       "origin": "reference-inspired (Tracer)",
-      "status": "working_offline",
+      "status": "working",
       "worksOnNewInput": {
-        "value": "unmeasured",
-        "proof": "src/engine/demo/mainDemo.test.ts; guards.test.ts (wording guard)"
+        "value": "measured",
+        "proof": "evals/latest.json: 225 fictional cases with real Sonnet 5.5 answers (task outcomes 100%, no wrong completions)"
       },
       "externalDependency": "none",
       "evidence": "Wording guard downgrades 'established' unless explicit unhedged language; tested.",
-      "limitation": "Model accuracy unmeasured until a live eval run."
+      "limitation": "This preview replays recorded answers; brand-new documents need the live model (API key)."
     },
     {
       "capability": "Result contextualization (linked to request, reason, concern, missing results)",
       "whereUserSeesIt": "Results inbox context panel",
       "origin": "reference-inspired (Tracer)",
-      "status": "working_offline",
+      "status": "working",
       "worksOnNewInput": {
-        "value": "unmeasured",
-        "proof": "mainDemo.test.ts (CT/CBC linked by rules); rules.test.ts (matching)"
+        "value": "measured",
+        "proof": "evals/latest.json: 225 fictional cases with real Sonnet 5.5 answers (task outcomes 100%, no wrong completions)"
       },
       "externalDependency": "none",
       "evidence": "Result-to-order linking is deterministic (order number, modality, site, laterality, dates).",
-      "limitation": "Live accuracy unmeasured."
+      "limitation": "This preview replays recorded answers; brand-new documents need the live model (API key)."
     },
     {
       "capability": "Unfinished / missing test detection",
@@ -75,14 +75,13 @@
       "capability": "AI visibility toggle (raw records vs enriched)",
       "whereUserSeesIt": "Patient workspace",
       "origin": "reference-inspired (Tracer)",
-      "status": "partial",
+      "status": "working",
       "worksOnNewInput": {
         "value": true,
         "proof": "CaseState carries raw documents and enriched facts separately"
       },
       "externalDependency": "none",
-      "evidence": "Engine provides both; toggle is UI (Sidd).",
-      "limitation": "UI not in engine scope."
+      "evidence": "Every case page has a Raw records / CareThread view switch; the engine serves both views."
     },
     {
       "capability": "Individual patient view + cross-patient worklist",
@@ -127,14 +126,14 @@
       "capability": "Incidental finding recognition",
       "whereUserSeesIt": "Separate findings, map branch",
       "origin": "reference-inspired (LookCloser)",
-      "status": "working_offline",
+      "status": "working",
       "worksOnNewInput": {
-        "value": "unmeasured",
-        "proof": "find_incidental post-check; mainDemo.test.ts (buried nodule)"
+        "value": "measured",
+        "proof": "evals/latest.json: 225 fictional cases with real Sonnet 5.5 answers (task outcomes 100%, no wrong completions)"
       },
       "externalDependency": "none",
       "evidence": "Multiple findings stay separate; each cites its sentence.",
-      "limitation": "Live recall unmeasured."
+      "limitation": "This preview replays recorded answers; brand-new documents need the live model (API key)."
     },
     {
       "capability": "Extraction of existing recommendations with timing (ranges kept, no invented deadlines)",
@@ -192,14 +191,14 @@
       "capability": "Review of subsequent notes/orders + evidence-based completion (false-completion catch)",
       "whereUserSeesIt": "Completion evidence panel",
       "origin": "reference-inspired (LookCloser) + our addition (rules gate)",
-      "status": "working_offline",
+      "status": "working",
       "worksOnNewInput": {
-        "value": "unmeasured",
-        "proof": "mainDemo.test.ts (ortho visit = against); rules.test.ts gateEvidence"
+        "value": "measured",
+        "proof": "evals/latest.json: 225 fictional cases with real Sonnet 5.5 answers (task outcomes 100%, no wrong completions)"
       },
       "externalDependency": "none",
       "evidence": "Model classifies; rules gate side, body part, modality, dates, appointment status; only a clinician verifies.",
-      "limitation": "Live classification accuracy unmeasured."
+      "limitation": "This preview replays recorded answers; brand-new documents need the live model (API key)."
     },
     {
       "capability": "Context-aware escalation proposals; no repeat alerts",
@@ -244,14 +243,14 @@
       "capability": "Practical barriers -> editable coordination proposal",
       "whereUserSeesIt": "Barrier card, next action",
       "origin": "our addition",
-      "status": "working_offline",
+      "status": "working",
       "worksOnNewInput": {
-        "value": "unmeasured",
-        "proof": "mainDemo.test.ts transport barrier"
+        "value": "measured",
+        "proof": "evals/latest.json: 225 fictional cases with real Sonnet 5.5 answers (task outcomes 100%, no wrong completions)"
       },
       "externalDependency": "simulated",
       "evidence": "Barriers need a cited source; addressing one never completes the follow-up.",
-      "limitation": "Live barrier recall unmeasured."
+      "limitation": "This preview replays recorded answers; brand-new documents need the live model (API key)."
     },
     {
       "capability": "Conflict detection with both passages",
@@ -270,14 +269,14 @@
       "capability": "Amended report -> reassessment",
       "whereUserSeesIt": "Task reopened banner",
       "origin": "our addition",
-      "status": "working_offline",
+      "status": "working",
       "worksOnNewInput": {
-        "value": "unmeasured",
-        "proof": "orchestrator rulesPass step 6"
+        "value": "measured",
+        "proof": "evals/latest.json: 225 fictional cases with real Sonnet 5.5 answers (task outcomes 100%, no wrong completions)"
       },
       "externalDependency": "none",
       "evidence": "Tasks whose evidence cited the corrected document are reopened with a reason.",
-      "limitation": ""
+      "limitation": "This preview replays recorded answers; brand-new documents need the live model (API key)."
     },
     {
       "capability": "Clarifying questions with recorded source",

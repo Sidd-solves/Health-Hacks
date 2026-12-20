@@ -1,0 +1,47 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-28T18:32:07.713Z",
+ "output": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "abdomen and pelvis",
+   "laterality": "none",
+   "exam_date": "2026-03-10",
+   "exam_date_quote": "Exam date/time: 03/10/2026 16:20",
+   "order_reference": "CT ABDOMEN AND PELVIS WITH IV CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "CT abdomen and pelvis with IV contrast for right upper quadrant pain reports no acute abnormality to explain the presenting symptoms and a 0.8 cm indeterminate hypodense liver lesion in segment 4. The report states no follow-up imaging is needed for this finding.",
+  "summary_quotes": [
+   "No acute abnormality to explain the presenting symptoms.",
+   "0.8 cm indeterminate hypodense liver lesion, segment 4. No follow-up imaging is needed for this finding."
+  ],
+  "values": [
+   {
+    "name": "Liver lesion size, hepatic segment 4",
+    "value": "0.8",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": "03/10/2026 16:20",
+    "quote": "Liver: 0.8 cm indeterminate hypodense lesion in hepatic segment 4."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "No acute abnormality to explain the presenting symptoms; 0.8 cm indeterminate hypodense liver lesion, segment 4, with no follow-up imaging needed for this finding.",
+   "author": "Ellen Marchetti, MD",
+   "quote": "0.8 cm indeterminate hypodense liver lesion, segment 4. No follow-up imaging is needed for this finding."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

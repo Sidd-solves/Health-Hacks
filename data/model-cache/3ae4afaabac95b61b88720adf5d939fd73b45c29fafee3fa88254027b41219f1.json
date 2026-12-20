@@ -1,0 +1,26 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-12-12T15:17:12.283Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "Fatty liver",
+    "status": "established",
+    "status_words": "A: Fatty liver, normal liver enzymes.",
+    "quote": "A: Fatty liver, normal liver enzymes.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [],
+  "appointments": [],
+  "suggested_reasons": [],
+  "awaited_records": [],
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-28T18:26:07.560Z",
+ "output": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "chest",
+   "laterality": "none",
+   "exam_date": "2025-12-21",
+   "exam_date_quote": "Exam date/time: 12/21/2025 11:20",
+   "order_reference": "CT CHEST WITHOUT CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Noncontrast chest CT for cough and fever reports a 9 mm solid nodule in the left upper lobe and no consolidation. The impression states no acute abnormality to explain the presenting symptoms and recommends follow-up chest CT.",
+  "summary_quotes": [
+   "No acute abnormality to explain the presenting symptoms.",
+   "9 mm solid nodule, left upper lobe. Recommend follow-up chest CT."
+  ],
+  "values": [
+   {
+    "name": "Left upper lobe solid nodule size",
+    "value": "9",
+    "unit": "mm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Lungs: 9 mm solid nodule in the left upper lobe (series 3, image 22). No consolidation."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "No acute abnormality to explain the presenting symptoms; 9 mm solid nodule in the left upper lobe with follow-up chest CT recommended.",
+   "author": "Naveen Rao, MD",
+   "quote": "9 mm solid nodule, left upper lobe. Recommend follow-up chest CT."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

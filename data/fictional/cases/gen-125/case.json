@@ -1,0 +1,56 @@
+{
+ "id": "gen-125",
+ "title": "Generated: wrong exam, adrenal",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2027-01-28T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen125_gallagher",
+  "name": "Gabriel Gallagher",
+  "dob": "1952-11-14",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-125-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "CT abdomen with contrast",
+   "author": "Samuel Okoro, MD",
+   "organization": "Riverbend Outpatient Imaging",
+   "occurredAt": "2025-12-24T13:35:00.000Z",
+   "documentedAt": "2025-12-24T13:27:00.000Z",
+   "availableAt": "2025-12-24T13:27:00.000Z",
+   "receivedAt": "2025-12-24T13:27:30.000Z",
+   "sourceName": "Riverbend Outpatient Imaging (demo data)"
+  },
+  {
+   "fixtureId": "gen-125-d2",
+   "file": "docs/d2-later.txt",
+   "type": "imaging_report",
+   "title": "Chest CT, noncontrast",
+   "author": "Omar Farouk, MD",
+   "organization": "Riverbend Outpatient Imaging",
+   "occurredAt": "2026-12-24T11:00:00.000Z",
+   "documentedAt": "2026-12-24T13:00:00.000Z",
+   "availableAt": "2026-12-24T13:00:00.000Z",
+   "receivedAt": "2026-12-24T13:30:00.000Z",
+   "sourceName": "Riverbend Outpatient Imaging (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: wrong_exam. Follow-up kind: adrenal."
+}

@@ -1,0 +1,43 @@
+{
+ "id": "gen-040",
+ "title": "Generated: overdue, breast",
+ "scenarios": [],
+ "split": "heldout",
+ "demoStartClock": "2026-09-22T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen040_gallagher",
+  "name": "Fatima Gallagher",
+  "dob": "1961-11-12",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-040-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Diagnostic mammogram",
+   "author": "Naveen Rao, MD",
+   "organization": "Lakeview Imaging Center",
+   "occurredAt": "2026-02-03T18:48:00.000Z",
+   "documentedAt": "2026-02-03T18:34:00.000Z",
+   "availableAt": "2026-02-03T18:34:00.000Z",
+   "receivedAt": "2026-02-03T18:34:30.000Z",
+   "sourceName": "Lakeview Imaging Center (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: overdue. Follow-up kind: breast."
+}

@@ -1,0 +1,21 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-29T23:41:57.448Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_7b77f79f2821a230",
+    "relation": "clinician_reviewed_complete",
+    "quotes": [
+     "Pelvic US 5/4 reviewed: simple R ovarian cyst 2.8 cm, physiologic per radiology, no f/u imaging needed."
+    ],
+    "explanation": "The clinician documents reviewing a pelvic ultrasound dated 5/4 and states no follow-up imaging is needed. The note does not say whether the ultrasound was transabdominal, transvaginal, or both, and it describes a right ovarian cyst rather than the left adnexal fullness in the task. The clinician review and no-further-imaging statement is the only basis for marking this complete.",
+    "performed_date": "2026-05-04",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

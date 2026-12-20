@@ -1,0 +1,44 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@5",
+ "recordedAt": "2026-11-30T00:14:58.345Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Borderline high thyroid level (4.9); recheck thyroid level in about three months",
+    "quote": "Your thyroid number came back a little high today, 4.9.",
+    "location": null,
+    "laterality": "none",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "We'll recheck your thyroid level in about three months, and if it's still up we'll talk about treatment.",
+     "modality": "thyroid level recheck",
+     "body_site": null,
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in about three months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 3,
+      "max_value": null,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

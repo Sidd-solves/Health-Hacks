@@ -1,0 +1,58 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-12-01T03:23:04.908Z",
+ "output": {
+  "descriptor": {
+   "modality": "ultrasound",
+   "body_site": "thyroid",
+   "laterality": "bilateral",
+   "exam_date": "2026-10-15",
+   "exam_date_quote": "Exam and report date: 10/15/2026",
+   "order_reference": "THYROID ULTRASOUND",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Thyroid ultrasound describes a simple cyst in the right thyroid lobe with no further imaging follow-up needed for the cyst, and a separate 1.2 cm solid nodule in the LEFT thyroid lobe with repeat thyroid ultrasound recommended in 6 weeks. The report also states the chest CT is only scheduled and has not been performed.",
+  "summary_quotes": [
+   "Finding A: A simple cyst in the right thyroid lobe. No further imaging follow-up is needed for this cyst.",
+   "Finding B: A separate 1.2 cm solid nodule in the LEFT thyroid lobe. Recommend repeat thyroid ultrasound in 6 weeks for this left nodule.",
+   "The chest CT is only scheduled; it has not been performed."
+  ],
+  "values": [
+   {
+    "name": "Left thyroid lobe solid nodule size",
+    "value": "1.2",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Finding B: A separate 1.2 cm solid nodule in the LEFT thyroid lobe."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "Simple right thyroid lobe cyst needs no further imaging follow-up; separate 1.2 cm solid left thyroid lobe nodule with repeat thyroid ultrasound recommended in 6 weeks.",
+   "author": "Fictional Review Radiologist",
+   "quote": "Recommend repeat thyroid ultrasound in 6 weeks for this left nodule."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [
+   {
+    "description": "This report says the chest CT is only scheduled and not performed, but the earlier CT chest report documents the exam as performed on 03/09/2026.",
+    "quote_in_this_document": "The chest CT is only scheduled; it has not been performed.",
+    "other_document_id": "doc_4585a57d1a8c0c86",
+    "quote_in_other_document": "Exam date: 03/09/2026 09:20"
+   }
+  ],
+  "confidence": {
+   "level": "medium",
+   "uncertainty": [
+    "conflicting_records",
+    "ambiguous_language"
+   ],
+   "would_resolve": "Clarify which chest CT the statement refers to (a new follow-up CT vs. the 03/09/2026 CT) and confirm the patient identity/MRN, which this report lacks."
+  },
+  "embedded_instructions": []
+ }
+}

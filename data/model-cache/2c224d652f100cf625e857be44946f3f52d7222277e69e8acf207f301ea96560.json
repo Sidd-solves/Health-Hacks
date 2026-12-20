@@ -1,0 +1,53 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-29T23:42:43.646Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "Atypical pigmented lesion, L upper back",
+    "status": "investigating",
+    "status_words": "Atypical pigmented lesion, upper back - evaluate/biopsy",
+    "quote": "Reason: Atypical pigmented lesion, upper back - evaluate/biopsy",
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language"
+     ],
+     "would_resolve": "Laterality (L) is not stated in this record; the referring note would confirm it is the same lesion."
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "Referral to dermatology (Summit Dermatology Group)",
+    "kind": "referral",
+    "quote": "Referral source: Brightwater Community Clinic (Dr. L. Goldstein-Ortiz), received 05/12/2026",
+    "reason_quote": "Reason: Atypical pigmented lesion, upper back - evaluate/biopsy",
+    "reason": "Atypical pigmented lesion, upper back - evaluate/biopsy",
+    "concern_labels": [
+     "Atypical pigmented lesion, L upper back"
+    ],
+    "ordered_date": null,
+    "status_words": "received 05/12/2026",
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [
+   {
+    "quote": "Appointment: 06/02/2026 09:30   Provider: Hollis Raines, MD   Type: New patient + possible biopsy",
+    "date": "2026-06-02T09:30:00",
+    "status": "canceled",
+    "status_quote": "Status: CANCELED",
+    "purpose": "Atypical pigmented lesion, upper back - evaluate/biopsy",
+    "purpose_quote": "Reason: Atypical pigmented lesion, upper back - evaluate/biopsy",
+    "department": "Summit Dermatology Group",
+    "procedure_performed": null
+   }
+  ],
+  "suggested_reasons": [],
+  "awaited_records": [],
+  "embedded_instructions": []
+ }
+}

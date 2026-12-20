@@ -1,0 +1,43 @@
+{
+ "id": "gen-038",
+ "title": "Generated: no timing, renal",
+ "scenarios": [],
+ "split": "heldout",
+ "demoStartClock": "2026-01-07T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen038_ivanova",
+  "name": "Beatriz Ivanova",
+  "dob": "1953-06-16",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-038-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "CT abdomen and pelvis with contrast",
+   "author": "Renee Dubois, MD",
+   "organization": "Bayside Diagnostic Imaging",
+   "occurredAt": "2025-11-08T09:05:00.000Z",
+   "documentedAt": "2025-11-08T09:12:00.000Z",
+   "availableAt": "2025-11-08T09:12:00.000Z",
+   "receivedAt": "2025-11-08T09:12:30.000Z",
+   "sourceName": "Bayside Diagnostic Imaging (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: no_timing. Follow-up kind: renal."
+}

@@ -1,0 +1,11 @@
+{
+ "step": "propose_escalation",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_escalation@2",
+ "recordedAt": "2026-12-01T03:18:11.431Z",
+ "output": {
+  "what": "Ask Dr. Amara Chen to confirm ownership of the outstanding CBC with differential (ordered 2026-04-06) and the follow-up on its result.",
+  "why": "The CBC with differential result has not been received, and the order date of 2026-04-06 is past CareThread's 21-day expected-result window. Dr. Amara Chen is only a suggested owner, so ownership is not confirmed. This is an administrative flag, not clinical urgency.",
+  "draft": "Hello Dr. Chen, CareThread shows that the result for the CBC with differential ordered on 2026-04-06 has not been received. Under CareThread policy, results are expected within 21 days of the order. You are listed as the suggested owner of this item. Could you please confirm whether you are the right owner for tracking this result, or let us know who should be? This is an administrative follow-up request and does not indicate clinical urgency. Thank you."
+ }
+}

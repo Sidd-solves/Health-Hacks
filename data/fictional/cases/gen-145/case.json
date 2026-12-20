@@ -1,0 +1,43 @@
+{
+ "id": "gen-145",
+ "title": "Generated: due now, thyroid",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2026-03-07T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen145_friedman",
+  "name": "Desmond Friedman",
+  "dob": "1957-12-11",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-145-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Ultrasound thyroid",
+   "author": "Naveen Rao, MD",
+   "organization": "Northgate Medical Center",
+   "occurredAt": "2026-02-06T18:20:00.000Z",
+   "documentedAt": "2026-02-06T18:20:00.000Z",
+   "availableAt": "2026-02-06T18:20:00.000Z",
+   "receivedAt": "2026-02-06T18:20:30.000Z",
+   "sourceName": "Northgate Medical Center (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: due_now. Follow-up kind: thyroid."
+}

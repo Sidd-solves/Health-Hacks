@@ -1,0 +1,24 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-30T00:11:03.417Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_9603c08994e94afb",
+    "relation": "satisfies",
+    "quotes": [
+     "MRI LIVER WITH AND WITHOUT CONTRAST",
+     "Exam date: 07/08/2026",
+     "Indication: Follow-up of segment 6 liver lesion seen on ultrasound 04/06/2026.",
+     "Impression: Segment 6 lesion is a typical benign hemangioma. No further imaging follow-up is recommended."
+    ],
+    "explanation": "A liver MRI with and without contrast was performed on 2026-07-08 for follow-up of the segment 6 lesion. This is the same modality and body site the task requested, and it was done after the ultrasound on 04/06/2026. The radiologist's report says no further imaging follow-up is recommended. That is a radiology report, not a documented clinician review, so the relation is satisfies rather than clinician_reviewed_complete.",
+    "performed_date": "2026-07-08",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

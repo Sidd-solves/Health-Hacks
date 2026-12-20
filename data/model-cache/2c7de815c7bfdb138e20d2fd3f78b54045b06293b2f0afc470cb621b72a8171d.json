@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-30T00:12:44.357Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "due for pneumococcal vaccine, will give at next visit once fully recovered",
+    "description": "Pneumococcal vaccine is due and planned for administration at the next visit once the patient has fully recovered; no date was given beyond 'next visit'."
+   }
+  ]
+ }
+}

@@ -1,0 +1,136 @@
+{
+ "contextualize_result|CT abdomen with contrast": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "abdomen",
+   "laterality": "left",
+   "exam_date": "2025-10-30",
+   "exam_date_quote": "Exam date/time: 10/30/2025 11:05",
+   "order_reference": "CT ABDOMEN WITH IV CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; 0.8 cm indeterminate left adrenal nodule. Recommend dedicated adrenal protocol CT in 12 months.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. 0.8 cm indeterminate left adrenal nodule. Recommend dedicated adrenal protocol CT in 12 months."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|CT abdomen with contrast": {
+  "findings": [
+   {
+    "description": "0.8 cm indeterminate left adrenal nodule",
+    "quote": "Adrenals: 0.8 cm indeterminate nodule of the left adrenal gland.",
+    "location": "abdomen",
+    "laterality": "left",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend dedicated adrenal protocol CT in 12 months.",
+     "modality": "CT",
+     "body_site": "adrenal",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 12 months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 12,
+      "max_value": null,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "contextualize_result|CT adrenal protocol": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "abdomen",
+   "laterality": "left",
+   "exam_date": "2026-10-31",
+   "exam_date_quote": "Exam date/time: 10/31/2026 11:00",
+   "order_reference": "CT ADRENAL PROTOCOL",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "The 0.8 cm left adrenal nodule is stable, consistent with adenoma. No further follow-up is needed.",
+  "summary_quotes": [
+   "1. The 0.8 cm left adrenal nodule is stable, consistent with adenoma. No further follow-up is needed."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|CT adrenal protocol": {
+  "findings": [
+   {
+    "description": "The 0.8 cm left adrenal nodule is stable, consistent with adenoma",
+    "quote": "The 0.8 cm left adrenal nodule is stable, consistent with adenoma.",
+    "location": "abdomen",
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "No further follow-up is needed.",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "review_completion|CT adrenal protocol": {
+  "assessments": [
+   {
+    "task_id": "$TASK[adrenal]",
+    "relation": "satisfies",
+    "quotes": [
+     "CT ADRENAL PROTOCOL",
+     "Exam date/time: 10/31/2026 11:00"
+    ],
+    "explanation": "The recommended CT was performed on 10/31/2026.",
+    "performed_date": "2026-10-31",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "CT abdomen with contrast": "Patient: CASTILLO, ARJUN MRN: FIC-615123 DOB: 04/02/1968 PINECREST REGIONAL MEDICAL CENTER - DEPARTMENT OF RADIOLOGY CT ",
+  "CT adrenal protocol": "Patient: CASTILLO, ARJUN MRN: FIC-615123 DOB: 04/02/1968 Exam date/time: 10/31/2026 11:00 PINECREST REGIONAL MEDICAL CEN"
+ }
+}
