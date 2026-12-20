@@ -1,0 +1,56 @@
+{
+ "id": "gen-098",
+ "title": "Generated: completed, adrenal",
+ "scenarios": [],
+ "split": "heldout",
+ "demoStartClock": "2026-12-02T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen098_duarte",
+  "name": "Desmond Duarte",
+  "dob": "1979-07-08",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-098-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "CT abdomen with contrast",
+   "author": "Omar Farouk, MD",
+   "organization": "Pinecrest Regional Medical Center",
+   "occurredAt": "2025-11-21T09:35:00.000Z",
+   "documentedAt": "2025-11-21T09:27:00.000Z",
+   "availableAt": "2025-11-21T09:27:00.000Z",
+   "receivedAt": "2025-11-21T09:27:30.000Z",
+   "sourceName": "Pinecrest Regional Medical Center (demo data)"
+  },
+  {
+   "fixtureId": "gen-098-d2",
+   "file": "docs/d2-later.txt",
+   "type": "imaging_report",
+   "title": "CT adrenal protocol",
+   "author": "Samuel Okoro, MD",
+   "organization": "Pinecrest Regional Medical Center",
+   "occurredAt": "2026-11-22T11:00:00.000Z",
+   "documentedAt": "2026-11-22T13:00:00.000Z",
+   "availableAt": "2026-11-22T13:00:00.000Z",
+   "receivedAt": "2026-11-22T13:30:00.000Z",
+   "sourceName": "Pinecrest Regional Medical Center (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: completed. Follow-up kind: adrenal."
+}

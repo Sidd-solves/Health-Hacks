@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-29T23:48:57.292Z",
+ "output": {
+  "detected_type": "lab_report",
+  "patient_name": "LINDQVIST, REBECCA",
+  "patient_name_quote": "LINDQVIST, REBECCA",
+  "patient_dob": "1988-09-27",
+  "patient_dob_quote": "DOB 09/27/1988",
+  "occurred": {
+   "date": "2026-06-05T07:12",
+   "quote": "Collected 06/05/2026 07:12"
+  },
+  "documented": {
+   "date": "2026-06-05T13:48",
+   "quote": "Final 06/05/2026 13:48"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "CHAUDHRY, SAMIR MD",
+  "author_quote": "Ordering: CHAUDHRY, SAMIR MD",
+  "organization": "NORTHFIELD HOSPITAL LABORATORY",
+  "organization_quote": "NORTHFIELD HOSPITAL LABORATORY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

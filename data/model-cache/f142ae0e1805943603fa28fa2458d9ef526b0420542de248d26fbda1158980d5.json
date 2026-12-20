@@ -1,0 +1,30 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-12-01T03:18:04.043Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "finding",
+    "quote": "FERRITIN 6 L ng/mL 15-150",
+    "description": "Ferritin markedly low (6 ng/mL, ref 15-150), flagged L; lab comment notes it is below reference range. Abnormal result needing clinician review/follow-up."
+   },
+   {
+    "kind": "finding",
+    "quote": "HEMOGLOBIN 10.6 L g/dL 12.0-15.5",
+    "description": "Low hemoglobin (10.6) with low hematocrit and low MCV 72; microcytic indices per lab comment. Abnormal result needing clinician follow-up."
+   },
+   {
+    "kind": "finding",
+    "quote": "Comment: Microcytic indices. Ferritin below reference range.",
+    "description": "Lab comment flagging microcytic indices and low ferritin; no follow-up action documented in the report."
+   },
+   {
+    "kind": "finding",
+    "quote": "WBC 12.1 H x10^3/uL 4.0-11.0",
+    "description": "Mildly elevated WBC (12.1) and platelets 412 H also flagged abnormal; no documented follow-up."
+   }
+  ]
+ }
+}

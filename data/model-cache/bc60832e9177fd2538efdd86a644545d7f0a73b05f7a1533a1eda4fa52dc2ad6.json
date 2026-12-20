@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-28T18:26:58.657Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "decision",
+    "quote": "Plan: continue lisinopril.",
+    "description": "Documented plan to continue lisinopril for controlled hypertension; no changes, dates, or follow-up interval stated."
+   }
+  ]
+ }
+}

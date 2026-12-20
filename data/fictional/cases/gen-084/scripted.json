@@ -1,0 +1,54 @@
+{
+ "contextualize_result|Chest CT, noncontrast": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "chest",
+   "laterality": "left",
+   "exam_date": "2025-10-03",
+   "exam_date_quote": "Exam date/time: 10/03/2025 16:35",
+   "order_reference": "CT CHEST WITHOUT CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; 7 mm solid nodule, left upper lobe. No follow-up needed.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. 7 mm solid nodule, left upper lobe. No follow-up imaging is needed for this finding."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Chest CT, noncontrast": {
+  "findings": [
+   {
+    "description": "7 mm solid nodule, left upper lobe",
+    "quote": "Lungs: 7 mm solid nodule in the left upper lobe (series 3, image 49). No consolidation.",
+    "location": "chest",
+    "laterality": "left",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "No follow-up imaging is needed for this finding.",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Chest CT, noncontrast": "Patient: LINDQVIST, THEO MRN: FIC-321633 DOB: 09/22/1961 LAKEVIEW IMAGING CENTER - DEPARTMENT OF RADIOLOGY CT CHEST WITH"
+ }
+}

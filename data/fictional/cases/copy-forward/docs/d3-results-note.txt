@@ -1,0 +1,9 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+Fernwood Internal Medicine
+Result Note
+
+Graham Pellerin  DOB 06/06/1958  MRN FIC-114703
+03/24/2026  Rosalind Achebe, MD
+
+F/u CT chest 3/16 reviewed. RML nodule completely resolved - was inflammatory. Radiology recommends no further imaging. Called pt, he is relieved; cough gone since Dec. Nodule f/u complete - no further action needed.

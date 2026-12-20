@@ -1,0 +1,23 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-28T18:32:43.086Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_02e3212c1d85bcbe",
+    "relation": "satisfies",
+    "quotes": [
+     "CT CHEST WITHOUT CONTRAST",
+     "Exam date/time: 10/13/2026 11:00",
+     "Previously noted 6 mm right upper lobe nodule is unchanged."
+    ],
+    "explanation": "The report documents a chest CT performed on 10/13/2026, about 12 months after the prior CT of 10/12/2025. It re-evaluates the same 6 mm right upper lobe nodule, so the same exam (modality and site) was performed. The statement 'No further follow-up is needed' comes from the radiology report, not from a clinician documenting review of the result, so this is not clinician_reviewed_complete.",
+    "performed_date": "2026-10-13",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

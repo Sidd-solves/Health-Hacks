@@ -1,0 +1,43 @@
+{
+ "id": "gen-090",
+ "title": "Generated: no timing, aorta",
+ "scenarios": [],
+ "split": "heldout",
+ "demoStartClock": "2026-04-27T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen090_andersen",
+  "name": "Carlos Andersen",
+  "dob": "1969-11-08",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-090-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Ultrasound abdominal aorta",
+   "author": "Renee Dubois, MD",
+   "organization": "Pinecrest Regional Medical Center",
+   "occurredAt": "2026-02-26T17:05:00.000Z",
+   "documentedAt": "2026-02-26T17:12:00.000Z",
+   "availableAt": "2026-02-26T17:12:00.000Z",
+   "receivedAt": "2026-02-26T17:12:30.000Z",
+   "sourceName": "Pinecrest Regional Medical Center (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: no_timing. Follow-up kind: aorta."
+}

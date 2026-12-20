@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-29T23:56:31.370Z",
+ "output": {
+  "user_id": "usr_fatima_rahimi",
+  "team": "Eastgate Primary Care",
+  "reason": "Dr. Rahimi ordered the exercise stress echocardiogram referral to Westside Cardiology in her office visit note and is the documented responsible clinician.",
+  "quote": "Exercise stress echocardiogram via referral to Westside Cardiology, ideally in the next 2-4 weeks"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-12-12T15:17:22.456Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "order",
+    "quote": "Start ferrous sulfate 325 mg daily.",
+    "description": "Medication started: ferrous sulfate 325 mg daily for iron deficiency anemia; not captured among extracted orders."
+   },
+   {
+    "kind": "finding",
+    "quote": "Hgb 10.1 (L), ferritin 7 (L). Stool guaiac positive.",
+    "description": "Abnormal results: low hemoglobin, low ferritin, and positive stool guaiac (positive FOBT) supporting the GI evaluation."
+   }
+  ]
+ }
+}

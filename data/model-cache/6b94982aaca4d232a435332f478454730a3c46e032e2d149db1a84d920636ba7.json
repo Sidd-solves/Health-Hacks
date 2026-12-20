@@ -1,0 +1,47 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-28T18:24:18.454Z",
+ "output": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "abdomen and pelvis",
+   "laterality": "none",
+   "exam_date": "2025-10-06",
+   "exam_date_quote": "Exam date/time: 10/06/2025 08:35",
+   "order_reference": "CT ABDOMEN AND PELVIS WITH IV CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "CT abdomen and pelvis with IV contrast for right upper quadrant pain reports no acute abnormality to explain the presenting symptoms and a 0.8 cm indeterminate hypodense liver lesion in segment 7, with MRI of the liver recommended for characterization.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. 0.8 cm indeterminate hypodense liver lesion, segment 7. Recommend MRI of the liver for characterization."
+  ],
+  "values": [
+   {
+    "name": "Liver lesion size",
+    "value": "0.8 cm",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Liver: 0.8 cm indeterminate hypodense lesion in hepatic segment 7."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "No acute abnormality to explain the presenting symptoms; 0.8 cm indeterminate hypodense liver lesion in segment 7; MRI of the liver recommended for characterization.",
+   "author": "Ingrid Halvorsen, MD",
+   "quote": "2. 0.8 cm indeterminate hypodense liver lesion, segment 7. Recommend MRI of the liver for characterization."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

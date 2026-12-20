@@ -1,0 +1,22 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-29T23:45:38.350Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_c07186d75fc2f10c",
+    "relation": "declined",
+    "quotes": [
+     "She understands the risks, including that a stool test can miss polyps and cancer, and declines repeat colonoscopy.",
+     "Shared decision documented; she knows she can change her mind at any time."
+    ],
+    "explanation": "The PCP documented a discussion of the inadequate 2025 colonoscopy and the recommended repeat with 2-day prep. The patient understood the risks and declined repeat colonoscopy, preferring a stool-based test (mt-sDNA kit ordered). No repeat colonoscopy was performed.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

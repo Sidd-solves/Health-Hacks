@@ -1,0 +1,60 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-12-12T15:16:58.282Z",
+ "output": {
+  "descriptor": {
+   "modality": "CT chest low dose lung cancer screening",
+   "body_site": "chest",
+   "laterality": "left",
+   "exam_date": "2026-05-06",
+   "exam_date_quote": "EXAM DATE: 05/06/2026",
+   "order_reference": "ACC# LR-2280415",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Low dose screening CT chest reports a 9 mm part-solid nodule in the left upper lobe with a 7 mm solid component, new since 2025. Impression is Lung-RADS 4A, suspicious, with a recommendation for PET/CT.",
+  "summary_quotes": [
+   "9 mm part-solid nodule, left upper lobe, solid",
+   "component 7 mm. New since 2025.",
+   "IMPRESSION: Lung-RADS 4A, suspicious.",
+   "Recommend PET/CT."
+  ],
+  "values": [
+   {
+    "name": "Nodule size",
+    "value": "9 mm",
+    "unit": "mm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "FINDINGS: 9 mm part-solid nodule, left upper lobe, solid"
+   },
+   {
+    "name": "Solid component size",
+    "value": "7 mm",
+    "unit": "mm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "component 7 mm. New since 2025."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "Lung-RADS 4A, suspicious. Recommend PET/CT.",
+   "author": "Owen Park, MD",
+   "quote": "IMPRESSION: Lung-RADS 4A, suspicious."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "medium",
+   "uncertainty": [
+    "unclear_timing",
+    "missing_source_info"
+   ],
+   "would_resolve": "The prior 2025 exam date is not given, and the fax header shows a transmission date (OCT-14-2026) that differs from the exam date; confirming against the original report would resolve these."
+  },
+  "embedded_instructions": []
+ }
+}

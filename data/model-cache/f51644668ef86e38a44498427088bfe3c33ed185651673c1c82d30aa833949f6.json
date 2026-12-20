@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-28T22:44:37.193Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "decision",
+    "quote": "No further follow-up is needed.",
+    "description": "Radiologist documents that no further follow-up imaging is needed for the resolved right ovarian cyst."
+   }
+  ]
+ }
+}

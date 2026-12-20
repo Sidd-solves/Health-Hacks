@@ -1,0 +1,11 @@
+{
+ "step": "propose_escalation",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_escalation@2",
+ "recordedAt": "2026-12-12T14:17:41.311Z",
+ "output": {
+  "what": "Ask Care Coordination to identify and assign an owner for the recommended follow-up renal ultrasound, currently unassigned.",
+  "why": "The report recommends a follow-up renal ultrasound in 6 months to document stability of a 2.4 cm minimally complex left renal cyst (Bosniak IIF); 6 months after the Jan 14, 2026 CT abdomen and pelvis is Jul 14, 2026, and no owner is documented.",
+  "draft": "Ownership clarification needed: The Jan 14, 2026 CT abdomen and pelvis with contrast recommends a \"follow-up renal ultrasound in 6 months to document stability\" of a 2.4 cm minimally complex left renal cyst (Bosniak IIF). Six months from the CT date is Jul 14, 2026. No responsible owner is documented for ordering or scheduling this ultrasound. Please confirm who will own this follow-up (e.g., ordering clinician or primary care) and record the assignment in the chart. This draft is for human review; nothing has been sent."
+ }
+}

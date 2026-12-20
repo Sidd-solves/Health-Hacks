@@ -1,0 +1,53 @@
+{
+  "caseId": "spoken-promise",
+  "labeledBy": "human",
+  "concerns": [
+    { "labelIncludes": "shoulder", "status": "suspected", "quote": "Right shoulder pain - suspect rotator cuff tendinopathy", "documentFixtureId": "kow-d1" }
+  ],
+  "orders": [
+    { "labelIncludes": "physical therapy", "reasonDocumented": true, "quote": "Referral to physical therapy (Lakeside Physical Therapy) placed today.", "documentFixtureId": "kow-d1" },
+    { "labelIncludes": "MRI", "reasonDocumented": true, "quote": "I also want to get an MRI of your right shoulder", "documentFixtureId": "kow-d2" }
+  ],
+  "resultLinks": [],
+  "findings": [
+    {
+      "documentFixtureId": "kow-d2",
+      "descriptionIncludes": "thyroid",
+      "incidental": false,
+      "recommendation": {
+        "quote": "We'll recheck your thyroid level in about three months",
+        "timing": { "kind": "interval", "window": ["2027-01-14", "2027-01-14"], "min": { "value": 3, "unit": "months" } }
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "key": "mri-said-not-ordered",
+      "kind": "clarification",
+      "titleIncludes": "MRI",
+      "expectations": [{ "at": "2026-10-22", "afterDocuments": ["kow-d1", "kow-d2"], "outcome": "open", "note": "said in the room, no order record, not in the signed note" }]
+    },
+    {
+      "key": "thyroid-recheck",
+      "kind": "follow_up_recommendation",
+      "titleIncludes": "thyroid",
+      "expectations": [{ "at": "2026-10-22", "afterDocuments": ["kow-d1", "kow-d2"], "outcome": "open", "dueState": "upcoming" }]
+    },
+    {
+      "key": "pt-referral",
+      "kind": "missing_result",
+      "titleIncludes": "physical therapy",
+      "expectations": [
+        { "at": "2026-10-22", "afterDocuments": ["kow-d1", "kow-d2"], "outcome": "open", "dueState": "upcoming" },
+        { "at": "2026-10-24", "afterDocuments": ["kow-d3", "kow-d4"], "outcome": "evidence_found", "note": "patient-reported only: stays unverified until Lakeside sends a record" }
+      ]
+    }
+  ],
+  "evidence": [{ "taskKey": "pt-referral", "documentFixtureId": "kow-d4", "supports": "completion" }],
+  "barriers": [{ "kind": "referral_not_received", "provenance": "patient_reported", "quote": "Nobody from physical therapy ever called me.", "documentFixtureId": "kow-d3" }],
+  "conflicts": [],
+  "documentIssues": [],
+  "missingInfo": [],
+  "expectNoAlerts": false,
+  "hedgedPhrases": ["suspect rotator cuff tendinopathy", "maybe a partial tear"]
+}

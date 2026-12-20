@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-30T00:30:42.510Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "keep taking the lisinopril",
+    "description": "Clinician instructs the patient to continue lisinopril for blood pressure; this is an ongoing medication instruction that was not captured."
+   }
+  ]
+ }
+}

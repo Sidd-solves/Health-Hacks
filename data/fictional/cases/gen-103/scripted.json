@@ -1,0 +1,71 @@
+{
+ "contextualize_result|Ultrasound pelvis": {
+  "descriptor": {
+   "modality": "ultrasound",
+   "body_site": "pelvis",
+   "laterality": "right",
+   "exam_date": "2026-02-08",
+   "exam_date_quote": "Exam date/time: 02/08/2026 13:20",
+   "order_reference": "ULTRASOUND PELVIS TRANSVAGINAL",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; 2.1 cm complex right ovarian cyst. Recommend follow-up pelvic ultrasound.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. 2.1 cm complex right ovarian cyst. Recommend follow-up pelvic ultrasound."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Ultrasound pelvis": {
+  "findings": [
+   {
+    "description": "2.1 cm complex right ovarian cyst",
+    "quote": "Ovaries: 2.1 cm complex cyst in the right ovary with a thin septation.",
+    "location": "pelvis",
+    "laterality": "right",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend follow-up pelvic ultrasound.",
+     "modality": "ultrasound",
+     "body_site": "pelvis",
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Ultrasound pelvis": "Patient: LINDQVIST, YUKI MRN: FIC-801366 DOB: 03/21/1975 BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY ULTRASOUND"
+ }
+}

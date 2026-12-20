@@ -1,0 +1,37 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-28T18:33:02.909Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "viral pharyngitis",
+    "status": "established",
+    "status_words": "Assessment: viral pharyngitis.",
+    "quote": "Assessment: viral pharyngitis.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [],
+  "appointments": [
+   {
+    "quote": "Date of visit: 09/16/2025",
+    "date": "2025-09-16",
+    "status": "attended",
+    "status_quote": "Date of visit: 09/16/2025",
+    "purpose": "sore throat for three days",
+    "purpose_quote": "Reason for visit: sore throat for three days.",
+    "department": "OUTPATIENT CLINIC",
+    "procedure_performed": null
+   }
+  ],
+  "suggested_reasons": [],
+  "awaited_records": [],
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-29T23:42:31.476Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Atypical pigmented lesion, L upper back, 8 x 6 mm macule with irregular border, two shades of brown with darker eccentric area; asymmetry, border irregularity, color variation, evolving",
+    "quote": "Atypical pigmented lesion, L upper back (asymmetry, border irregularity, color variation, evolving) - concerning, needs dermatology eval + biopsy.",
+    "location": "Upper L back",
+    "laterality": "left",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Referral to dermatology (Summit Dermatology Group) for evaluation and biopsy, urgent - seen within 2-4 wks",
+     "modality": "dermatology referral for evaluation and biopsy",
+     "body_site": "L upper back",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "within 2-4 wks",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 2,
+      "max_value": 4,
+      "unit": "weeks",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

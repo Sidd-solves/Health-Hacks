@@ -1,0 +1,12 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: NGUYEN, AHMED     MRN: FIC-499406     DOB: 02/07/1964
+Date of visit: 02/23/2029
+
+NORTHGATE MEDICAL CENTER - OUTPATIENT CLINIC
+VISIT NOTE
+
+Reason for visit: sore throat for three days.
+
+Assessment: viral pharyngitis. Plan: fluids, rest, acetaminophen.
+
+Signed: Helen Osei, MD

@@ -1,0 +1,29 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-28T18:27:53.790Z",
+ "output": {
+  "findings": [
+   {
+    "description": "1.6 cm indeterminate hypodense liver lesion, segment 8",
+    "quote": "2. 1.6 cm indeterminate hypodense liver lesion, segment 8. No follow-up imaging is needed for this finding.",
+    "location": "hepatic segment 8, liver",
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "No follow-up imaging is needed for this finding.",
+    "recommendation": null,
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language"
+     ],
+     "would_resolve": "Clarification from the radiologist on why an indeterminate lesion needs no follow-up imaging; the report states no follow-up is needed, but the lesion is described as indeterminate with no comparison available."
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,25 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+Ridgeline Family Practice
+Office Visit
+
+Pt: Gerald Ashworth   DOB 1/30/59   MRN FIC-550913
+Date: 6/30/2026   Seen by: Colleen Beaumont, DO
+
+CC: "my neck feels full" + med check
+
+S: 67M. Notes sense of fullness at base of neck x 2-3 mo, worse when buttoning collar. No dysphagia/odynophagia, no hoarseness. Had ED visit in Jan for diverticulitis, completed augmentin, no recurrence, BMs normal now. HTN well controlled on lisinopril 20.
+
+O: BP 134/82 HR 70 Wt 94 kg
+Neck - thyroid feels diffusely enlarged, maybe slightly nodular on L, nontender. No LAD.
+Abd - soft NT ND.
+
+A/P
+1) Thyroid enlargement / ? goiter
+   - order US thyroid (neck soft tissue)
+   - TSH today
+2) HTN - stable, cont lisinopril 20 mg daily
+3) Hx diverticulitis - resolved. high fiber diet discussed. Has had colonoscopy 2022 (per pt, normal).
+
+RTC 6 mo or prn.
+C. Beaumont DO

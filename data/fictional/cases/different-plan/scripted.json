@@ -1,0 +1,120 @@
+{
+ "contextualize_result|Low-dose CT chest, lung cancer screening (baseline)": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "chest",
+   "laterality": "none",
+   "exam_date": "2026-02-09",
+   "exam_date_quote": "EXAM DATE: 02/09/2026 08:30",
+   "order_reference": "CT CHEST LOW DOSE (LUNG CANCER SCREENING), BASELINE",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "11 mm spiculated solid right upper lobe nodule, Lung-RADS 4A (suspicious); the report recommends follow-up low-dose CT in 3 months, with PET/CT as an alternative.",
+  "summary_quotes": [
+   "1. 11 mm spiculated solid RUL nodule. Lung-RADS 4A (suspicious). Recommend follow-up low-dose CT chest in 3 months; PET/CT may be considered as an alternative per clinical judgment."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Low-dose CT chest, lung cancer screening (baseline)": {
+  "findings": [
+   {
+    "description": "11 mm spiculated solid RUL nodule, Lung-RADS 4A",
+    "quote": "Lungs: 11 mm solid nodule, right upper lobe, posterior segment (series 4, image 52), with mildly spiculated margins.",
+    "location": "right upper lobe",
+    "laterality": "right",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend follow-up low-dose CT chest in 3 months; PET/CT may be considered as an alternative per clinical judgment.",
+     "modality": "low-dose CT chest",
+     "body_site": "chest",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 3 months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 3,
+      "max_value": null,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "extract_concerns|Pulmonology consult: Lung-RADS 4A nodule": {
+  "concerns": [
+   {
+    "label": "Concerning for primary lung malignancy",
+    "status": "suspected",
+    "status_words": "Concerning for primary lung malignancy until proven otherwise.",
+    "quote": "Concerning for primary lung malignancy until proven otherwise.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "PET-CT skull base to mid-thigh",
+    "kind": "imaging",
+    "quote": "PET-CT skull base to mid-thigh, ordered today",
+    "reason_quote": "will proceed directly to PET-CT instead of interval CT.",
+    "reason": "11 mm spiculated RUL nodule, concerning for malignancy",
+    "concern_labels": [
+     "Concerning for primary lung malignancy"
+    ],
+    "ordered_date": "2026-02-24",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ },
+ "review_completion|Pulmonology consult: Lung-RADS 4A nodule": {
+  "assessments": [
+   {
+    "task_id": "$TASK[CT]",
+    "relation": "replaced",
+    "quotes": [
+     "I do not think a 3-month interval CT is the right next step.",
+     "will proceed directly to PET-CT instead of interval CT."
+    ],
+    "explanation": "The pulmonologist documented a different plan: PET-CT now instead of the 3-month interval CT.",
+    "performed_date": "2026-02-24",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Low-dose CT chest, lung cancer screening (baseline)": "HARBOR POINT MEDICAL CENTER Department of Radiology - Lung Cancer Screening Program EXAM: CT CHEST LOW DOSE (LUNG CANCER",
+  "Pulmonology consult: Lung-RADS 4A nodule": "Harbor Point Pulmonary & Critical Care - Lung Nodule Clinic CONSULT NOTE Patient: Franklin Oyelaran DOB 04/25/1957 MRN F"
+ }
+}

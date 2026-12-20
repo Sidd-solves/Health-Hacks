@@ -1,0 +1,27 @@
+{
+ "step": "ask",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "ask@1",
+ "recordedAt": "2026-11-30T04:05:05.401Z",
+ "output": {
+  "headline": "Nothing is overdue as of 2026-10-15. The only open follow-up is the physical therapy consult note, which is not yet due.",
+  "answered": true,
+  "lines": [
+   {
+    "text": "The PT referral was placed on 2026-10-14, the day before the demo date.",
+    "document_id": "doc_499b6acb8c1b3934",
+    "quote": "Referral to physical therapy (Lakeside Physical Therapy) placed today."
+   },
+   {
+    "text": "CareThread expects a consult note within 30 days of the order. The window opens Nov 13, 2026. This is administrative, not clinical urgency. Owner is Dr. Amara Chen.",
+    "document_id": "doc_499b6acb8c1b3934",
+    "quote": "Right shoulder pain - suspect rotator cuff tendinopathy."
+   },
+   {
+    "text": "The mildly elevated TSH was discussed with the patient. The note lists no follow-up order or repeat test for it.",
+    "document_id": "doc_499b6acb8c1b3934",
+    "quote": "Fatigue - TSH mildly elevated; discussed with patient."
+   }
+  ]
+ }
+}

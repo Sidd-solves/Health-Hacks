@@ -1,0 +1,27 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-29T23:35:15.952Z",
+ "output": {
+  "findings": [
+   {
+    "description": "0.8 cm TI-RADS 4 nodule, right thyroid lobe (solid hypoechoic nodule in the right lobe)",
+    "quote": "0.8 cm TI-RADS 4 nodule, right thyroid lobe. No follow-up imaging is needed for this finding.",
+    "location": "right thyroid lobe",
+    "laterality": "right",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "No follow-up imaging is needed for this finding.",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

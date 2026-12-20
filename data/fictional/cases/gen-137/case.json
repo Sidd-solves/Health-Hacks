@@ -1,0 +1,56 @@
+{
+ "id": "gen-137",
+ "title": "Generated: wrong side, ovary",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2026-06-23T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen137_mbeki",
+  "name": "Ingrid Mbeki",
+  "dob": "1962-11-15",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-137-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Ultrasound pelvis",
+   "author": "Naveen Rao, MD",
+   "organization": "Northgate Medical Center",
+   "occurredAt": "2026-02-06T13:20:00.000Z",
+   "documentedAt": "2026-02-06T13:20:00.000Z",
+   "availableAt": "2026-02-06T13:20:00.000Z",
+   "receivedAt": "2026-02-06T13:20:30.000Z",
+   "sourceName": "Northgate Medical Center (demo data)"
+  },
+  {
+   "fixtureId": "gen-137-d2",
+   "file": "docs/d2-later.txt",
+   "type": "imaging_report",
+   "title": "Follow-up pelvic ultrasound, left",
+   "author": "Julia Tanaka, MD",
+   "organization": "Northgate Medical Center",
+   "occurredAt": "2026-03-24T11:00:00.000Z",
+   "documentedAt": "2026-03-24T13:00:00.000Z",
+   "availableAt": "2026-03-24T13:00:00.000Z",
+   "receivedAt": "2026-03-24T13:30:00.000Z",
+   "sourceName": "Northgate Medical Center (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: wrong_side. Follow-up kind: ovary."
+}

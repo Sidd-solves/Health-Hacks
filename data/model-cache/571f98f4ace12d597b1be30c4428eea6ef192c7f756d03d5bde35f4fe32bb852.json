@@ -1,0 +1,46 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-28T18:26:10.128Z",
+ "output": {
+  "findings": [
+   {
+    "description": "9 mm solid nodule, left upper lobe",
+    "quote": "9 mm solid nodule, left upper lobe. Recommend follow-up chest CT.",
+    "location": "left upper lobe",
+    "laterality": "left",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend follow-up chest CT.",
+     "modality": "chest CT",
+     "body_site": "chest",
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [
+      "unclear_timing"
+     ],
+     "would_resolve": "The report does not state when the follow-up chest CT should occur."
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

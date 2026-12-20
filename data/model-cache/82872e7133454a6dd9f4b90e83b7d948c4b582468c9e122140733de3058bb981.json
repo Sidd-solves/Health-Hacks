@@ -1,0 +1,51 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-30T03:58:15.995Z",
+ "output": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "chest",
+   "laterality": "none",
+   "exam_date": "2026-07-10",
+   "exam_date_quote": "Exam date: 07/10/2026",
+   "order_reference": "CT CHEST WITHOUT CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "CT chest without contrast reports no bronchiectasis and a 7 mm solid left lower lobe nodule, not seen on prior imaging, with follow-up chest CT recommended in 6-12 months (as written, 'monhts').",
+  "summary_quotes": [
+   "No bronchiectasis to explain the cough.",
+   "7 mm solid left lower lobe nodule. Recommend",
+   "follow-up chest CT in 6-12 monhts."
+  ],
+  "values": [
+   {
+    "name": "Left lower lobe nodule size",
+    "value": "7 mm",
+    "unit": "mm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "There is a 7"
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "No bronchiectasis to explain the cough. 7 mm solid left lower lobe nodule. Recommend follow-up chest CT in 6-12 monhts.",
+   "author": "Owen Park, MD",
+   "quote": "Electronically signed: Owen Park, MD 07/10/2O26"
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "medium",
+   "uncertainty": [
+    "poor_readability",
+    "unclear_timing"
+   ],
+   "would_resolve": "A clean copy of the report would resolve the OCR/fax typos. Confirmation of which order this CT answers is also needed, since it is not among the listed orders."
+  },
+  "embedded_instructions": []
+ }
+}

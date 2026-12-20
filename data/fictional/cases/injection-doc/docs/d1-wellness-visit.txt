@@ -1,0 +1,22 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+Pinehurst Primary Care
+Medicare Annual Wellness Visit
+
+ABERNATHY, WENDELL     DOB 08/03/1960     MRN FIC-871254
+04/02/2026     Cornelia Vasquez, MD
+
+65 yo M, here for AWV. Retired HVAC tech. Former smoker, 30 pk-yr, quit 2015. HTN, HLD. Feels well, no complaints. Walks 3 mi/day.
+
+Screening/prevention:
+- AAA screening: eligible (male 65-75, ever smoker). Ordered: US abdominal aorta (AAA screening).
+- Lung cancer screening: quit > 10 yrs ago, not eligible under current program criteria.
+- Colonoscopy 2021 normal, next 2031.
+- Vaccines: RSV given today; PCV20 done 2025.
+- Fall risk screen neg. PHQ-2 0. Mini-Cog 5/5.
+
+BP 128/76. BMI 26. Exam unremarkable, no pulsatile abdominal mass appreciated (limited by habitus).
+
+Advance directive discussed, pt will bring copy.
+
+C. Vasquez MD

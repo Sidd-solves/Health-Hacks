@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-29T23:51:43.131Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "decision",
+    "quote": "Will call pt w/ results.",
+    "description": "Documented plan that the provider will call the patient with results of the ultrasound and TSH; a follow-up communication owed to the patient."
+   }
+  ]
+ }
+}

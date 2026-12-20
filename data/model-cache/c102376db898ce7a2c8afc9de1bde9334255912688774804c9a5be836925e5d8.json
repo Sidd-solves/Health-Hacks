@@ -1,0 +1,79 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-29T23:53:52.892Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Murmur, II/VI SEM RUSB; TTE pending",
+    "quote": "Murmur - awaiting TTE 4/14.",
+    "location": "RUSB",
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": true,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Murmur - awaiting TTE 4/14.",
+     "modality": "TTE",
+     "body_site": "heart",
+     "timing": {
+      "kind": "date",
+      "timing_words": "4/14",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "unclear_timing"
+     ],
+     "would_resolve": "The year of the 4/14 TTE date is not written in the note."
+    }
+   },
+   {
+    "description": "HTN, home average near goal; chlorthalidone added, BMP ordered",
+    "quote": "HTN - home avg near goal.",
+    "location": null,
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "BMP in 2 wks (ordered).",
+     "modality": "BMP",
+     "body_site": null,
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 2 wks",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 2,
+      "max_value": null,
+      "unit": "weeks",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

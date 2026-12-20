@@ -1,0 +1,44 @@
+{
+  "id": "amended-report",
+  "title": "Pelvic ultrasound amended three weeks later: wrong side, and now MRI is recommended",
+  "scenarios": [10],
+  "split": "heldout",
+  "demoStartClock": "2026-05-26T15:00:00.000Z",
+  "patient": {
+    "id": "pat_ingrid_solberg",
+    "name": "Ingrid Solberg",
+    "dob": "1979-02-05",
+    "careTeam": [
+      { "userId": "usr_hannah_brightwater", "name": "Dr. Hannah Brightwater", "role": "clinician", "team": "Lakeshore OB/GYN Associates" },
+      { "userId": "usr_jordan_pike", "name": "Jordan Pike", "role": "coordinator", "team": "Care Coordination" }
+    ],
+    "caregivers": []
+  },
+  "documents": [
+    {
+      "fixtureId": "sol-d1", "file": "docs/d1-gyn-visit.txt", "type": "visit_note",
+      "title": "GYN problem visit: pelvic pressure, spotting", "author": "Hannah Brightwater, MD", "organization": "Lakeshore OB/GYN Associates",
+      "occurredAt": "2026-04-28", "documentedAt": "2026-04-28", "availableAt": "2026-04-28",
+      "receivedAt": "2026-04-28T21:00:00.000Z", "sourceName": "Lakeshore OB/GYN EHR (demo data)"
+    },
+    {
+      "fixtureId": "sol-d2", "file": "docs/d2-pelvic-us-original.txt", "type": "imaging_report",
+      "title": "US pelvis (original report)", "author": "Owen Castellano, MD", "organization": "Lakeshore Radiology Partners",
+      "occurredAt": "2026-05-04", "documentedAt": "2026-05-04T16:02:00.000Z", "availableAt": "2026-05-04T16:02:00.000Z",
+      "receivedAt": "2026-05-04T16:30:00.000Z", "sourceName": "Lakeshore Radiology feed (demo data)"
+    },
+    {
+      "fixtureId": "sol-d3", "file": "docs/d3-gyn-result-note.txt", "type": "visit_note",
+      "title": "Result note: pelvic ultrasound", "author": "Hannah Brightwater, MD", "organization": "Lakeshore OB/GYN Associates",
+      "occurredAt": "2026-05-12", "documentedAt": "2026-05-12", "availableAt": "2026-05-12",
+      "receivedAt": "2026-05-12T19:00:00.000Z", "sourceName": "Lakeshore OB/GYN EHR (demo data)"
+    },
+    {
+      "fixtureId": "sol-d4", "file": "docs/d4-pelvic-us-amended.txt", "type": "imaging_report",
+      "title": "US pelvis (AMENDED report)", "author": "Owen Castellano, MD", "organization": "Lakeshore Radiology Partners",
+      "occurredAt": "2026-05-04", "documentedAt": "2026-05-25T11:22:00.000Z", "availableAt": "2026-05-25T11:22:00.000Z",
+      "receivedAt": "2026-05-25T11:45:00.000Z", "sourceName": "Lakeshore Radiology feed (demo data)", "amendsFixtureId": "sol-d2"
+    }
+  ],
+  "notes": "Scenario 10. Relation: sol-d4 AMENDS sol-d2 (same accession LRP-5520917). The original said a simple RIGHT cyst needing no follow-up, and the GYN result note (sol-d3) reassured the patient on that basis. The amended report corrects laterality to LEFT, re-characterizes the lesion and recommends pelvic MRI in 3 months from the addendum date (2026-05-25 to 2026-08-25). The original's no-follow-up statement must not suppress the new task; sol-d3 reviewed the superseded report only."
+}

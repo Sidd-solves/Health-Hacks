@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-29T23:59:37.419Z",
+ "output": {
+  "user_id": null,
+  "team": null,
+  "reason": "The CT was ordered by Kendra Mills, MD (Emergency Medicine), who is not on the care team list. The radiologist recommended the follow-up but did not say who should arrange it. No document names Dr. Beaumont or Jordan Pike as responsible, so ownership is unclear.",
+  "quote": null
+ }
+}

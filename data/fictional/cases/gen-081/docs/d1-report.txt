@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: BRENNAN, YUSUF     MRN: FIC-308944     DOB: 02/19/1984
+
+LAKEVIEW IMAGING CENTER - DEPARTMENT OF RADIOLOGY
+ULTRASOUND AORTA
+Exam date/time: 04/22/2026 17:48
+Ordering: Daniel Brooks, MD
+Interpreting: Julia Tanaka, MD
+
+CLINICAL INDICATION: Screening, former smoker.
+COMPARISON: None.
+
+FINDINGS:
+Aorta: infrarenal aneurysm measuring 3.6 cm in maximal diameter.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 3.6 cm infrarenal abdominal aortic aneurysm. Recommend surveillance aortic ultrasound in 3 years.
+
+Dictated/signed: Julia Tanaka, MD   04/22/2026 17:34

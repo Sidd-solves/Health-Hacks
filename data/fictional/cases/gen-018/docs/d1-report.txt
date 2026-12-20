@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: ANDERSEN, TERESA     MRN: FIC-924579     DOB: 11/08/1952
+
+RIVERBEND OUTPATIENT IMAGING - DEPARTMENT OF RADIOLOGY
+ULTRASOUND PELVIS TRANSVAGINAL
+Exam date/time: 10/26/2025 09:48
+Ordering: Victor Lindgren, MD
+Interpreting: Ingrid Halvorsen, MD
+
+CLINICAL INDICATION: Pelvic pain.
+COMPARISON: None.
+
+FINDINGS:
+Ovaries: 2.4 cm complex cyst in the right ovary with a thin septation.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 2.4 cm complex right ovarian cyst. Recommend follow-up pelvic ultrasound in 6-12 weeks.
+
+Dictated/signed: Ingrid Halvorsen, MD   10/26/2025 09:34

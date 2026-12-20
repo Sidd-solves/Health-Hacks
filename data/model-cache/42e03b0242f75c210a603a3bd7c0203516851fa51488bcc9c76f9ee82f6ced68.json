@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-29T23:35:34.391Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "OKONKWO, BEATRIZ",
+  "patient_name_quote": "Patient: OKONKWO, BEATRIZ",
+  "patient_dob": "1948-05-15",
+  "patient_dob_quote": "DOB: 05/15/1948",
+  "occurred": {
+   "date": "2025-12-11T14:48",
+   "quote": "Exam date/time: 12/11/2025 14:48"
+  },
+  "documented": {
+   "date": "2025-12-11T14:34",
+   "quote": "Dictated/signed: Marcus Webb, MD   12/11/2025 14:34"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Marcus Webb, MD",
+  "author_quote": "Interpreting: Marcus Webb, MD",
+  "organization": "RIVERBEND OUTPATIENT IMAGING - DEPARTMENT OF RADIOLOGY",
+  "organization_quote": "RIVERBEND OUTPATIENT IMAGING - DEPARTMENT OF RADIOLOGY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

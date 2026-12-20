@@ -1,0 +1,45 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-30T00:15:12.327Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_633f8c0f78fce59a",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "No. Nobody from physical therapy ever called me. I didn't even know where I was supposed to go."
+    ],
+    "explanation": "The patient says the PT referral has not been scheduled and that no one from physical therapy contacted him. No PT visit or consult was documented, so the referral remains open and the consult has not been received.",
+    "performed_date": null,
+    "review_date": null
+   },
+   {
+    "task_id": "task_30a9dda389a1177f",
+    "relation": "no_relation",
+    "quotes": [],
+    "explanation": "The call concerns the physical therapy referral only. It does not mention thyroid testing.",
+    "performed_date": null,
+    "review_date": null
+   },
+   {
+    "task_id": "task_db4002ac398f2447",
+    "relation": "no_relation",
+    "quotes": [],
+    "explanation": "The call concerns the PT referral for the shoulder. It does not mention an MRI of the right shoulder.",
+    "performed_date": null,
+    "review_date": null
+   },
+   {
+    "task_id": "task_0e5c6e3cf9ac3c9b",
+    "relation": "no_relation",
+    "quotes": [],
+    "explanation": "The call does not mention a thyroid recheck.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

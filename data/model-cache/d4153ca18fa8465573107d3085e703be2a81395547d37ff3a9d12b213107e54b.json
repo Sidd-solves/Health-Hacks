@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-30T00:12:46.186Z",
+ "output": {
+  "user_id": "usr_miriam_goldfarb",
+  "team": "Fulton Internal Medicine",
+  "reason": "The A1c recheck is part of Dr. Goldfarb's own plan in her 04/21/2026 follow-up visit note, so she is the clinician documented as responsible for this item.",
+  "quote": "T2DM - recheck A1c at next visit in July. cont metformin 1000 BID."
+ }
+}

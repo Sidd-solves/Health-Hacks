@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: PARK, LUCIA     MRN: FIC-557966     DOB: 03/05/1972
+
+RIVERBEND OUTPATIENT IMAGING - DEPARTMENT OF RADIOLOGY
+ULTRASOUND THYROID
+Exam date/time: 12/10/2025 15:35
+Ordering: Raj Patel, MD
+Interpreting: Ellen Marchetti, MD
+
+CLINICAL INDICATION: Palpable neck lump.
+COMPARISON: None.
+
+FINDINGS:
+Thyroid: 1.6 cm solid hypoechoic nodule in the left lobe (TI-RADS 4).
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 1.6 cm TI-RADS 4 nodule, left thyroid lobe. Recommend ultrasound-guided FNA biopsy within 4-6 weeks.
+
+Dictated/signed: Ellen Marchetti, MD   12/10/2025 15:27

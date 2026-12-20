@@ -1,0 +1,11 @@
+{
+ "step": "propose_escalation",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_escalation@2",
+ "recordedAt": "2026-12-12T14:17:50.700Z",
+ "output": {
+  "what": "Ask Dr. Hannah Brightwater to confirm ownership of the recommended pelvic MRI with and without contrast, due around Aug 25, 2026.",
+  "why": "The addendum dated 2026-05-25 recommends a pelvic MRI with and without contrast in 3 months, and the report describes a lesion that is \"not simple: thin septation and a 4 mm…\". Dr. Brightwater is only listed as the suggested owner, and ownership is not confirmed.",
+  "draft": "Dr. Brightwater, the addendum dated 2026-05-25 recommends a pelvic MRI with and without contrast in 3 months, which is approximately Aug 25, 2026. You are listed as the suggested owner of this follow-up, but ownership has not been confirmed. Please confirm whether you will own ordering and tracking this study, or let us know who should. Thank you."
+ }
+}

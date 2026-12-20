@@ -1,0 +1,16 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+ORDER RECORD - Maple Street Family Medicine
+Patient: Rosa Delgado   DOB: 04/17/1968   MRN: FIC-204417
+
+Order #ORD-88213
+Ordered: 03/02/2026 16:31   Ordering provider: Amara Chen, MD
+Test: CT CHEST WITHOUT CONTRAST
+Indication: Cough x3 weeks with low-grade fever. Evaluate for community-acquired pneumonia.
+Priority: Routine   Status: Requested
+
+Order #ORD-88214
+Ordered: 03/02/2026 16:33   Ordering provider: Amara Chen, MD
+Test: CBC WITH DIFFERENTIAL
+Indication: Cough, fever.
+Priority: Routine   Status: Requested

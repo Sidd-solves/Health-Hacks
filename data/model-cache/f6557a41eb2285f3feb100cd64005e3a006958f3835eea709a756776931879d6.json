@@ -1,0 +1,95 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-29T23:54:51.155Z",
+ "output": {
+  "descriptor": {
+   "modality": "CBC with differential",
+   "body_site": null,
+   "laterality": "none",
+   "exam_date": "2026-03-03",
+   "exam_date_quote": "Collected: 2026-03-03 08:14",
+   "order_reference": "Order: ORD-88214  CBC WITH DIFFERENTIAL",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "CBC with differential shows WBC 11.8 (flagged H) and neutrophils 78% (flagged H), lymphocytes 15% (flagged L); the lab comment states \"Mild leukocytosis with neutrophil predominance.\" Hemoglobin, hematocrit, RBC and platelets are unflagged.",
+  "summary_quotes": [
+   "Comment: Mild leukocytosis with neutrophil predominance."
+  ],
+  "values": [
+   {
+    "name": "WBC",
+    "value": "11.8",
+    "unit": "10^3/uL",
+    "ref_range": "4.0-11.0",
+    "collected_at": "2026-03-03 08:14",
+    "quote": "WBC                  11.8      H      10^3/uL      4.0-11.0"
+   },
+   {
+    "name": "RBC",
+    "value": "4.31",
+    "unit": "10^6/uL",
+    "ref_range": "3.90-5.20",
+    "collected_at": "2026-03-03 08:14",
+    "quote": "RBC                  4.31             10^6/uL      3.90-5.20"
+   },
+   {
+    "name": "Hemoglobin",
+    "value": "12.9",
+    "unit": "g/dL",
+    "ref_range": "12.0-15.5",
+    "collected_at": "2026-03-03 08:14",
+    "quote": "Hemoglobin           12.9             g/dL         12.0-15.5"
+   },
+   {
+    "name": "Hematocrit",
+    "value": "38.7",
+    "unit": "%",
+    "ref_range": "35.0-46.0",
+    "collected_at": "2026-03-03 08:14",
+    "quote": "Hematocrit           38.7             %            35.0-46.0"
+   },
+   {
+    "name": "Platelets",
+    "value": "312",
+    "unit": "10^3/uL",
+    "ref_range": "150-400",
+    "collected_at": "2026-03-03 08:14",
+    "quote": "Platelets            312              10^3/uL      150-400"
+   },
+   {
+    "name": "Neutrophils",
+    "value": "78",
+    "unit": "%",
+    "ref_range": "40-74",
+    "collected_at": "2026-03-03 08:14",
+    "quote": "Neutrophils          78       H       %            40-74"
+   },
+   {
+    "name": "Lymphocytes",
+    "value": "15",
+    "unit": "%",
+    "ref_range": "19-48",
+    "collected_at": "2026-03-03 08:14",
+    "quote": "Lymphocytes          15       L       %            19-48"
+   }
+  ],
+  "clinician_interpretation": null,
+  "answers_concerns": [
+   {
+    "concern_label": "Evaluate for community-acquired pneumonia",
+    "report_words": "Comment: Mild leukocytosis with neutrophil predominance."
+   }
+  ],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

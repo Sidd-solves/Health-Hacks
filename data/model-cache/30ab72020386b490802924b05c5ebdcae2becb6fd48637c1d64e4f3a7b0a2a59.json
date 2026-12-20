@@ -1,0 +1,48 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-12-01T22:06:06.971Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Small nodule in the left upper lung, possibly granuloma",
+    "quote": "Small nodule seen in the left upper lung, possibly granuloma.",
+    "location": "left upper lung",
+    "laterality": "left",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "If none are available, followup imaging in 6 months is suggested.",
+     "modality": "followup imaging",
+     "body_site": "left lung",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 6 months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 6,
+      "max_value": null,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": [
+      "If none are available"
+     ]
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language"
+     ],
+     "would_resolve": "Whether prior films are available for comparison; the 6-month follow-up applies only if they are not."
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

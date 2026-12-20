@@ -1,0 +1,47 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-12-01T22:03:58.073Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Left lower lobe, superior segment, airspace consolidation, radiographic appearance most typical for pneumonia",
+    "quote": "Left lower lobe, superior segment, airspace consolidation, radiographic appearance most typical for pneumonia.",
+    "location": "left lower lobe, superior segment",
+    "laterality": "left",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Based on patient's age, a followup chest x-XXXX to document resolution is recommended.",
+     "modality": "chest x-ray",
+     "body_site": "chest",
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "poor_readability",
+      "unclear_timing"
+     ],
+     "would_resolve": "The modality word is partially redacted (x-XXXX) and no timing is given; the original report text would clarify."
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

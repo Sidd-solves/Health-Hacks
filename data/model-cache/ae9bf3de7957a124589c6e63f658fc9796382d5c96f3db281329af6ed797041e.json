@@ -1,0 +1,25 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-12-12T15:18:19.715Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "Diet and exercise counseling.",
+    "description": "Plan includes diet and exercise counseling for fatty liver."
+   },
+   {
+    "kind": "decision",
+    "quote": "No follow-up imaging needed.",
+    "description": "Documented decision that no follow-up imaging is needed."
+   },
+   {
+    "kind": "finding",
+    "quote": "Liver US 09/20/2026: mild hepatic steatosis, otherwise normal.",
+    "description": "Liver ultrasound finding of mild hepatic steatosis dated 09/20/2026."
+   }
+  ]
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-30T00:11:44.381Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "incidental L adrenal nodule with a 12 month f/u CT recommendation",
+    "description": "Radiology recommends a follow-up CT in 12 months for the incidental left adrenal nodule. The extracted concern lists the nodule but not the follow-up timing."
+   },
+   {
+    "kind": "order",
+    "quote": "Tamsulosin 0.4 mg daily x 14 d, ibuprofen, strainer.",
+    "description": "Discharge medications and a urine strainer were prescribed for the ureteral stone."
+   },
+   {
+    "kind": "decision",
+    "quote": "told him PCP will need to arrange",
+    "description": "The patient was told the PCP must arrange the adrenal nodule follow-up CT. No PCP is named and no referral is documented."
+   },
+   {
+    "kind": "recommendation",
+    "quote": "Return if fever, intractable pain/vomiting.",
+    "description": "Return precautions were given to the patient at discharge."
+   },
+   {
+    "kind": "finding",
+    "quote": "BP 150/90",
+    "description": "Elevated blood pressure was recorded in the ED. No follow-up is documented, and it is relevant to the adrenal nodule."
+   }
+  ]
+ }
+}

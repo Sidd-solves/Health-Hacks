@@ -1,0 +1,17 @@
+{
+ "step": "judge_concern_status",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "judge_concern_status@2",
+ "recordedAt": "2026-11-30T04:39:29.195Z",
+ "output": {
+  "judgements": [
+   {
+    "concern": "Right knee osteoarthritis",
+    "status": "established",
+    "status_words": "Assessment: right knee osteoarthritis.",
+    "rule": "R5",
+    "reason": "The block states right knee osteoarthritis as the assessment without hedging, and a treatment plan follows."
+   }
+  ]
+ }
+}

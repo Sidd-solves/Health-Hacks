@@ -1,0 +1,56 @@
+{
+ "id": "gen-149",
+ "title": "Generated: false visit, thyroid",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2025-12-12T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen149_okafor",
+  "name": "Diego Okafor",
+  "dob": "1967-05-16",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-149-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Ultrasound thyroid",
+   "author": "Samuel Okoro, MD",
+   "organization": "Bayside Diagnostic Imaging",
+   "occurredAt": "2025-09-06T13:20:00.000Z",
+   "documentedAt": "2025-09-06T13:20:00.000Z",
+   "availableAt": "2025-09-06T13:20:00.000Z",
+   "receivedAt": "2025-09-06T13:20:30.000Z",
+   "sourceName": "Bayside Diagnostic Imaging (demo data)"
+  },
+  {
+   "fixtureId": "gen-149-d2",
+   "file": "docs/d2-visit.txt",
+   "type": "visit_note",
+   "title": "Urgent care visit: sore throat",
+   "author": "Lena Ortiz, MD",
+   "organization": "Bayside Diagnostic Imaging",
+   "occurredAt": "2025-09-16T11:00:00.000Z",
+   "documentedAt": "2025-09-16T13:00:00.000Z",
+   "availableAt": "2025-09-16T13:00:00.000Z",
+   "receivedAt": "2025-09-16T13:30:00.000Z",
+   "sourceName": "Bayside Diagnostic Imaging (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: false_visit. Follow-up kind: thyroid."
+}

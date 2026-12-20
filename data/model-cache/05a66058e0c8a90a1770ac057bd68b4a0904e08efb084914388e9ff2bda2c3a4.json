@@ -1,0 +1,25 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-29T23:47:09.821Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "order",
+    "quote": "Tamsulosin 0.4 mg daily x 14 d, ibuprofen, strainer.",
+    "description": "Discharge medications and strainer prescribed for the stone: tamsulosin 0.4 mg daily for 14 days, ibuprofen, and a urine strainer."
+   },
+   {
+    "kind": "recommendation",
+    "quote": "Return if fever, intractable pain/vomiting.",
+    "description": "Return precautions given at discharge: return to the ED for fever or intractable pain/vomiting."
+   },
+   {
+    "kind": "finding",
+    "quote": "4 mm L UVJ stone, mild hydro.",
+    "description": "CT finding of a 4 mm left UVJ stone with mild hydronephrosis. The stone has not yet passed, so it needs follow-up."
+   }
+  ]
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-30T04:17:07.259Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_e8d4daf583c2d206",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "Exam: US THYROID / SOFT TISSUE NECK"
+    ],
+    "explanation": "The new document is a thyroid/soft tissue neck ultrasound. The task requires a renal ultrasound to follow up a left renal cyst. The body site is different and kidneys are not evaluated.",
+    "performed_date": "2026-07-22",
+    "review_date": null
+   },
+   {
+    "task_id": "task_c93c30361a41a125",
+    "relation": "no_relation",
+    "quotes": [
+     "Mild multinodular goiter with small colloid cysts."
+    ],
+    "explanation": "The imaging report contains no TSH lab result, so it does not provide the missing result.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

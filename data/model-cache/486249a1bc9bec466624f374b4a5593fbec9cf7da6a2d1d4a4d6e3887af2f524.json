@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-28T18:33:00.402Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "OKONKWO, MARIA",
+  "patient_name_quote": "Patient: OKONKWO, MARIA",
+  "patient_dob": "1954-03-28",
+  "patient_dob_quote": "DOB: 03/28/1954",
+  "occurred": {
+   "date": "2025-12-24T11:00",
+   "quote": "Exam date/time: 12/24/2025 11:00"
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": null,
+  "author_quote": null,
+  "organization": "PINECREST REGIONAL MEDICAL CENTER - DEPARTMENT OF RADIOLOGY",
+  "organization_quote": "PINECREST REGIONAL MEDICAL CENTER - DEPARTMENT OF RADIOLOGY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

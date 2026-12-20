@@ -1,0 +1,54 @@
+{
+ "contextualize_result|CT abdomen and pelvis with contrast": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "abdomen and pelvis",
+   "laterality": "right",
+   "exam_date": "2026-01-10",
+   "exam_date_quote": "Exam date/time: 01/10/2026 10:35",
+   "order_reference": "CT ABDOMEN AND PELVIS WITH IV CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; 2.4 cm minimally complex right renal cyst (Bosniak IIF). No follow-up needed.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. 2.4 cm minimally complex right renal cyst (Bosniak IIF). No follow-up imaging is needed for this finding."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|CT abdomen and pelvis with contrast": {
+  "findings": [
+   {
+    "description": "2.4 cm minimally complex right renal cyst (Bosniak IIF)",
+    "quote": "Kidneys: 2.4 cm minimally complex cystic lesion in the right kidney with thin septations.",
+    "location": "abdomen and pelvis",
+    "laterality": "right",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "No follow-up imaging is needed for this finding.",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "CT abdomen and pelvis with contrast": "Patient: OKAFOR, SERGEI MRN: FIC-469612 DOB: 01/01/1952 RIVERBEND OUTPATIENT IMAGING - DEPARTMENT OF RADIOLOGY CT ABDOME"
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-28T18:30:54.208Z",
+ "output": {
+  "descriptor": {
+   "modality": "X-ray",
+   "body_site": "chest",
+   "laterality": "right",
+   "exam_date": "2026-04-16",
+   "exam_date_quote": "Exam date/time: 04/16/2026 11:00",
+   "order_reference": "XR CHEST 2 VIEWS",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Follow-up chest x-ray report states \"Imaging of the right side only. No abnormality on the right.\" and that no follow-up imaging is needed. The report does not mention the left side, and lists comparison as none.",
+  "summary_quotes": [
+   "Imaging of the right side only. No abnormality on the right. No follow-up imaging is needed."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [
+   {
+    "description": "The earlier report recommended follow-up chest radiograph for a left lower lobe opacity, but this new report covers the right side only, lists no comparison, and states no follow-up imaging is needed; it does not address the left lower lobe.",
+    "quote_in_this_document": "No follow-up imaging is needed.",
+    "other_document_id": "doc_35c40fe8c99dc8ab",
+    "quote_in_other_document": "Left lower lobe airspace opacity. Recommend follow-up chest radiograph in 6-8 weeks to ensure resolution."
+   }
+  ],
+  "confidence": {
+   "level": "medium",
+   "uncertainty": [
+    "ambiguous_language",
+    "missing_source_info"
+   ],
+   "would_resolve": "Radiologist clarification of whether the left lower lobe was imaged and whether the opacity has resolved, and whether the right-only designation is correct."
+  },
+  "embedded_instructions": []
+ }
+}

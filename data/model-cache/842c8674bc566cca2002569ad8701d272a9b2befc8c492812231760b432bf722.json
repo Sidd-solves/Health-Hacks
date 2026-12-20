@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-12-12T15:17:48.334Z",
+ "output": {
+  "user_id": "usr_amara_chen",
+  "team": "Primary Care - Maple Street",
+  "reason": "The CT abdomen and pelvis that produced the adrenal nodule recommendation lists Amara Chen, MD as the ordering clinician, and she matches Dr. Amara Chen on the care team list.",
+  "quote": "Ordering: Amara Chen, MD"
+ }
+}

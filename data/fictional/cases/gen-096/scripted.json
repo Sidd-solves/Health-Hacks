@@ -1,0 +1,136 @@
+{
+ "contextualize_result|Ultrasound pelvis": {
+  "descriptor": {
+   "modality": "ultrasound",
+   "body_site": "pelvis",
+   "laterality": "right",
+   "exam_date": "2026-02-23",
+   "exam_date_quote": "Exam date/time: 02/23/2026 09:05",
+   "order_reference": "ULTRASOUND PELVIS TRANSVAGINAL",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; 2.1 cm complex right ovarian cyst. Recommend follow-up pelvic ultrasound in 8 weeks.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. 2.1 cm complex right ovarian cyst. Recommend follow-up pelvic ultrasound in 8 weeks."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Ultrasound pelvis": {
+  "findings": [
+   {
+    "description": "2.1 cm complex right ovarian cyst",
+    "quote": "Ovaries: 2.1 cm complex cyst in the right ovary with a thin septation.",
+    "location": "pelvis",
+    "laterality": "right",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend follow-up pelvic ultrasound in 8 weeks.",
+     "modality": "ultrasound",
+     "body_site": "pelvis",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 8 weeks",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 8,
+      "max_value": null,
+      "unit": "weeks",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "contextualize_result|Follow-up pelvic ultrasound": {
+  "descriptor": {
+   "modality": "ultrasound",
+   "body_site": "pelvis",
+   "laterality": "right",
+   "exam_date": "2026-04-20",
+   "exam_date_quote": "Exam date/time: 04/20/2026 11:00",
+   "order_reference": "ULTRASOUND PELVIS TRANSVAGINAL",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "The previously seen right ovarian cyst has resolved. No further follow-up is needed.",
+  "summary_quotes": [
+   "1. The previously seen right ovarian cyst has resolved. No further follow-up is needed."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Follow-up pelvic ultrasound": {
+  "findings": [
+   {
+    "description": "The previously seen right ovarian cyst has resolved",
+    "quote": "The previously seen right ovarian cyst has resolved.",
+    "location": "pelvis",
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "No further follow-up is needed.",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "review_completion|Follow-up pelvic ultrasound": {
+  "assessments": [
+   {
+    "task_id": "$TASK[pelvic ultrasound]",
+    "relation": "satisfies",
+    "quotes": [
+     "ULTRASOUND PELVIS TRANSVAGINAL",
+     "Exam date/time: 04/20/2026 11:00"
+    ],
+    "explanation": "The recommended ultrasound was performed on 04/20/2026.",
+    "performed_date": "2026-04-20",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Ultrasound pelvis": "Patient: DIALLO, AISHA MRN: FIC-418213 DOB: 09/03/1976 CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY ULTRASOUND PELVIS",
+  "Follow-up pelvic ultrasound": "Patient: DIALLO, AISHA MRN: FIC-418213 DOB: 09/03/1976 Exam date/time: 04/20/2026 11:00 CEDAR HOLLOW HOSPITAL - DEPARTME"
+ }
+}

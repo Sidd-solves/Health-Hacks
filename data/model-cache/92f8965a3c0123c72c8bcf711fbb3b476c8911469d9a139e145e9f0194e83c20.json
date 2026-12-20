@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-29T23:53:36.745Z",
+ "output": {
+  "user_id": "usr_evelyn_osei",
+  "team": "Brookside Heart & Vascular",
+  "reason": "Dr. Evelyn Osei authored the consult note that documents this plan item (home BP log x2 wks) and is the cardiologist managing the patient's HTN, so she is the documented responsible clinician.",
+  "quote": "Increase nothing today; home BP log x2 wks"
+ }
+}

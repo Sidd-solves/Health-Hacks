@@ -1,0 +1,56 @@
+{
+ "id": "gen-133",
+ "title": "Generated: wrong side, ovary",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2026-04-24T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen133_mbeki",
+  "name": "Beatriz Mbeki",
+  "dob": "1982-03-21",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-133-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Ultrasound pelvis",
+   "author": "Renee Dubois, MD",
+   "organization": "Bayside Diagnostic Imaging",
+   "occurredAt": "2025-12-30T10:48:00.000Z",
+   "documentedAt": "2025-12-30T10:34:00.000Z",
+   "availableAt": "2025-12-30T10:34:00.000Z",
+   "receivedAt": "2025-12-30T10:34:30.000Z",
+   "sourceName": "Bayside Diagnostic Imaging (demo data)"
+  },
+  {
+   "fixtureId": "gen-133-d2",
+   "file": "docs/d2-later.txt",
+   "type": "imaging_report",
+   "title": "Follow-up pelvic ultrasound, left",
+   "author": "Samuel Okoro, MD",
+   "organization": "Bayside Diagnostic Imaging",
+   "occurredAt": "2026-03-01T11:00:00.000Z",
+   "documentedAt": "2026-03-01T13:00:00.000Z",
+   "availableAt": "2026-03-01T13:00:00.000Z",
+   "receivedAt": "2026-03-01T13:30:00.000Z",
+   "sourceName": "Bayside Diagnostic Imaging (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: wrong_side. Follow-up kind: ovary."
+}

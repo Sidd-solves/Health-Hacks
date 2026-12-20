@@ -1,0 +1,11 @@
+{
+ "step": "propose_escalation",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_escalation@2",
+ "recordedAt": "2026-12-12T14:17:46.451Z",
+ "output": {
+  "what": "Ask Dr. Evelyn Osei to confirm ownership of the outstanding BMP follow-up (result not yet received).",
+  "why": "The order states \"BMP in 2 wks (ordered).\" (ordered 2026-04-10, expected by 2026-04-24); no result has been received, and the owner is only listed as suggested (Dr. Evelyn Osei), not confirmed.",
+  "draft": "Dr. Osei, our records show a BMP ordered on 2026-04-10 with the note \"BMP in 2 wks (ordered).\" The expected date was 2026-04-24, and no result has been received. You are listed as the suggested owner of this follow-up. Can you confirm whether you will own it, or tell us who should? Please also let us know if the BMP has been completed elsewhere or if the plan has changed."
+ }
+}

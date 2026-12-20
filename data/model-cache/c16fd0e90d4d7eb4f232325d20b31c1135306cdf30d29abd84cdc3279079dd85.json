@@ -1,0 +1,32 @@
+{
+ "step": "ask",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "ask@1",
+ "recordedAt": "2026-11-30T04:05:42.420Z",
+ "output": {
+  "headline": "The records show the patient reported about 6 weeks of RUQ discomfort after fatty meals, and later that his symptoms resolved on a low-fat diet.",
+  "answered": true,
+  "lines": [
+   {
+    "text": "At the 03/30 visit he reported intermittent RUQ discomfort for about 6 weeks, worse after fatty meals.",
+    "document_id": "doc_4bdc635dc90d4659",
+    "quote": "intermittent RUQ discomfort ~6 wks, worse after fatty meals."
+   },
+   {
+    "text": "He described the discomfort as dull, non-radiating, and starting 20-30 minutes after large meals.",
+    "document_id": "doc_4bdc635dc90d4659",
+    "quote": "Discomfort dull, non-radiating, 20-30 min after large meals."
+   },
+   {
+    "text": "He denied fever, jaundice and weight loss, and reported 2-3 alcoholic drinks per week.",
+    "document_id": "doc_4bdc635dc90d4659",
+    "quote": "No fever, jaundice, weight loss. Alcohol 2-3 drinks/wk."
+   },
+   {
+    "text": "By the 07/15 results call, his RUQ symptoms had resolved on a low-fat diet.",
+    "document_id": "doc_e637423e70649c65",
+    "quote": "RUQ symptoms resolved on low-fat diet."
+   }
+  ]
+ }
+}

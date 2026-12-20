@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-28T18:30:23.195Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "decision",
+    "quote": "No follow-up imaging is needed.",
+    "description": "Radiologist explicitly states that no follow-up imaging is needed for the knee finding."
+   }
+  ]
+ }
+}

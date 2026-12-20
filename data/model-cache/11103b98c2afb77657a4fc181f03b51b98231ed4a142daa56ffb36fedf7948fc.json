@@ -1,0 +1,49 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-28T18:26:34.503Z",
+ "output": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "abdomen and pelvis",
+   "laterality": "none",
+   "exam_date": "2026-01-10",
+   "exam_date_quote": "Exam date/time: 01/10/2026 10:35",
+   "order_reference": "CT ABDOMEN AND PELVIS WITH IV CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "CT abdomen and pelvis with contrast for left lower quadrant pain reports no acute abnormality to explain the presenting symptoms, and a 2.4 cm minimally complex right renal cyst (Bosniak IIF). The report states no follow-up imaging is needed for the renal finding.",
+  "summary_quotes": [
+   "No acute abnormality to explain the presenting symptoms.",
+   "2.4 cm minimally complex right renal cyst (Bosniak IIF). No follow-up imaging is needed for this finding."
+  ],
+  "values": [
+   {
+    "name": "Right renal cystic lesion size",
+    "value": "2.4 cm",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Kidneys: 2.4 cm minimally complex cystic lesion in the right kidney with thin septations."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "No acute abnormality to explain the presenting symptoms; 2.4 cm minimally complex right renal cyst (Bosniak IIF), no follow-up imaging needed per report.",
+   "author": "Ingrid Halvorsen, MD",
+   "quote": "2.4 cm minimally complex right renal cyst (Bosniak IIF). No follow-up imaging is needed for this finding."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "medium",
+   "uncertainty": [
+    "conflicting_records"
+   ],
+   "would_resolve": "Radiologist clarification of the follow-up recommendation for the Bosniak IIF lesion, which is stated as needing no follow-up within the same report."
+  },
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-29T23:52:07.262Z",
+ "output": {
+  "descriptor": {
+   "modality": "Ultrasound",
+   "body_site": "thyroid",
+   "laterality": "bilateral",
+   "exam_date": "2026-02-18",
+   "exam_date_quote": "Exam date: 02/18/2026 10:05",
+   "order_reference": "ULTRASOUND THYROID",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Thyroid ultrasound describes a 1.8 cm solid nodule in the right lower pole, assessed as TR5 (highly suspicious), with a recommendation for ultrasound-guided FNA biopsy within 4-6 weeks. Left lobe has subcentimeter spongiform nodules described as benign appearing (TR1), and no sonographically abnormal cervical lymph nodes.",
+  "summary_quotes": [
+   "1. 1.8 cm TR5 (highly suspicious) solid nodule, right lower pole. Recommend ultrasound-guided FNA biopsy within 4-6 weeks.",
+   "2. Subcentimeter spongiform nodules in the left lobe, benign appearing (TR1)."
+  ],
+  "values": [
+   {
+    "name": "Right lobe size",
+    "value": "5.1 x 2.0 x 1.9 cm",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Right lobe: 5.1 x 2.0 x 1.9 cm, heterogeneous."
+   },
+   {
+    "name": "Right lower pole nodule size",
+    "value": "1.8 x 1.5 x 1.4 cm",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Solid hypoechoic nodule in the lower pole measuring 1.8 x 1.5 x 1.4 cm"
+   },
+   {
+    "name": "ACR TI-RADS points",
+    "value": "12 points, TR5",
+    "unit": null,
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "= 12 points, TR5."
+   },
+   {
+    "name": "Left lobe size",
+    "value": "4.6 x 1.7 x 1.6 cm",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Left lobe: 4.6 x 1.7 x 1.6 cm."
+   },
+   {
+    "name": "Isthmus thickness",
+    "value": "3 mm",
+    "unit": "mm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Isthmus: 3 mm."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "1.8 cm TR5 (highly suspicious) solid nodule, right lower pole. Recommend ultrasound-guided FNA biopsy within 4-6 weeks.",
+   "author": "Ellen Marchetti, MD",
+   "quote": "1. 1.8 cm TR5 (highly suspicious) solid nodule, right lower pole. Recommend ultrasound-guided FNA biopsy within 4-6 weeks."
+  },
+  "answers_concerns": [
+   {
+    "concern_label": "Thyroid nodule, R lobe, palpable - new",
+    "report_words": "1.8 cm TR5 (highly suspicious) solid nodule, right lower pole. Recommend ultrasound-guided FNA biopsy within 4-6 weeks."
+   }
+  ],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

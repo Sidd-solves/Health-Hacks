@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-12-12T15:17:37.295Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "finding",
+    "quote": "IMPRESSION: Lung-RADS 4A, suspicious.",
+    "description": "Impression assigns Lung-RADS 4A category, described as suspicious. The nodule is stated to be new since 2025 (\"New since 2025.\"), which adds context not captured in the extracted finding."
+   }
+  ]
+ }
+}

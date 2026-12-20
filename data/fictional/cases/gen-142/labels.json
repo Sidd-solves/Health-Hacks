@@ -1,0 +1,50 @@
+{
+ "caseId": "gen-142",
+ "labeledBy": "generator",
+ "concerns": [],
+ "orders": [],
+ "resultLinks": [],
+ "evidence": [],
+ "barriers": [],
+ "conflicts": [],
+ "documentIssues": [],
+ "missingInfo": [],
+ "hedgedPhrases": [],
+ "findings": [
+  {
+   "documentFixtureId": "gen-142-d1",
+   "descriptionIncludes": "renal cyst",
+   "incidental": true,
+   "recommendation": {
+    "quote": "Recommend follow-up renal ultrasound to document stability.",
+    "timing": {
+     "kind": "unspecified"
+    }
+   }
+  }
+ ],
+ "tasks": [
+  {
+   "key": "fu",
+   "kind": "follow_up_recommendation",
+   "titleIncludes": "renal",
+   "expectations": [
+    {
+     "at": "2025-11-23",
+     "afterDocuments": [
+      "gen-142-d1"
+     ],
+     "outcome": "open",
+     "dueState": "needs_clarification"
+    },
+    {
+     "at": "2026-01-15",
+     "afterDocuments": [],
+     "outcome": "open",
+     "dueState": "needs_clarification"
+    }
+   ]
+  }
+ ],
+ "expectNoAlerts": false
+}

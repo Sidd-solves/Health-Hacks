@@ -1,0 +1,136 @@
+{
+ "contextualize_result|Ultrasound abdominal aorta": {
+  "descriptor": {
+   "modality": "ultrasound",
+   "body_site": "abdominal aorta",
+   "laterality": "none",
+   "exam_date": "2026-04-06",
+   "exam_date_quote": "Exam date/time: 04/06/2026 16:48",
+   "order_reference": "ULTRASOUND AORTA",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; 3.6 cm infrarenal abdominal aortic aneurysm. Recommend surveillance aortic ultrasound in 2-3 years.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. 3.6 cm infrarenal abdominal aortic aneurysm. Recommend surveillance aortic ultrasound in 2-3 years."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Ultrasound abdominal aorta": {
+  "findings": [
+   {
+    "description": "3.6 cm infrarenal abdominal aortic aneurysm",
+    "quote": "Aorta: infrarenal aneurysm measuring 3.6 cm in maximal diameter.",
+    "location": "abdominal aorta",
+    "laterality": "none",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend surveillance aortic ultrasound in 2-3 years.",
+     "modality": "ultrasound",
+     "body_site": "aorta",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 2-3 years",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 2,
+      "max_value": 3,
+      "unit": "years",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "contextualize_result|Aortic ultrasound surveillance": {
+  "descriptor": {
+   "modality": "ultrasound",
+   "body_site": "abdominal aorta",
+   "laterality": "none",
+   "exam_date": "2029-01-27",
+   "exam_date_quote": "Exam date/time: 01/27/2029 11:00",
+   "order_reference": "ULTRASOUND AORTA",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "The infrarenal aneurysm measures 3.6 cm, unchanged. No further follow-up is needed.",
+  "summary_quotes": [
+   "1. The infrarenal aneurysm measures 3.6 cm, unchanged. No further follow-up is needed."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Aortic ultrasound surveillance": {
+  "findings": [
+   {
+    "description": "The infrarenal aneurysm measures 3.6 cm, unchanged",
+    "quote": "The infrarenal aneurysm measures 3.6 cm, unchanged.",
+    "location": "abdominal aorta",
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "No further follow-up is needed.",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "review_completion|Aortic ultrasound surveillance": {
+  "assessments": [
+   {
+    "task_id": "$TASK[aortic]",
+    "relation": "satisfies",
+    "quotes": [
+     "ULTRASOUND AORTA",
+     "Exam date/time: 01/27/2029 11:00"
+    ],
+    "explanation": "The recommended ultrasound was performed on 01/27/2029.",
+    "performed_date": "2029-01-27",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Ultrasound abdominal aorta": "Patient: PARK, MATEO MRN: FIC-427586 DOB: 02/12/1958 LAKEVIEW IMAGING CENTER - DEPARTMENT OF RADIOLOGY ULTRASOUND AORTA ",
+  "Aortic ultrasound surveillance": "Patient: PARK, MATEO MRN: FIC-427586 DOB: 02/12/1958 Exam date/time: 01/27/2029 11:00 LAKEVIEW IMAGING CENTER - DEPARTME"
+ }
+}

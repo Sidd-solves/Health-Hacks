@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: NGUYEN, AHMED     MRN: FIC-499406     DOB: 02/07/1964
+
+NORTHGATE MEDICAL CENTER - DEPARTMENT OF RADIOLOGY
+ULTRASOUND AORTA
+Exam date/time: 03/13/2026 08:35
+Ordering: Helen Osei, MD
+Interpreting: Samuel Okoro, MD
+
+CLINICAL INDICATION: Screening, former smoker.
+COMPARISON: None.
+
+FINDINGS:
+Aorta: infrarenal aneurysm measuring 3.6 cm in maximal diameter.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 3.6 cm infrarenal abdominal aortic aneurysm. Recommend surveillance aortic ultrasound in 3 years.
+
+Dictated/signed: Samuel Okoro, MD   03/13/2026 08:27

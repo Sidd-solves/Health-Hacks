@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-12-12T15:13:47.060Z",
+ "output": {
+  "detected_type": "appointment",
+  "patient_name": "ZHOU, MEI-LING",
+  "patient_name_quote": "Patient: ZHOU, MEI-LING DOB 10/03/1957",
+  "patient_dob": "1957-10-03",
+  "patient_dob_quote": "DOB 10/03/1957",
+  "occurred": {
+   "date": "2026-09-24T09:30",
+   "quote": "Appointment: 09/24/2026 09:30 Status: COMPLETED (arrived 09:18)"
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": null,
+  "author_quote": null,
+  "organization": "LAKESIDE RADIOLOGY ASSOCIATES",
+  "organization_quote": "LAKESIDE RADIOLOGY ASSOCIATES - APPOINTMENT RECORD",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-30T00:15:04.736Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "decision",
+    "quote": "keep taking the lisinopril",
+    "description": "Clinician decision to continue lisinopril for hypertension; blood pressure noted as good. No change in therapy."
+   },
+   {
+    "kind": "date",
+    "quote": "We'll recheck your thyroid level in about three months",
+    "description": "Timing for the thyroid recheck is about three months from the 10/14/2026 visit; the patient acknowledged it."
+   },
+   {
+    "kind": "finding",
+    "quote": "maybe a partial tear",
+    "description": "Exam suggests possible partial rotator cuff tear, not confirmed. The MRI is meant to rule out a tear needing a surgeon."
+   }
+  ]
+ }
+}

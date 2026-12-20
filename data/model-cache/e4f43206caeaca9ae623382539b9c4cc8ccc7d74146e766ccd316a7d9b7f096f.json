@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-12-12T15:16:19.761Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "finding",
+    "quote": "Assessment: BI-RADS 3, probably benign.",
+    "description": "BI-RADS 3 assessment, probably benign, which is the basis for the 6-month short-interval follow-up. The assessment was not extracted as a separate finding."
+   }
+  ]
+ }
+}

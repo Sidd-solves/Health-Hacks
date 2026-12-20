@@ -1,0 +1,15 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: ANDERSEN, TERESA     MRN: FIC-924579     DOB: 11/08/1952
+Exam date/time: 12/16/2025 11:00
+
+RIVERBEND OUTPATIENT IMAGING - DEPARTMENT OF RADIOLOGY
+ULTRASOUND PELVIS TRANSVAGINAL
+Ordering: Victor Lindgren, MD
+
+COMPARISON: ULTRASOUND PELVIS TRANSVAGINAL 10/26/2025.
+
+FINDINGS:
+The previously seen right ovarian cyst has resolved.
+
+IMPRESSION:
+1. The previously seen right ovarian cyst has resolved. No further follow-up is needed.

@@ -1,0 +1,50 @@
+{
+ "caseId": "gen-181",
+ "labeledBy": "generator",
+ "concerns": [],
+ "orders": [],
+ "resultLinks": [],
+ "evidence": [],
+ "barriers": [],
+ "conflicts": [],
+ "documentIssues": [],
+ "missingInfo": [],
+ "hedgedPhrases": [],
+ "findings": [
+  {
+   "documentFixtureId": "gen-181-d1",
+   "descriptionIncludes": "lesion",
+   "incidental": true,
+   "recommendation": {
+    "quote": "Recommend MRI of the liver for characterization.",
+    "timing": {
+     "kind": "unspecified"
+    }
+   }
+  }
+ ],
+ "tasks": [
+  {
+   "key": "fu",
+   "kind": "follow_up_recommendation",
+   "titleIncludes": "liver",
+   "expectations": [
+    {
+     "at": "2025-10-21",
+     "afterDocuments": [
+      "gen-181-d1"
+     ],
+     "outcome": "open",
+     "dueState": "needs_clarification"
+    },
+    {
+     "at": "2025-12-13",
+     "afterDocuments": [],
+     "outcome": "open",
+     "dueState": "needs_clarification"
+    }
+   ]
+  }
+ ],
+ "expectNoAlerts": false
+}

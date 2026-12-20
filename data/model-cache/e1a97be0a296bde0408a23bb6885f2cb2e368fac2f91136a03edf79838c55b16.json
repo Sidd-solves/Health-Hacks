@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-29T23:37:12.125Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "order",
+    "quote": "topical steroid for two weeks",
+    "description": "Treatment plan: topical steroid prescribed for a two-week course for contact dermatitis. No follow-up or recheck is documented."
+   }
+  ]
+ }
+}

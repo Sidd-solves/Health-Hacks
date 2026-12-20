@@ -1,0 +1,24 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+NORTHLAKE BREAST CENTER
+
+PATIENT: ACHTERBERG, SIMONE        DOB: 04/01/1976        MRN: FIC-358821
+DATE OF EXAM: 02/11/2026
+EXAM: DIAGNOSTIC MAMMOGRAM LEFT; ULTRASOUND LEFT BREAST, TARGETED
+REFERRING: Kofi Mensah, MD
+RADIOLOGIST: Imogen Prescott, MD
+
+CLINICAL HISTORY: Callback from screening mammogram 01/28/2026, left breast focal asymmetry. No palpable findings. No family history of breast cancer.
+
+TISSUE DENSITY: Heterogeneously dense (C).
+
+FINDINGS:
+LEFT diagnostic mammogram: The focal asymmetry in the left upper inner quadrant persists on spot compression views as a 9 mm oval circumscribed mass at 10 o'clock, middle depth.
+LEFT breast ultrasound: At 10 o'clock, 4 cm from the nipple, a 9 x 5 x 7 mm oval, circumscribed, parallel, hypoechoic mass without internal vascularity, corresponding to the mammographic finding. No axillary lymphadenopathy.
+
+ASSESSMENT: BI-RADS 3 - Probably benign. Left breast 10 o'clock mass, likely fibroadenoma.
+
+RECOMMENDATION: Recommend follow-up left breast ultrasound in 6 months.
+
+Letter sent to patient. Report faxed to referring provider.
+Electronically signed: Imogen Prescott, MD 02/11/2026 16:20

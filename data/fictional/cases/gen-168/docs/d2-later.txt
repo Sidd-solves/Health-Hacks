@@ -1,0 +1,15 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: GALLAGHER, INGRID     MRN: FIC-390503     DOB: 05/21/1946
+Exam date/time: 04/03/2026 11:00
+
+PINECREST REGIONAL MEDICAL CENTER - DEPARTMENT OF RADIOLOGY
+ULTRASOUND THYROID
+Ordering: Victor Lindgren, MD
+
+COMPARISON: None.
+
+FINDINGS:
+Mildly heterogeneous thyroid gland. No discrete nodule.
+
+IMPRESSION:
+1. Mildly heterogeneous thyroid gland. No discrete nodule. No follow-up imaging is needed.

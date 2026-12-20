@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-29T23:45:05.975Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "WHITCOMBE, DOLORES A.",
+  "patient_name_quote": "Patient: WHITCOMBE, DOLORES A.",
+  "patient_dob": "1962-11-30",
+  "patient_dob_quote": "DOB: 11/30/1962",
+  "occurred": {
+   "date": "2025-03-18",
+   "quote": "Date of service: 03/18/2025"
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Rafael Ostrowski, MD",
+  "author_quote": "Endoscopist: Rafael Ostrowski, MD",
+  "organization": "TRI-VALLEY DIGESTIVE HEALTH - AMBULATORY ENDOSCOPY",
+  "organization_quote": "TRI-VALLEY DIGESTIVE HEALTH - AMBULATORY ENDOSCOPY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

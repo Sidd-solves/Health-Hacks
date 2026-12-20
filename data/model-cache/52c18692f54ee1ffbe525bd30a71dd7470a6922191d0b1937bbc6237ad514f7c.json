@@ -1,0 +1,64 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-29T23:55:25.219Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Acute bronchitis, improving",
+    "quote": "Acute bronchitis, improving.",
+    "location": "lungs",
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Supportive care, honey/tea, return if cough persists beyond 8 more weeks or new fever.",
+     "modality": "return visit",
+     "body_site": null,
+     "timing": {
+      "kind": "conditional",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": "if cough persists beyond 8 more weeks or new fever"
+     },
+     "conditions": [
+      "if cough persists beyond 8 more weeks or new fever"
+     ]
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language"
+     ],
+     "would_resolve": "Clarification of whether 'return' means a visit and when the 8 weeks starts counting"
+    }
+   },
+   {
+    "description": "Mild leukocytosis (WBC 11.8), likely reactive",
+    "quote": "Leukocytosis - mild, likely reactive.",
+    "location": null,
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "No repeat needed unless symptoms recur.",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

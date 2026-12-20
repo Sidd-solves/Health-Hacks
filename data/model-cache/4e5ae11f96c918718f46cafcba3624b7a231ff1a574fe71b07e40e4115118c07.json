@@ -1,0 +1,83 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-29T23:46:04.455Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "RUL 11 mm spiculated solid nodule",
+    "status": "suspected",
+    "status_words": "Concerning for primary lung malignancy until proven otherwise",
+    "quote": "Concerning for primary lung malignancy until proven otherwise.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   },
+   {
+    "label": "Lung-RADS 4A nodule",
+    "status": "established",
+    "status_words": "11 mm RUL posterior segment solid nodule, spiculated",
+    "quote": "11 mm RUL posterior segment solid nodule, spiculated.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   },
+   {
+    "label": "Tobacco use",
+    "status": "established",
+    "status_words": "Tobacco use - 15 min counseling. Started varenicline.",
+    "quote": "Tobacco use - 15 min counseling. Started varenicline.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   },
+   {
+    "label": "COPD",
+    "status": "established",
+    "status_words": "COPD - add tiotropium.",
+    "quote": "COPD - add tiotropium.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "PET-CT skull base to mid-thigh",
+    "kind": "imaging",
+    "quote": "PET-CT skull base to mid-thigh, ordered today",
+    "reason_quote": "Given spiculated margins, size, and his smoking history, I do not think a 3-month interval CT is the right next step.",
+    "reason": "Spiculated 11 mm nodule, smoking history; instead of interval CT",
+    "concern_labels": [
+     "RUL 11 mm spiculated solid nodule"
+    ],
+    "ordered_date": "2026-02-24",
+    "status_words": "ordered today",
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [
+   {
+    "quote": "Date of visit: 02/24/2026",
+    "date": "2026-02-24",
+    "status": "attended",
+    "status_quote": "here w/ wife",
+    "purpose": "Lung-RADS 4A nodule on baseline LDCT 2/9/26",
+    "purpose_quote": "Reason for consult: Lung-RADS 4A nodule on baseline LDCT 2/9/26.",
+    "department": "Lung Nodule Clinic",
+    "procedure_performed": null
+   }
+  ],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ }
+}

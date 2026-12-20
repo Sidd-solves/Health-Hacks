@@ -1,0 +1,71 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-12-12T15:16:43.234Z",
+ "output": {
+  "descriptor": {
+   "modality": "Echocardiogram",
+   "body_site": "heart",
+   "laterality": "none",
+   "exam_date": "2025-09-15",
+   "exam_date_quote": "Study date: 09/15/2025",
+   "order_reference": null,
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Echocardiogram reports LVEF 60% and a calcified aortic valve with a conclusion of moderate aortic stenosis. The report recommends a repeat echocardiogram in 1 year.",
+  "summary_quotes": [
+   "Conclusion: Moderate aortic stenosis.",
+   "Recommend repeat echocardiogram in 1 year."
+  ],
+  "values": [
+   {
+    "name": "LVEF",
+    "value": "60%",
+    "unit": "%",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "LVEF 60%."
+   },
+   {
+    "name": "Aortic valve peak velocity",
+    "value": "3.4",
+    "unit": "m/s",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "peak velocity 3.4 m/s"
+   },
+   {
+    "name": "Aortic valve mean gradient",
+    "value": "26",
+    "unit": "mmHg",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "mean gradient\n26 mmHg"
+   },
+   {
+    "name": "Aortic valve area (AVA)",
+    "value": "1.2",
+    "unit": "cm2",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "AVA 1.2 cm2."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "Moderate aortic stenosis. Recommend repeat echocardiogram in 1 year.",
+   "author": "Raj Patel, MD",
+   "quote": "Conclusion: Moderate aortic stenosis."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-29T23:52:50.988Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "decision",
+    "quote": "Taper off MTX over 4 wks -> transition to abatacept (prior auth submitted)",
+    "description": "Medication change: taper methotrexate over 4 weeks and transition to abatacept. Prior authorization was submitted, and its approval is pending and needs tracking."
+   },
+   {
+    "kind": "finding",
+    "quote": "SpO2 96% RA at rest, 93% after walking hallway. Fine bibasilar velcro crackles.",
+    "description": "Exertional desaturation to 93% and bibasilar velcro crackles on exam. These are supporting findings for the ILD and are relevant to follow-up."
+   }
+  ]
+ }
+}

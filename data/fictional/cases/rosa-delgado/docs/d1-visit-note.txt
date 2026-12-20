@@ -1,0 +1,28 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+Maple Street Family Medicine
+OFFICE VISIT NOTE
+Patient: Rosa Delgado    DOB: 04/17/1968    MRN: FIC-204417
+Date of service: 03/02/2026
+Provider: Amara Chen, MD
+
+CC: cough x 3 wks
+
+HPI: 57 y/o F presents w/ productive cough for approx 3 weeks, yellowish sputum. Reports low-grade fevers at home (Tmax 100.4F), fatigue, mild SOB on stairs. No hemoptysis. No chest pain. Never smoker. Tried OTC dextromethorphan w/o relief. No recent travel. Daughter had "a cold" last month.
+
+ROS: + fatigue, + cough, + subjective fever. Neg for weight loss, night sweats, leg swelling.
+
+Vitals: T 99.9F  HR 92  BP 128/78  RR 18  SpO2 95% RA
+
+Exam: Gen - tired appearing, NAD. Lungs - scattered rhonchi R > L, no wheeze, ? faint crackles R mid lung field. CV - RRR, no m/r/g. Ext - no edema.
+
+Assessment/Plan:
+1. Cough with low-grade fever, 3 weeks duration. Will evaluate for community-acquired pneumonia. Exam findings on the R are equivocal and she has had symptoms long enough that I want imaging rather than empiric treatment alone.
+   - CT chest without contrast
+   - CBC with differential
+   - Start azithromycin pending results; return precautions reviewed (worsening SOB, high fever, chest pain).
+2. Fatigue - likely related to #1. Recheck at follow-up.
+
+Follow up in 10 days or sooner if worse.
+
+Electronically signed: Amara Chen, MD  03/02/2026 16:42

@@ -1,0 +1,15 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: OKONKWO, MARIA     MRN: FIC-190847     DOB: 03/28/1954
+Exam date/time: 12/24/2025 11:00
+
+PINECREST REGIONAL MEDICAL CENTER - DEPARTMENT OF RADIOLOGY
+ULTRASOUND ABDOMEN
+Ordering: Lena Ortiz, MD
+
+COMPARISON: None.
+
+FINDINGS:
+Normal liver and gallbladder.
+
+IMPRESSION:
+1. Normal liver and gallbladder. No follow-up imaging is needed.

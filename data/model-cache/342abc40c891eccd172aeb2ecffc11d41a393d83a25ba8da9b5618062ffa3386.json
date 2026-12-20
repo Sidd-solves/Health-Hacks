@@ -1,0 +1,48 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-28T18:32:38.706Z",
+ "output": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "chest",
+   "laterality": "none",
+   "exam_date": "2026-10-13",
+   "exam_date_quote": "Exam date/time: 10/13/2026 11:00",
+   "order_reference": "CT CHEST WITHOUT CONTRAST",
+   "comparison_dates": [
+    "2025-10-12"
+   ],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Follow-up noncontrast chest CT states the previously noted 6 mm right upper lobe nodule is unchanged compared with 10/12/2025, and states no further follow-up is needed.",
+  "summary_quotes": [
+   "Previously noted 6 mm right upper lobe nodule is unchanged. No further follow-up is needed."
+  ],
+  "values": [
+   {
+    "name": "right upper lobe nodule size",
+    "value": "6 mm",
+    "unit": "mm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Previously noted 6 mm right upper lobe nodule is unchanged."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "Previously noted 6 mm right upper lobe nodule is unchanged. No further follow-up is needed.",
+   "author": "Marcus Webb, MD",
+   "quote": "Previously noted 6 mm right upper lobe nodule is unchanged. No further follow-up is needed."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

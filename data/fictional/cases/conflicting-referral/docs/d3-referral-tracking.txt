@@ -1,0 +1,11 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+Brightwater Community Clinic
+Referral Tracking - Staff Note
+
+Patient: Rafael Montenegro   DOB 12/03/1990   MRN FIC-266517
+Date: 06/03/2026 16:48
+Staff: Darnell Brooks, Referral Coordinator
+
+Referral #BCC-RF-55192 - Dermatology (Summit Dermatology Group).
+Appt was scheduled for 6/2 per Summit portal at time of booking. Referral to dermatology completed 6/2. Status changed to CLOSED - COMPLETED. Awaiting consult note.

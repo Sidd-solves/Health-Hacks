@@ -1,0 +1,43 @@
+{
+ "id": "gen-094",
+ "title": "Generated: upcoming, cxr",
+ "scenarios": [],
+ "split": "heldout",
+ "demoStartClock": "2026-01-16T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen094_lindqvist",
+  "name": "Sergei Lindqvist",
+  "dob": "1949-08-11",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-094-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Chest x-ray, 2 views",
+   "author": "Naveen Rao, MD",
+   "organization": "Lakeview Imaging Center",
+   "occurredAt": "2025-11-29T10:35:00.000Z",
+   "documentedAt": "2025-11-29T10:27:00.000Z",
+   "availableAt": "2025-11-29T10:27:00.000Z",
+   "receivedAt": "2025-11-29T10:27:30.000Z",
+   "sourceName": "Lakeview Imaging Center (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: upcoming. Follow-up kind: cxr."
+}

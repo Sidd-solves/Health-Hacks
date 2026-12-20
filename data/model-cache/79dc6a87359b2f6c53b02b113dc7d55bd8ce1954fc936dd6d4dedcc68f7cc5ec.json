@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-29T23:48:09.481Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "order",
+    "quote": "Report faxed to referring provider.",
+    "description": "Report communicated to referring provider Kofi Mensah, MD by fax. Delivery or receipt confirmation is not documented, so the care team may need to verify that the referring provider received it."
+   }
+  ]
+ }
+}

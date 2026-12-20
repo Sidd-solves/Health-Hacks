@@ -1,0 +1,27 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-28T22:44:33.078Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Previously seen right ovarian cyst has resolved",
+    "quote": "The previously seen right ovarian cyst has resolved.",
+    "location": "right ovary",
+    "laterality": "right",
+    "incidental": false,
+    "previously_documented": true,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "No further follow-up is needed.",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

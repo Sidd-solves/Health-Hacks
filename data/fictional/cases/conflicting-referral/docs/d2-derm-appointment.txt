@@ -1,0 +1,17 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+SUMMIT DERMATOLOGY GROUP - Scheduling Record
+
+Patient: MONTENEGRO, RAFAEL     DOB: 12/03/1990
+Referral source: Brightwater Community Clinic (Dr. L. Goldstein-Ortiz), received 05/12/2026
+Reason: Atypical pigmented lesion, upper back - evaluate/biopsy
+
+Appointment: 06/02/2026 09:30   Provider: Hollis Raines, MD   Type: New patient + possible biopsy
+Status: CANCELED
+Canceled: 06/02/2026 07:05   Canceled by: clinic (provider out sick)
+Reschedule status: Not rescheduled - next new-patient opening with Dr. Raines not yet released. Patient left voicemail 06/02 08:10 asking him to call back to reschedule. No call back as of end of day.
+
+Event log:
+05/14/2026 10:22  Appt booked (phone, pt)
+05/29/2026 09:00  Reminder text sent, confirmed by pt
+06/02/2026 07:05  Appt canceled by clinic, not rescheduled

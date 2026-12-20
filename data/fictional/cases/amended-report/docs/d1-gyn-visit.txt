@@ -1,0 +1,22 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+Lakeshore OB/GYN Associates
+Problem Visit
+
+Patient: Ingrid Solberg   DOB 02/05/1979   MRN FIC-391178
+DOS: 04/28/2026   Provider: Hannah Brightwater, MD
+
+CC: pelvic pressure + spotting between periods
+
+47 y/o G2P2, cycles q26-30d. x3 months intermittent L>R pelvic pressure, dull, worse before menses. Intermenstrual spotting x2 episodes. No postcoital bleeding. Last pap/HPV 2024 neg. No HRT. No FHx ovarian/breast ca (mother - colon ca at 70).
+
+PE: BMI 24. Abd soft, NT. SSE: normal cervix, no lesions. BME: uterus normal size, mobile. Mild fullness L adnexa? limited by habitus/guarding. No CMT.
+
+A/P:
+Pelvic pressure, adnexal fullness, IMB - perimenopausal changes most likely, r/o ovarian cyst / structural cause.
+ - Pelvic US, transabdominal + transvaginal
+ - UPT neg in office
+ - menstrual calendar
+Will review US results with pt.
+
+H. Brightwater MD

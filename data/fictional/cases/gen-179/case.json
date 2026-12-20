@@ -1,0 +1,56 @@
+{
+ "id": "gen-179",
+ "title": "Generated: barrier, lung",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2026-06-22T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen179_gallagher",
+  "name": "Adaeze Gallagher",
+  "dob": "1960-10-16",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-179-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Chest CT, noncontrast",
+   "author": "Ingrid Halvorsen, MD",
+   "organization": "Lakeview Imaging Center",
+   "occurredAt": "2025-09-24T10:48:00.000Z",
+   "documentedAt": "2025-09-24T10:34:00.000Z",
+   "availableAt": "2025-09-24T10:34:00.000Z",
+   "receivedAt": "2025-09-24T10:34:30.000Z",
+   "sourceName": "Lakeview Imaging Center (demo data)"
+  },
+  {
+   "fixtureId": "gen-179-d2",
+   "file": "docs/d2-message.txt",
+   "type": "patient_message",
+   "title": "Portal message: follow-up scan",
+   "author": "Adaeze Gallagher (patient)",
+   "organization": "Lakeview Imaging Center",
+   "occurredAt": "2026-04-01T11:00:00.000Z",
+   "documentedAt": "2026-04-01T13:00:00.000Z",
+   "availableAt": "2026-04-01T13:00:00.000Z",
+   "receivedAt": "2026-04-01T13:30:00.000Z",
+   "sourceName": "Lakeview Imaging Center (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: barrier. Follow-up kind: lung."
+}

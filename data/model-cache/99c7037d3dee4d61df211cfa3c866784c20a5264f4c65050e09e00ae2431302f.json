@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-29T23:49:41.008Z",
+ "output": {
+  "detected_type": "visit_note",
+  "patient_name": "THORNBURY, AGNES",
+  "patient_name_quote": "THORNBURY, AGNES",
+  "patient_dob": "1941-03-11",
+  "patient_dob_quote": "03/11/1941",
+  "occurred": {
+   "date": "2026-05-14",
+   "quote": "DOS 05/14/2026"
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Roberta Ainsley, MD",
+  "author_quote": "Roberta Ainsley, MD",
+  "organization": "Willow Creek Geriatrics",
+  "organization_quote": "Willow Creek Geriatrics",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

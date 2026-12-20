@@ -1,0 +1,73 @@
+{
+ "caseId": "gen-114",
+ "labeledBy": "generator",
+ "concerns": [],
+ "orders": [],
+ "resultLinks": [],
+ "evidence": [],
+ "barriers": [
+  {
+   "kind": "financial",
+   "provenance": "patient_reported",
+   "quote": "I can't afford the copay for another scan this month.",
+   "documentFixtureId": "gen-114-d2"
+  }
+ ],
+ "conflicts": [],
+ "documentIssues": [],
+ "missingInfo": [],
+ "hedgedPhrases": [],
+ "findings": [
+  {
+   "documentFixtureId": "gen-114-d1",
+   "descriptionIncludes": "opacity",
+   "incidental": true,
+   "recommendation": {
+    "quote": "Recommend follow-up chest radiograph in 8 weeks to ensure resolution.",
+    "timing": {
+     "kind": "interval",
+     "min": {
+      "value": 8,
+      "unit": "weeks"
+     },
+     "window": [
+      "2026-01-20",
+      "2026-01-20"
+     ]
+    }
+   }
+  }
+ ],
+ "tasks": [
+  {
+   "key": "fu",
+   "kind": "follow_up_recommendation",
+   "titleIncludes": "chest radiograph",
+   "expectations": [
+    {
+     "at": "2025-12-02",
+     "afterDocuments": [
+      "gen-114-d1"
+     ],
+     "outcome": "open",
+     "dueState": "upcoming"
+    },
+    {
+     "at": "2026-02-09",
+     "afterDocuments": [
+      "gen-114-d2"
+     ],
+     "outcome": "open",
+     "dueState": "due"
+    },
+    {
+     "at": "2026-03-13",
+     "afterDocuments": [],
+     "outcome": "open",
+     "dueState": "overdue"
+    }
+   ]
+  }
+ ],
+ "expectNoAlerts": false
+}

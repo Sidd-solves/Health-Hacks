@@ -1,0 +1,56 @@
+{
+ "id": "gen-085",
+ "title": "Generated: wrong side, cxr",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2026-06-16T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen085_chen",
+  "name": "Desmond Chen",
+  "dob": "1952-06-05",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-085-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Chest x-ray, 2 views",
+   "author": "Naveen Rao, MD",
+   "organization": "Pinecrest Regional Medical Center",
+   "occurredAt": "2026-02-23T11:20:00.000Z",
+   "documentedAt": "2026-02-23T11:20:00.000Z",
+   "availableAt": "2026-02-23T11:20:00.000Z",
+   "receivedAt": "2026-02-23T11:20:30.000Z",
+   "sourceName": "Pinecrest Regional Medical Center (demo data)"
+  },
+  {
+   "fixtureId": "gen-085-d2",
+   "file": "docs/d2-later.txt",
+   "type": "imaging_report",
+   "title": "Follow-up chest x-ray, right",
+   "author": "Ingrid Halvorsen, MD",
+   "organization": "Pinecrest Regional Medical Center",
+   "occurredAt": "2026-04-16T11:00:00.000Z",
+   "documentedAt": "2026-04-16T13:00:00.000Z",
+   "availableAt": "2026-04-16T13:00:00.000Z",
+   "receivedAt": "2026-04-16T13:30:00.000Z",
+   "sourceName": "Pinecrest Regional Medical Center (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: wrong_side. Follow-up kind: cxr."
+}

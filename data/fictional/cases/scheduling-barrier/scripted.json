@@ -1,0 +1,86 @@
+{
+ "extract_concerns|Office visit: exertional chest tightness": {
+  "concerns": [
+   {
+    "label": "Exertional chest tightness - c/w stable angina",
+    "status": "suspected",
+    "status_words": "c/w stable angina",
+    "quote": "1. Exertional chest tightness - c/w stable angina, intermediate-high pretest probability.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "Exercise stress echocardiogram via referral to Westside Cardiology",
+    "kind": "referral",
+    "quote": "Exercise stress echocardiogram via referral to Westside Cardiology, ideally in the next 2-4 weeks",
+    "reason_quote": "1. Exertional chest tightness - c/w stable angina, intermediate-high pretest probability.",
+    "reason": "exertional chest tightness",
+    "concern_labels": [
+     "Exertional chest tightness - c/w stable angina"
+    ],
+    "ordered_date": "2026-10-05",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ },
+ "extract_concerns|Referral: stress echocardiogram, Westside Cardiology": {
+  "concerns": [],
+  "orders": [
+   {
+    "label": "Exercise stress echocardiogram via referral to Westside Cardiology",
+    "kind": "referral",
+    "quote": "Service requested: Exercise stress echocardiogram + cardiology consult",
+    "reason_quote": "Diagnosis: Chest pain on exertion; abnormal ECG (nonspecific ST-T changes)",
+    "reason": "chest pain on exertion",
+    "concern_labels": [
+     "Exertional chest tightness - c/w stable angina"
+    ],
+    "ordered_date": "2026-10-05",
+    "status_words": "Priority: Routine-urgent (requested within 2-4 weeks)",
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ },
+ "find_barriers|Care coordination note: referral status": {
+  "barriers": [
+   {
+    "kind": "insurance",
+    "quote": "Status: referral pending insurance prior authorization - Lakemont has not responded yet, Westside says they cannot book the stress echo until the auth number is on file.",
+    "speaker": "staff",
+    "task_id": "$TASK[stress]",
+    "next_action": "Call Lakemont again about prior authorization LHP-PA-883120"
+   },
+   {
+    "kind": "no_appointment",
+    "quote": "Also, even once approved, no appointments available at Westside Cardiology until March for new stress echo patients; they offered to put him on the cancellation list.",
+    "speaker": "staff",
+    "task_id": "$TASK[stress]",
+    "next_action": "Ask Dr. Rahimi whether another in-network cardiology group is acceptable for a sooner stress echo"
+   }
+  ],
+  "patient_says_already_done": [],
+  "patient_questions": [
+   {
+    "quote": "He asked if he could go somewhere sooner."
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Office visit: exertional chest tightness": "EASTGATE PRIMARY CARE Office Visit Pt: MENDEZ, AURELIO DOB 05/08/1964 MRN FIC-712039 Date: 10/05/2026 Provider: Fatima R",
+  "Referral: stress echocardiogram, Westside Cardiology": "EASTGATE PRIMARY CARE - OUTGOING REFERRAL Referral #: EPC-R-2026-10417 Date: 10/05/2026 Patient: Aurelio Mendez DOB: 05/",
+  "Care coordination note: referral status": "Eastgate Primary Care - Care Coordination Note Patient: Aurelio Mendez (MRN FIC-712039, DOB 05/08/1964) Date/time: 10/20"
+ }
+}

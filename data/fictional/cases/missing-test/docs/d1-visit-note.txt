@@ -1,0 +1,26 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+NORTHFIELD FAMILY MEDICINE
+Clinic Note
+
+Patient: Rebecca Lindqvist     DOB: 09/27/1988     MRN: FIC-845521
+Date: 06/03/2026               Clinician: Samir Chaudhry, MD
+
+Reason: "tired all the time"
+
+History: 37F, works night shifts as an ICU nurse (3x12s). ~4 months of fatigue, worse on days off, naps 2-3h. Sleep fragmented. Mood "ok, a bit flat". No wt change. Periods regular, not heavy. Diet mostly takeout on work nights. Father had MI at 52; she has never had cholesterol checked. No meds besides OTC melatonin.
+
+PHQ-2 = 1. STOP-BANG = 1.
+
+Exam: BMI 27.4. BP 118/74. Thyroid not enlarged. Conjunctivae pink. Unremarkable cardiac/lung exam.
+
+Assessment:
+1. Fatigue - most likely shift-work sleep disruption; rule out thyroid/metabolic cause.
+2. Family hx of premature CAD - never screened.
+
+Plan:
+- Labs: TSH, CMP, fasting lipid panel (pt will go Fri AM before shift)
+- Sleep hygiene for shift workers handout; blackout curtains; limit caffeine after 2am on shift
+- Will message results via portal
+
+S. Chaudhry, MD

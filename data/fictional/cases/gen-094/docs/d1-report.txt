@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: LINDQVIST, SERGEI     MRN: FIC-629957     DOB: 08/11/1949
+
+LAKEVIEW IMAGING CENTER - DEPARTMENT OF RADIOLOGY
+XR CHEST 2 VIEWS
+Exam date/time: 11/29/2025 10:35
+Ordering: Sofia Marquez, MD
+Interpreting: Naveen Rao, MD
+
+CLINICAL INDICATION: Cough and fever.
+COMPARISON: None.
+
+FINDINGS:
+Lungs: patchy airspace opacity in the left lower lobe.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. Left lower lobe airspace opacity. Recommend follow-up chest radiograph in 8 weeks to ensure resolution.
+
+Dictated/signed: Naveen Rao, MD   11/29/2025 10:27

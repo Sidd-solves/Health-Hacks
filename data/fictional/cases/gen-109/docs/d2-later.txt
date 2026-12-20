@@ -1,0 +1,15 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: LINDQVIST, GRACE     MRN: FIC-963158     DOB: 10/18/1950
+Exam date/time: 02/09/2026 11:00
+
+BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY
+ULTRASOUND PELVIS TRANSVAGINAL
+Ordering: Amara Chen, MD
+
+COMPARISON: ULTRASOUND PELVIS TRANSVAGINAL 12/15/2025.
+
+FINDINGS:
+The previously seen left ovarian cyst has resolved.
+
+IMPRESSION:
+1. The previously seen left ovarian cyst has resolved. No further follow-up is needed.

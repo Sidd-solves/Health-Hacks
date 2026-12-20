@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-29T23:50:02.237Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "BOATENG, KWAME A",
+  "patient_name_quote": "PATIENT: BOATENG, KWAME A",
+  "patient_dob": "1955-12-14",
+  "patient_dob_quote": "DOB: 12-14-1955",
+  "occurred": {
+   "date": "2026-04-07T15:02",
+   "quote": "DATE OF EXAM: 04-07-2026 15:02"
+  },
+  "documented": {
+   "date": "2026-04-07T15:31",
+   "quote": "Electronically signed: P. van Dam, MD  04-07-2026 15:31"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Pieter van Dam, MD",
+  "author_quote": "READ BY: Pieter van Dam, MD",
+  "organization": "NORTHSTAR TELERADIOLOGY",
+  "organization_quote": "NORTHSTAR TELERADIOLOGY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+FERNWOOD REGIONAL IMAGING
+
+CT CHEST WITHOUT CONTRAST - FOLLOW-UP
+Patient: Pellerin, Graham     DOB: 06/06/1958     MRN: FIC-114703
+Exam date: 03/16/2026 09:05
+Referring: Rosalind Achebe, MD
+Radiologist: Mei-Lin Zhou, MD
+
+Clinical information: Follow-up of 6 mm RML nodule seen 09/10/2025.
+
+Comparison: CT chest 09/10/2025.
+
+Findings:
+The previously seen 6 mm RML nodule has completely resolved. The RML ground-glass and tree-in-bud opacities have also resolved. No new nodule. Hilar nodes have normalized (largest 5 mm). Small hiatal hernia, unchanged.
+
+Impression:
+Resolution of the RML nodule and bronchiolitis, consistent with a prior inflammatory process. No further imaging follow-up is recommended.
+
+Electronically signed by Mei-Lin Zhou, MD on 03/16/2026 12:40

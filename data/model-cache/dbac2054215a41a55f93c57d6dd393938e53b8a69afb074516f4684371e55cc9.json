@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-29T23:50:12.857Z",
+ "output": {
+  "user_id": null,
+  "team": null,
+  "reason": "The ordering clinician (Alicia Romero, PA-C, QuickCare Urgent Care) is not on the care team list. The urgent care note only says the PCP Dr. Goldfarb was notified via fax. It does not assign her follow-up imaging, and the radiology recommendation names no owner, so responsibility is unclear and this should go to ownership review.",
+  "quote": "PCP Dr. Goldfarb notified via fax"
+ }
+}

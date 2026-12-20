@@ -1,0 +1,27 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-28T18:27:00.790Z",
+ "output": {
+  "findings": [
+   {
+    "description": "2.1 cm minimally complex left renal cyst (Bosniak IIF)",
+    "quote": "2.1 cm minimally complex left renal cyst (Bosniak IIF).",
+    "location": "left kidney",
+    "laterality": "left",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "No follow-up imaging is needed for this finding.",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

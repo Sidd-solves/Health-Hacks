@@ -1,0 +1,39 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-29T23:58:52.069Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "Liver lesion",
+    "status": "established",
+    "status_words": "the lesion was found and worked up during the admission",
+    "quote": "Regarding the liver lesion follow-up - this should be handled by the hospitalist team, since the lesion was found and worked up during the admission and the inpatient team has the imaging and discussed it with radiology.",
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language"
+     ],
+     "would_resolve": "Imaging or discharge summary characterizing the lesion"
+    }
+   }
+  ],
+  "orders": [],
+  "appointments": [
+   {
+    "quote": "Pt has PCP visit on the books for 10/06 (routine HTN f/u).",
+    "date": null,
+    "status": "scheduled",
+    "status_quote": "on the books for 10/06",
+    "purpose": "routine HTN f/u",
+    "purpose_quote": "routine HTN f/u",
+    "department": "Kingsbridge Internal Medicine",
+    "procedure_performed": null
+   }
+  ],
+  "suggested_reasons": [],
+  "awaited_records": [],
+  "embedded_instructions": []
+ }
+}

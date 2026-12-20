@@ -1,0 +1,25 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-29T23:42:16.898Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "Recommend pelvic MRI with and without contrast in 3 months from the date of this addendum.",
+    "description": "The MRI recommendation is only attached to the finding. It should be tracked as its own follow-up item. The timing is 3 months from the addendum date of 05/25/2026, and the document does not state an exact due date."
+   },
+   {
+    "kind": "finding",
+    "quote": "CORRECTION: the 2.8 cm cystic lesion is in the LEFT ovary, not the right.",
+    "description": "The laterality correction supersedes the original report. Anyone who acted on the original report needs to know that the lesion is in the left ovary."
+   },
+   {
+    "kind": "barrier",
+    "quote": "The referring office was called on 05/25/2026 at 11:40 and a message left with front desk staff.",
+    "description": "The amended result was communicated only as a message left with front desk staff. The referring clinician has not confirmed receiving it, so the correction and follow-up may not have reached the clinician."
+   }
+  ]
+ }
+}

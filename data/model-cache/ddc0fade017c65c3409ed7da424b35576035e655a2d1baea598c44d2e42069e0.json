@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-30T02:25:31.986Z",
+ "output": {
+  "user_id": "usr_maria_alvarez",
+  "team": "Northgate Internal Medicine",
+  "reason": "Maria Alvarez, NP authored the referral letter that requested the upper endoscopy and colonoscopy, so she is the ordering clinician for the colonoscopy whose result has not been received.",
+  "quote": "I am referring him for GI evaluation including upper endoscopy and colonoscopy"
+ }
+}

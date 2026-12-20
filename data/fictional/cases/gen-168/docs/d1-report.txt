@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: GALLAGHER, INGRID     MRN: FIC-390503     DOB: 05/21/1946
+
+PINECREST REGIONAL MEDICAL CENTER - DEPARTMENT OF RADIOLOGY
+CT ABDOMEN AND PELVIS WITH IV CONTRAST
+Exam date/time: 09/06/2025 10:05
+Ordering: Victor Lindgren, MD
+Interpreting: Naveen Rao, MD
+
+CLINICAL INDICATION: Left lower quadrant pain, eval diverticulitis.
+COMPARISON: None.
+
+FINDINGS:
+Kidneys: 2.1 cm minimally complex cystic lesion in the right kidney with thin septations.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 2.1 cm minimally complex right renal cyst (Bosniak IIF). Recommend follow-up renal ultrasound in 6-12 months to document stability.
+
+Dictated/signed: Naveen Rao, MD   09/06/2025 10:12

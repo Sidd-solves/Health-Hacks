@@ -1,0 +1,74 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-29T23:58:37.650Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "Indeterminate 3.1 cm hepatic lesion (segment 7), incidental",
+    "status": "investigating",
+    "status_words": "Recommend outpatient GI follow-up in 2 weeks for further evaluation of the liver lesion",
+    "quote": "Liver lesion: Recommend outpatient GI follow-up in 2 weeks for further evaluation of the liver lesion, including multiphase MRI liver.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   },
+   {
+    "label": "Acute gallstone pancreatitis, mild (resolved)",
+    "status": "established",
+    "status_words": "Acute gallstone pancreatitis, mild (resolved)",
+    "quote": "Acute gallstone pancreatitis, mild (resolved)",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "Multiphase MRI liver",
+    "kind": "imaging",
+    "quote": "Recommend outpatient GI follow-up in 2 weeks for further evaluation of the liver lesion, including multiphase MRI liver. PCP to arrange.",
+    "reason_quote": "radiology recommends dedicated multiphase liver MRI",
+    "reason": "further characterize incidental hepatic lesion",
+    "concern_labels": [
+     "Indeterminate 3.1 cm hepatic lesion (segment 7), incidental"
+    ],
+    "ordered_date": null,
+    "status_words": "PCP to arrange",
+    "canceled_or_replaced": "no"
+   },
+   {
+    "label": "Outpatient GI follow-up",
+    "kind": "referral",
+    "quote": "Recommend outpatient GI follow-up in 2 weeks for further evaluation of the liver lesion, including multiphase MRI liver. PCP to arrange.",
+    "reason_quote": "further evaluation of the liver lesion",
+    "reason": "evaluation of liver lesion",
+    "concern_labels": [
+     "Indeterminate 3.1 cm hepatic lesion (segment 7), incidental"
+    ],
+    "ordered_date": null,
+    "status_words": "PCP to arrange",
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [
+   {
+    "quote": "Surgery clinic post-op check 08/27/2026 at 10:15 (scheduled)",
+    "date": "2026-08-27T10:15",
+    "status": "scheduled",
+    "status_quote": "(scheduled)",
+    "purpose": "post-op check",
+    "purpose_quote": "Surgery clinic post-op check",
+    "department": "Surgery clinic",
+    "procedure_performed": null
+   }
+  ],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ }
+}

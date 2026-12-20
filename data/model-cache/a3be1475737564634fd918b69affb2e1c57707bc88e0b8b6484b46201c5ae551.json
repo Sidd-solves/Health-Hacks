@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-30T00:10:25.123Z",
+ "output": {
+  "user_id": "usr_leah_goldstein_ortiz",
+  "team": "Brightwater Community Clinic",
+  "reason": "Dr. Goldstein-Ortiz placed the urgent dermatology referral at the 05/11/2026 visit and is named as the referral source on the Summit Dermatology scheduling record. The appointment was canceled and not rescheduled, so the referring clinician is the documented responsible party.",
+  "quote": "Referral to dermatology (Summit Dermatology Group) for evaluation and biopsy, urgent - seen within 2-4 wks"
+ }
+}

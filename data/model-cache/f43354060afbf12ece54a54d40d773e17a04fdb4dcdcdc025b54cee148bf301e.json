@@ -1,0 +1,57 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-29T23:43:07.723Z",
+ "output": {
+  "descriptor": {
+   "modality": "CT with contrast",
+   "body_site": "chest",
+   "laterality": "none",
+   "exam_date": "2025-09-10",
+   "exam_date_quote": "Exam date: 09/10/2025 11:15",
+   "order_reference": "CT CHEST WITH CONTRAST",
+   "comparison_dates": [
+    "2025-08-28"
+   ],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "CT chest reports right middle lobe bronchiolitis, \"likely infectious/inflammatory\", and a separate 6 mm solid RML nodule, \"possibly inflammatory given adjacent changes\". Follow-up CT chest in 6 months is recommended.",
+  "summary_quotes": [
+   "1. RML bronchiolitis, likely infectious/inflammatory.",
+   "2. 6 mm solid RML nodule, possibly inflammatory given adjacent changes. Recommend follow-up CT chest in 6 months."
+  ],
+  "values": [
+   {
+    "name": "RML solid nodule size",
+    "value": "6 mm",
+    "unit": "mm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Separate 6 mm solid nodule in the lateral segment of the RML (series 5, image 88)."
+   },
+   {
+    "name": "Right hilar node largest short axis",
+    "value": "9 mm",
+    "unit": "mm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Few small reactive-appearing right hilar nodes, largest 9 mm short axis."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "RML bronchiolitis, likely infectious/inflammatory. 6 mm solid RML nodule, possibly inflammatory given adjacent changes. Recommend follow-up CT chest in 6 months.",
+   "author": "Lars Pettersen, MD",
+   "quote": "2. 6 mm solid RML nodule, possibly inflammatory given adjacent changes. Recommend follow-up CT chest in 6 months."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

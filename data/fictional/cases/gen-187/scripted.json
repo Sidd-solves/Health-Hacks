@@ -1,0 +1,136 @@
+{
+ "contextualize_result|CT abdomen and pelvis with contrast": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "abdomen and pelvis",
+   "laterality": "none",
+   "exam_date": "2025-09-18",
+   "exam_date_quote": "Exam date/time: 09/18/2025 18:35",
+   "order_reference": "CT ABDOMEN AND PELVIS WITH IV CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; 2.1 cm indeterminate hypodense liver lesion, segment 6. Recommend MRI of the liver in 1-3 months for characterization.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. 2.1 cm indeterminate hypodense liver lesion, segment 6. Recommend MRI of the liver in 1-3 months for characterization."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|CT abdomen and pelvis with contrast": {
+  "findings": [
+   {
+    "description": "2.1 cm indeterminate hypodense liver lesion, segment 6",
+    "quote": "Liver: 2.1 cm indeterminate hypodense lesion in hepatic segment 6.",
+    "location": "abdomen and pelvis",
+    "laterality": "none",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend MRI of the liver in 1-3 months for characterization.",
+     "modality": "MRI",
+     "body_site": "liver",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 1-3 months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 1,
+      "max_value": 3,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "contextualize_result|MRI liver": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "abdomen and pelvis",
+   "laterality": "none",
+   "exam_date": "2025-10-30",
+   "exam_date_quote": "Exam date/time: 10/30/2025 11:00",
+   "order_reference": "MRI LIVER WITH AND WITHOUT CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "The segment 6 lesion is a typical benign hemangioma. No further follow-up is needed.",
+  "summary_quotes": [
+   "1. The segment 6 lesion is a typical benign hemangioma. No further follow-up is needed."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|MRI liver": {
+  "findings": [
+   {
+    "description": "The segment 6 lesion is a typical benign hemangioma",
+    "quote": "The segment 6 lesion is a typical benign hemangioma.",
+    "location": "abdomen and pelvis",
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "No further follow-up is needed.",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "review_completion|MRI liver": {
+  "assessments": [
+   {
+    "task_id": "$TASK[liver]",
+    "relation": "satisfies",
+    "quotes": [
+     "MRI LIVER WITH AND WITHOUT CONTRAST",
+     "Exam date/time: 10/30/2025 11:00"
+    ],
+    "explanation": "The recommended MRI was performed on 10/30/2025.",
+    "performed_date": "2025-10-30",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "CT abdomen and pelvis with contrast": "Patient: JENSEN, ADAEZE MRN: FIC-706587 DOB: 05/02/1962 CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY CT ABDOMEN AND P",
+  "MRI liver": "Patient: JENSEN, ADAEZE MRN: FIC-706587 DOB: 05/02/1962 Exam date/time: 10/30/2025 11:00 CEDAR HOLLOW HOSPITAL - DEPARTM"
+ }
+}

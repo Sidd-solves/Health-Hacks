@@ -1,0 +1,73 @@
+{
+ "caseId": "gen-075",
+ "labeledBy": "generator",
+ "concerns": [],
+ "orders": [],
+ "resultLinks": [],
+ "evidence": [],
+ "barriers": [
+  {
+   "kind": "financial",
+   "provenance": "patient_reported",
+   "quote": "I can't afford the copay for another scan this month.",
+   "documentFixtureId": "gen-075-d2"
+  }
+ ],
+ "conflicts": [],
+ "documentIssues": [],
+ "missingInfo": [],
+ "hedgedPhrases": [],
+ "findings": [
+  {
+   "documentFixtureId": "gen-075-d1",
+   "descriptionIncludes": "ovarian cyst",
+   "incidental": true,
+   "recommendation": {
+    "quote": "Recommend follow-up pelvic ultrasound in 8 weeks.",
+    "timing": {
+     "kind": "interval",
+     "min": {
+      "value": 8,
+      "unit": "weeks"
+     },
+     "window": [
+      "2026-04-19",
+      "2026-04-19"
+     ]
+    }
+   }
+  }
+ ],
+ "tasks": [
+  {
+   "key": "fu",
+   "kind": "follow_up_recommendation",
+   "titleIncludes": "pelvic ultrasound",
+   "expectations": [
+    {
+     "at": "2026-03-01",
+     "afterDocuments": [
+      "gen-075-d1"
+     ],
+     "outcome": "open",
+     "dueState": "upcoming"
+    },
+    {
+     "at": "2026-05-02",
+     "afterDocuments": [
+      "gen-075-d2"
+     ],
+     "outcome": "open",
+     "dueState": "due"
+    },
+    {
+     "at": "2026-06-19",
+     "afterDocuments": [],
+     "outcome": "open",
+     "dueState": "overdue"
+    }
+   ]
+  }
+ ],
+ "expectNoAlerts": false
+}

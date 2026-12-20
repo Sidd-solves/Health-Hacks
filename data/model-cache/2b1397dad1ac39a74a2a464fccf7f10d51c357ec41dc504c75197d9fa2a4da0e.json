@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-29T23:52:19.767Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "VALDIVIA, ERNESTO",
+  "patient_name_quote": "Pt name: VALDIVIA, ERNESTO",
+  "patient_dob": "1960-01-12",
+  "patient_dob_quote": "DOB: 01/12/1960",
+  "occurred": {
+   "date": "2026-01-20",
+   "quote": "Date of exam: 01/20/2026"
+  },
+  "documented": {
+   "date": "2026-01-20T15:30",
+   "quote": "Signed: H. Bellamy MD  01/20/2026 15:30"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Hiroshi Bellamy, MD",
+  "author_quote": "Radiologist: Hiroshi Bellamy, MD",
+  "organization": "CLEARWATER IMAGING ASSOCIATES",
+  "organization_quote": "CLEARWATER IMAGING ASSOCIATES",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

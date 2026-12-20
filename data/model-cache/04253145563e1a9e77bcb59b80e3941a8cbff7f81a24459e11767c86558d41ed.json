@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-29T23:44:50.178Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "No further imaging follow-up is recommended.",
+    "description": "Radiologist explicitly recommends no further imaging follow-up for the segment 6 hemangioma, so no repeat imaging should be scheduled."
+   }
+  ]
+ }
+}

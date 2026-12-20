@@ -1,0 +1,12 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: LINDQVIST, ANDRE     MRN: FIC-441741     DOB: 08/05/1953
+Date of visit: 06/09/2026
+
+RIVERBEND OUTPATIENT IMAGING - OUTPATIENT CLINIC
+VISIT NOTE
+
+Reason for visit: blood pressure follow-up.
+
+Assessment: hypertension, controlled. Plan: continue lisinopril.
+
+Signed: Daniel Brooks, MD

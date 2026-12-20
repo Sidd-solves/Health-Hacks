@@ -1,0 +1,49 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-12-12T15:16:52.043Z",
+ "output": {
+  "descriptor": {
+   "modality": "lab panel: Vitamin B12",
+   "body_site": null,
+   "laterality": "none",
+   "exam_date": "2026-07-20",
+   "exam_date_quote": "Collected: 07/20/2026",
+   "order_reference": "Vitamin B12",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Vitamin B12 resulted at 148 pg/mL, flagged L against a reference range of 200-900. A note from A. Chen, MD says to start B12 1000 mcg daily and recheck B12 in 8 weeks.",
+  "summary_quotes": [
+   "Vitamin B12 148 pg/mL L (200-900)",
+   "Note (A. Chen, MD 07/22/2026): Start B12 1000 mcg daily. Recheck B12 in 8 weeks."
+  ],
+  "values": [
+   {
+    "name": "Vitamin B12",
+    "value": "148",
+    "unit": "pg/mL",
+    "ref_range": "200-900",
+    "collected_at": "07/20/2026",
+    "quote": "Vitamin B12 148 pg/mL L (200-900)"
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "Start B12 1000 mcg daily. Recheck B12 in 8 weeks.",
+   "author": "A. Chen, MD",
+   "quote": "Note (A. Chen, MD 07/22/2026): Start B12 1000 mcg daily. Recheck B12 in 8 weeks."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [
+    "unclear_timing"
+   ],
+   "would_resolve": "The note is dated 07/22/2026, after the document's 07/20/2026 received date, and the fax header reads OCT-14-2026. Confirming the actual note and transmission dates would resolve this."
+  },
+  "embedded_instructions": []
+ }
+}

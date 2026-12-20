@@ -1,0 +1,71 @@
+{
+ "contextualize_result|CT abdomen and pelvis with contrast": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "abdomen and pelvis",
+   "laterality": "left",
+   "exam_date": "2026-01-02",
+   "exam_date_quote": "Exam date/time: 01/02/2026 18:35",
+   "order_reference": "CT ABDOMEN AND PELVIS WITH IV CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; 1.2 cm minimally complex left renal cyst (Bosniak IIF). Recommend follow-up renal ultrasound in 6 months to document stability.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. 1.2 cm minimally complex left renal cyst (Bosniak IIF). Recommend follow-up renal ultrasound in 6 months to document stability."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|CT abdomen and pelvis with contrast": {
+  "findings": [
+   {
+    "description": "1.2 cm minimally complex left renal cyst (Bosniak IIF)",
+    "quote": "Kidneys: 1.2 cm minimally complex cystic lesion in the left kidney with thin septations.",
+    "location": "abdomen and pelvis",
+    "laterality": "left",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend follow-up renal ultrasound in 6 months to document stability.",
+     "modality": "ultrasound",
+     "body_site": "kidney",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 6 months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 6,
+      "max_value": null,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "CT abdomen and pelvis with contrast": "Patient: ALVAREZ, JAMES MRN: FIC-909201 DOB: 10/10/1957 BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY CT ABDOMEN "
+ }
+}

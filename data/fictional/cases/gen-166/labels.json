@@ -1,0 +1,73 @@
+{
+ "caseId": "gen-166",
+ "labeledBy": "generator",
+ "concerns": [],
+ "orders": [],
+ "resultLinks": [],
+ "evidence": [],
+ "barriers": [
+  {
+   "kind": "language",
+   "provenance": "patient_reported",
+   "quote": "The letter about the scan was in English and I could not read it.",
+   "documentFixtureId": "gen-166-d2"
+  }
+ ],
+ "conflicts": [],
+ "documentIssues": [],
+ "missingInfo": [],
+ "hedgedPhrases": [],
+ "findings": [
+  {
+   "documentFixtureId": "gen-166-d1",
+   "descriptionIncludes": "nodule",
+   "incidental": true,
+   "recommendation": {
+    "quote": "Recommend follow-up chest CT in 12 months.",
+    "timing": {
+     "kind": "interval",
+     "min": {
+      "value": 12,
+      "unit": "months"
+     },
+     "window": [
+      "2026-12-25",
+      "2026-12-25"
+     ]
+    }
+   }
+  }
+ ],
+ "tasks": [
+  {
+   "key": "fu",
+   "kind": "follow_up_recommendation",
+   "titleIncludes": "chest CT",
+   "expectations": [
+    {
+     "at": "2026-01-01",
+     "afterDocuments": [
+      "gen-166-d1"
+     ],
+     "outcome": "open",
+     "dueState": "upcoming"
+    },
+    {
+     "at": "2027-01-03",
+     "afterDocuments": [
+      "gen-166-d2"
+     ],
+     "outcome": "open",
+     "dueState": "due"
+    },
+    {
+     "at": "2027-03-16",
+     "afterDocuments": [],
+     "outcome": "open",
+     "dueState": "overdue"
+    }
+   ]
+  }
+ ],
+ "expectNoAlerts": false
+}

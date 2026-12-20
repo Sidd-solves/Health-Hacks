@@ -1,0 +1,20 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-30T00:19:07.521Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "Patient should be counseled on symptoms of rupture and continued smoking abstinence",
+    "description": "Counseling recommended on rupture symptoms and continued smoking abstinence; not captured in the extracted items."
+   },
+   {
+    "kind": "recommendation",
+    "quote": "consider vascular surgery consultation per referring physician",
+    "description": "Vascular surgery consultation suggested as something to consider, deferred to the referring physician. This is a conditional recommendation, not an order."
+   }
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-28T18:31:27.671Z",
+ "output": {
+  "user_id": null,
+  "team": null,
+  "reason": "The CT was ordered by Sofia Marquez, MD, who is not on the care team list. The radiologist only recommends follow-up and does not assign it to anyone. No document names Dr. Amara Chen or Jordan Pike as responsible for arranging the ultrasound.",
+  "quote": "Ordering: Sofia Marquez, MD"
+ }
+}

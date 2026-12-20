@@ -1,0 +1,23 @@
+{
+ "caseId": "gen-037",
+ "labeledBy": "generator",
+ "concerns": [],
+ "orders": [],
+ "resultLinks": [],
+ "evidence": [],
+ "barriers": [],
+ "conflicts": [],
+ "documentIssues": [],
+ "missingInfo": [],
+ "hedgedPhrases": [],
+ "findings": [
+  {
+   "documentFixtureId": "gen-037-d1",
+   "descriptionIncludes": "renal cyst",
+   "incidental": true,
+   "noFollowUpNeeded": true
+  }
+ ],
+ "tasks": [],
+ "expectNoAlerts": true
+}

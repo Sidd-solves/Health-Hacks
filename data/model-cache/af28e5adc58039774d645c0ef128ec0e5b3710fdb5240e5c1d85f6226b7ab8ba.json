@@ -1,0 +1,23 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-30T00:19:12.870Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_9142cdc09e5c3999",
+    "relation": "partially_satisfies",
+    "quotes": [
+     "HIGH-RESOLUTION CT CHEST WITHOUT CONTRAST (with prone and expiratory images)",
+     "Date of exam: 04/27/2026",
+     "Stable mild basilar fibrotic interstitial lung abnormality (NSIP pattern) compared with 01/20/2026. No radiographic progression."
+    ],
+    "explanation": "The follow-up HRCT chest was performed on 04/27/2026, which is the CT half of the recommendation. The document contains no pulmonary function tests, so the PFT half is not shown as done. No clinician review is documented either.",
+    "performed_date": "2026-04-27",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

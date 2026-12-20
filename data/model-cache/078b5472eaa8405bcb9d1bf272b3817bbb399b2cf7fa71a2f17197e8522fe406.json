@@ -1,0 +1,49 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-12-01T03:39:48.824Z",
+ "output": {
+  "descriptor": {
+   "modality": "MRI",
+   "body_site": "abdomen",
+   "laterality": "none",
+   "exam_date": "2026-10-12",
+   "exam_date_quote": "DATE OF EXAM: 10/12/2026 08:40",
+   "order_reference": "MRI ABDOMEN WITH AND WITHOUT CONTRAST",
+   "comparison_dates": [
+    "2026-04-09"
+   ],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "MRI abdomen reports the 1.6 cm left hepatic lobe lesion as \"consistent with a hemangioma. Benign.\" and states no further imaging follow-up is needed for this finding. No other focal liver lesion; other organs unremarkable.",
+  "summary_quotes": [
+   "1.6 cm left hepatic lobe lesion, consistent with a hemangioma. Benign.",
+   "No further imaging follow-up is needed for this finding."
+  ],
+  "values": [
+   {
+    "name": "Left hepatic lobe lesion size (segment 2)",
+    "value": "1.6",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": "10/12/2026 08:40",
+    "quote": "The 1.6 cm lesion in segment 2 of the left hepatic lobe is T2 hyperintense"
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "1.6 cm left hepatic lobe lesion, consistent with a hemangioma. Benign. No further imaging follow-up is needed for this finding.",
+   "author": "Samuel Okoro, MD",
+   "quote": "1.6 cm left hepatic lobe lesion, consistent with a hemangioma. Benign."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

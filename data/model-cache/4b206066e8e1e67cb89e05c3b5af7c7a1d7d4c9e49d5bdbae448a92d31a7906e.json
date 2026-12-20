@@ -1,0 +1,39 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-12-12T15:14:50.857Z",
+ "output": {
+  "descriptor": {
+   "modality": "Diagnostic mammogram",
+   "body_site": "left breast",
+   "laterality": "left",
+   "exam_date": "2026-03-03",
+   "exam_date_quote": "Date of service: March 3, 2026",
+   "order_reference": null,
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Diagnostic left mammogram for a palpable area of concern describes a 6 mm oval circumscribed mass at left breast 2 o'clock, assessed as BI-RADS 3, probably benign, with short-interval follow-up mammogram and ultrasound recommended in 6 months.",
+  "summary_quotes": [
+   "Assessment: BI-RADS 3, probably benign.",
+   "Recommendation: Short-interval follow-up diagnostic mammogram and ultrasound",
+   "of the left breast in 6 months."
+  ],
+  "values": [],
+  "clinician_interpretation": {
+   "text": "BI-RADS 3, probably benign. Short-interval follow-up diagnostic mammogram and ultrasound of the left breast in 6 months.",
+   "author": "Owen Park, MD",
+   "quote": "Assessment: BI-RADS 3, probably benign."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

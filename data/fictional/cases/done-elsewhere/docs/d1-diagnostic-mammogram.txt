@@ -1,0 +1,28 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+HARMON WOMEN'S IMAGING
+Breast Imaging Report
+
+Patient Name: FERREIRA, LUCIA M
+DOB: 06/03/1971          MRN: FIC-627105
+Exam Date: 01/20/2026    Accession: HWI-2026-00871
+Exam: DIAGNOSTIC MAMMOGRAM LEFT WITH TOMOSYNTHESIS; US LEFT BREAST LIMITED
+Referring Physician: Nadia Kowalczyk, MD
+Interpreting Physician: Beatriz Solano, MD
+
+History: Recalled from screening 01/06/2026 for a possible asymmetry, left breast, upper outer quadrant. No palpable abnormality. No personal history of breast cancer.
+
+Breast composition: Scattered areas of fibroglandular density (B).
+
+Mammographic findings: Spot compression and tomosynthesis views of the left breast demonstrate that the screening asymmetry persists as an 8 mm circumscribed oval mass at 2 o'clock, 6 cm from the nipple. No associated calcifications or architectural distortion.
+
+Ultrasound findings: Targeted ultrasound at 2 o'clock, 6 cm FN, shows a 7 x 4 x 6 mm circumscribed, oval, parallel, hypoechoic mass without posterior features or internal vascularity, corresponding to the mammographic finding. Most consistent with a fibroadenoma.
+
+IMPRESSION:
+Left breast 2 o'clock mass, probably benign, likely fibroadenoma.
+BI-RADS 3: Probably Benign.
+
+RECOMMENDATION: Short-interval follow-up diagnostic mammogram and ultrasound of the left breast in 6 months.
+
+Results discussed with the patient at the time of the exam.
+Electronically signed by Beatriz Solano, MD on 01/20/2026 at 15:12

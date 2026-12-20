@@ -1,0 +1,8 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+Northgate Internal Medicine
+TELEPHONE / RESULTS NOTE
+Pt: Okafor, Daniel   DOB 11/02/1979
+Date: 07/15/2026   Clinician: M. Alvarez, NP
+
+Reviewed MRI liver 7/8 with patient by phone. Benign hemangioma confirmed; radiology recommends no further imaging. Patient reassured, questions answered. No further follow-up needed for the liver lesion. RUQ symptoms resolved on low-fat diet.

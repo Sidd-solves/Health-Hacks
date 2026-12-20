@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-29T23:57:14.595Z",
+ "output": {
+  "user_id": "usr_ilse_vandermeer",
+  "team": "Northbridge Neurology",
+  "reason": "Dr. Vandermeer authored the consultation note and documented the plan including the 8-week return visit; no other owner is stated.",
+  "quote": "RTC 8 weeks, sooner if worse"
+ }
+}

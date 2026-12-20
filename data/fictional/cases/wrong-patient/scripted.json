@@ -1,0 +1,103 @@
+{
+ "extract_concerns|Visit note: heavy periods, fatigue": {
+  "concerns": [
+   {
+    "label": "Heavy menstrual bleeding with fatigue - r/o iron deficiency anemia",
+    "status": "investigating",
+    "status_words": "r/o iron deficiency anemia",
+    "quote": "1. Heavy menstrual bleeding with fatigue - r/o iron deficiency anemia.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "CBC w/ diff",
+    "kind": "test",
+    "quote": "CBC w/ diff (drawn in clinic today)",
+    "reason_quote": "1. Heavy menstrual bleeding with fatigue - r/o iron deficiency anemia.",
+    "reason": "r/o iron deficiency anemia",
+    "concern_labels": [
+     "Heavy menstrual bleeding with fatigue - r/o iron deficiency anemia"
+    ],
+    "ordered_date": "2026-05-04",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ },
+ "validate_input|CBC with differential": {
+  "detected_type": "lab_report",
+  "patient_name": "FELDMAN, NAOMI R",
+  "patient_name_quote": "PATIENT: FELDMAN, NAOMI R",
+  "patient_dob": "1958-05-19",
+  "patient_dob_quote": "DOB: 05/19/1958",
+  "occurred": {
+   "date": "2026-05-04",
+   "quote": "COLLECTED: 05/04/2026 11:47"
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": null,
+  "author_quote": null,
+  "organization": "Coastline Diagnostics",
+  "organization_quote": "COASTLINE DIAGNOSTICS - CLINICAL LABORATORY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ },
+ "contextualize_result|CBC with differential": {
+  "descriptor": {
+   "modality": "CBC with differential",
+   "body_site": null,
+   "laterality": "none",
+   "exam_date": "2026-05-04",
+   "exam_date_quote": "COLLECTED: 05/04/2026 11:47",
+   "order_reference": "CBC WITH DIFFERENTIAL",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Low hemoglobin (9.4 g/dL) and low MCH with high RDW and platelets, for the patient named on this report.",
+  "summary_quotes": [
+   "HEMOGLOBIN       9.4   L  g/dL         11.7-15.5"
+  ],
+  "values": [
+   {
+    "name": "Hemoglobin",
+    "value": "9.4",
+    "unit": "g/dL",
+    "ref_range": "11.7-15.5",
+    "collected_at": "2026-05-04",
+    "quote": "HEMOGLOBIN       9.4   L  g/dL         11.7-15.5"
+   }
+  ],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Visit note: heavy periods, fatigue": "Riverbend Women's & Family Clinic Visit Note Patient: Naomi Feldstein DOB: 05/19/1985 MRN: FIC-640218 Date: 05/04/2026 C",
+  "CBC with differential": "COASTLINE DIAGNOSTICS - CLINICAL LABORATORY FINAL RESULT PATIENT: FELDMAN, NAOMI R SEX: F DOB: 05/19/1958 AGE: 67Y CLIEN"
+ }
+}

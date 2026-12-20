@@ -1,0 +1,65 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-29T23:51:05.538Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "Positive FIT",
+    "status": "established",
+    "status_words": "Positive fecal immunochemical test.",
+    "quote": "INDICATION: Positive fecal immunochemical test.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   },
+   {
+    "label": "Tubular adenomas of ascending and sigmoid colon",
+    "status": "established",
+    "status_words": "Two small (<10 mm) tubular adenomas, completely removed.",
+    "quote": "IMPRESSION: Two small (<10 mm) tubular adenomas, completely removed.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "Repeat colonoscopy for surveillance",
+    "kind": "test",
+    "quote": "Repeat colonoscopy for surveillance in 7-10 years.",
+    "reason_quote": null,
+    "reason": null,
+    "concern_labels": [],
+    "ordered_date": null,
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [
+   {
+    "quote": "DATE OF PROCEDURE: 03/27/2026",
+    "date": "2026-03-27",
+    "status": "attended",
+    "status_quote": "PROCEDURE: Colonoscopy with cold snare polypectomy",
+    "purpose": "Positive fecal immunochemical test.",
+    "purpose_quote": "INDICATION: Positive fecal immunochemical test.",
+    "department": "Endoscopy Center",
+    "procedure_performed": "Colonoscopy with cold snare polypectomy"
+   }
+  ],
+  "suggested_reasons": [
+   {
+    "order_label": "Repeat colonoscopy for surveillance",
+    "text": "Surveillance after removal of tubular adenomas (interpretation; the document does not state the reason explicitly for this recommendation)."
+   }
+  ],
+  "awaited_records": [],
+  "embedded_instructions": []
+ }
+}

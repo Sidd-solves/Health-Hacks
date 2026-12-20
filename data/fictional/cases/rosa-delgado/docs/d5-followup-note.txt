@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+Maple Street Family Medicine
+FOLLOW-UP VISIT
+Patient: Rosa Delgado   DOB: 04/17/1968
+Date of service: 03/12/2026
+Provider: Amara Chen, MD
+
+S: Here for f/u of cough. Finished azithro. Cough improving, now mostly dry and only in the mornings. No fevers x 5 days. Energy better.
+
+O: T 98.4  HR 78  SpO2 98% RA. Lungs clear bilaterally today.
+
+Data: CBC 3/4 mild leukocytosis (WBC 11.8). CT chest 3/9 reviewed - CT negative for pneumonia, findings c/w bronchitis.
+
+A/P:
+1. Acute bronchitis, improving. CT negative for pneumonia, cough improving. Supportive care, honey/tea, return if cough persists beyond 8 more weeks or new fever.
+2. Leukocytosis - mild, likely reactive. No repeat needed unless symptoms recur.
+
+RTC prn / annual physical in Oct.
+
+Amara Chen, MD  03/12/2026

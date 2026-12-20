@@ -1,0 +1,17 @@
+{
+ "step": "judge_concern_status",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "judge_concern_status@2",
+ "recordedAt": "2026-11-30T04:40:22.133Z",
+ "output": {
+  "judgements": [
+   {
+    "concern": "Liver lesion",
+    "status": "unclear",
+    "status_words": "the lesion was found and worked up during the admission and the inpatient team has the imaging and discussed it with radiology",
+    "rule": "R1",
+    "reason": "The office relies on outside hospital information and does not hold the imaging or radiology discussion itself, so the lesion's status rests on secondhand information."
+   }
+  ]
+ }
+}

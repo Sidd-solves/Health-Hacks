@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: THOMPSON, LUCIA     MRN: FIC-226238     DOB: 05/08/1971
+
+BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY
+CT ABDOMEN AND PELVIS WITH IV CONTRAST
+Exam date/time: 02/24/2026 18:35
+Ordering: Amara Chen, MD
+Interpreting: Ellen Marchetti, MD
+
+CLINICAL INDICATION: Left lower quadrant pain, eval diverticulitis.
+COMPARISON: None.
+
+FINDINGS:
+Kidneys: 3.1 cm minimally complex cystic lesion in the right kidney with thin septations.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 3.1 cm minimally complex right renal cyst (Bosniak IIF). Recommend follow-up renal ultrasound in 6 months to document stability.
+
+Dictated/signed: Ellen Marchetti, MD   02/24/2026 18:27

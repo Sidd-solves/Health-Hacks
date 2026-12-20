@@ -1,0 +1,105 @@
+{
+  "checks": [
+    {
+      "id": "chart",
+      "title": "Ugly 8-page fax becomes one case",
+      "kind": "live",
+      "pass": true,
+      "detail": "7 records found, fax cover set aside; MRI follow-up open"
+    },
+    {
+      "id": "continuity",
+      "title": "Later MRI updates the same case",
+      "kind": "live",
+      "pass": true,
+      "detail": "matched Denise Carter; 8 records; MRI evidence_found; still open: Recheck CBC and ferritin in , Consult not received: Gyneco"
+    },
+    {
+      "id": "duplicate",
+      "title": "Duplicate upload adds nothing",
+      "kind": "live",
+      "pass": true,
+      "detail": "skipped: Already in this case; 8 records, 3 tasks"
+    },
+    {
+      "id": "retry",
+      "title": "Retried import does not duplicate records or tasks",
+      "kind": "live",
+      "pass": true,
+      "detail": "7 of 7 records recognised as already in the case"
+    },
+    {
+      "id": "draft-outdated",
+      "title": "A draft written before the case changed cannot be sent",
+      "kind": "live",
+      "pass": true,
+      "detail": "draft written while the MRI awaited review, then a clinician verified it: marked \"written before a clinician recorded a decision (\"verified\")\"; approval refused (409)"
+    },
+    {
+      "id": "review",
+      "title": "Flagged extraction issues can be accepted, corrected or dismissed",
+      "kind": "live",
+      "pass": true,
+      "detail": "accepting ferritin added it to the lab result; dismissing without a reason refused (400); with a reason saved"
+    },
+    {
+      "id": "permissions",
+      "title": "Roles are enforced by the server",
+      "kind": "live",
+      "pass": true,
+      "detail": "patient reading the full case: 403; coordinator verifying clinically: 403; patient view shows no unapproved text"
+    },
+    {
+      "id": "screens",
+      "title": "Case, worklist and FHIR export agree",
+      "kind": "live",
+      "pass": true,
+      "detail": "verified: verified / resolved / FHIR completed; reopened: open / overdue+unowned+blocked / FHIR requested"
+    },
+    {
+      "id": "persistence",
+      "title": "Everything survives a server restart",
+      "kind": "live",
+      "pass": true,
+      "detail": "8 records, 3 follow-ups with the same states, the accepted review decision still applied"
+    },
+    {
+      "id": "t-drafts",
+      "title": "Saved drafts after new evidence, wording approved earlier",
+      "kind": "tests",
+      "pass": true,
+      "detail": "5 passed, 0 failed"
+    },
+    {
+      "id": "t-failures",
+      "title": "Timeouts, outages, exhausted credits, malformed AI answers",
+      "kind": "tests",
+      "pass": true,
+      "detail": "6 passed, 0 failed"
+    },
+    {
+      "id": "t-budget",
+      "title": "Spending limit reached is said plainly",
+      "kind": "tests",
+      "pass": true,
+      "detail": "2 passed, 0 failed"
+    },
+    {
+      "id": "t-permissions",
+      "title": "Permissions and command abuse",
+      "kind": "tests",
+      "pass": true,
+      "detail": "159 passed, 0 failed"
+    },
+    {
+      "id": "t-rules",
+      "title": "Chronology, patient grouping, conflict rules",
+      "kind": "tests",
+      "pass": true,
+      "detail": "17 passed, 0 failed"
+    }
+  ],
+  "build": "ea7a9d9",
+  "generatedAt": "2026-12-01T18:29:23.815Z",
+  "how": "Run by scripts/release-checks/run.mjs. Live checks use an isolated copy of the app replaying recorded Claude answers (no new AI calls, nothing spent) with its own data file; the public demo was not reset. Fictional records only."
+}

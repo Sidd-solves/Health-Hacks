@@ -1,0 +1,35 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-28T18:24:31.579Z",
+ "output": {
+  "descriptor": {
+   "modality": "XR CHEST 2 VIEWS",
+   "body_site": "chest",
+   "laterality": "none",
+   "exam_date": "2026-02-16",
+   "exam_date_quote": "Exam date/time: 02/16/2026 11:00",
+   "order_reference": "XR CHEST 2 VIEWS",
+   "comparison_dates": [
+    "2026-01-02"
+   ],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Follow-up chest x-ray reports interval resolution of the left lower lobe opacity compared with 01/02/2026, and states no further follow-up is needed.",
+  "summary_quotes": [
+   "Interval resolution of the left lower lobe opacity. No further follow-up is needed."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

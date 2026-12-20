@@ -1,0 +1,38 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-28T18:31:33.515Z",
+ "output": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "abdomen and pelvis",
+   "laterality": "none",
+   "exam_date": "2026-04-21",
+   "exam_date_quote": "Exam date/time: 04/21/2026 14:48",
+   "order_reference": "CT ABDOMEN AND PELVIS WITH IV CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "CT abdomen and pelvis with IV contrast reports no acute abnormality to explain the presenting symptoms, and a 0.8 cm minimally complex left renal cyst (Bosniak IIF) with a recommendation for follow-up renal ultrasound in 1 year to document stability.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. 0.8 cm minimally complex left renal cyst (Bosniak IIF). Recommend follow-up renal ultrasound in 1 year to document stability."
+  ],
+  "values": [],
+  "clinician_interpretation": {
+   "text": "No acute abnormality to explain the presenting symptoms; 0.8 cm minimally complex left renal cyst (Bosniak IIF) with recommended follow-up renal ultrasound in 1 year to document stability.",
+   "author": "Ellen Marchetti, MD",
+   "quote": "Recommend follow-up renal ultrasound in 1 year to document stability."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

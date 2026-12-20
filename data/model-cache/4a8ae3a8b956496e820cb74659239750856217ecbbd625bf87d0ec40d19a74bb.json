@@ -1,0 +1,38 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-29T23:44:55.474Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "RUQ pain - r/o cholelithiasis",
+    "status": "unclear",
+    "status_words": "RUQ symptoms resolved on low-fat diet",
+    "quote": "RUQ symptoms resolved on low-fat diet.",
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language"
+     ],
+     "would_resolve": "Clarify whether cholelithiasis is still being evaluated now that symptoms have resolved."
+    }
+   },
+   {
+    "label": "Liver lesion - benign hemangioma",
+    "status": "established",
+    "status_words": "Benign hemangioma confirmed",
+    "quote": "Benign hemangioma confirmed; radiology recommends no further imaging.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [],
+  "appointments": [],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ }
+}

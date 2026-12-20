@@ -1,0 +1,22 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-28T18:27:03.577Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_d7d721c1d7155e5a",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "ULTRASOUND RENAL",
+     "Normal kidneys. No hydronephrosis. No follow-up imaging is needed."
+    ],
+    "explanation": "The new document is a renal ultrasound (kidneys). The task requires a follow-up pelvic ultrasound for a complex left ovarian cyst. Different body site and exam, so it does not complete the task. The statement that no follow-up imaging is needed applies only to the kidney findings.",
+    "performed_date": "2026-01-11",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

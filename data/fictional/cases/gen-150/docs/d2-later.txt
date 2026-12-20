@@ -1,0 +1,15 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: ROSSI, RAUL     MRN: FIC-114351     DOB: 01/08/1961
+Exam date/time: 10/13/2026 11:00
+
+CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY
+CT ADRENAL PROTOCOL
+Ordering: Amara Chen, MD
+
+COMPARISON: None.
+
+FINDINGS:
+Imaging of the right side only. No abnormality on the right.
+
+IMPRESSION:
+1. Imaging of the right side only. No abnormality on the right. No follow-up imaging is needed.

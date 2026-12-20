@@ -1,0 +1,48 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-28T18:26:37.364Z",
+ "output": {
+  "descriptor": {
+   "modality": "CT adrenal protocol",
+   "body_site": "adrenal",
+   "laterality": "left",
+   "exam_date": "2026-11-22",
+   "exam_date_quote": "Exam date/time: 11/22/2026 11:00",
+   "order_reference": "CT ADRENAL PROTOCOL",
+   "comparison_dates": [
+    "2025-11-21"
+   ],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "The report states the 2.4 cm left adrenal nodule is stable, consistent with adenoma, and that no further follow-up is needed. It is compared with the CT abdomen with IV contrast of 11/21/2025.",
+  "summary_quotes": [
+   "The 2.4 cm left adrenal nodule is stable, consistent with adenoma. No further follow-up is needed."
+  ],
+  "values": [
+   {
+    "name": "Left adrenal nodule size",
+    "value": "2.4",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "The 2.4 cm left adrenal nodule is stable, consistent with adenoma."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "The 2.4 cm left adrenal nodule is stable, consistent with adenoma. No further follow-up is needed.",
+   "author": "Samuel Okoro, MD",
+   "quote": "The 2.4 cm left adrenal nodule is stable, consistent with adenoma. No further follow-up is needed."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

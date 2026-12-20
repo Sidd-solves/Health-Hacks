@@ -1,0 +1,52 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-30T00:00:21.824Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "Heavy menstrual bleeding with fatigue",
+    "status": "established",
+    "status_words": "Heavy menstrual bleeding with fatigue",
+    "quote": "1. Heavy menstrual bleeding with fatigue - r/o iron deficiency anemia.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   },
+   {
+    "label": "iron deficiency anemia",
+    "status": "investigating",
+    "status_words": "r/o iron deficiency anemia",
+    "quote": "1. Heavy menstrual bleeding with fatigue - r/o iron deficiency anemia.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "CBC w/ diff",
+    "kind": "test",
+    "quote": "CBC w/ diff (drawn in clinic today)",
+    "reason_quote": "Heavy menstrual bleeding with fatigue - r/o iron deficiency anemia.",
+    "reason": "r/o iron deficiency anemia in heavy menstrual bleeding with fatigue",
+    "concern_labels": [
+     "iron deficiency anemia",
+     "Heavy menstrual bleeding with fatigue"
+    ],
+    "ordered_date": "2026-05-04",
+    "status_words": "drawn in clinic today",
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [],
+  "suggested_reasons": [],
+  "awaited_records": [],
+  "embedded_instructions": []
+ }
+}

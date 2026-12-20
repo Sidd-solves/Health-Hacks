@@ -1,0 +1,22 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-28T18:28:47.920Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_0e04a97123c2b7dd",
+    "relation": "satisfies",
+    "quotes": [
+     "CT CHEST WITHOUT CONTRAST",
+     "Previously noted 6 mm left upper lobe nodule is unchanged."
+    ],
+    "explanation": "A chest CT was performed on 10/28/2026, about 6 months after the 04/28/2026 comparison CT. It re-imaged the same 6 mm left upper lobe nodule, so it matches the requested follow-up chest CT. The radiologist states no further follow-up is needed, but this is a radiology report and not a separate clinician review of the result, so it is not clinician_reviewed_complete.",
+    "performed_date": "2026-10-28",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

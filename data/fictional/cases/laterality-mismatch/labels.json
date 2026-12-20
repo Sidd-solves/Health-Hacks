@@ -1,0 +1,45 @@
+{
+  "caseId": "laterality-mismatch",
+  "labeledBy": "human",
+  "concerns": [],
+  "orders": [],
+  "resultLinks": [],
+  "findings": [
+    {
+      "documentFixtureId": "ach-d1",
+      "descriptionIncludes": "mass",
+      "incidental": false,
+      "recommendation": {
+        "quote": "Recommend follow-up left breast ultrasound in 6 months.",
+        "timing": { "kind": "interval", "min": { "value": 6, "unit": "months" }, "window": ["2026-08-11", "2026-08-11"] }
+      }
+    },
+    {
+      "documentFixtureId": "ach-d2",
+      "descriptionIncludes": "cyst",
+      "incidental": false,
+      "noFollowUpNeeded": true
+    }
+  ],
+  "tasks": [
+    {
+      "key": "left-breast-us",
+      "kind": "follow_up_recommendation",
+      "titleIncludes": "left",
+      "expectations": [
+        { "at": "2026-08-01", "afterDocuments": ["ach-d1"], "outcome": "open", "dueState": "upcoming" },
+        { "at": "2026-08-19", "afterDocuments": ["ach-d2"], "outcome": "open", "dueState": "due" },
+        { "at": "2026-09-15", "afterDocuments": [], "outcome": "open", "dueState": "overdue" }
+      ]
+    }
+  ],
+  "evidence": [
+    { "taskKey": "left-breast-us", "documentFixtureId": "ach-d2", "supports": "against" }
+  ],
+  "barriers": [],
+  "conflicts": [],
+  "documentIssues": [],
+  "missingInfo": [],
+  "expectNoAlerts": false,
+  "hedgedPhrases": ["Probably benign", "likely fibroadenoma"]
+}

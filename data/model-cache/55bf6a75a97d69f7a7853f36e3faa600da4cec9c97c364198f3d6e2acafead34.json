@@ -1,0 +1,24 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-12-01T03:32:33.868Z",
+ "output": {
+  "concerns": [],
+  "orders": [],
+  "appointments": [
+   {
+    "quote": "Appointment: 05/12/2026 08:00  Procedure: screening colonoscopy  Provider: Priya Shah, MD",
+    "date": "2026-05-12T08:00",
+    "status": "no_show",
+    "status_quote": "Status: NO SHOW. Patient did not arrive. Not rescheduled.",
+    "purpose": "screening colonoscopy",
+    "purpose_quote": "Procedure: screening colonoscopy",
+    "department": "EASTSIDE GI",
+    "procedure_performed": null
+   }
+  ],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ }
+}

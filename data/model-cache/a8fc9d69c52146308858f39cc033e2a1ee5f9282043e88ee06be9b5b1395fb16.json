@@ -1,0 +1,14 @@
+{
+ "step": "deep_read",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "deep_read@1",
+ "recordedAt": "2026-11-30T04:08:38.330Z",
+ "output": {
+  "verdict": "confirmed_open",
+  "summary": "The 2020-04-17 thyroid ultrasound report recommends a follow-up thyroid ultrasound in 12-24 months, so the window began by April 2021 and ended by April 2022. No later record shows a repeat thyroid ultrasound; the 2022 visit was for seasonal allergies.",
+  "recommendation_quote": "Recommend follow-up thyroid ultrasound in 12-24 months.",
+  "timing_words": "in 12-24 months",
+  "completion_quote": null,
+  "barrier_quote": null
+ }
+}

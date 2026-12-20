@@ -1,0 +1,27 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+MEADOWBROOK GENERAL HOSPITAL - RADIOLOGY
+CT ABDOMEN AND PELVIS WITHOUT CONTRAST (RENAL STONE PROTOCOL)
+
+Patient: HADDAD, YUSUF        MRN: FIC-927364        DOB: 03/17/1983
+Accession: MGH-CT-26-114872
+Exam date: 06/09/2026 04:02
+Ordering: Clara Lindholm, MD (ED)
+Radiologist: Ravi Subramaniam, MD
+
+INDICATION: Left flank pain, hematuria.
+COMPARISON: None.
+
+FINDINGS:
+Urinary tract: 4 mm calculus at the left ureterovesical junction with mild left hydroureteronephrosis and perinephric stranding. Two nonobstructing right lower pole calculi, 2 and 3 mm. Bladder unremarkable.
+Adrenals: 1.9 cm left adrenal nodule, homogeneous, attenuation 18 HU (indeterminate on noncontrast CT). Right adrenal normal.
+Liver, spleen, pancreas, gallbladder: Unremarkable for noncontrast technique.
+Bowel: Normal appendix. No obstruction.
+Other: No free fluid. No acute osseous abnormality.
+
+IMPRESSION:
+1. 4 mm obstructing left UVJ stone with mild left hydroureteronephrosis.
+2. Nonobstructing right renal calculi.
+3. Incidental 1.9 cm indeterminate left adrenal nodule. Recommend follow-up adrenal protocol CT in 12 months.
+
+Electronically signed by Ravi Subramaniam, MD on 06/09/2026 04:38

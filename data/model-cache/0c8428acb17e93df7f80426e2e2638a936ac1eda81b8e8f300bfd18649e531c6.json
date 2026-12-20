@@ -1,0 +1,56 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-30T03:57:42.459Z",
+ "output": {
+  "descriptor": {
+   "modality": "surgical pathology",
+   "body_site": "colon (ascending colon and sigmoid colon polyps)",
+   "laterality": "none",
+   "exam_date": "2026-07-10",
+   "exam_date_quote": "Procedure date: 07/10/2026",
+   "order_reference": "Case: S26-08812",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Surgical pathology of two colon polyps removed at colonoscopy with polypectomy: ascending colon tubular adenoma 6 mm and sigmoid tubular adenoma 4 mm, both negative for high-grade dysplasia. The comment states they were completely removed and recommends surveillance colonoscopy in 7-10 years.",
+  "summary_quotes": [
+   "A. Tubular adenoma, 6 mm. Negative for high-grade dysplasia.",
+   "B. Tubular adenoma, 4 mm. Negative for\nhigh-grade dysplasia.",
+   "Two small tubular adenomas, completely\nremoved."
+  ],
+  "values": [
+   {
+    "name": "Specimen A ascending colon polyp",
+    "value": "Tubular adenoma, 6 mm, negative for high-grade dysplasia",
+    "unit": null,
+    "ref_range": null,
+    "collected_at": "07/10/2026",
+    "quote": "A. Tubular adenoma, 6 mm. Negative for high-grade"
+   },
+   {
+    "name": "Specimen B sigmoid colon polyp",
+    "value": "Tubular adenoma, 4 mm, negative for high-grade dysplasia",
+    "unit": null,
+    "ref_range": null,
+    "collected_at": "07/10/2026",
+    "quote": "B. Tubular adenoma, 4 mm. Negative for"
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "Two small tubular adenomas, completely removed; surveillance colonoscopy recommended in 7-10 years.",
+   "author": "Grace Liu, MD",
+   "quote": "Per current guidelines, reccomend\nsurveillance colonoscopy in 7-10 years."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

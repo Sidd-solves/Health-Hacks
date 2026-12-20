@@ -1,0 +1,14 @@
+{
+ "step": "deep_read",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "deep_read@1",
+ "recordedAt": "2026-12-01T03:23:33.725Z",
+ "output": {
+  "verdict": "confirmed_open",
+  "summary": "The 2023-01-13 CT report recommends a follow-up adrenal CT in 12 months, so the window began in January 2024 and was open by the scan date. The only later record is a cardiology visit, which is not the same exam.",
+  "recommendation_quote": "Follow-up adrenal CT is recommended in 12 months.",
+  "timing_words": "in 12 months",
+  "completion_quote": null,
+  "barrier_quote": null
+ }
+}

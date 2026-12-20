@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-28T18:26:08.694Z",
+ "output": {
+  "user_id": null,
+  "team": null,
+  "reason": "The CT report names Raj Patel, MD as the ordering clinician, but he is not on the care team list, and no document states who is responsible for arranging the follow-up CT. Ownership is unclear, so this goes to ownership review.",
+  "quote": "Ordering: Raj Patel, MD"
+ }
+}

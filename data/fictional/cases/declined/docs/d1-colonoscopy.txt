@@ -1,0 +1,28 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+TRI-VALLEY DIGESTIVE HEALTH - AMBULATORY ENDOSCOPY
+COLONOSCOPY REPORT
+
+Patient: WHITCOMBE, DOLORES A.    MRN: FIC-158830    DOB: 11/30/1962
+Date of service: 03/18/2025
+Endoscopist: Rafael Ostrowski, MD
+Referring: Ji-woo Park, MD
+Indication: Average-risk screening, first colonoscopy.
+Sedation: Propofol (anesthesia)
+
+Procedure: The colonoscope was advanced to the cecum, confirmed by appendiceal orifice. Withdrawal time 9 min. Extensive lavage required.
+
+Bowel prep: POOR. Boston Bowel Prep Scale 1-2-1 (total 4). Large amounts of semi-solid stool in the right and left colon that could not be cleared despite lavage. Patient reports taking only half of the split-dose prep due to nausea.
+
+Findings:
+- No polyps or masses seen in the visualized mucosa; small lesions cannot be excluded given prep quality.
+- Scattered sigmoid diverticula.
+- Grade 1 internal hemorrhoids.
+
+Impression: Inadequate exam due to poor bowel preparation.
+
+Recommendations:
+1. Repeat colonoscopy in 1 year due to inadequate bowel preparation, with an extended (2-day) prep and anti-nausea medication.
+2. High-fiber diet.
+
+R. Ostrowski, MD

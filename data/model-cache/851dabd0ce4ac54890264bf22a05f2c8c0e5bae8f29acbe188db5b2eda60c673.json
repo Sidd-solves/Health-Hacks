@@ -1,0 +1,31 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-30T00:13:32.217Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_9142cdc09e5c3999",
+    "relation": "partially_satisfies",
+    "quotes": [
+     "HIGH-RESOLUTION CT CHEST WITHOUT CONTRAST (with prone and expiratory images)",
+     "Date of exam: 04/27/2026",
+     "No radiographic progression."
+    ],
+    "explanation": "The HRCT chest portion of the task was performed on 04/27/2026, about 3 months after the 01/20/2026 comparison study. The task also requires pulmonary function tests, and this document does not mention PFTs, so only part of the task is met.",
+    "performed_date": "2026-04-27",
+    "review_date": null
+   },
+   {
+    "task_id": "task_a8610968272e2112",
+    "relation": "no_relation",
+    "quotes": [],
+    "explanation": "The document is an imaging report. It does not mention a pulmonary consult or the referral to Dr. Fenwick.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

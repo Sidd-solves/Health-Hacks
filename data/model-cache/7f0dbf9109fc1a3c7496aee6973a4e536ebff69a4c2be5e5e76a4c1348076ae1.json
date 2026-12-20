@@ -1,0 +1,27 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@5",
+ "recordedAt": "2026-11-30T00:09:59.269Z",
+ "output": {
+  "findings": [
+   {
+    "description": "2.8 cm simple right ovarian cyst (2.8 x 2.4 x 2.5 cm anechoic, thin-walled cyst with posterior acoustic enhancement)",
+    "quote": "1. 2.8 cm simple right ovarian cyst.",
+    "location": "right ovary",
+    "laterality": "right",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "No follow-up imaging is needed.",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

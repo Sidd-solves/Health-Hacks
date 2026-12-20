@@ -1,0 +1,118 @@
+{
+ "contextualize_result|Ultrasound pelvis": {
+  "descriptor": {
+   "modality": "ultrasound",
+   "body_site": "pelvis",
+   "laterality": "left",
+   "exam_date": "2025-10-26",
+   "exam_date_quote": "Exam date/time: 10/26/2025 12:48",
+   "order_reference": "ULTRASOUND PELVIS TRANSVAGINAL",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; 2.1 cm complex left ovarian cyst. Recommend follow-up pelvic ultrasound in 6-12 weeks.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. 2.1 cm complex left ovarian cyst. Recommend follow-up pelvic ultrasound in 6-12 weeks."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Ultrasound pelvis": {
+  "findings": [
+   {
+    "description": "2.1 cm complex left ovarian cyst",
+    "quote": "Ovaries: 2.1 cm complex cyst in the left ovary with a thin septation.",
+    "location": "pelvis",
+    "laterality": "left",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend follow-up pelvic ultrasound in 6-12 weeks.",
+     "modality": "ultrasound",
+     "body_site": "pelvis",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 6-12 weeks",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 6,
+      "max_value": 12,
+      "unit": "weeks",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "contextualize_result|Ultrasound renal": {
+  "descriptor": {
+   "modality": "ultrasound",
+   "body_site": "other",
+   "laterality": "none",
+   "exam_date": "2026-01-11",
+   "exam_date_quote": "Exam date/time: 01/11/2026 11:00",
+   "order_reference": "ULTRASOUND RENAL",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Normal kidneys. No hydronephrosis. No follow-up imaging is needed.",
+  "summary_quotes": [
+   "1. Normal kidneys. No hydronephrosis. No follow-up imaging is needed."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Ultrasound renal": {
+  "findings": [],
+  "embedded_instructions": []
+ },
+ "review_completion|Ultrasound renal": {
+  "assessments": [
+   {
+    "task_id": "$TASK[pelvic ultrasound]",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "ULTRASOUND RENAL"
+    ],
+    "explanation": "A different exam (other side or body part), not the requested follow-up.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Ultrasound pelvis": "Patient: OBRIEN, SOFIA MRN: FIC-216783 DOB: 08/15/1956 LAKEVIEW IMAGING CENTER - DEPARTMENT OF RADIOLOGY ULTRASOUND PELV",
+  "Ultrasound renal": "Patient: OBRIEN, SOFIA MRN: FIC-216783 DOB: 08/15/1956 Exam date/time: 01/11/2026 11:00 LAKEVIEW IMAGING CENTER - DEPART"
+ }
+}

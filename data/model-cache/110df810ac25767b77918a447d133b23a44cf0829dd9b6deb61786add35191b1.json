@@ -1,0 +1,27 @@
+{
+ "step": "ask",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "ask@1",
+ "recordedAt": "2026-11-30T04:05:19.663Z",
+ "output": {
+  "headline": "Mr. Kowalski reported right shoulder pain for about 6 weeks and fatigue for about 2 months.",
+  "answered": true,
+  "lines": [
+   {
+    "text": "Main complaints were shoulder pain and constant tiredness.",
+    "document_id": "doc_499b6acb8c1b3934",
+    "quote": "Chief complaint: right shoulder pain x 6 weeks; tired all the time."
+   },
+   {
+    "text": "Shoulder pain began after lifting boxes and is worse overhead and at night. He denied trauma and numbness.",
+    "document_id": "doc_499b6acb8c1b3934",
+    "quote": "R shoulder pain since lifting boxes in early September, worse reaching overhead and at night. No trauma, no numbness."
+   },
+   {
+    "text": "He reported fatigue for about 2 months and said he sleeps 7 hours.",
+    "document_id": "doc_499b6acb8c1b3934",
+    "quote": "Also reports fatigue for ~2 months. Sleeping 7 h."
+   }
+  ]
+ }
+}

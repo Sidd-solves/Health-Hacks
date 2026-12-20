@@ -1,0 +1,118 @@
+{
+ "contextualize_result|Ultrasound abdominal aorta": {
+  "descriptor": {
+   "modality": "ultrasound",
+   "body_site": "abdominal aorta",
+   "laterality": "none",
+   "exam_date": "2026-03-01",
+   "exam_date_quote": "Exam date/time: 03/01/2026 08:48",
+   "order_reference": "ULTRASOUND AORTA",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; 3.2 cm infrarenal abdominal aortic aneurysm. Recommend surveillance aortic ultrasound in 3 years.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. 3.2 cm infrarenal abdominal aortic aneurysm. Recommend surveillance aortic ultrasound in 3 years."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Ultrasound abdominal aorta": {
+  "findings": [
+   {
+    "description": "3.2 cm infrarenal abdominal aortic aneurysm",
+    "quote": "Aorta: infrarenal aneurysm measuring 3.2 cm in maximal diameter.",
+    "location": "abdominal aorta",
+    "laterality": "none",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend surveillance aortic ultrasound in 3 years.",
+     "modality": "ultrasound",
+     "body_site": "aorta",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 3 years",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 3,
+      "max_value": null,
+      "unit": "years",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "contextualize_result|Ultrasound carotid": {
+  "descriptor": {
+   "modality": "ultrasound",
+   "body_site": "other",
+   "laterality": "none",
+   "exam_date": "2029-03-02",
+   "exam_date_quote": "Exam date/time: 03/02/2029 11:00",
+   "order_reference": "ULTRASOUND CAROTID",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Mild plaque without significant stenosis. No follow-up imaging is needed.",
+  "summary_quotes": [
+   "1. Mild plaque without significant stenosis. No follow-up imaging is needed."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Ultrasound carotid": {
+  "findings": [],
+  "embedded_instructions": []
+ },
+ "review_completion|Ultrasound carotid": {
+  "assessments": [
+   {
+    "task_id": "$TASK[aortic]",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "ULTRASOUND CAROTID"
+    ],
+    "explanation": "A different exam (other side or body part), not the requested follow-up.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Ultrasound abdominal aorta": "Patient: CASTILLO, MALIK MRN: FIC-452175 DOB: 01/02/1980 BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY ULTRASOUND",
+  "Ultrasound carotid": "Patient: CASTILLO, MALIK MRN: FIC-452175 DOB: 01/02/1980 Exam date/time: 03/02/2029 11:00 BAYSIDE DIAGNOSTIC IMAGING - D"
+ }
+}

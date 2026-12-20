@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: ALVAREZ, RUTH     MRN: FIC-545683     DOB: 03/07/1967
+
+NORTHGATE MEDICAL CENTER - DEPARTMENT OF RADIOLOGY
+CT ABDOMEN AND PELVIS WITH IV CONTRAST
+Exam date/time: 10/07/2025 09:48
+Ordering: Thomas Whitfield, MD
+Interpreting: Ingrid Halvorsen, MD
+
+CLINICAL INDICATION: Right upper quadrant pain.
+COMPARISON: None.
+
+FINDINGS:
+Liver: 1.6 cm indeterminate hypodense lesion in hepatic segment 8.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 1.6 cm indeterminate hypodense liver lesion, segment 8. No follow-up imaging is needed for this finding.
+
+Dictated/signed: Ingrid Halvorsen, MD   10/07/2025 09:34

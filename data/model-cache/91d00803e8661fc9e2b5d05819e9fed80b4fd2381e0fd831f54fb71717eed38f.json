@@ -1,0 +1,22 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-29T23:37:10.445Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_3c84cedc049f5159",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "Reason for visit: itchy rash on both forearms.",
+     "Assessment: contact dermatitis. Plan: topical steroid for two weeks."
+    ],
+    "explanation": "Visit was a dermatology visit for an itchy forearm rash; the task requires a follow-up chest radiograph for the left lower lobe opacity. No chest imaging was performed or scheduled.",
+    "performed_date": "2025-10-31",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

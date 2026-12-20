@@ -1,0 +1,58 @@
+{
+ "caseId": "gen-001",
+ "labeledBy": "generator",
+ "concerns": [],
+ "orders": [],
+ "resultLinks": [],
+ "evidence": [],
+ "barriers": [],
+ "conflicts": [],
+ "documentIssues": [],
+ "missingInfo": [],
+ "hedgedPhrases": [],
+ "findings": [
+  {
+   "documentFixtureId": "gen-001-d1",
+   "descriptionIncludes": "nodule",
+   "incidental": true,
+   "recommendation": {
+    "quote": "Recommend follow-up chest CT in 3 months.",
+    "timing": {
+     "kind": "interval",
+     "min": {
+      "value": 3,
+      "unit": "months"
+     },
+     "window": [
+      "2025-12-08",
+      "2025-12-08"
+     ]
+    }
+   }
+  }
+ ],
+ "tasks": [
+  {
+   "key": "fu",
+   "kind": "follow_up_recommendation",
+   "titleIncludes": "chest CT",
+   "expectations": [
+    {
+     "at": "2025-09-15",
+     "afterDocuments": [
+      "gen-001-d1"
+     ],
+     "outcome": "open",
+     "dueState": "upcoming"
+    },
+    {
+     "at": "2026-01-13",
+     "afterDocuments": [],
+     "outcome": "open",
+     "dueState": "overdue"
+    }
+   ]
+  }
+ ],
+ "expectNoAlerts": false
+}

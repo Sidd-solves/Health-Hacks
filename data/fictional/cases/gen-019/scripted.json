@@ -1,0 +1,87 @@
+{
+ "contextualize_result|Chest CT, noncontrast": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "chest",
+   "laterality": "left",
+   "exam_date": "2025-11-06",
+   "exam_date_quote": "Exam date/time: 11/06/2025 09:35",
+   "order_reference": "CT CHEST WITHOUT CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; 7 mm solid nodule, left upper lobe. Recommend follow-up chest CT in 6 months.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. 7 mm solid nodule, left upper lobe. Recommend follow-up chest CT in 6 months."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Chest CT, noncontrast": {
+  "findings": [
+   {
+    "description": "7 mm solid nodule, left upper lobe",
+    "quote": "Lungs: 7 mm solid nodule in the left upper lobe (series 3, image 36). No consolidation.",
+    "location": "chest",
+    "laterality": "left",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend follow-up chest CT in 6 months.",
+     "modality": "CT",
+     "body_site": "chest",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 6 months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 6,
+      "max_value": null,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "review_completion|Dermatology visit: rash": {
+  "assessments": [
+   {
+    "task_id": "$TASK[chest CT]",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "Reason for visit: itchy rash on both forearms."
+    ],
+    "explanation": "This visit was for a different problem, not the requested follow-up.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Chest CT, noncontrast": "Patient: ROSSI, HIROSHI MRN: FIC-665627 DOB: 08/20/1961 CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY CT CHEST WITHOUT",
+  "Dermatology visit: rash": "Patient: ROSSI, HIROSHI MRN: FIC-665627 DOB: 08/20/1961 Date of visit: 04/25/2026 CEDAR HOLLOW HOSPITAL - OUTPATIENT CLI"
+ }
+}

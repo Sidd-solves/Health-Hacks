@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-29T23:36:11.793Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "HADDAD, BEATRIZ",
+  "patient_name_quote": "Patient: HADDAD, BEATRIZ",
+  "patient_dob": "1952-09-14",
+  "patient_dob_quote": "DOB: 09/14/1952",
+  "occurred": {
+   "date": "2026-06-03T11:00",
+   "quote": "Exam date/time: 06/03/2026 11:00"
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": null,
+  "author_quote": null,
+  "organization": "CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY",
+  "organization_quote": "CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

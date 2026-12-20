@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-29T23:38:43.527Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "JENSEN, ROSALIND",
+  "patient_name_quote": "Patient: JENSEN, ROSALIND",
+  "patient_dob": "1971-07-17",
+  "patient_dob_quote": "DOB: 07/17/1971",
+  "occurred": {
+   "date": "2026-02-01T13:20",
+   "quote": "Exam date/time: 02/01/2026 13:20"
+  },
+  "documented": {
+   "date": "2026-02-01T13:20",
+   "quote": "Dictated/signed: Ingrid Halvorsen, MD   02/01/2026 13:20"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Ingrid Halvorsen, MD",
+  "author_quote": "Interpreting: Ingrid Halvorsen, MD",
+  "organization": "CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY",
+  "organization_quote": "CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

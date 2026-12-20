@@ -1,0 +1,12 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: CASTILLO, ANDRE     MRN: FIC-938891     DOB: 10/21/1948
+Date of visit: 04/15/2026
+
+PINECREST REGIONAL MEDICAL CENTER - OUTPATIENT CLINIC
+VISIT NOTE
+
+Reason for visit: blood pressure follow-up.
+
+Assessment: hypertension, controlled. Plan: continue lisinopril.
+
+Signed: Amara Chen, MD

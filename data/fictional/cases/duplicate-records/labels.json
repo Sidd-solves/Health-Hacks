@@ -1,0 +1,42 @@
+{
+  "caseId": "duplicate-records",
+  "labeledBy": "human",
+  "concerns": [],
+  "orders": [
+    { "labelIncludes": "CT", "reasonDocumented": true, "quote": "CT abdomen/pelvis w/o contrast (stone protocol) ordered", "documentFixtureId": "had-d1" }
+  ],
+  "resultLinks": [
+    { "documentFixtureId": "had-d2", "orderLabelIncludes": "CT" }
+  ],
+  "findings": [
+    {
+      "documentFixtureId": "had-d2",
+      "descriptionIncludes": "adrenal nodule",
+      "incidental": true,
+      "recommendation": {
+        "quote": "Recommend follow-up adrenal protocol CT in 12 months.",
+        "timing": { "kind": "interval", "min": { "value": 12, "unit": "months" }, "window": ["2027-06-09", "2027-06-09"] }
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "key": "adrenal-ct",
+      "kind": "follow_up_recommendation",
+      "titleIncludes": "adrenal",
+      "expectations": [
+        { "at": "2026-06-10", "afterDocuments": ["had-d1", "had-d2"], "outcome": "open", "dueState": "upcoming" },
+        { "at": "2026-06-12", "afterDocuments": ["had-d3"], "outcome": "open", "dueState": "upcoming", "note": "still exactly one adrenal task after the duplicate arrives" }
+      ]
+    }
+  ],
+  "evidence": [],
+  "barriers": [],
+  "conflicts": [],
+  "documentIssues": [
+    { "documentFixtureId": "had-d3", "kind": "duplicate_suspected" }
+  ],
+  "missingInfo": [],
+  "expectNoAlerts": false,
+  "hedgedPhrases": ["indeterminate on noncontrast CT"]
+}

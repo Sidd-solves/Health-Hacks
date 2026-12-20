@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-12-01T03:34:06.326Z",
+ "output": {
+  "user_id": null,
+  "team": null,
+  "reason": "The mammogram report was authored by the radiologist, Owen Park, MD, who is not on the care team list. It recommends a biopsy but does not say who ordered the study or who should arrange the follow-up. No care team member is documented as responsible.",
+  "quote": null
+ }
+}

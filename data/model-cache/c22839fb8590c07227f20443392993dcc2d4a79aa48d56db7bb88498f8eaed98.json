@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-12-12T15:18:11.431Z",
+ "output": {
+  "user_id": "usr_amara_chen",
+  "team": "Primary Care - Maple Street",
+  "reason": "The lab note authored by A. Chen, MD (matching Dr. Amara Chen, Primary Care - Maple Street) states the plan to start B12 and recheck in 8 weeks, documenting her responsibility for the follow-up.",
+  "quote": "Note (A. Chen, MD 07/22/2026): Start B12 1000 mcg daily. Recheck B12 in 8 weeks."
+ }
+}

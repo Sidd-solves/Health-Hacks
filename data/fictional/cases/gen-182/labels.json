@@ -1,0 +1,23 @@
+{
+ "caseId": "gen-182",
+ "labeledBy": "generator",
+ "concerns": [],
+ "orders": [],
+ "resultLinks": [],
+ "evidence": [],
+ "barriers": [],
+ "conflicts": [],
+ "documentIssues": [],
+ "missingInfo": [],
+ "hedgedPhrases": [],
+ "findings": [
+  {
+   "documentFixtureId": "gen-182-d1",
+   "descriptionIncludes": "nodule",
+   "incidental": true,
+   "noFollowUpNeeded": true
+  }
+ ],
+ "tasks": [],
+ "expectNoAlerts": true
+}

@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: DIALLO, PATRICK     MRN: FIC-504807     DOB: 07/04/1975
+
+PINECREST REGIONAL MEDICAL CENTER - DEPARTMENT OF RADIOLOGY
+CT ABDOMEN AND PELVIS WITH IV CONTRAST
+Exam date/time: 10/09/2025 12:20
+Ordering: Lena Ortiz, MD
+Interpreting: Samuel Okoro, MD
+
+CLINICAL INDICATION: Left lower quadrant pain, eval diverticulitis.
+COMPARISON: None.
+
+FINDINGS:
+Kidneys: 1.6 cm minimally complex cystic lesion in the left kidney with thin septations.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 1.6 cm minimally complex left renal cyst (Bosniak IIF). Recommend follow-up renal ultrasound in 1 year to document stability.
+
+Dictated/signed: Samuel Okoro, MD   10/09/2025 12:20

@@ -1,0 +1,25 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-30T00:12:51.770Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "Asked pt to call us if she does not hear from GI within 2 wks",
+    "description": "Patient was asked to call the clinic if GI has not contacted her within 2 weeks of the 02/06/2026 call, which is a follow-up safety-net to track."
+   },
+   {
+    "kind": "decision",
+    "quote": "Pt asked about seeing Dr. Lund's group because her sister went there - fine, outside our system.",
+    "description": "The patient expressed a preference for Dr. Lund's group, which is outside the clinic's system. The referral was nonetheless sent to Copper Valley Gastroenterology Associates, so the discrepancy needs clarifying."
+   },
+   {
+    "kind": "order",
+    "quote": "Prep instructions to come from GI office",
+    "description": "Colonoscopy prep instructions are to be provided by the GI office. The clinic should confirm that the patient receives them."
+   }
+  ]
+ }
+}

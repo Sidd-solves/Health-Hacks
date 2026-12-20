@@ -1,0 +1,56 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-29T23:51:53.364Z",
+ "output": {
+  "descriptor": {
+   "modality": "lab panel: TSH with reflex free T4",
+   "body_site": "thyroid",
+   "laterality": "none",
+   "exam_date": "2026-02-11",
+   "exam_date_quote": "Collected: 02/11/2026 08:02",
+   "order_reference": "TSH with reflex free T4",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "TSH 1.42 uIU/mL, reported within the reference range 0.45 - 4.50. Free T4 reflex was not performed because the report states reflex criteria were not met.",
+  "summary_quotes": [
+   "Free T4 (reflex)              not performed - TSH within reference range",
+   "Comment: Reflex criteria not met."
+  ],
+  "values": [
+   {
+    "name": "TSH, 3rd generation",
+    "value": "1.42",
+    "unit": "uIU/mL",
+    "ref_range": "0.45 - 4.50",
+    "collected_at": "02/11/2026 08:02",
+    "quote": "TSH, 3rd generation           1.42              0.45 - 4.50      uIU/mL"
+   },
+   {
+    "name": "Free T4 (reflex)",
+    "value": "not performed - TSH within reference range",
+    "unit": null,
+    "ref_range": null,
+    "collected_at": "02/11/2026 08:02",
+    "quote": "Free T4 (reflex)              not performed - TSH within reference range"
+   }
+  ],
+  "clinician_interpretation": null,
+  "answers_concerns": [
+   {
+    "concern_label": "Thyroid nodule, R lobe, palpable - new",
+    "report_words": "TSH, 3rd generation           1.42              0.45 - 4.50      uIU/mL"
+   }
+  ],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

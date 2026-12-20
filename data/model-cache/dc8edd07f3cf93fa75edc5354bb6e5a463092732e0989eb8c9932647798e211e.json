@@ -1,0 +1,46 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-12-12T15:16:39.253Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Atypical squamous cells of undetermined significance (ASC-US) on cervical cytology with high-risk HPV positive (other high-risk types)",
+    "quote": "Cytology: Atypical squamous cells of undetermined significance (ASC-US).",
+    "location": "cervix",
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommendation: Colposcopy.",
+     "modality": "Colposcopy",
+     "body_site": null,
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [
+      "missing_source_info"
+     ],
+     "would_resolve": "Reason for exam is unknown and no timing for colposcopy is stated."
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

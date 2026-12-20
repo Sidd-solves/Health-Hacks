@@ -1,0 +1,15 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: HADDAD, BEATRIZ     MRN: FIC-275884     DOB: 09/14/1952
+Exam date/time: 06/03/2026 11:00
+
+CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY
+MAMMOGRAM, DIAGNOSTIC
+Ordering: Lena Ortiz, MD
+
+COMPARISON: MAMMOGRAM, DIAGNOSTIC 12/02/2025.
+
+FINDINGS:
+The left breast focal asymmetry is stable. BI-RADS 2.
+
+IMPRESSION:
+1. The left breast focal asymmetry is stable. BI-RADS 2. No further follow-up is needed.

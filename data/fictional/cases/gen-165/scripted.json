@@ -1,0 +1,86 @@
+{
+ "contextualize_result|CT abdomen with contrast": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "abdomen",
+   "laterality": "right",
+   "exam_date": "2025-11-06",
+   "exam_date_quote": "Exam date/time: 11/06/2025 08:20",
+   "order_reference": "CT ABDOMEN WITH IV CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; 0.8 cm indeterminate right adrenal nodule. Recommend dedicated adrenal protocol CT in 6-12 months.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. 0.8 cm indeterminate right adrenal nodule. Recommend dedicated adrenal protocol CT in 6-12 months."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|CT abdomen with contrast": {
+  "findings": [
+   {
+    "description": "0.8 cm indeterminate right adrenal nodule",
+    "quote": "Adrenals: 0.8 cm indeterminate nodule of the right adrenal gland.",
+    "location": "abdomen",
+    "laterality": "right",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend dedicated adrenal protocol CT in 6-12 months.",
+     "modality": "CT",
+     "body_site": "adrenal",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 6-12 months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 6,
+      "max_value": 12,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "find_barriers|Portal message: follow-up scan": {
+  "barriers": [
+   {
+    "kind": "no_appointment",
+    "quote": "I called twice and they had no appointments available.",
+    "speaker": "patient",
+    "task_id": "$TASK[adrenal]",
+    "next_action": null
+   }
+  ],
+  "patient_says_already_done": [],
+  "patient_questions": [],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "CT abdomen with contrast": "Patient: FRIEDMAN, CARLOS MRN: FIC-678275 DOB: 01/08/1960 BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY CT ABDOME",
+  "Portal message: follow-up scan": "From: Carlos Friedman (patient, MRN FIC-678275) Sent: 05/15/2026 PATIENT PORTAL MESSAGE Subject: follow-up scan Hello, I"
+ }
+}

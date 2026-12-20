@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-28T18:24:55.891Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "JENSEN, RAUL",
+  "patient_name_quote": "Patient: JENSEN, RAUL",
+  "patient_dob": "1982-12-28",
+  "patient_dob_quote": "DOB: 12/28/1982",
+  "occurred": {
+   "date": "2025-11-28T09:05",
+   "quote": "Exam date/time: 11/28/2025 09:05"
+  },
+  "documented": {
+   "date": "2025-11-28T09:12",
+   "quote": "Dictated/signed: Julia Tanaka, MD   11/28/2025 09:12"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Julia Tanaka, MD",
+  "author_quote": "Interpreting: Julia Tanaka, MD",
+  "organization": "CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY",
+  "organization_quote": "CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

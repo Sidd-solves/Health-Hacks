@@ -1,0 +1,46 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-29T23:55:53.339Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_1a767cc8971e2fba",
+    "relation": "no_relation",
+    "quotes": [],
+    "explanation": "The message does not say a CT chest without contrast was performed or that a result was received. It only mentions a letter about another lung scan.",
+    "performed_date": null,
+    "review_date": null
+   },
+   {
+    "task_id": "task_7a4d41366b39c151",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "I got a letter in the mail saying I should have another scan of my lungs",
+     "Also I don't really have a way to get there right now."
+    ],
+    "explanation": "The patient has received a letter that a repeat lung scan is needed, but the scan has not been performed or booked. She states she has no way to get to the imaging center. This is a barrier, not completion, so the follow-up CT remains open.",
+    "performed_date": null,
+    "review_date": null
+   },
+   {
+    "task_id": "task_12337c41c46a2f5a",
+    "relation": "no_relation",
+    "quotes": [],
+    "explanation": "The message says nothing about cough, bronchitis, or return precautions.",
+    "performed_date": null,
+    "review_date": null
+   },
+   {
+    "task_id": "task_3fe09caa3f4dd3f2",
+    "relation": "no_relation",
+    "quotes": [],
+    "explanation": "The message does not mention physical therapy or a PT referral.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

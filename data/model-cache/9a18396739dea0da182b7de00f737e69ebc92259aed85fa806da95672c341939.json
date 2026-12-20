@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-29T23:48:00.303Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "ACHTERBERG, SIMONE",
+  "patient_name_quote": "PATIENT: ACHTERBERG, SIMONE",
+  "patient_dob": "1976-04-01",
+  "patient_dob_quote": "DOB: 04/01/1976",
+  "occurred": {
+   "date": "2026-02-11",
+   "quote": "DATE OF EXAM: 02/11/2026"
+  },
+  "documented": {
+   "date": "2026-02-11T16:20",
+   "quote": "Electronically signed: Imogen Prescott, MD 02/11/2026 16:20"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Imogen Prescott, MD",
+  "author_quote": "RADIOLOGIST: Imogen Prescott, MD",
+  "organization": "NORTHLAKE BREAST CENTER",
+  "organization_quote": "NORTHLAKE BREAST CENTER",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

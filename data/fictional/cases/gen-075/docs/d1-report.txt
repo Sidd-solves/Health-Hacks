@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: MBEKI, LINH     MRN: FIC-839887     DOB: 09/10/1948
+
+LAKEVIEW IMAGING CENTER - DEPARTMENT OF RADIOLOGY
+ULTRASOUND PELVIS TRANSVAGINAL
+Exam date/time: 02/22/2026 10:48
+Ordering: Lena Ortiz, MD
+Interpreting: Julia Tanaka, MD
+
+CLINICAL INDICATION: Pelvic pain.
+COMPARISON: None.
+
+FINDINGS:
+Ovaries: 0.8 cm complex cyst in the right ovary with a thin septation.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 0.8 cm complex right ovarian cyst. Recommend follow-up pelvic ultrasound in 8 weeks.
+
+Dictated/signed: Julia Tanaka, MD   02/22/2026 10:34

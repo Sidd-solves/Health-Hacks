@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-29T23:51:49.933Z",
+ "output": {
+  "detected_type": "lab_report",
+  "patient_name": "NATARAJAN, PRIYA",
+  "patient_name_quote": "Patient: NATARAJAN, PRIYA",
+  "patient_dob": "1974-08-22",
+  "patient_dob_quote": "DOB: 08/22/1974",
+  "occurred": {
+   "date": "2026-02-11T08:02",
+   "quote": "Collected: 02/11/2026 08:02"
+  },
+  "documented": {
+   "date": "2026-02-12T06:40",
+   "quote": "Reported: 02/12/2026 06:40"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": null,
+  "author_quote": null,
+  "organization": "QUANTIS REFERENCE LABORATORY",
+  "organization_quote": "QUANTIS REFERENCE LABORATORY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "id": "gen-025",
+ "title": "Generated: no timing, thyroid",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2025-12-04T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen025_mbeki",
+  "name": "Linh Mbeki",
+  "dob": "1968-04-21",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-025-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Ultrasound thyroid",
+   "author": "Omar Farouk, MD",
+   "organization": "Riverbend Outpatient Imaging",
+   "occurredAt": "2025-10-05T12:05:00.000Z",
+   "documentedAt": "2025-10-05T12:12:00.000Z",
+   "availableAt": "2025-10-05T12:12:00.000Z",
+   "receivedAt": "2025-10-05T12:12:30.000Z",
+   "sourceName": "Riverbend Outpatient Imaging (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: no_timing. Follow-up kind: thyroid."
+}

@@ -1,0 +1,30 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-29T23:49:38.498Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "Ice, tylenol prn (avoid NSAIDs).",
+    "description": "Discharge medication/self-care instruction: ice and Tylenol as needed, avoid NSAIDs."
+   },
+   {
+    "kind": "recommendation",
+    "quote": "Head injury precautions given in writing.",
+    "description": "Written head injury precautions provided at discharge."
+   },
+   {
+    "kind": "recommendation",
+    "quote": "Home safety reviewed (rug in kitchen, nightlights).",
+    "description": "Fall-prevention counseling on home hazards (rug in kitchen, nightlights); possible home modification follow-through."
+   },
+   {
+    "kind": "decision",
+    "quote": "Dispo: home with daughter.",
+    "description": "Disposition decision: discharged home in daughter's care."
+   }
+  ]
+ }
+}

@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: JENSEN, ADAEZE     MRN: FIC-660362     DOB: 03/24/1979
+
+CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY
+MAMMOGRAM, DIAGNOSTIC
+Exam date/time: 11/09/2025 14:48
+Ordering: Sofia Marquez, MD
+Interpreting: Marcus Webb, MD
+
+CLINICAL INDICATION: Callback from screening.
+COMPARISON: None.
+
+FINDINGS:
+Breast: probably benign focal asymmetry in the left breast, upper outer quadrant.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. Probably benign focal asymmetry, left breast (BI-RADS 3). Short-interval follow-up diagnostic mammogram of the left breast is recommended in 6 months.
+
+Dictated/signed: Marcus Webb, MD   11/09/2025 14:34

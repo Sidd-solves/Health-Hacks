@@ -1,0 +1,99 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-12-01T03:17:54.519Z",
+ "output": {
+  "descriptor": {
+   "modality": "lab panel: CBC and ferritin",
+   "body_site": null,
+   "laterality": "none",
+   "exam_date": "2026-04-07",
+   "exam_date_quote": "Collected: 04/07/2026 07:55",
+   "order_reference": "CBC and ferritin",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Lab report with low hemoglobin, hematocrit, MCV and ferritin, elevated RDW, platelets and WBC. The lab comment states \"Microcytic indices. Ferritin below reference range.\" No diagnosis is stated in the report.",
+  "summary_quotes": [
+   "Comment: Microcytic indices. Ferritin below reference range."
+  ],
+  "values": [
+   {
+    "name": "WBC",
+    "value": "12.1",
+    "unit": "x10^3/uL",
+    "ref_range": "4.0-11.0",
+    "collected_at": "04/07/2026 07:55",
+    "quote": "WBC 12.1 H x10^3/uL 4.0-11.0"
+   },
+   {
+    "name": "HEMOGLOBIN",
+    "value": "10.6",
+    "unit": "g/dL",
+    "ref_range": "12.0-15.5",
+    "collected_at": "04/07/2026 07:55",
+    "quote": "HEMOGLOBIN 10.6 L g/dL 12.0-15.5"
+   },
+   {
+    "name": "HEMATOCRIT",
+    "value": "33.1",
+    "unit": "%",
+    "ref_range": "36.0-46.0",
+    "collected_at": "04/07/2026 07:55",
+    "quote": "HEMATOCRIT 33.1 L % 36.0-46.0"
+   },
+   {
+    "name": "MCV",
+    "value": "72",
+    "unit": "fL",
+    "ref_range": "80-100",
+    "collected_at": "04/07/2026 07:55",
+    "quote": "MCV 72 L fL 80-100"
+   },
+   {
+    "name": "RDW",
+    "value": "17.9",
+    "unit": "%",
+    "ref_range": "11.5-14.5",
+    "collected_at": "04/07/2026 07:55",
+    "quote": "RDW 17.9 H % 11.5-14.5"
+   },
+   {
+    "name": "PLATELETS",
+    "value": "412",
+    "unit": "x10^3/uL",
+    "ref_range": "150-400",
+    "collected_at": "04/07/2026 07:55",
+    "quote": "PLATELETS 412 H x10^3/uL 150-400"
+   },
+   {
+    "name": "FERRITIN",
+    "value": "6",
+    "unit": "ng/mL",
+    "ref_range": "15-150",
+    "collected_at": "04/07/2026 07:55",
+    "quote": "FERRITIN 6 L ng/mL 15-150"
+   }
+  ],
+  "clinician_interpretation": null,
+  "answers_concerns": [
+   {
+    "concern_label": "Possible iron deficiency anemia",
+    "report_words": "Microcytic indices. Ferritin below reference range."
+   },
+   {
+    "concern_label": "Evaluate for community-acquired pneumonia",
+    "report_words": "WBC 12.1 H x10^3/uL 4.0-11.0"
+   }
+  ],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

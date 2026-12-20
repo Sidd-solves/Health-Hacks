@@ -1,0 +1,56 @@
+{
+ "id": "gen-121",
+ "title": "Generated: completed, thyroid",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2026-01-14T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen121_gallagher",
+  "name": "Beatriz Gallagher",
+  "dob": "1951-06-08",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-121-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Ultrasound thyroid",
+   "author": "Ellen Marchetti, MD",
+   "organization": "Pinecrest Regional Medical Center",
+   "occurredAt": "2025-12-05T13:48:00.000Z",
+   "documentedAt": "2025-12-05T13:34:00.000Z",
+   "availableAt": "2025-12-05T13:34:00.000Z",
+   "receivedAt": "2025-12-05T13:34:30.000Z",
+   "sourceName": "Pinecrest Regional Medical Center (demo data)"
+  },
+  {
+   "fixtureId": "gen-121-d2",
+   "file": "docs/d2-later.txt",
+   "type": "imaging_report",
+   "title": "Ultrasound-guided FNA thyroid",
+   "author": "Julia Tanaka, MD",
+   "organization": "Pinecrest Regional Medical Center",
+   "occurredAt": "2026-01-04T11:00:00.000Z",
+   "documentedAt": "2026-01-04T13:00:00.000Z",
+   "availableAt": "2026-01-04T13:00:00.000Z",
+   "receivedAt": "2026-01-04T13:30:00.000Z",
+   "sourceName": "Pinecrest Regional Medical Center (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: completed. Follow-up kind: thyroid."
+}

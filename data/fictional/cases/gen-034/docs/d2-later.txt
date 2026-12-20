@@ -1,0 +1,15 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: ROSSI, GRACE     MRN: FIC-895164     DOB: 02/08/1970
+Exam date/time: 12/17/2025 11:00
+
+BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY
+CT HEAD WITHOUT CONTRAST
+Ordering: Sofia Marquez, MD
+
+COMPARISON: None.
+
+FINDINGS:
+No acute intracranial abnormality.
+
+IMPRESSION:
+1. No acute intracranial abnormality. No follow-up imaging is needed.

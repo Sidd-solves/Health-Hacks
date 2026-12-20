@@ -1,0 +1,9 @@
+{
+ "step": "visit_catch",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "visit_catch@1",
+ "recordedAt": "2026-12-12T14:17:20.959Z",
+ "output": {
+  "items": []
+ }
+}

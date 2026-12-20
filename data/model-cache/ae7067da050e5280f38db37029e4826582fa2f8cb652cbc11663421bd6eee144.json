@@ -1,0 +1,31 @@
+{
+ "step": "judge_concern_status",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "judge_concern_status@2",
+ "recordedAt": "2026-12-01T01:22:50.306Z",
+ "output": {
+  "judgements": [
+   {
+    "concern": "Osteoarthritis R knee",
+    "status": "established",
+    "status_words": "Osteoarthritis R knee - new",
+    "rule": "R5",
+    "reason": "Named diagnosis stated as fact with its course (new), no hedging."
+   },
+   {
+    "concern": "Lung nodule, RML 6 mm",
+    "status": "investigating",
+    "status_words": "Lung nodule, RML 6 mm (09/2025) - recommend follow-up CT in 6 months",
+    "rule": "R6",
+    "reason": "A finding with no hedged diagnosis and a follow-up CT recommended to answer it."
+   },
+   {
+    "concern": "Essential hypertension",
+    "status": "established",
+    "status_words": "Essential hypertension - on amlodipine 5 mg",
+    "rule": "R5",
+    "reason": "Named diagnosis stated as fact with its course and treatment."
+   }
+  ]
+ }
+}

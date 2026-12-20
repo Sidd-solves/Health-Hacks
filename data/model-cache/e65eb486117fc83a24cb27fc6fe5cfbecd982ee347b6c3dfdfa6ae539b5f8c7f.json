@@ -1,0 +1,21 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-28T18:30:41.164Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_d3ec34b6824ef030",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "I can't afford the copay for another scan this month."
+    ],
+    "explanation": "The patient message only says he received a reminder about a follow-up CT and cannot afford the copay this month. It shows no adrenal protocol CT was performed or scheduled. It is not a documented decline or deferral decision by the patient or clinician, since he is asking what to do. The task remains open, and the patient states a cost barrier.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

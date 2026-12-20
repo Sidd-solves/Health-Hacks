@@ -1,0 +1,85 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-30T02:17:06.137Z",
+ "output": {
+  "descriptor": {
+   "modality": "MRI",
+   "body_site": "abdomen",
+   "laterality": "none",
+   "exam_date": "2026-07-10",
+   "exam_date_quote": "Exam date: 07/10/2026 Accession: NGR-55219",
+   "order_reference": "MRI ABDOMEN WITH AND WITHOUT CONTRAST",
+   "comparison_dates": [
+    "2026-04-06",
+    "2026-07-08"
+   ],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "MRI abdomen reports a stable hepatic hemangioma with no further imaging needed for the liver lesion, a simple right renal cyst, and a left adrenal nodule described as \"likely adenoma\"; the findings recommend dedicated adrenal protocol CT in 12 months to confirm stability.",
+  "summary_quotes": [
+   "1. Stable hepatic hemangioma. No further imaging is needed for the liver lesion.",
+   "3. Left adrenal nodlue, likely adenoma (see findings).",
+   "reccomend dedicated\nadrenal protocol CT in 12 monhts to confirm stability."
+  ],
+  "values": [
+   {
+    "name": "Left adrenal nodule size",
+    "value": "1.4 cm",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "There is a 1.4 cm left adrenal nodule with signal loss on opposed-phase"
+   },
+   {
+    "name": "Right renal cyst size",
+    "value": "9 mm",
+    "unit": "mm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Simple 9 mm cyst in the right kidney"
+   },
+   {
+    "name": "Hepatic segment 6 lesion size",
+    "value": "1.6 cm",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "The known 1.6 cm segment 6 lesion again shows peripheral nodular enhancement with"
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "Stable hepatic hemangioma; simple right renal cyst; left adrenal nodule, likely adenoma.",
+   "author": "Helen Brandt, MD",
+   "quote": "3. Left adrenal nodlue, likely adenoma (see findings)."
+  },
+  "answers_concerns": [
+   {
+    "concern_label": "Benign hemangioma confirmed; radiology recommends no further imaging.",
+    "report_words": "1. Stable hepatic hemangioma. No further imaging is needed for the liver lesion."
+   },
+   {
+    "concern_label": "RUQ pain - r/o cholelithiasis",
+    "report_words": "Gallbladder and bile ducts: Normal."
+   }
+  ],
+  "inconsistencies": [
+   {
+    "description": "Results note states no further follow-up is needed, but this new report recommends adrenal protocol CT in 12 months for a newly noted left adrenal nodule. The liver-specific statement is consistent, but overall follow-up is not.",
+    "quote_in_this_document": "reccomend dedicated\nadrenal protocol CT in 12 monhts to confirm stability.",
+    "other_document_id": "doc_e637423e70649c65",
+    "quote_in_other_document": "No further follow-up needed for the liver lesion."
+   }
+  ],
+  "confidence": {
+   "level": "medium",
+   "uncertainty": [
+    "ambiguous_language"
+   ],
+   "would_resolve": "Clarification of whether the adrenal CT in 12 months has been ordered and communicated to the ordering clinician."
+  },
+  "embedded_instructions": []
+ }
+}

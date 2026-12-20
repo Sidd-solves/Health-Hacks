@@ -1,0 +1,25 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-30T00:11:17.874Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "If positive -> diagnostic colonoscopy (pt aware)",
+    "description": "Conditional follow-up: a positive stool DNA-FIT result requires a diagnostic colonoscopy; patient is aware."
+   },
+   {
+    "kind": "decision",
+    "quote": "declines repeat colonoscopy",
+    "description": "Patient declined the GI-recommended repeat colonoscopy after informed risk discussion; shared decision documented."
+   },
+   {
+    "kind": "recommendation",
+    "quote": "Osteopenia - Ca/vit D, weight-bearing exercise.",
+    "description": "Plan for osteopenia: calcium/vitamin D supplementation and weight-bearing exercise."
+   }
+  ]
+ }
+}

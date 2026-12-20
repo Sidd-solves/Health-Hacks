@@ -1,0 +1,25 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-29T23:54:35.131Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "order",
+    "quote": "Start azithromycin pending results",
+    "description": "Azithromycin started empirically pending imaging and CBC results; medication order not captured among extracted orders."
+   },
+   {
+    "kind": "date",
+    "quote": "Follow up in 10 days or sooner if worse.",
+    "description": "Follow-up visit planned in 10 days (about 03/12/2026); also includes recheck of fatigue at follow-up."
+   },
+   {
+    "kind": "finding",
+    "quote": "scattered rhonchi R > L, no wheeze, ? faint crackles R mid lung field",
+    "description": "Equivocal right-sided lung exam findings that prompted imaging; needs follow-up with CT results."
+   }
+  ]
+ }
+}

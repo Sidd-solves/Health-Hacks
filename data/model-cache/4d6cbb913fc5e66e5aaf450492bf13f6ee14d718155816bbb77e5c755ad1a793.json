@@ -1,0 +1,40 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-29T23:56:25.548Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "order",
+    "quote": "Start ASA 81 daily",
+    "description": "New medication order: aspirin 81 mg daily started for suspected stable angina."
+   },
+   {
+    "kind": "order",
+    "quote": "SL nitroglycerin 0.4 mg prn, instructions given",
+    "description": "New prescription: sublingual nitroglycerin 0.4 mg as needed for chest tightness."
+   },
+   {
+    "kind": "order",
+    "quote": "Increase atorvastatin to 80 mg",
+    "description": "Medication change: atorvastatin increased from 20 mg to 80 mg."
+   },
+   {
+    "kind": "date",
+    "quote": "RTC 4 wks.",
+    "description": "Return to clinic in 4 weeks for follow-up (HTN recheck, review of stress test)."
+   },
+   {
+    "kind": "finding",
+    "quote": "ECG in office: NSR 76, nonspecific ST-T changes inferior leads, no prior for comparison.",
+    "description": "ECG with nonspecific inferior ST-T changes and no prior ECG for comparison; may need obtaining prior tracings."
+   },
+   {
+    "kind": "finding",
+    "quote": "atorvastatin 20 (admits missing doses)",
+    "description": "Patient admits missing statin doses; adherence concern relevant to follow-up."
+   }
+  ]
+ }
+}

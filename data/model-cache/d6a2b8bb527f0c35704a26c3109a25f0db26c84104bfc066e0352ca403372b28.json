@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-29T23:55:48.176Z",
+ "output": {
+  "detected_type": "patient_message",
+  "patient_name": "Rosa Delgado",
+  "patient_name_quote": "From: Rosa Delgado (patient)",
+  "patient_dob": null,
+  "patient_dob_quote": null,
+  "occurred": {
+   "date": "2026-09-15T19:47",
+   "quote": "Sent: 09/15/2026 19:47"
+  },
+  "documented": {
+   "date": "2026-09-15T19:47",
+   "quote": "Sent: 09/15/2026 19:47"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Rosa Delgado",
+  "author_quote": "From: Rosa Delgado (patient)",
+  "organization": "Maple Street Family Medicine",
+  "organization_quote": "To: Maple Street Family Medicine - Dr. Chen's team",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

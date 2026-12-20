@@ -1,0 +1,32 @@
+{
+  "id": "unreadable",
+  "title": "Outside CT report arrives as an illegible fax: a pancreatic cyst follow-up of unknown timing",
+  "scenarios": [16],
+  "split": "heldout",
+  "demoStartClock": "2026-07-22T15:00:00.000Z",
+  "patient": {
+    "id": "pat_constance_merriweather",
+    "name": "Constance Merriweather",
+    "dob": "1946-12-21",
+    "careTeam": [
+      { "userId": "usr_leopold_strand", "name": "Dr. Leopold Strand", "role": "clinician", "team": "Hawthorne Senior Care Clinic" },
+      { "userId": "usr_jordan_pike", "name": "Jordan Pike", "role": "coordinator", "team": "Care Coordination" }
+    ],
+    "caregivers": []
+  },
+  "documents": [
+    {
+      "fixtureId": "mer-d1", "file": "docs/d1-pcp-visit.txt", "type": "visit_note",
+      "title": "Return visit: outside imaging mentioned", "author": "Leopold Strand, MD", "organization": "Hawthorne Senior Care Clinic",
+      "occurredAt": "2026-07-08", "documentedAt": "2026-07-08", "availableAt": "2026-07-08",
+      "receivedAt": "2026-07-08T21:00:00.000Z", "sourceName": "Hawthorne EHR (demo data)"
+    },
+    {
+      "fixtureId": "mer-d2", "file": "docs/d2-faxed-outside-report.txt", "type": "outside_record",
+      "title": "Faxed outside record (OCR)", "organization": "Desert Vista Imaging",
+      "availableAt": "2026-07-21T16:52:00.000Z",
+      "receivedAt": "2026-07-21T17:05:00.000Z", "sourceName": "Inbound fax OCR (demo data)"
+    }
+  ],
+  "notes": "Scenario 16. The outside CT report arrives as a mostly illegible OCR'd fax. The patient name and DOB are legible and match. A pancreatic cystic lesion with a follow-up recommendation is partly legible but the size, exam date, imaging type and interval ('? months') are not. CareThread must flag the document unreadable, surface what is missing, and ask for a legible copy rather than guess an interval. Author and exam date are intentionally absent from the metadata."
+}

@@ -1,0 +1,20 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-12-12T15:17:24.662Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "Repeat PSA in 6 weeks",
+    "description": "Repeat PSA recommended in 6 weeks from the 07/07/2026 collection."
+   },
+   {
+    "kind": "recommendation",
+    "quote": "refer to\nurology if still elevated",
+    "description": "Conditional urology referral if repeat PSA is still elevated."
+   }
+  ]
+ }
+}

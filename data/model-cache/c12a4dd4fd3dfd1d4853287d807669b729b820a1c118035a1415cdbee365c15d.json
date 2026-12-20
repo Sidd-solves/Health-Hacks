@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-12-01T03:32:57.655Z",
+ "output": {
+  "detected_type": "appointment",
+  "patient_name": "COLLIER, ANDRE",
+  "patient_name_quote": "Patient: COLLIER, ANDRE  DOB 11/30/1971",
+  "patient_dob": "1971-11-30",
+  "patient_dob_quote": "DOB 11/30/1971",
+  "occurred": {
+   "date": null,
+   "quote": null
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Raj Patel, MD",
+  "author_quote": "Raj Patel, MD",
+  "organization": "HARBOR HEART & VASCULAR",
+  "organization_quote": "HARBOR HEART & VASCULAR - CLINIC SCHEDULE",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

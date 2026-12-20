@@ -1,0 +1,56 @@
+{
+ "id": "gen-031",
+ "title": "Generated: completed, cxr",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2026-02-26T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen031_abara",
+  "name": "Linh Abara",
+  "dob": "1966-01-28",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-031-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Chest x-ray, 2 views",
+   "author": "Marcus Webb, MD",
+   "organization": "Cedar Hollow Hospital",
+   "occurredAt": "2026-01-02T10:05:00.000Z",
+   "documentedAt": "2026-01-02T10:12:00.000Z",
+   "availableAt": "2026-01-02T10:12:00.000Z",
+   "receivedAt": "2026-01-02T10:12:30.000Z",
+   "sourceName": "Cedar Hollow Hospital (demo data)"
+  },
+  {
+   "fixtureId": "gen-031-d2",
+   "file": "docs/d2-later.txt",
+   "type": "imaging_report",
+   "title": "Follow-up chest x-ray",
+   "author": "Naveen Rao, MD",
+   "organization": "Cedar Hollow Hospital",
+   "occurredAt": "2026-02-16T11:00:00.000Z",
+   "documentedAt": "2026-02-16T13:00:00.000Z",
+   "availableAt": "2026-02-16T13:00:00.000Z",
+   "receivedAt": "2026-02-16T13:30:00.000Z",
+   "sourceName": "Cedar Hollow Hospital (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: completed. Follow-up kind: cxr."
+}

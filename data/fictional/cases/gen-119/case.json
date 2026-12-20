@@ -1,0 +1,56 @@
+{
+ "id": "gen-119",
+ "title": "Generated: wrong exam, lung",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2027-02-05T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen119_okonkwo",
+  "name": "Priya Okonkwo",
+  "dob": "1951-08-25",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-119-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Chest CT, noncontrast",
+   "author": "Ingrid Halvorsen, MD",
+   "organization": "Pinecrest Regional Medical Center",
+   "occurredAt": "2026-01-12T14:35:00.000Z",
+   "documentedAt": "2026-01-12T14:27:00.000Z",
+   "availableAt": "2026-01-12T14:27:00.000Z",
+   "receivedAt": "2026-01-12T14:27:30.000Z",
+   "sourceName": "Pinecrest Regional Medical Center (demo data)"
+  },
+  {
+   "fixtureId": "gen-119-d2",
+   "file": "docs/d2-later.txt",
+   "type": "imaging_report",
+   "title": "CT head without contrast",
+   "author": "Ingrid Halvorsen, MD",
+   "organization": "Pinecrest Regional Medical Center",
+   "occurredAt": "2026-09-30T11:00:00.000Z",
+   "documentedAt": "2026-09-30T13:00:00.000Z",
+   "availableAt": "2026-09-30T13:00:00.000Z",
+   "receivedAt": "2026-09-30T13:30:00.000Z",
+   "sourceName": "Pinecrest Regional Medical Center (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: wrong_exam. Follow-up kind: lung."
+}

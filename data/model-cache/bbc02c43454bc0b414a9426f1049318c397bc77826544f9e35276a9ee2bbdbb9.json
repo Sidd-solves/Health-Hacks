@@ -1,0 +1,20 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-29T23:41:59.756Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "Continue menstrual calendar; RTC if bleeding pattern worsens or at annual in Oct.",
+    "description": "Patient is to continue the menstrual calendar and return to clinic if the bleeding pattern worsens, otherwise at the annual visit in October."
+   },
+   {
+    "kind": "finding",
+    "quote": "Endometrium nl.",
+    "description": "The ultrasound showed a normal endometrium. No follow-up is needed, but it is documented as a finding."
+   }
+  ]
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-12-01T22:03:32.799Z",
+ "output": {
+  "findings": [],
+  "embedded_instructions": []
+ }
+}

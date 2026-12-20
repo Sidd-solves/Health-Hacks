@@ -6,21 +6,45 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:live": "vitest run --mode live",
+    "test:e2e": "vitest run --config vitest.e2e.config.mts",
+    "eval": "tsx --conditions=react-server evals/run.ts",
+    "eval:live": "tsx --conditions=react-server evals/run.ts --live",
+    "db:reset": "tsx --conditions=react-server scripts/db-reset.ts",
+    "demo:run": "tsx --conditions=react-server scripts/demo-run.ts",
+    "check": "npm run lint && npm run typecheck && npm test && npm run test:e2e && npm run build",
+    "snapshots": "tsx --conditions=react-server scripts/make-snapshots.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.13.0",
+    "@supabase/supabase-js": "^2.119.2",
+    "animejs": "^4.5.0",
+    "lenis": "^1.3.11",
+    "lucide-react": "^1.79.0",
     "next": "16.4.6",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "server-only": "^0.0.1",
+    "three": "^0.187.0",
+    "unpdf": "^2.2.2",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
+    "@types/node": "^24.19.2",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "^0.187.0",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "fast-check": "^4.11.0",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "tsx": "^4.23.15",
+    "typescript": "^5",
+    "vitest": "^5.1.1"
   }
 }

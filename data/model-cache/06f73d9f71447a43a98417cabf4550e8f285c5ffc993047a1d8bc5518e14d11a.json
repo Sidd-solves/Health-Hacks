@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-12-01T03:34:29.134Z",
+ "output": {
+  "detected_type": "appointment",
+  "patient_name": "LINDGREN, NORA",
+  "patient_name_quote": "Patient: LINDGREN, NORA",
+  "patient_dob": "1984-03-03",
+  "patient_dob_quote": "DOB 03/03/1984",
+  "occurred": {
+   "date": null,
+   "quote": null
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": null,
+  "author_quote": null,
+  "organization": "RIVERBEND EYE CARE",
+  "organization_quote": "RIVERBEND EYE CARE - SCHEDULING",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

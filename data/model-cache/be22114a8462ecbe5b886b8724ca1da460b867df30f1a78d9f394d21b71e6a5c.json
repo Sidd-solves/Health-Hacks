@@ -1,0 +1,48 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-29T23:44:42.902Z",
+ "output": {
+  "descriptor": {
+   "modality": "MRI",
+   "body_site": "liver",
+   "laterality": "none",
+   "exam_date": "2026-07-08",
+   "exam_date_quote": "Exam date: 07/08/2026",
+   "order_reference": "MRI LIVER WITH AND WITHOUT CONTRAST",
+   "comparison_dates": [
+    "2026-04-06"
+   ],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "MRI liver reports a 1.6 cm segment 6 lesion with peripheral nodular discontinuous enhancement and progressive centripetal fill-in, described in the impression as a typical benign hemangioma. No other hepatic lesions or biliary dilatation; no further imaging follow-up recommended.",
+  "summary_quotes": [
+   "Segment 6 lesion is a typical benign hemangioma. No further imaging follow-up is recommended."
+  ],
+  "values": [
+   {
+    "name": "Segment 6 liver lesion size",
+    "value": "1.6 cm",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "1.6 cm T2 hyperintense lesion in segment 6 with peripheral nodular discontinuous enhancement and progressive centripetal fill-in on delayed phases."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "Segment 6 lesion is a typical benign hemangioma. No further imaging follow-up is recommended.",
+   "author": "Helen Brandt, MD",
+   "quote": "Segment 6 lesion is a typical benign hemangioma. No further imaging follow-up is recommended."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

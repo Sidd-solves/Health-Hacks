@@ -1,0 +1,21 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-28T18:32:05.758Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_4afb9574f8a894cf",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "My insurance denied the follow-up scan. What should I do?"
+    ],
+    "explanation": "Patient message asks about a follow-up ultrasound and states insurance denied the scan. It does not show the aortic ultrasound was performed, scheduled, declined, or deferred by a documented decision, so the task remains open. The message does not name the exam or body site, but refers to the reminder for the follow-up ultrasound.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-28T22:39:58.927Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "HADDAD, GRACE",
+  "patient_name_quote": "Patient: HADDAD, GRACE",
+  "patient_dob": "1972-05-12",
+  "patient_dob_quote": "DOB: 05/12/1972",
+  "occurred": {
+   "date": "2026-02-07T13:48",
+   "quote": "Exam date/time: 02/07/2026 13:48"
+  },
+  "documented": {
+   "date": "2026-02-07T13:34",
+   "quote": "Dictated/signed: Marcus Webb, MD   02/07/2026 13:34"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Marcus Webb, MD",
+  "author_quote": "Interpreting: Marcus Webb, MD",
+  "organization": "Northgate Medical Center",
+  "organization_quote": "NORTHGATE MEDICAL CENTER - DEPARTMENT OF RADIOLOGY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

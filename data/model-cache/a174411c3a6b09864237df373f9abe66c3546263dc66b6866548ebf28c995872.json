@@ -1,0 +1,56 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-12-12T15:14:23.713Z",
+ "output": {
+  "descriptor": {
+   "modality": "CT with contrast",
+   "body_site": "abdomen and pelvis",
+   "laterality": "none",
+   "exam_date": "2025-08-21",
+   "exam_date_quote": "Exam date: 08/21/2025",
+   "order_reference": "CT ABDOMEN AND PELVIS WITH CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "CT abdomen and pelvis for right lower quadrant pain reports no acute abnormality and a normal appendix. It also describes an incidental indeterminate 1.4 cm left adrenal nodule, with a recommendation for adrenal protocol CT in 12 months.",
+  "summary_quotes": [
+   "No acute abnormality. Normal appendix.",
+   "Indeterminate 1.4 cm left adrenal nodule. Recommend adrenal protocol",
+   "CT in 12 months."
+  ],
+  "values": [
+   {
+    "name": "Left adrenal nodule size",
+    "value": "1.4 cm",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Incidental 1.4 cm left adrenal"
+   },
+   {
+    "name": "Left adrenal nodule attenuation",
+    "value": "24 HU",
+    "unit": "HU",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "nodule, 24 HU, indeterminate."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "No acute abnormality. Normal appendix. Indeterminate 1.4 cm left adrenal nodule. Recommend adrenal protocol CT in 12 months.",
+   "author": "Helen Vargas, MD",
+   "quote": "Indeterminate 1.4 cm left adrenal nodule. Recommend adrenal protocol"
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

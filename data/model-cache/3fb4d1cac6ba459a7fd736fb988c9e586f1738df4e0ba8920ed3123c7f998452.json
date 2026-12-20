@@ -1,0 +1,63 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-29T23:48:04.765Z",
+ "output": {
+  "descriptor": {
+   "modality": "Diagnostic mammogram and targeted ultrasound",
+   "body_site": "left breast",
+   "laterality": "left",
+   "exam_date": "2026-02-11",
+   "exam_date_quote": "DATE OF EXAM: 02/11/2026",
+   "order_reference": "DIAGNOSTIC MAMMOGRAM LEFT; ULTRASOUND LEFT BREAST, TARGETED",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Left breast 10 o'clock oval circumscribed mass assessed as BI-RADS 3 - Probably benign, 'likely fibroadenoma'. Follow-up left breast ultrasound is recommended in 6 months.",
+  "summary_quotes": [
+   "ASSESSMENT: BI-RADS 3 - Probably benign. Left breast 10 o'clock mass, likely fibroadenoma.",
+   "RECOMMENDATION: Recommend follow-up left breast ultrasound in 6 months."
+  ],
+  "values": [
+   {
+    "name": "Mammographic mass size (left, 10 o'clock)",
+    "value": "9",
+    "unit": "mm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "persists on spot compression views as a 9 mm oval circumscribed mass at 10 o'clock, middle depth."
+   },
+   {
+    "name": "Ultrasound mass size (left, 10 o'clock)",
+    "value": "9 x 5 x 7",
+    "unit": "mm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "a 9 x 5 x 7 mm oval, circumscribed, parallel, hypoechoic mass without internal vascularity"
+   },
+   {
+    "name": "Tissue density",
+    "value": "Heterogeneously dense (C)",
+    "unit": null,
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "TISSUE DENSITY: Heterogeneously dense (C)."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "BI-RADS 3 - Probably benign. Left breast 10 o'clock mass, likely fibroadenoma.",
+   "author": "Imogen Prescott, MD",
+   "quote": "ASSESSMENT: BI-RADS 3 - Probably benign. Left breast 10 o'clock mass, likely fibroadenoma."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,118 @@
+{
+ "contextualize_result|CT abdomen with contrast": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "abdomen",
+   "laterality": "left",
+   "exam_date": "2025-11-23",
+   "exam_date_quote": "Exam date/time: 11/23/2025 12:05",
+   "order_reference": "CT ABDOMEN WITH IV CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; 3.1 cm indeterminate left adrenal nodule. Recommend dedicated adrenal protocol CT in 12 months.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. 3.1 cm indeterminate left adrenal nodule. Recommend dedicated adrenal protocol CT in 12 months."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|CT abdomen with contrast": {
+  "findings": [
+   {
+    "description": "3.1 cm indeterminate left adrenal nodule",
+    "quote": "Adrenals: 3.1 cm indeterminate nodule of the left adrenal gland.",
+    "location": "abdomen",
+    "laterality": "left",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend dedicated adrenal protocol CT in 12 months.",
+     "modality": "CT",
+     "body_site": "adrenal",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 12 months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 12,
+      "max_value": null,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "contextualize_result|Chest CT, noncontrast": {
+  "descriptor": {
+   "modality": "ct",
+   "body_site": "other",
+   "laterality": "none",
+   "exam_date": "2026-11-24",
+   "exam_date_quote": "Exam date/time: 11/24/2026 11:00",
+   "order_reference": "CT CHEST WITHOUT CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No pulmonary nodule or consolidation. No follow-up imaging is needed.",
+  "summary_quotes": [
+   "1. No pulmonary nodule or consolidation. No follow-up imaging is needed."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Chest CT, noncontrast": {
+  "findings": [],
+  "embedded_instructions": []
+ },
+ "review_completion|Chest CT, noncontrast": {
+  "assessments": [
+   {
+    "task_id": "$TASK[adrenal]",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "CT CHEST WITHOUT CONTRAST"
+    ],
+    "explanation": "A different exam (other side or body part), not the requested follow-up.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "CT abdomen with contrast": "Patient: PARK, BEATRIZ MRN: FIC-374542 DOB: 03/01/1978 RIVERBEND OUTPATIENT IMAGING - DEPARTMENT OF RADIOLOGY CT ABDOMEN",
+  "Chest CT, noncontrast": "Patient: PARK, BEATRIZ MRN: FIC-374542 DOB: 03/01/1978 Exam date/time: 11/24/2026 11:00 RIVERBEND OUTPATIENT IMAGING - D"
+ }
+}

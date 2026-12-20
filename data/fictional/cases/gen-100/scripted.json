@@ -1,0 +1,86 @@
+{
+ "contextualize_result|Chest CT, noncontrast": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "chest",
+   "laterality": "right",
+   "exam_date": "2025-09-11",
+   "exam_date_quote": "Exam date/time: 09/11/2025 15:20",
+   "order_reference": "CT CHEST WITHOUT CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; 9 mm solid nodule, right upper lobe. Recommend follow-up chest CT in 6-12 months.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. 9 mm solid nodule, right upper lobe. Recommend follow-up chest CT in 6-12 months."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Chest CT, noncontrast": {
+  "findings": [
+   {
+    "description": "9 mm solid nodule, right upper lobe",
+    "quote": "Lungs: 9 mm solid nodule in the right upper lobe (series 3, image 59). No consolidation.",
+    "location": "chest",
+    "laterality": "right",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend follow-up chest CT in 6-12 months.",
+     "modality": "CT",
+     "body_site": "chest",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 6-12 months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 6,
+      "max_value": 12,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "find_barriers|Portal message: follow-up scan": {
+  "barriers": [
+   {
+    "kind": "no_appointment",
+    "quote": "I called twice and they had no appointments available.",
+    "speaker": "patient",
+    "task_id": "$TASK[chest CT]",
+    "next_action": null
+   }
+  ],
+  "patient_says_already_done": [],
+  "patient_questions": [],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Chest CT, noncontrast": "Patient: MENSAH, NOOR MRN: FIC-642512 DOB: 07/05/1948 NORTHGATE MEDICAL CENTER - DEPARTMENT OF RADIOLOGY CT CHEST WITHOU",
+  "Portal message: follow-up scan": "From: Noor Mensah (patient, MRN FIC-642512) Sent: 03/22/2026 PATIENT PORTAL MESSAGE Subject: follow-up scan Hello, I got"
+ }
+}

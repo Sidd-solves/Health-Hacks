@@ -1,0 +1,39 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-29T23:44:11.088Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "RUQ pain - r/o cholelithiasis",
+    "status": "investigating",
+    "status_words": "r/o cholelithiasis",
+    "quote": "Impression: RUQ pain - r/o cholelithiasis.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "RUQ ultrasound",
+    "kind": "imaging",
+    "quote": "Plan: RUQ ultrasound.",
+    "reason_quote": "Impression: RUQ pain - r/o cholelithiasis.",
+    "reason": "RUQ pain, r/o cholelithiasis",
+    "concern_labels": [
+     "RUQ pain - r/o cholelithiasis"
+    ],
+    "ordered_date": "2026-03-30",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ }
+}

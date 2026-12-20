@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-28T22:42:56.524Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "MBEKI, TOMASZ",
+  "patient_name_quote": "Patient: MBEKI, TOMASZ",
+  "patient_dob": "1950-11-19",
+  "patient_dob_quote": "DOB: 11/19/1950",
+  "occurred": {
+   "date": "2025-12-02T11:05",
+   "quote": "Exam date/time: 12/02/2025 11:05"
+  },
+  "documented": {
+   "date": "2025-12-02T11:12",
+   "quote": "Dictated/signed: Naveen Rao, MD   12/02/2025 11:12"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Naveen Rao, MD",
+  "author_quote": "Interpreting: Naveen Rao, MD",
+  "organization": "NORTHGATE MEDICAL CENTER - DEPARTMENT OF RADIOLOGY",
+  "organization_quote": "NORTHGATE MEDICAL CENTER - DEPARTMENT OF RADIOLOGY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

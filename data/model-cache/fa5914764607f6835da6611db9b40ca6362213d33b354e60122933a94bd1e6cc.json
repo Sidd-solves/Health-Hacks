@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-28T18:24:48.952Z",
+ "output": {
+  "detected_type": "patient_message",
+  "patient_name": "Hannah Brennan",
+  "patient_name_quote": "From: Hannah Brennan (patient, MRN FIC-679559)",
+  "patient_dob": null,
+  "patient_dob_quote": null,
+  "occurred": {
+   "date": "2027-01-24",
+   "quote": "Sent: 01/24/2027"
+  },
+  "documented": {
+   "date": "2027-01-24",
+   "quote": "Sent: 01/24/2027"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Hannah Brennan",
+  "author_quote": "From: Hannah Brennan (patient, MRN FIC-679559)",
+  "organization": null,
+  "organization_quote": null,
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

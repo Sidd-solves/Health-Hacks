@@ -1,0 +1,35 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-28T18:31:17.000Z",
+ "output": {
+  "descriptor": {
+   "modality": "Ultrasound",
+   "body_site": "renal",
+   "laterality": "none",
+   "exam_date": "2025-11-06",
+   "exam_date_quote": "Exam date/time: 11/06/2025 11:00",
+   "order_reference": "ULTRASOUND RENAL",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Renal ultrasound reports normal kidneys with no hydronephrosis, and states no follow-up imaging is needed. No comparison exam is listed.",
+  "summary_quotes": [
+   "1. Normal kidneys. No hydronephrosis. No follow-up imaging is needed."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [
+    "missing_source_info"
+   ],
+   "would_resolve": "The report is unsigned and lists no clinical indication; a signed copy would clarify the interpreting radiologist."
+  },
+  "embedded_instructions": []
+ }
+}

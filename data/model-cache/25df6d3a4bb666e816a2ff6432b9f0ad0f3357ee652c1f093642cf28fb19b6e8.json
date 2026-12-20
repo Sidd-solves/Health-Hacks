@@ -1,0 +1,47 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-12-01T22:07:45.308Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Apical capping, slightly greater at the left",
+    "quote": "Apical capping, slightly greater at the left.",
+    "location": "apical, slightly greater at the left",
+    "laterality": "unknown",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend comparison with prior films or followup chest x-XXXX films to confirm stability and approximately 4 months in XXXX.",
+     "modality": "comparison with prior films or followup chest x-XXXX films",
+     "body_site": "chest",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "approximately 4 months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 4,
+      "max_value": null,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language",
+      "missing_source_info"
+     ],
+     "would_resolve": "The redacted (XXXX) words in the recommendation sentence, and whether the 4 month interval applies to follow-up films."
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

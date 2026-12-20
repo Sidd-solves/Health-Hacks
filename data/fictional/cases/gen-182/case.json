@@ -1,0 +1,43 @@
+{
+ "id": "gen-182",
+ "title": "Generated: no followup, thyroid",
+ "scenarios": [],
+ "split": "heldout",
+ "demoStartClock": "2026-03-06T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen182_hassan",
+  "name": "Aisha Hassan",
+  "dob": "1984-09-22",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-182-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Ultrasound thyroid",
+   "author": "Marcus Webb, MD",
+   "organization": "Bayside Diagnostic Imaging",
+   "occurredAt": "2026-02-04T09:05:00.000Z",
+   "documentedAt": "2026-02-04T09:12:00.000Z",
+   "availableAt": "2026-02-04T09:12:00.000Z",
+   "receivedAt": "2026-02-04T09:12:30.000Z",
+   "sourceName": "Bayside Diagnostic Imaging (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: no_followup. Follow-up kind: thyroid."
+}

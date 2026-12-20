@@ -1,0 +1,33 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-29T23:37:58.064Z",
+ "output": {
+  "descriptor": {
+   "modality": "ultrasound",
+   "body_site": "carotid",
+   "laterality": "none",
+   "exam_date": "2029-03-02",
+   "exam_date_quote": "Exam date/time: 03/02/2029 11:00",
+   "order_reference": "ULTRASOUND CAROTID",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Carotid ultrasound reports mild plaque without significant stenosis, and states no follow-up imaging is needed. No comparison exam is listed.",
+  "summary_quotes": [
+   "Mild plaque without significant stenosis. No follow-up imaging is needed."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

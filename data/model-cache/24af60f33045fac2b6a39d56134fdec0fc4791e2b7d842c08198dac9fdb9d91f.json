@@ -1,0 +1,45 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-29T23:50:40.338Z",
+ "output": {
+  "descriptor": {
+   "modality": "Fecal immunochemical test (FIT)",
+   "body_site": "Stool",
+   "laterality": "none",
+   "exam_date": null,
+   "exam_date_quote": null,
+   "order_reference": "Fecal immunochemical test (FIT)",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "FIT stool screening test resulted POSITIVE (flagged abnormal; reference Negative). The lab comment states it is a screening test only and not diagnostic.",
+  "summary_quotes": [
+   "Fecal immunochemical test (FIT)        POSITIVE  A   Negative",
+   "Comment: Screening test only. Not diagnostic."
+  ],
+  "values": [
+   {
+    "name": "Fecal immunochemical test (FIT)",
+    "value": "POSITIVE",
+    "unit": null,
+    "ref_range": "Negative",
+    "collected_at": null,
+    "quote": "Fecal immunochemical test (FIT)        POSITIVE  A   Negative"
+   }
+  ],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [
+    "unclear_timing"
+   ],
+   "would_resolve": "Stool collection date is not stated; only lab receipt (02/02/2026) and report time are given."
+  },
+  "embedded_instructions": []
+ }
+}

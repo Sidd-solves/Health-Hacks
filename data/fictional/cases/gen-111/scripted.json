@@ -1,0 +1,118 @@
+{
+ "contextualize_result|Ultrasound thyroid": {
+  "descriptor": {
+   "modality": "ultrasound",
+   "body_site": "thyroid",
+   "laterality": "left",
+   "exam_date": "2025-12-22",
+   "exam_date_quote": "Exam date/time: 12/22/2025 10:20",
+   "order_reference": "ULTRASOUND THYROID",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; 3.1 cm TI-RADS 4 nodule, left thyroid lobe. Recommend ultrasound-guided FNA biopsy in 4-6 weeks.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. 3.1 cm TI-RADS 4 nodule, left thyroid lobe. Recommend ultrasound-guided FNA biopsy in 4-6 weeks."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Ultrasound thyroid": {
+  "findings": [
+   {
+    "description": "3.1 cm TI-RADS 4 nodule, left thyroid lobe",
+    "quote": "Thyroid: 3.1 cm solid hypoechoic nodule in the left lobe (TI-RADS 4).",
+    "location": "thyroid",
+    "laterality": "left",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend ultrasound-guided FNA biopsy in 4-6 weeks.",
+     "modality": "biopsy",
+     "body_site": "thyroid",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 4-6 weeks",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 4,
+      "max_value": 6,
+      "unit": "weeks",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "contextualize_result|Ultrasound-guided FNA thyroid, right": {
+  "descriptor": {
+   "modality": "ultrasound",
+   "body_site": "thyroid",
+   "laterality": "right",
+   "exam_date": "2026-02-01",
+   "exam_date_quote": "Exam date/time: 02/01/2026 11:00",
+   "order_reference": "ULTRASOUND-GUIDED FNA, THYROID",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Imaging of the right side only. No abnormality on the right. No follow-up imaging is needed.",
+  "summary_quotes": [
+   "1. Imaging of the right side only. No abnormality on the right. No follow-up imaging is needed."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Ultrasound-guided FNA thyroid, right": {
+  "findings": [],
+  "embedded_instructions": []
+ },
+ "review_completion|Ultrasound-guided FNA thyroid, right": {
+  "assessments": [
+   {
+    "task_id": "$TASK[FNA]",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "ULTRASOUND-GUIDED FNA, THYROID"
+    ],
+    "explanation": "A different exam (other side or body part), not the requested follow-up.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Ultrasound thyroid": "Patient: IVANOVA, HANNAH MRN: FIC-863666 DOB: 08/03/1969 NORTHGATE MEDICAL CENTER - DEPARTMENT OF RADIOLOGY ULTRASOUND T",
+  "Ultrasound-guided FNA thyroid, right": "Patient: IVANOVA, HANNAH MRN: FIC-863666 DOB: 08/03/1969 Exam date/time: 02/01/2026 11:00 NORTHGATE MEDICAL CENTER - DEP"
+ }
+}

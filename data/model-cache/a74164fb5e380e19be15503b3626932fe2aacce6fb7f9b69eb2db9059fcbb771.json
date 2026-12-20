@@ -1,0 +1,17 @@
+{
+ "step": "judge_concern_status",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "judge_concern_status@2",
+ "recordedAt": "2026-11-30T04:47:05.793Z",
+ "output": {
+  "judgements": [
+   {
+    "concern": "Reported 'small spot' on outside brain MRI",
+    "status": "unclear",
+    "status_words": "significance unknown until the report is reviewed",
+    "rule": "R1",
+    "reason": "The finding rests on an outside MRI report that has not been reviewed, so its significance is unknown."
+   }
+  ]
+ }
+}

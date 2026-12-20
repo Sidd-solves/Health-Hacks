@@ -1,0 +1,44 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-29T23:40:27.129Z",
+ "output": {
+  "descriptor": {
+   "modality": "Ultrasound",
+   "body_site": "renal",
+   "laterality": "right",
+   "exam_date": "2026-08-25",
+   "exam_date_quote": "Exam date/time: 08/25/2026 11:00",
+   "order_reference": "ULTRASOUND RENAL",
+   "comparison_dates": [
+    "2026-02-24"
+   ],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Follow-up renal ultrasound states the 3.1 cm right renal cyst is stable in size and appearance, and states no further follow-up is needed.",
+  "summary_quotes": [
+   "The 3.1 cm right renal cyst is stable in size and appearance. No further follow-up is needed."
+  ],
+  "values": [
+   {
+    "name": "Right renal cyst size",
+    "value": "3.1",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "The 3.1 cm right renal cyst is stable in size and appearance."
+   }
+  ],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

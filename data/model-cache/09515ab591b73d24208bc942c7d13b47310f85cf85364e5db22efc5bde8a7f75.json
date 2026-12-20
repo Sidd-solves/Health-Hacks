@@ -1,0 +1,11 @@
+{
+ "step": "propose_escalation",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_escalation@2",
+ "recordedAt": "2026-12-11T18:33:53.431Z",
+ "output": {
+  "what": "Ask Dr. Amara Chen to confirm ownership of follow-up on the outstanding Gynecology referral to Dr. Lisa Moreno.",
+  "why": "No consult note has been received for the Gynecology referral (Dr. Lisa Moreno) ordered 2026-04-20; CareThread policy expects a consult note within 30 days of the order. Dr. Amara Chen is only a suggested owner, and this is an administrative flag, not clinical urgency.",
+  "draft": "Dr. Chen, CareThread shows that a consult note has not been received for the Gynecology referral to Dr. Lisa Moreno, ordered 2026-04-20. Under CareThread policy, a consult note is expected within 30 days of the order. You are listed as the suggested owner for this item. Could you confirm whether you will own follow-up on this referral, or indicate who should? This is an administrative tracking request and does not reflect documented clinical urgency."
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-29T23:48:23.801Z",
+ "output": {
+  "findings": [
+   {
+    "description": "11 x 8 x 9 mm anechoic, circumscribed oval structure consistent with a simple cyst, right breast 7 o'clock, 3 cm from the nipple (BI-RADS 2 - Benign), corresponding to the palpable lump",
+    "quote": "Targeted ultrasound of the right breast at the site of palpable concern, 7 o'clock, 3 cm from the nipple: 11 x 8 x 9 mm anechoic, circumscribed oval structure with posterior acoustic enhancement and imperceptible wall, consistent with a simple cyst.",
+    "location": "right breast, 7 o'clock, 3 cm from the nipple",
+    "laterality": "right",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "No specific follow-up for this cyst.",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

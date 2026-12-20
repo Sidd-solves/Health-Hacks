@@ -1,0 +1,20 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-12-01T01:37:02.406Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "finding",
+    "quote": "Lesion extends to the peripheral margin.",
+    "description": "Pathology states the lesion extends to the peripheral margin (positive margin on the shave biopsy), which is the basis for the re-excision recommendation. It was not captured as a separate finding."
+   },
+   {
+    "kind": "recommendation",
+    "quote": "Re-excision with 5 mm margins is recommended.",
+    "description": "The re-excision recommendation was captured only as a comment attached to the diagnosis finding. It has no owner or date in the record, so it needs follow-up as an open action item."
+   }
+  ]
+ }
+}

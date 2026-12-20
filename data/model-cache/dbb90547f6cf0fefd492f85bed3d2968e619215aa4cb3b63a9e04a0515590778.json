@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-12-01T03:32:31.588Z",
+ "output": {
+  "detected_type": "appointment",
+  "patient_name": "PRUITT, WALTER",
+  "patient_name_quote": "Patient: PRUITT, WALTER  DOB 08/14/1959",
+  "patient_dob": "1959-08-14",
+  "patient_dob_quote": "DOB 08/14/1959",
+  "occurred": {
+   "date": "2026-05-12T08:00",
+   "quote": "Appointment: 05/12/2026 08:00"
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Priya Shah, MD",
+  "author_quote": "Provider: Priya Shah, MD",
+  "organization": "EASTSIDE GI",
+  "organization_quote": "EASTSIDE GI - SCHEDULING",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

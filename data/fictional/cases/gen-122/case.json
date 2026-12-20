@@ -1,0 +1,56 @@
+{
+ "id": "gen-122",
+ "title": "Generated: completed, aorta",
+ "scenarios": [],
+ "split": "heldout",
+ "demoStartClock": "2028-07-03T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen122_okonkwo",
+  "name": "Arjun Okonkwo",
+  "dob": "1962-06-28",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-122-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Ultrasound abdominal aorta",
+   "author": "Ingrid Halvorsen, MD",
+   "organization": "Cedar Hollow Hospital",
+   "occurredAt": "2026-03-16T13:20:00.000Z",
+   "documentedAt": "2026-03-16T13:20:00.000Z",
+   "availableAt": "2026-03-16T13:20:00.000Z",
+   "receivedAt": "2026-03-16T13:20:30.000Z",
+   "sourceName": "Cedar Hollow Hospital (demo data)"
+  },
+  {
+   "fixtureId": "gen-122-d2",
+   "file": "docs/d2-later.txt",
+   "type": "imaging_report",
+   "title": "Aortic ultrasound surveillance",
+   "author": "Samuel Okoro, MD",
+   "organization": "Cedar Hollow Hospital",
+   "occurredAt": "2028-06-23T11:00:00.000Z",
+   "documentedAt": "2028-06-23T13:00:00.000Z",
+   "availableAt": "2028-06-23T13:00:00.000Z",
+   "receivedAt": "2028-06-23T13:30:00.000Z",
+   "sourceName": "Cedar Hollow Hospital (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: completed. Follow-up kind: aorta."
+}

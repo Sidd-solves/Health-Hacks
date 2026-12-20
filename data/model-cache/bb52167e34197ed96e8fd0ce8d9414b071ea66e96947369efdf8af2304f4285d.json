@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-28T18:32:14.059Z",
+ "output": {
+  "detected_type": "visit_note",
+  "patient_name": "MENSAH, INGRID",
+  "patient_name_quote": "Patient: MENSAH, INGRID",
+  "patient_dob": "1958-02-18",
+  "patient_dob_quote": "DOB: 02/18/1958",
+  "occurred": {
+   "date": "2026-09-18",
+   "quote": "Date of visit: 09/18/2026"
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Daniel Brooks, MD",
+  "author_quote": "Signed: Daniel Brooks, MD",
+  "organization": "BAYSIDE DIAGNOSTIC IMAGING - OUTPATIENT CLINIC",
+  "organization_quote": "BAYSIDE DIAGNOSTIC IMAGING - OUTPATIENT CLINIC",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

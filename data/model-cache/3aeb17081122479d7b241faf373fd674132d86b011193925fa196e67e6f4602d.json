@@ -1,0 +1,42 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-12-01T01:36:52.821Z",
+ "output": {
+  "descriptor": {
+   "modality": "surgical pathology, shave biopsy",
+   "body_site": "Skin, left upper back",
+   "laterality": "left",
+   "exam_date": "2026-04-28",
+   "exam_date_quote": "COLLECTED: 04/28/2026",
+   "order_reference": "ACC# RD-26-1187",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Shave biopsy of skin of the left upper back reports a compound dysplastic nevus with severe atypia, with the lesion extending to the peripheral margin. The comment recommends re-excision with 5 mm margins.",
+  "summary_quotes": [
+   "Compound dysplastic nevus with severe atypia.",
+   "Lesion extends to the peripheral margin.",
+   "Re-excision with 5 mm margins is recommended."
+  ],
+  "values": [],
+  "clinician_interpretation": {
+   "text": "Compound dysplastic nevus with severe atypia. Lesion extends to the peripheral margin. Re-excision with 5 mm margins is recommended.",
+   "author": "Lena Ortiz, MD",
+   "quote": "Compound dysplastic nevus with severe atypia."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "medium",
+   "uncertainty": [
+    "unclear_timing",
+    "poor_readability"
+   ],
+   "would_resolve": "Check against the original report; the fax header date (OCT-14-2026) differs from the collection and sign-out dates, and the text was read from a scan."
+  },
+  "embedded_instructions": []
+ }
+}

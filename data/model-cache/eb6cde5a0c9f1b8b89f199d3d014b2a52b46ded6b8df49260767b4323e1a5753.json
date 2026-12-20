@@ -1,0 +1,55 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-30T02:19:16.132Z",
+ "output": {
+  "descriptor": {
+   "modality": "Surgical pathology (colonoscopy with polypectomy specimens)",
+   "body_site": "Ascending colon and sigmoid colon polyps",
+   "laterality": "none",
+   "exam_date": "2026-07-10",
+   "exam_date_quote": "Procedure date: 07/10/2026",
+   "order_reference": "Case: S26-08812",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Surgical pathology from colonoscopy with polypectomy reports two small tubular adenomas (ascending colon 6 mm, sigmoid 4 mm), each negative for high-grade dysplasia, described as completely removed, with surveillance colonoscopy in 7-10 years recommended.",
+  "summary_quotes": [
+   "Two small tubular adenomas, completely\nremoved.",
+   "Per current guidelines, reccomend\nsurveillance colonoscopy in 7-10 years."
+  ],
+  "values": [
+   {
+    "name": "Specimen A, ascending colon polyp",
+    "value": "Tubular adenoma, 6 mm. Negative for high-grade dysplasia.",
+    "unit": null,
+    "ref_range": null,
+    "collected_at": "07/10/2026",
+    "quote": "A. Tubular adenoma, 6 mm. Negative for high-grade\ndysplasia."
+   },
+   {
+    "name": "Specimen B, sigmoid colon polyp",
+    "value": "Tubular adenoma, 4 mm. Negative for high-grade dysplasia.",
+    "unit": null,
+    "ref_range": null,
+    "collected_at": "07/10/2026",
+    "quote": "B. Tubular adenoma, 4 mm. Negative for\nhigh-grade dysplasia."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "Two small tubular adenomas, completely removed. Per current guidelines, reccomend surveillance colonoscopy in 7-10 years.",
+   "author": "Grace Liu, MD",
+   "quote": "Two small tubular adenomas, completely\nremoved."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

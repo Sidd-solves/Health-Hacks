@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-12-12T15:18:38.444Z",
+ "output": {
+  "user_id": null,
+  "team": null,
+  "reason": "The colonoscopy report was written by an outside endoscopist (Priya Shah, MD, Eastside GI), who is not on the care team list. No document names anyone on the care team as responsible for arranging the repeat colonoscopy, so ownership is unclear and should go to ownership review.",
+  "quote": null
+ }
+}

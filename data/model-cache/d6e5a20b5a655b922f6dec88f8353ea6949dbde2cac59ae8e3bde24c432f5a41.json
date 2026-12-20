@@ -1,0 +1,91 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-30T00:30:34.235Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "Right shoulder pain - rotator cuff tendinopathy",
+    "status": "suspected",
+    "status_words": "maybe a partial tear",
+    "quote": "The exam looks like the rotator cuff is irritated, maybe a partial tear.",
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language"
+     ],
+     "would_resolve": "MRI result"
+    }
+   },
+   {
+    "label": "Fatigue - TSH mildly elevated",
+    "status": "investigating",
+    "status_words": "We'll recheck your thyroid level in about three months",
+    "quote": "It's borderline. We'll recheck your thyroid level in about three months, and if it's still up we'll talk about treatment.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   },
+   {
+    "label": "HTN",
+    "status": "established",
+    "status_words": "keep taking the lisinopril. Your blood pressure looks good",
+    "quote": "And keep taking the lisinopril. Your blood pressure looks good.",
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language"
+     ],
+     "would_resolve": "Explicit hypertension diagnosis in the record"
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "Referral to physical therapy (Lakeside Physical Therapy)",
+    "kind": "referral",
+    "quote": "I'm sending a referral to physical therapy.",
+    "reason_quote": "The exam looks like the rotator cuff is irritated, maybe a partial tear.",
+    "reason": "irritated rotator cuff, possible partial tear",
+    "concern_labels": [
+     "Right shoulder pain - rotator cuff tendinopathy"
+    ],
+    "ordered_date": "2026-10-14",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   },
+   {
+    "label": "MRI right shoulder",
+    "kind": "imaging",
+    "quote": "I also want to get an MRI of your right shoulder to make sure there's no tear we need a surgeon for.",
+    "reason_quote": "to make sure there's no tear we need a surgeon for",
+    "reason": "rule out tear needing surgical referral",
+    "concern_labels": [
+     "Right shoulder pain - rotator cuff tendinopathy"
+    ],
+    "ordered_date": "2026-10-14",
+    "status_words": "we'll put the order in and the imaging center will call you",
+    "canceled_or_replaced": "no"
+   },
+   {
+    "label": "Repeat thyroid level recheck",
+    "kind": "test",
+    "quote": "We'll recheck your thyroid level in about three months",
+    "reason_quote": "Your thyroid number came back a little high today, 4.9.",
+    "reason": "borderline elevated thyroid value",
+    "concern_labels": [
+     "Fatigue - TSH mildly elevated"
+    ],
+    "ordered_date": null,
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ }
+}

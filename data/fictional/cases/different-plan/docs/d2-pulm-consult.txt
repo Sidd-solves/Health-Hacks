@@ -1,0 +1,29 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+Harbor Point Pulmonary & Critical Care - Lung Nodule Clinic
+CONSULT NOTE
+
+Patient: Franklin Oyelaran    DOB 04/25/1957    MRN FIC-604482
+Date of visit: 02/24/2026
+Consultant: Anjali Mehta-Rhodes, MD
+Requesting: Lung Cancer Screening Program / Dr. G. Albrecht (PCP)
+
+Reason for consult: Lung-RADS 4A nodule on baseline LDCT 2/9/26.
+
+HPI: 68 yo M, current smoker 1 ppd (40 pk-yr), works as a long-haul trucker, here w/ wife. Occasional AM cough, no hemoptysis, no wt loss, no bone pain. Walks the dog 20 min/day without stopping.
+
+PMH: HTN, COPD (never had PFTs), GERD. Meds: lisinopril, albuterol prn, omeprazole.
+
+Exam: SpO2 95% RA. Prolonged expiration, scattered wheeze. No clubbing. No supraclavicular LAD.
+
+Imaging: I personally reviewed the LDCT. 11 mm RUL posterior segment solid nodule, spiculated. Brock model malignancy risk approx 25%.
+
+Assessment/Plan:
+1. RUL 11 mm spiculated solid nodule. Concerning for primary lung malignancy until proven otherwise. Given spiculated margins, size, and his smoking history, I do not think a 3-month interval CT is the right next step. Discussed with pt and wife: will proceed directly to PET-CT instead of interval CT.
+   - PET-CT skull base to mid-thigh, ordered today
+   - If PET avid -> navigational bronchoscopy w/ EBUS staging vs IR biopsy, to be discussed at thoracic tumor board
+2. Tobacco use - 15 min counseling. Started varenicline.
+3. COPD - add tiotropium.
+
+Will see back after PET.
+A. Mehta-Rhodes, MD

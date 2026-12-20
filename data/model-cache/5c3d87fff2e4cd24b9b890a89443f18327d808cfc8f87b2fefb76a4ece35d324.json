@@ -1,0 +1,60 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-29T23:51:10.447Z",
+ "output": {
+  "descriptor": {
+   "modality": "colonoscopy with cold snare polypectomy",
+   "body_site": "colon",
+   "laterality": "none",
+   "exam_date": "2026-03-27",
+   "exam_date_quote": "DATE OF PROCEDURE: 03/27/2026",
+   "order_reference": "PROCEDURE: Colonoscopy with cold snare polypectomy",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Outside colonoscopy for positive FIT found two small (<10 mm) tubular adenomas, which were removed, with no high-grade dysplasia. The report states it is a likely source of the positive FIT and that no mass or cancer was seen. Repeat surveillance colonoscopy is recommended in 7-10 years.",
+  "summary_quotes": [
+   "IMPRESSION: Two small (<10 mm) tubular adenomas, completely removed. Likely source of positive FIT; no mass or cancer seen.",
+   "- Repeat colonoscopy for surveillance in 7-10 years."
+  ],
+  "values": [
+   {
+    "name": "Ascending colon polyp pathology",
+    "value": "tubular adenoma. No high-grade dysplasia.",
+    "unit": null,
+    "ref_range": null,
+    "collected_at": "2026-03-27",
+    "quote": "A. Ascending colon polyp: tubular adenoma. No high-grade dysplasia."
+   },
+   {
+    "name": "Sigmoid polyp pathology",
+    "value": "tubular adenoma. No high-grade dysplasia.",
+    "unit": null,
+    "ref_range": null,
+    "collected_at": "2026-03-27",
+    "quote": "B. Sigmoid polyp: tubular adenoma. No high-grade dysplasia."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "Two small (<10 mm) tubular adenomas, completely removed. Likely source of positive FIT; no mass or cancer seen.",
+   "author": "Henrik Lund, MD",
+   "quote": "IMPRESSION: Two small (<10 mm) tubular adenomas, completely removed. Likely source of positive FIT; no mass or cancer seen."
+  },
+  "answers_concerns": [
+   {
+    "concern_label": "Positive FIT",
+    "report_words": "Likely source of positive FIT; no mass or cancer seen."
+   }
+  ],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,15 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: FISCHER, ESTHER     MRN: FIC-564298     DOB: 07/05/1965
+Exam date/time: 06/05/2026 11:00
+
+BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY
+ULTRASOUND PELVIS
+Ordering: Daniel Brooks, MD
+
+COMPARISON: None.
+
+FINDINGS:
+Normal uterus and ovaries.
+
+IMPRESSION:
+1. Normal uterus and ovaries. No follow-up imaging is needed.

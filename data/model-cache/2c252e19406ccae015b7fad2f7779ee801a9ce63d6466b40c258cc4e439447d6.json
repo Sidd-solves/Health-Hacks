@@ -1,0 +1,54 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-12-12T15:14:57.056Z",
+ "output": {
+  "descriptor": {
+   "modality": "ultrasound",
+   "body_site": "thyroid",
+   "laterality": "right",
+   "exam_date": "2026-02-10",
+   "exam_date_quote": "Exam date: 2026-02-10",
+   "order_reference": "THYROID ULTRASOUND",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Thyroid ultrasound describes a 1.8 cm solid hypoechoic nodule in the right lobe with smooth margins and no calcifications, rated ACR TI-RADS TR4. The impression states fine needle aspiration (FNA) is recommended.",
+  "summary_quotes": [
+   "Impression: TR4 nodule, 1.8 cm. Fine needle aspiration (FNA) recommended."
+  ],
+  "values": [
+   {
+    "name": "Right lobe nodule size",
+    "value": "1.8 cm",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Right lobe 1.8 cm solid hypoechoic nodule, smooth margins,"
+   },
+   {
+    "name": "ACR TI-RADS",
+    "value": "TR4",
+    "unit": null,
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "no calcifications. ACR TI-RADS TR4."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "TR4 nodule, 1.8 cm. Fine needle aspiration (FNA) recommended.",
+   "author": "Helen Vargas, MD",
+   "quote": "Impression: TR4 nodule, 1.8 cm. Fine needle aspiration (FNA) recommended."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

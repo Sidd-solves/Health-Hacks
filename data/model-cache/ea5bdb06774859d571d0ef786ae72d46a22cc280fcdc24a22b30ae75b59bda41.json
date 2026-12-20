@@ -1,0 +1,36 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-28T18:26:11.814Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "right knee osteoarthritis",
+    "status": "established",
+    "status_words": "Assessment: right knee osteoarthritis.",
+    "quote": "Assessment: right knee osteoarthritis.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [],
+  "appointments": [
+   {
+    "quote": "Date of visit: 11/19/2025",
+    "date": "2025-11-19",
+    "status": "attended",
+    "status_quote": "Date of visit: 11/19/2025",
+    "purpose": "right knee pain, worse on stairs",
+    "purpose_quote": "Reason for visit: right knee pain, worse on stairs.",
+    "department": "Orthopedics",
+    "procedure_performed": null
+   }
+  ],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ }
+}

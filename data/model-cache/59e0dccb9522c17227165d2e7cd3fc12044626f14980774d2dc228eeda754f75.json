@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-28T18:30:49.441Z",
+ "output": {
+  "user_id": null,
+  "team": null,
+  "reason": "The report names Victor Lindgren, MD as the ordering clinician, but he is not on the care team list. No one on the list is documented as responsible for arranging the follow-up mammogram, so this goes to ownership review.",
+  "quote": "Ordering: Victor Lindgren, MD"
+ }
+}

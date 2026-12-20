@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-28T18:26:23.397Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "Recommend follow-up chest radiograph in 6-8 weeks to ensure resolution.",
+    "description": "Follow-up chest radiograph in 6-8 weeks recommended to confirm resolution of the left lower lobe airspace opacity. No order or scheduled date is documented."
+   }
+  ]
+ }
+}

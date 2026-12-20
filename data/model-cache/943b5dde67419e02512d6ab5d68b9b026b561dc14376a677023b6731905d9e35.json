@@ -1,0 +1,24 @@
+{
+ "step": "find_barriers",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_barriers@3",
+ "recordedAt": "2026-11-28T18:27:42.796Z",
+ "output": {
+  "barriers": [
+   {
+    "kind": "insurance",
+    "quote": "My insurance denied the follow-up scan.",
+    "speaker": "patient",
+    "task_id": "task_48d0fdb3ded58cc3",
+    "next_action": "Contact the patient's insurer and the ordering clinic to review the denial and start an appeal or prior authorization for the follow-up MRI"
+   }
+  ],
+  "patient_says_already_done": [],
+  "patient_questions": [
+   {
+    "quote": "What should I do?"
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

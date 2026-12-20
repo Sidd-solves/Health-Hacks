@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-28T18:27:01.181Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "Recommend dedicated adrenal protocol CT in 6-12 months.",
+    "description": "Radiologist recommends a dedicated adrenal protocol CT in 6-12 months to follow up the indeterminate right adrenal nodule. The extracted finding mentions this only inside the finding text and does not list it as a separate recommendation or order to track."
+   }
+  ]
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-28T22:43:17.100Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "GALLAGHER, INGRID",
+  "patient_name_quote": "Patient: GALLAGHER, INGRID",
+  "patient_dob": "1946-05-21",
+  "patient_dob_quote": "DOB: 05/21/1946",
+  "occurred": {
+   "date": "2026-04-03T11:00",
+   "quote": "Exam date/time: 04/03/2026 11:00"
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": null,
+  "author_quote": null,
+  "organization": "PINECREST REGIONAL MEDICAL CENTER",
+  "organization_quote": "PINECREST REGIONAL MEDICAL CENTER - DEPARTMENT OF RADIOLOGY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

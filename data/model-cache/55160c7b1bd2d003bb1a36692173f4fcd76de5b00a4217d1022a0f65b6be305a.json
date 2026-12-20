@@ -1,0 +1,25 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-12-01T03:34:33.361Z",
+ "output": {
+  "concerns": [],
+  "orders": [],
+  "appointments": [
+   {
+    "quote": "06/02/2026 14:00  Ophthalmology diabetic eye exam  Status: CANCELED by patient.",
+    "date": "2026-06-02T14:00",
+    "status": "canceled",
+    "status_quote": "Status: CANCELED by patient.",
+    "purpose": "diabetic eye exam",
+    "purpose_quote": "Ophthalmology diabetic eye exam",
+    "department": "Ophthalmology",
+    "procedure_performed": null
+   }
+  ],
+  "suggested_reasons": [],
+  "awaited_records": [],
+  "embedded_instructions": []
+ }
+}

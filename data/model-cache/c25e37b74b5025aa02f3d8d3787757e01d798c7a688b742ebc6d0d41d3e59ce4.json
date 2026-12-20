@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-29T23:58:49.293Z",
+ "output": {
+  "detected_type": "correspondence",
+  "patient_name": "Lionel Fairbanks",
+  "patient_name_quote": "Patient: Lionel Fairbanks",
+  "patient_dob": "1953-09-02",
+  "patient_dob_quote": "DOB 09/02/1953",
+  "occurred": {
+   "date": "2026-08-20T11:32",
+   "quote": "Date: 08/20/2026 11:32"
+  },
+  "documented": {
+   "date": "2026-08-20T11:32",
+   "quote": "Date: 08/20/2026 11:32"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Tamsin Reyes, RN",
+  "author_quote": "From: Tamsin Reyes, RN (for Dr. W. Holloway)",
+  "organization": "Kingsbridge Internal Medicine",
+  "organization_quote": "KINGSBRIDGE INTERNAL MEDICINE",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "id": "gen-155",
+ "title": "Generated: no timing, thyroid",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2026-03-24T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen155_obrien",
+  "name": "Hiroshi OBrien",
+  "dob": "1950-01-02",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-155-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Ultrasound thyroid",
+   "author": "Ingrid Halvorsen, MD",
+   "organization": "Bayside Diagnostic Imaging",
+   "occurredAt": "2026-01-23T11:20:00.000Z",
+   "documentedAt": "2026-01-23T11:20:00.000Z",
+   "availableAt": "2026-01-23T11:20:00.000Z",
+   "receivedAt": "2026-01-23T11:20:30.000Z",
+   "sourceName": "Bayside Diagnostic Imaging (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: no_timing. Follow-up kind: thyroid."
+}

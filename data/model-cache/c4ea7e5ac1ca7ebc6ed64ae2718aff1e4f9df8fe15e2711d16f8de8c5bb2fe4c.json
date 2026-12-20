@@ -1,0 +1,25 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-30T00:09:56.842Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "menstrual calendar",
+    "description": "Patient is to keep a menstrual calendar as part of the plan for intermenstrual spotting and pelvic pressure; no timeframe is stated."
+   },
+   {
+    "kind": "decision",
+    "quote": "Will review US results with pt.",
+    "description": "Provider plans to review the pelvic ultrasound results with the patient; follow-up is pending the US, and no date is given."
+   },
+   {
+    "kind": "finding",
+    "quote": "Mild fullness L adnexa? limited by habitus/guarding.",
+    "description": "Exam finding of possible left adnexal fullness with a limited exam. This is uncertain and is the reason imaging is needed."
+   }
+  ]
+ }
+}

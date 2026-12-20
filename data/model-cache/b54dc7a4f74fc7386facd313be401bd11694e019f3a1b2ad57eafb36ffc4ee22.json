@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-28T18:24:48.528Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "Recommend MRI of the liver in 3 months for characterization.",
+    "description": "Radiologist recommends a liver MRI in 3 months to characterize the indeterminate segment 6 lesion. The earlier extraction listed this only as part of the finding, not as a separate recommendation or order. The document gives no date and no named owner."
+   }
+  ]
+ }
+}

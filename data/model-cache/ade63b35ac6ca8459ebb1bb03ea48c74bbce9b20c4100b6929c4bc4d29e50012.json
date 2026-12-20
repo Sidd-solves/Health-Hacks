@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-28T18:30:51.751Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "decision",
+    "quote": "No follow-up imaging is needed for this finding.",
+    "description": "The radiologist documents that no follow-up imaging is needed for the 3.1 cm indeterminate liver lesion. This is a documented decision, and it affects whether the finding needs a follow-up task."
+   }
+  ]
+ }
+}

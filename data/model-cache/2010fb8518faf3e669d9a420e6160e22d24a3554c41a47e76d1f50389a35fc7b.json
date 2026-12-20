@@ -1,0 +1,21 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-30T00:12:42.538Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_f12f9798786bea30",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "CAP, RLL - clinically resolving. Return precautions."
+    ],
+    "explanation": "The visit was a clinical follow-up for RLL pneumonia. It documents clinical improvement and an exam, but no follow-up imaging was performed, ordered, or scheduled, so the requested imaging to ensure resolution is not satisfied.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

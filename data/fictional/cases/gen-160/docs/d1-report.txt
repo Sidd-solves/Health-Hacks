@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: WHITFIELD, SAMUEL     MRN: FIC-929150     DOB: 08/19/1971
+
+BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY
+ULTRASOUND AORTA
+Exam date/time: 12/13/2025 15:20
+Ordering: Victor Lindgren, MD
+Interpreting: Naveen Rao, MD
+
+CLINICAL INDICATION: Screening, former smoker.
+COMPARISON: None.
+
+FINDINGS:
+Aorta: infrarenal aneurysm measuring 3.9 cm in maximal diameter.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 3.9 cm infrarenal abdominal aortic aneurysm. Recommend surveillance aortic ultrasound in 3 years.
+
+Dictated/signed: Naveen Rao, MD   12/13/2025 15:20

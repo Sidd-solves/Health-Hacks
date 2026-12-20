@@ -1,0 +1,44 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@5",
+ "recordedAt": "2026-11-30T00:10:14.047Z",
+ "output": {
+  "findings": [
+   {
+    "description": "2.8 x 2.4 x 2.5 cm cystic lesion, left ovary, with thin septation and 4 mm nonvascular mural focus (O-RADS US 3); possibly hemorrhagic cyst with retracting clot, neoplasm cannot be excluded",
+    "quote": "The lesion is not simple: thin septation and a 4 mm nonvascular mural focus (O-RADS US 3). Possibly a hemorrhagic cyst with retracting clot, but a neoplasm cannot be excluded.",
+    "location": "left ovary",
+    "laterality": "left",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend pelvic MRI with and without contrast in 3 months from the date of this addendum.",
+     "modality": "pelvic MRI with and without contrast",
+     "body_site": "pelvis",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 3 months from the date of this addendum",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 3,
+      "max_value": null,
+      "unit": "months",
+      "anchor_words": "from the date of this addendum",
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

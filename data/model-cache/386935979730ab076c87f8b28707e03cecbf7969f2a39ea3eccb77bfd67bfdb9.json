@@ -1,0 +1,35 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-29T23:59:04.197Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "Possible incidental pancreatic finding on outside imaging",
+    "status": "suspected",
+    "status_words": "Possible incidental pancreatic finding on outside imaging (details unknown)",
+    "quote": "Possible incidental pancreatic finding on outside imaging (details unknown) - signed release today; records request faxed to Desert Vista Imaging for the March 2026 report and images.",
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language",
+      "missing_source_info"
+     ],
+     "would_resolve": "The outside March 2026 imaging report from Desert Vista Imaging"
+    }
+   }
+  ],
+  "orders": [],
+  "appointments": [],
+  "suggested_reasons": [],
+  "awaited_records": [
+   {
+    "description": "March 2026 abdominal scan report and images (Desert Vista Imaging)",
+    "quote": "records request faxed to Desert Vista Imaging for the March 2026 report and images.",
+    "source": "Desert Vista Imaging"
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: CASTILLO, ANDRE     MRN: FIC-938891     DOB: 10/21/1948
+
+PINECREST REGIONAL MEDICAL CENTER - DEPARTMENT OF RADIOLOGY
+CT ABDOMEN AND PELVIS WITH IV CONTRAST
+Exam date/time: 11/05/2025 11:05
+Ordering: Amara Chen, MD
+Interpreting: Renee Dubois, MD
+
+CLINICAL INDICATION: Left lower quadrant pain, eval diverticulitis.
+COMPARISON: None.
+
+FINDINGS:
+Kidneys: 1.6 cm minimally complex cystic lesion in the right kidney with thin septations.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 1.6 cm minimally complex right renal cyst (Bosniak IIF). Recommend follow-up renal ultrasound in 6 months to document stability.
+
+Dictated/signed: Renee Dubois, MD   11/05/2025 11:12

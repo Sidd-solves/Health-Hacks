@@ -1,0 +1,11 @@
+{
+ "step": "propose_escalation",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_escalation@2",
+ "recordedAt": "2026-12-11T18:33:50.855Z",
+ "output": {
+  "what": "Ask Dr. Amara Chen to confirm whether she owns the recheck CBC and ferritin, or to name who does.",
+  "why": "The record says 'Recheck CBC and ferritin in 3 months' after the Apr 20, 2026 follow-up visit, which puts it around Jul 20, 2026. The owner is only 'suggested' as Dr. Amara Chen and has not been confirmed.",
+  "draft": "Hi Dr. Chen, the Apr 20, 2026 follow-up visit note lists 'Recheck CBC and ferritin in 3 months', which would fall around Jul 20, 2026. The record suggests you as the owner, but no one has confirmed this. Can you confirm that you will own this recheck, or tell us who should? Once the owner is confirmed, we will record it on the care thread. This is a draft for review and has not been sent."
+ }
+}

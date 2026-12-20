@@ -1,0 +1,75 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-30T18:20:08.361Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "Iron deficiency anemia, likely GI blood loss",
+    "status": "established",
+    "status_words": "Iron deficiency anemia",
+    "quote": "Assessment: Iron deficiency anemia, likely GI blood loss. Hgb 9.8.",
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language"
+     ],
+     "would_resolve": null
+    }
+   },
+   {
+    "label": "GI blood loss",
+    "status": "suspected",
+    "status_words": "likely GI blood loss",
+    "quote": "Assessment: Iron deficiency anemia, likely GI blood loss. Hgb 9.8.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "Refer to GI for colonoscopy",
+    "kind": "referral",
+    "quote": "Plan: Refer to GI for colonoscopy within 6 weeks.",
+    "reason_quote": null,
+    "reason": null,
+    "concern_labels": [
+     "GI blood loss"
+    ],
+    "ordered_date": null,
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   },
+   {
+    "label": "Recheck CBC",
+    "kind": "test",
+    "quote": "Recheck CBC in 3 months.",
+    "reason_quote": null,
+    "reason": null,
+    "concern_labels": [
+     "Iron deficiency anemia, likely GI blood loss"
+    ],
+    "ordered_date": null,
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [],
+  "suggested_reasons": [
+   {
+    "order_label": "Refer to GI for colonoscopy",
+    "text": "Likely to evaluate the suspected GI blood loss behind the iron deficiency anemia (interpretation; not written as the reason)."
+   },
+   {
+    "order_label": "Recheck CBC",
+    "text": "Likely to follow hemoglobin after the Hgb 9.8 finding (interpretation; not written as the reason)."
+   }
+  ],
+  "awaited_records": [],
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-29T23:48:52.884Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "Sleep hygiene for shift workers handout; blackout curtains; limit caffeine after 2am on shift",
+    "description": "Plan includes sleep hygiene counseling: handout, blackout curtains, and limiting caffeine after 2am on shift."
+   },
+   {
+    "kind": "decision",
+    "quote": "Will message results via portal",
+    "description": "Clinician plans to communicate lab results to the patient via portal; no date specified."
+   },
+   {
+    "kind": "date",
+    "quote": "pt will go Fri AM before shift",
+    "description": "Patient plans to have labs drawn Friday morning before her shift."
+   }
+  ]
+ }
+}

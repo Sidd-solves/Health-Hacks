@@ -1,0 +1,47 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-29T23:40:14.271Z",
+ "output": {
+  "descriptor": {
+   "modality": "CT with IV contrast",
+   "body_site": "abdomen and pelvis",
+   "laterality": "none",
+   "exam_date": "2026-02-24",
+   "exam_date_quote": "Exam date/time: 02/24/2026 18:35",
+   "order_reference": "CT ABDOMEN AND PELVIS WITH IV CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "CT abdomen and pelvis reports no acute abnormality to explain the presenting symptoms. It describes a 3.1 cm minimally complex right renal cyst (Bosniak IIF) and recommends follow-up renal ultrasound in 6 months to document stability.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. 3.1 cm minimally complex right renal cyst (Bosniak IIF). Recommend follow-up renal ultrasound in 6 months to document stability."
+  ],
+  "values": [
+   {
+    "name": "Right kidney cystic lesion size",
+    "value": "3.1",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Kidneys: 3.1 cm minimally complex cystic lesion in the right kidney with thin septations."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "No acute abnormality to explain the presenting symptoms; 3.1 cm minimally complex right renal cyst (Bosniak IIF); recommend follow-up renal ultrasound in 6 months to document stability.",
+   "author": "Ellen Marchetti, MD",
+   "quote": "2. 3.1 cm minimally complex right renal cyst (Bosniak IIF). Recommend follow-up renal ultrasound in 6 months to document stability."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

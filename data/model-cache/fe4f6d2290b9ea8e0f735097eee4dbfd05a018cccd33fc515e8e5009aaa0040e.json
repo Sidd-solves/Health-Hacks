@@ -1,0 +1,25 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-29T23:43:31.771Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "No further imaging follow-up is recommended.",
+    "description": "Radiologist explicitly recommends no further imaging follow-up for the resolved RML nodule and bronchiolitis; this closes the follow-up loop."
+   },
+   {
+    "kind": "finding",
+    "quote": "Hilar nodes have normalized (largest 5 mm).",
+    "description": "Hilar lymph nodes have normalized, largest 5 mm."
+   },
+   {
+    "kind": "finding",
+    "quote": "Small hiatal hernia, unchanged.",
+    "description": "Incidental small hiatal hernia, unchanged from prior; no follow-up stated."
+   }
+  ]
+ }
+}

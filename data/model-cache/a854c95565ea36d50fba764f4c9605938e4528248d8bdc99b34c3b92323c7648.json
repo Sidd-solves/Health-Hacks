@@ -1,0 +1,38 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-12-12T15:17:44.953Z",
+ "output": {
+  "descriptor": {
+   "modality": "colonoscopy",
+   "body_site": "colon",
+   "laterality": "none",
+   "exam_date": "2025-11-04",
+   "exam_date_quote": "Procedure date: 11/04/2025",
+   "order_reference": null,
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Colonoscopy report states findings of three tubular adenomas, 4-7 mm, removed completely, with a recommendation to repeat colonoscopy in 3 years.",
+  "summary_quotes": [
+   "Findings: three tubular adenomas, 4-7 mm, removed completely.",
+   "Recommendation: Repeat colonoscopy in 3 years."
+  ],
+  "values": [],
+  "clinician_interpretation": {
+   "text": "Findings: three tubular adenomas, 4-7 mm, removed completely. Recommendation: Repeat colonoscopy in 3 years.",
+   "author": "Priya Shah, MD",
+   "quote": "Recommendation: Repeat colonoscopy in 3 years."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

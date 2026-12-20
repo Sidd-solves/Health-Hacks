@@ -1,0 +1,86 @@
+{
+ "contextualize_result|Ultrasound pelvis": {
+  "descriptor": {
+   "modality": "ultrasound",
+   "body_site": "pelvis",
+   "laterality": "left",
+   "exam_date": "2026-01-21",
+   "exam_date_quote": "Exam date/time: 01/21/2026 16:48",
+   "order_reference": "ULTRASOUND PELVIS TRANSVAGINAL",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; 2.4 cm complex left ovarian cyst. Recommend follow-up pelvic ultrasound in 8 weeks.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. 2.4 cm complex left ovarian cyst. Recommend follow-up pelvic ultrasound in 8 weeks."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Ultrasound pelvis": {
+  "findings": [
+   {
+    "description": "2.4 cm complex left ovarian cyst",
+    "quote": "Ovaries: 2.4 cm complex cyst in the left ovary with a thin septation.",
+    "location": "pelvis",
+    "laterality": "left",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend follow-up pelvic ultrasound in 8 weeks.",
+     "modality": "ultrasound",
+     "body_site": "pelvis",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 8 weeks",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 8,
+      "max_value": null,
+      "unit": "weeks",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "find_barriers|Portal message: follow-up scan": {
+  "barriers": [
+   {
+    "kind": "language",
+    "quote": "The letter about the scan was in English and I could not read it.",
+    "speaker": "patient",
+    "task_id": "$TASK[pelvic ultrasound]",
+    "next_action": null
+   }
+  ],
+  "patient_says_already_done": [],
+  "patient_questions": [],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Ultrasound pelvis": "Patient: FRIEDMAN, PRIYA MRN: FIC-112167 DOB: 02/04/1982 CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY ULTRASOUND PELV",
+  "Portal message: follow-up scan": "From: Priya Friedman (patient, MRN FIC-112167) Sent: 03/22/2026 PATIENT PORTAL MESSAGE Subject: follow-up scan Hello, I "
+ }
+}

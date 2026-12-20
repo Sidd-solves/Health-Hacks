@@ -1,0 +1,44 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@5",
+ "recordedAt": "2026-11-30T00:11:12.218Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Inadequate colonoscopy exam due to poor bowel preparation; small lesions cannot be excluded",
+    "quote": "Impression: Inadequate exam due to poor bowel preparation.",
+    "location": "colon",
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Repeat colonoscopy in 1 year due to inadequate bowel preparation, with an extended (2-day) prep and anti-nausea medication.",
+     "modality": "repeat colonoscopy",
+     "body_site": "colon",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 1 year",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 1,
+      "max_value": null,
+      "unit": "years",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

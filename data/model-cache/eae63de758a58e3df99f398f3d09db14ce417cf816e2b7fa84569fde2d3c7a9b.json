@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-28T18:27:02.446Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "decision",
+    "quote": "No follow-up imaging is needed for this finding.",
+    "description": "The radiologist states that no follow-up imaging is needed for the 2.1 cm Bosniak IIF left renal cyst. This is a documented decision, though it may be worth reviewing because Bosniak IIF lesions usually have follow-up imaging recommended."
+   }
+  ]
+ }
+}

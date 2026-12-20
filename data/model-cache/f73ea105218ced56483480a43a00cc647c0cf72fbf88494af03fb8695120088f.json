@@ -1,0 +1,114 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-29T23:53:30.303Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Systolic murmur - suspect aortic sclerosis vs mild AS. Asymptomatic.",
+    "quote": "Systolic murmur - suspect aortic sclerosis vs mild AS.",
+    "location": "right upper sternal border",
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": true,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Transthoracic echocardiogram (TTE) to evaluate murmur / aortic valve",
+     "modality": "transthoracic echocardiogram (TTE)",
+     "body_site": "aortic valve",
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   },
+   {
+    "description": "Systolic murmur - suspect aortic sclerosis vs mild AS; return visit to review echo",
+    "quote": "Systolic murmur - suspect aortic sclerosis vs mild AS.",
+    "location": "right upper sternal border",
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": true,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Return visit 4 weeks to review echo",
+     "modality": "return visit",
+     "body_site": null,
+     "timing": {
+      "kind": "interval",
+      "timing_words": "4 weeks",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 4,
+      "max_value": null,
+      "unit": "weeks",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "unclear_timing"
+     ],
+     "would_resolve": "Whether the 4 weeks counts from this visit or from the echo date"
+    }
+   },
+   {
+    "description": "HTN - slightly above goal",
+    "quote": "HTN - slightly above goal.",
+    "location": null,
+    "laterality": "none",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Increase nothing today; home BP log x2 wks",
+     "modality": "home blood pressure log",
+     "body_site": null,
+     "timing": {
+      "kind": "interval",
+      "timing_words": "x2 wks",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 2,
+      "max_value": null,
+      "unit": "weeks",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language"
+     ],
+     "would_resolve": "Whether 'x2 wks' is the logging duration and when the log is to be reviewed"
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-29T23:59:31.162Z",
+ "output": {
+  "descriptor": {
+   "modality": "CT with IV contrast",
+   "body_site": "abdomen and pelvis",
+   "laterality": "none",
+   "exam_date": "2026-01-14",
+   "exam_date_quote": "Exam date/time: 01/14/2026 22:48",
+   "order_reference": "CT ABDOMEN AND PELVIS WITH IV CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "CT shows acute uncomplicated sigmoid diverticulitis with no abscess or perforation. Also a 2.4 cm minimally complex left renal cyst (Bosniak IIF), with follow-up renal ultrasound recommended in 6 months to document stability.",
+  "summary_quotes": [
+   "Acute uncomplicated sigmoid diverticulitis. No abscess or perforation.",
+   "2.4 cm minimally complex left renal cyst (Bosniak IIF). Recommend follow-up renal ultrasound in 6 months to document stability."
+  ],
+  "values": [
+   {
+    "name": "Left renal interpolar lesion size",
+    "value": "2.4 cm",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Left kidney interpolar region: 2.4 cm minimally complex cystic lesion with two thin septations and a tiny focus of mural calcification."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "Acute uncomplicated sigmoid diverticulitis without abscess or perforation; 2.4 cm minimally complex left renal cyst (Bosniak IIF) with recommended follow-up renal ultrasound in 6 months.",
+   "author": "Naveen Rao, MD",
+   "quote": "Recommend follow-up renal ultrasound in 6 months to document stability."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

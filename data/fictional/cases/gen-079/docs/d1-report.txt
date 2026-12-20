@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: PATEL, AHMED     MRN: FIC-948934     DOB: 10/06/1984
+
+LAKEVIEW IMAGING CENTER - DEPARTMENT OF RADIOLOGY
+XR CHEST 2 VIEWS
+Exam date/time: 11/30/2025 11:20
+Ordering: Daniel Brooks, MD
+Interpreting: Omar Farouk, MD
+
+CLINICAL INDICATION: Cough and fever.
+COMPARISON: None.
+
+FINDINGS:
+Lungs: patchy airspace opacity in the left lower lobe.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. Left lower lobe airspace opacity. Recommend follow-up chest radiograph in 6-8 weeks to ensure resolution.
+
+Dictated/signed: Omar Farouk, MD   11/30/2025 11:20

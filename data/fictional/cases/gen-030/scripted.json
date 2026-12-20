@@ -1,0 +1,136 @@
+{
+ "contextualize_result|Chest CT, noncontrast": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "chest",
+   "laterality": "right",
+   "exam_date": "2025-10-12",
+   "exam_date_quote": "Exam date/time: 10/12/2025 08:35",
+   "order_reference": "CT CHEST WITHOUT CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; 6 mm solid nodule, right upper lobe. Recommend follow-up chest CT in 12 months.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. 6 mm solid nodule, right upper lobe. Recommend follow-up chest CT in 12 months."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Chest CT, noncontrast": {
+  "findings": [
+   {
+    "description": "6 mm solid nodule, right upper lobe",
+    "quote": "Lungs: 6 mm solid nodule in the right upper lobe (series 3, image 20). No consolidation.",
+    "location": "chest",
+    "laterality": "right",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend follow-up chest CT in 12 months.",
+     "modality": "CT",
+     "body_site": "chest",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 12 months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 12,
+      "max_value": null,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "contextualize_result|CT chest follow-up": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "chest",
+   "laterality": "right",
+   "exam_date": "2026-10-13",
+   "exam_date_quote": "Exam date/time: 10/13/2026 11:00",
+   "order_reference": "CT CHEST WITHOUT CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Previously noted 6 mm right upper lobe nodule is unchanged. No further follow-up is needed.",
+  "summary_quotes": [
+   "1. Previously noted 6 mm right upper lobe nodule is unchanged. No further follow-up is needed."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|CT chest follow-up": {
+  "findings": [
+   {
+    "description": "Previously noted 6 mm right upper lobe nodule is unchanged",
+    "quote": "Previously noted 6 mm right upper lobe nodule is unchanged.",
+    "location": "chest",
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "No further follow-up is needed.",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "review_completion|CT chest follow-up": {
+  "assessments": [
+   {
+    "task_id": "$TASK[chest CT]",
+    "relation": "satisfies",
+    "quotes": [
+     "CT CHEST WITHOUT CONTRAST",
+     "Exam date/time: 10/13/2026 11:00"
+    ],
+    "explanation": "The recommended CT was performed on 10/13/2026.",
+    "performed_date": "2026-10-13",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Chest CT, noncontrast": "Patient: PATEL, ARJUN MRN: FIC-635596 DOB: 08/28/1958 CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY CT CHEST WITHOUT C",
+  "CT chest follow-up": "Patient: PATEL, ARJUN MRN: FIC-635596 DOB: 08/28/1958 Exam date/time: 10/13/2026 11:00 CEDAR HOLLOW HOSPITAL - DEPARTMEN"
+ }
+}

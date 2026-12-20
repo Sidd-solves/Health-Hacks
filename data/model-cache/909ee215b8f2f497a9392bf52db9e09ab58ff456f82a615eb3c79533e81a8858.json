@@ -1,0 +1,21 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-29T23:47:07.352Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_5ba0c0fb999f763e",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "Radiology also notes an incidental L adrenal nodule with a 12 month f/u CT recommendation - discussed w/ pt, told him PCP will need to arrange; copy of report given."
+    ],
+    "explanation": "ED visit was for left flank pain; the stone-protocol CT abdomen/pelvis without contrast was not an adrenal protocol CT performed as the 12-month follow-up. The note only mentions the adrenal nodule recommendation and says the PCP will need to arrange the follow-up, so the task remains open.",
+    "performed_date": "2026-06-09",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

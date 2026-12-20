@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: PATEL, BEATRIZ     MRN: FIC-181220     DOB: 01/22/1959
+
+CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY
+MAMMOGRAM, DIAGNOSTIC
+Exam date/time: 09/24/2025 14:05
+Ordering: Helen Osei, MD
+Interpreting: Ingrid Halvorsen, MD
+
+CLINICAL INDICATION: Callback from screening.
+COMPARISON: None.
+
+FINDINGS:
+Breast: probably benign focal asymmetry in the right breast, upper outer quadrant.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. Probably benign focal asymmetry, right breast (BI-RADS 3). Short-interval follow-up diagnostic mammogram of the right breast is recommended in 6 months.
+
+Dictated/signed: Ingrid Halvorsen, MD   09/24/2025 14:12

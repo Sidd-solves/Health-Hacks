@@ -1,0 +1,17 @@
+{
+ "step": "ask",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "ask@1",
+ "recordedAt": "2026-11-30T04:05:07.798Z",
+ "output": {
+  "headline": "Wait for the Lakeside Physical Therapy consult note; the follow-up is open, owned by Dr. Amara Chen, and the 30-day window opens Nov 13, 2026.",
+  "answered": true,
+  "lines": [
+   {
+    "text": "The PT referral was placed at the 10/14 visit for suspected rotator cuff tendinopathy.",
+    "document_id": "doc_499b6acb8c1b3934",
+    "quote": "Right shoulder pain - suspect rotator cuff tendinopathy. Referral to physical therapy (Lakeside Physical Therapy) placed today. NSAIDs prn."
+   }
+  ]
+ }
+}

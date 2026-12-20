@@ -1,0 +1,86 @@
+{
+ "contextualize_result|CT abdomen with contrast": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "abdomen",
+   "laterality": "right",
+   "exam_date": "2026-01-28",
+   "exam_date_quote": "Exam date/time: 01/28/2026 09:48",
+   "order_reference": "CT ABDOMEN WITH IV CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; 0.8 cm indeterminate right adrenal nodule. Recommend dedicated adrenal protocol CT in 12 months.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. 0.8 cm indeterminate right adrenal nodule. Recommend dedicated adrenal protocol CT in 12 months."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|CT abdomen with contrast": {
+  "findings": [
+   {
+    "description": "0.8 cm indeterminate right adrenal nodule",
+    "quote": "Adrenals: 0.8 cm indeterminate nodule of the right adrenal gland.",
+    "location": "abdomen",
+    "laterality": "right",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend dedicated adrenal protocol CT in 12 months.",
+     "modality": "CT",
+     "body_site": "adrenal",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 12 months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 12,
+      "max_value": null,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "find_barriers|Portal message: follow-up scan": {
+  "barriers": [
+   {
+    "kind": "referral_not_received",
+    "quote": "Nobody ever called me to schedule it.",
+    "speaker": "patient",
+    "task_id": "$TASK[adrenal]",
+    "next_action": null
+   }
+  ],
+  "patient_says_already_done": [],
+  "patient_questions": [],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "CT abdomen with contrast": "Patient: HADDAD, RUTH MRN: FIC-275576 DOB: 08/28/1979 LAKEVIEW IMAGING CENTER - DEPARTMENT OF RADIOLOGY CT ABDOMEN WITH ",
+  "Portal message: follow-up scan": "From: Ruth Haddad (patient, MRN FIC-275576) Sent: 02/13/2027 PATIENT PORTAL MESSAGE Subject: follow-up scan Hello, I got"
+ }
+}

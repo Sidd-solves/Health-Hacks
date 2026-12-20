@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: OBRIEN, SOFIA     MRN: FIC-216783     DOB: 08/15/1956
+
+LAKEVIEW IMAGING CENTER - DEPARTMENT OF RADIOLOGY
+ULTRASOUND PELVIS TRANSVAGINAL
+Exam date/time: 10/26/2025 12:48
+Ordering: Amara Chen, MD
+Interpreting: Ellen Marchetti, MD
+
+CLINICAL INDICATION: Pelvic pain.
+COMPARISON: None.
+
+FINDINGS:
+Ovaries: 2.1 cm complex cyst in the left ovary with a thin septation.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 2.1 cm complex left ovarian cyst. Recommend follow-up pelvic ultrasound in 6-12 weeks.
+
+Dictated/signed: Ellen Marchetti, MD   10/26/2025 12:34

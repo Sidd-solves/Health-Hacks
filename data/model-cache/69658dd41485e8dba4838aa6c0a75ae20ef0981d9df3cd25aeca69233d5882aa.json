@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-12-01T03:34:41.284Z",
+ "output": {
+  "detected_type": "visit_note",
+  "patient_name": "Ruth Ambrose",
+  "patient_name_quote": "Patient: Ruth Ambrose",
+  "patient_dob": "1962-06-06",
+  "patient_dob_quote": "DOB 06/06/1962",
+  "occurred": {
+   "date": "2026-04-05",
+   "quote": "Visit 04/05/2026"
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Amara Chen, MD",
+  "author_quote": "Amara Chen, MD",
+  "organization": "Maple Street Primary Care",
+  "organization_quote": "MAPLE STREET PRIMARY CARE",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

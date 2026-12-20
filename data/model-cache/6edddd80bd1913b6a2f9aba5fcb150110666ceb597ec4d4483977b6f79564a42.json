@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-28T22:41:40.421Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "Recommend follow-up chest CT in 12 months.",
+    "description": "The follow-up chest CT recommendation (12 months) for the 7 mm left upper lobe nodule was only captured as part of the finding. It should also be tracked as a recommendation or order to schedule. No date has been written beyond '12 months'."
+   }
+  ]
+ }
+}

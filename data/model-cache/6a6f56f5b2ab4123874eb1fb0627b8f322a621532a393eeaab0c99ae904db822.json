@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-29T23:42:39.611Z",
+ "output": {
+  "detected_type": "appointment",
+  "patient_name": "MONTENEGRO, RAFAEL",
+  "patient_name_quote": "Patient: MONTENEGRO, RAFAEL",
+  "patient_dob": "1990-12-03",
+  "patient_dob_quote": "DOB: 12/03/1990",
+  "occurred": {
+   "date": null,
+   "quote": null
+  },
+  "documented": {
+   "date": "2026-06-02",
+   "quote": "Canceled: 06/02/2026 07:05"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": null,
+  "author_quote": null,
+  "organization": "Summit Dermatology Group",
+  "organization_quote": "SUMMIT DERMATOLOGY GROUP - Scheduling Record",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

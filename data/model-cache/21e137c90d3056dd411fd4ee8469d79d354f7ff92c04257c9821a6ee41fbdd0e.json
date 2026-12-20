@@ -1,0 +1,46 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-29T23:59:50.454Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Thyroid enlargement / ? goiter; thyroid feels diffusely enlarged, maybe slightly nodular on L, nontender",
+    "quote": "Neck - thyroid feels diffusely enlarged, maybe slightly nodular on L, nontender.",
+    "location": "thyroid, base of neck",
+    "laterality": "unknown",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "order US thyroid (neck soft tissue)",
+     "modality": "US thyroid (neck soft tissue)",
+     "body_site": "thyroid",
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "unclear_timing"
+     ],
+     "would_resolve": "Whether the ultrasound has been scheduled and when it is due"
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

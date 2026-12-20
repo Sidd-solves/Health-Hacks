@@ -1,0 +1,43 @@
+{
+ "id": "gen-198",
+ "title": "Generated: upcoming, liver",
+ "scenarios": [],
+ "split": "heldout",
+ "demoStartClock": "2026-04-06T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen198_fischer",
+  "name": "Kwame Fischer",
+  "dob": "1983-07-06",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-198-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "CT abdomen and pelvis with contrast",
+   "author": "Julia Tanaka, MD",
+   "organization": "Pinecrest Regional Medical Center",
+   "occurredAt": "2026-01-26T10:35:00.000Z",
+   "documentedAt": "2026-01-26T10:27:00.000Z",
+   "availableAt": "2026-01-26T10:27:00.000Z",
+   "receivedAt": "2026-01-26T10:27:30.000Z",
+   "sourceName": "Pinecrest Regional Medical Center (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: upcoming. Follow-up kind: liver."
+}

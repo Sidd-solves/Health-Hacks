@@ -1,0 +1,27 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-28T18:29:13.219Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Ultrasound-guided fine needle aspiration of the right thyroid nodule performed without complication",
+    "quote": "Ultrasound-guided fine needle aspiration of the right thyroid nodule performed without complication. No further follow-up is needed.",
+    "location": "right thyroid",
+    "laterality": "right",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "No further follow-up is needed.",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

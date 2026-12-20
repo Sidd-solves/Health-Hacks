@@ -1,0 +1,60 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-30T18:22:22.684Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "Iron deficiency anemia, likely GI blood loss",
+    "status": "suspected",
+    "status_words": "likely GI blood loss",
+    "quote": "Assessment: Iron deficiency anemia, likely GI blood loss. Hgb 9.8.",
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language"
+     ],
+     "would_resolve": "GI evaluation or colonoscopy results confirming source of blood loss"
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "GI referral for colonoscopy",
+    "kind": "referral",
+    "quote": "Plan: Refer to GI for colonoscopy within 6 weeks.",
+    "reason_quote": "Iron deficiency anemia, likely GI blood loss.",
+    "reason": "Iron deficiency anemia, likely GI blood loss",
+    "concern_labels": [
+     "Iron deficiency anemia, likely GI blood loss"
+    ],
+    "ordered_date": "2026-09-02",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   },
+   {
+    "label": "CBC recheck",
+    "kind": "test",
+    "quote": "Recheck CBC in 3 months.",
+    "reason_quote": null,
+    "reason": null,
+    "concern_labels": [
+     "Iron deficiency anemia, likely GI blood loss"
+    ],
+    "ordered_date": "2026-09-02",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [],
+  "suggested_reasons": [
+   {
+    "order_label": "CBC recheck",
+    "text": "Likely to monitor hemoglobin in the setting of iron deficiency anemia (interpretation; no reason written)."
+   }
+  ],
+  "awaited_records": [],
+  "embedded_instructions": []
+ }
+}

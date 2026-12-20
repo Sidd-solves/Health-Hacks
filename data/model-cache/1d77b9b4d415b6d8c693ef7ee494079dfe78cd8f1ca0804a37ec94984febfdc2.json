@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-12-12T15:13:50.152Z",
+ "output": {
+  "detected_type": "discharge",
+  "patient_name": "Samuel Adeyemi",
+  "patient_name_quote": "Patient: Samuel Adeyemi DOB 02/14/1988",
+  "patient_dob": "1988-02-14",
+  "patient_dob_quote": "DOB 02/14/1988",
+  "occurred": {
+   "date": "2026-08-30",
+   "quote": "Seen: 08/30/2026"
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Mark Ellison, MD",
+  "author_quote": "ED physician: Mark Ellison, MD",
+  "organization": "St. Brigid Emergency Department",
+  "organization_quote": "ST. BRIGID EMERGENCY DEPARTMENT - DISCHARGE",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

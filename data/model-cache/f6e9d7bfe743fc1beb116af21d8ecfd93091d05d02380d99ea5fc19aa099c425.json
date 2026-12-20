@@ -1,0 +1,23 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-30T00:11:08.528Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_9603c08994e94afb",
+    "relation": "clinician_reviewed_complete",
+    "quotes": [
+     "Reviewed MRI liver 7/8 with patient by phone.",
+     "Benign hemangioma confirmed; radiology recommends no further imaging.",
+     "No further follow-up needed for the liver lesion."
+    ],
+    "explanation": "NP documents reviewing the MRI liver (dated 7/8) with the patient, confirming a benign hemangioma, and states no further follow-up is needed for the liver lesion. The note does not say contrast was used, but the clinician review and closure of follow-up are documented.",
+    "performed_date": "2026-07-08",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

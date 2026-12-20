@@ -1,0 +1,17 @@
+{
+ "step": "find_barriers",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_barriers@4",
+ "recordedAt": "2026-11-29T23:58:26.660Z",
+ "output": {
+  "barriers": [],
+  "patient_says_already_done": [
+   {
+    "quote": "Yes, I already had my first physical therapy session at Lakeside Physical Therapy last Thursday.",
+    "task_id": "task_8f480a92780a6291"
+   }
+  ],
+  "patient_questions": [],
+  "embedded_instructions": []
+ }
+}

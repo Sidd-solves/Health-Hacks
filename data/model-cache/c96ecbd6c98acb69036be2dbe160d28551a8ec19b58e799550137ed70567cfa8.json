@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-30T04:16:29.756Z",
+ "output": {
+  "user_id": "usr_anjali_mehta_rhodes",
+  "team": "Harbor Point Pulmonary - Lung Nodule Clinic",
+  "reason": "Dr. Mehta-Rhodes documented that she ordered the PET-CT skull base to mid-thigh and plans to see the patient back after the PET, so she is the ordering and responsible clinician.",
+  "quote": "PET-CT skull base to mid-thigh, ordered today"
+ }
+}

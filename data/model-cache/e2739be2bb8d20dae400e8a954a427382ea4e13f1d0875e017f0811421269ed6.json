@@ -1,0 +1,12 @@
+{
+ "step": "find_barriers",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_barriers@3",
+ "recordedAt": "2026-11-28T18:32:19.699Z",
+ "output": {
+  "barriers": [],
+  "patient_says_already_done": [],
+  "patient_questions": [],
+  "embedded_instructions": []
+ }
+}

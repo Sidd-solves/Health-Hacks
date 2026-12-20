@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: GARCIA, PRIYA     MRN: FIC-764696     DOB: 09/02/1960
+
+CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY
+CT CHEST WITHOUT CONTRAST
+Exam date/time: 12/21/2025 11:20
+Ordering: Raj Patel, MD
+Interpreting: Naveen Rao, MD
+
+CLINICAL INDICATION: Cough and fever, eval pneumonia.
+COMPARISON: None.
+
+FINDINGS:
+Lungs: 9 mm solid nodule in the left upper lobe (series 3, image 22). No consolidation.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 9 mm solid nodule, left upper lobe. Recommend follow-up chest CT.
+
+Dictated/signed: Naveen Rao, MD   12/21/2025 11:20

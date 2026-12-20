@@ -1,0 +1,47 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-12-01T22:08:52.107Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Lobulated contour of the right paratracheal stripe, may represent a vascular structure or enlarged lymph node",
+    "quote": "This may represent a vascular structure or enlarged lymph node and could be evaluated further with chest CT.",
+    "location": "right paratracheal stripe",
+    "laterality": "right",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "This may represent a vascular structure or enlarged lymph node and could be evaluated further with chest CT.",
+     "modality": "chest CT",
+     "body_site": "chest",
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language",
+      "unclear_timing"
+     ],
+     "would_resolve": "Clarification of whether chest CT is actually recommended (wording is 'could be evaluated further') and the intended timing."
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

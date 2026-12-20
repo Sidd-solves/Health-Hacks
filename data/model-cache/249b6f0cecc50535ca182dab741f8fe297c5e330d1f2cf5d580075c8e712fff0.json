@@ -1,0 +1,20 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-30T00:00:30.613Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "decision",
+    "quote": "HMB - discussed options (TXA, LNG-IUD). Will revisit once labs back.",
+    "description": "Treatment options for heavy menstrual bleeding (TXA, LNG-IUD) were discussed, but the decision is deferred until labs return. This is an open follow-up."
+   },
+   {
+    "kind": "recommendation",
+    "quote": "Will call w/ results.",
+    "description": "The clinician plans to call the patient with the CBC results. No date or timeframe is given."
+   }
+  ]
+ }
+}

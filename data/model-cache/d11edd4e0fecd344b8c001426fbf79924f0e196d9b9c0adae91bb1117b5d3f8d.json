@@ -1,0 +1,36 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-12-12T15:18:22.959Z",
+ "output": {
+  "concerns": [],
+  "orders": [
+   {
+    "label": "DEXA bone density scan, hip and spine",
+    "kind": "imaging",
+    "quote": "Exam: DEXA bone density scan, hip and spine",
+    "reason_quote": "Reason: osteoporosis screening",
+    "reason": "osteoporosis screening",
+    "concern_labels": [],
+    "ordered_date": null,
+    "status_words": "Status: COMPLETED",
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [
+   {
+    "quote": "Appointment: 09/24/2026 09:30 Status: COMPLETED (arrived 09:18)",
+    "date": "2026-09-24T09:30",
+    "status": "attended",
+    "status_quote": "Status: COMPLETED (arrived 09:18)",
+    "purpose": "osteoporosis screening",
+    "purpose_quote": "Reason: osteoporosis screening",
+    "department": "LAKESIDE RADIOLOGY ASSOCIATES",
+    "procedure_performed": "DEXA bone density scan, hip and spine"
+   }
+  ],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ }
+}

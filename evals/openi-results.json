@@ -1,0 +1,844 @@
+{
+  "generatedAt": "2026-12-01T22:08:55.083Z",
+  "mode": "live",
+  "source": "Indiana University chest X-ray collection (Open-i; Demner-Fushman et al., JAMIA 2016) via huggingface.co/datasets/ykumards/open-i (stated license CC BY-ND 4.0). Real, de-identified reports; used unmodified, with credit.",
+  "method": "100 reports, fixed seed: half with follow-up-type wording, half from the rest. One step per report (find_incidental). Accuracy is not claimed until a person who is not tuning CareThread marks the answers.",
+  "summary": {
+    "reports": 100,
+    "read": 100,
+    "withFollowUp": 36,
+    "withFollowUpInFlaggedGroup": 35,
+    "withFollowUpInRandomGroup": 1,
+    "withTiming": 14,
+    "errors": 0,
+    "spentUsd": 0.109
+  },
+  "results": [
+    {
+      "uid": 1421,
+      "group": "follow-up wording",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 489,
+      "group": "follow-up wording",
+      "recommendations": [
+        {
+          "description": "If there is continued concern for occult fracture, consider dedicated rib series.",
+          "recommendation": "If there is continued concern for occult fracture, consider dedicated rib series.",
+          "timing": "conditional"
+        }
+      ],
+      "noFollowUp": false
+    },
+    {
+      "uid": 3974,
+      "group": "follow-up wording",
+      "recommendations": [
+        {
+          "description": "Patchy right middle lobe airspace disease, may represent pneumonia",
+          "recommendation": "Followup examination is suggested following treatment to confirm clearing of the opacities.",
+          "timing": "conditional"
+        }
+      ],
+      "noFollowUp": false
+    },
+    {
+      "uid": 121,
+      "group": "follow-up wording",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 2644,
+      "group": "follow-up wording",
+      "recommendations": [
+        {
+          "description": "Lingular nodule measuring 2.2 x 1.6 cm",
+          "recommendation": "Recommend XXXX to further evaluate.",
+          "timing": "unspecified"
+        }
+      ],
+      "noFollowUp": false
+    },
+    {
+      "uid": 1925,
+      "group": "follow-up wording",
+      "recommendations": [
+        {
+          "description": "Bihilar prominence, which may be secondary to mild lymphoid enlargement",
+          "recommendation": "Followup chest x-XXXX versus further imaging XXXX may be indicated.",
+          "timing": "unspecified"
+        }
+      ],
+      "noFollowUp": false
+    },
+    {
+      "uid": 1880,
+      "group": "follow-up wording",
+      "recommendations": [
+        {
+          "description": "8mm nodule within the left lateral midlung partially overlying the posterior left 7th rib",
+          "recommendation": "Comparison to a previous XXXX would be most helpful alternatively a noncontrast chest CT could be performed in the nonemergent setting for further characterization.",
+          "timing": "unspecified"
+        }
+      ],
+      "noFollowUp": false
+    },
+    {
+      "uid": 2537,
+      "group": "follow-up wording",
+      "recommendations": [
+        {
+          "description": "Right basal acute airspace disease",
+          "recommendation": "Please correlate clinically for pneumonia.",
+          "timing": "unspecified"
+        }
+      ],
+      "noFollowUp": false
+    },
+    {
+      "uid": 1699,
+      "group": "follow-up wording",
+      "recommendations": [
+        {
+          "description": "Left lower lobe, superior segment, airspace consolidation, radiographic appearance most typical for pneumonia",
+          "recommendation": "Based on patient's age, a followup chest x-XXXX to document resolution is recommended.",
+          "timing": "unspecified"
+        }
+      ],
+      "noFollowUp": false
+    },
+    {
+      "uid": 3730,
+      "group": "follow-up wording",
+      "recommendations": [
+        {
+          "description": "XXXX interstitial infiltrate in the left lung. Less XXXX on the right lung. This may represent lymphangitic spread of carcinoma.",
+          "recommendation": "Further evaluation may require CT with IV contrast and high-resolution scans.",
+          "timing": "unspecified"
+        }
+      ],
+      "noFollowUp": false
+    },
+    {
+      "uid": 1725,
+      "group": "follow-up wording",
+      "recommendations": [
+        {
+          "description": "In addition, there is a interface along the left hemidiaphragm.",
+          "recommendation": "This may represent attenuation artifact however further evaluation with right lateral decubitus views would better evaluate.",
+          "timing": "unspecified"
+        }
+      ],
+      "noFollowUp": false
+    },
+    {
+      "uid": 2149,
+      "group": "follow-up wording",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 1255,
+      "group": "follow-up wording",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 398,
+      "group": "follow-up wording",
+      "recommendations": [
+        {
+          "description": "Please note that fractures may not be demonstrated and consider additional imaging as clinically warranted.",
+          "recommendation": "Please note that fractures may not be demonstrated and consider additional imaging as clinically warranted.",
+          "timing": "conditional"
+        }
+      ],
+      "noFollowUp": false
+    },
+    {
+      "uid": 1157,
+      "group": "follow-up wording",
+      "recommendations": [
+        {
+          "description": "Left upper lobe pneumonia.",
+          "recommendation": "Followup radiographs after appropriate therapy in 8-12 weeks are indicated to exclude an underlying abnormality.",
+          "timing": "8 weeks"
+        }
+      ],
+      "noFollowUp": false
+    },
+    {
+      "uid": 2704,
+      "group": "follow-up wording",
+      "recommendations": [
+        {
+          "description": "There are small nodular opacities projecting over the right base in the right costophrenic sulcus, posterior right 9th rib and the anterior T10 vertebral body.",
+          "recommendation": "However, XXXX is recommended given the history of malignancy.",
+          "timing": "unspecified"
+        }
+      ],
+      "noFollowUp": false
+    },
+    {
+      "uid": 3949,
+      "group": "follow-up wording",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 799,
+      "group": "follow-up wording",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 1111,
+      "group": "follow-up wording",
+      "recommendations": [
+        {
+          "description": "Limited mediastinal evaluation given body habitus and lordotic projection.",
+          "recommendation": "Recommend XXXX for further evaluation of mediastinum given T/Spine injury noted on C/Spine imaging.",
+          "timing": "unspecified"
+        }
+      ],
+      "noFollowUp": false
+    },
+    {
+      "uid": 2227,
+      "group": "follow-up wording",
+      "recommendations": [
+        {
+          "description": "Findings consistent with worsening interstitial lung disease.",
+          "recommendation": "High resolution XXXX is recommended to confirm this.",
+          "timing": "unspecified"
+        }
+      ],
+      "noFollowUp": false
+    },
+    {
+      "uid": 1436,
+      "group": "follow-up wording",
+      "recommendations": [
+        {
+          "description": "Haziness in the right lung apex",
+          "recommendation": "These may be explained by overlapping structures, XXXX chest would be useful for further evaluation.",
+          "timing": "unspecified"
+        },
+        {
+          "description": "There is a 1.7 cm nodular density in the medial right lung base seen on the frontal view, not identified on the lateral view.",
+          "recommendation": "These may be explained by overlapping structures, XXXX chest would be useful for further evaluation.",
+          "timing": "unspecified"
+        }
+      ],
+      "noFollowUp": false
+    },
+    {
+      "uid": 498,
+      "group": "follow-up wording",
+      "recommendations": [
+        {
+          "description": "Large medial right upper lobe mass lesion, measuring approximately 5.8 cm x 6.0 cm in diameter.",
+          "recommendation": "XXXX chest with intravenous contrast for further evaluation.",
+          "timing": "unspecified"
+        }
+      ],
+      "noFollowUp": false
+    },
+    {
+      "uid": 123,
+      "group": "follow-up wording",
+      "recommendations": [
+        {
+          "description": "Asymmetric right medial apical opacity which may be attributable to the sternoclavicular joint.",
+          "recommendation": "Recommend XXXX XXXX chest and apical lordotic view of the chest to further evaluate.",
+          "timing": "unspecified"
+        }
+      ],
+      "noFollowUp": false
+    },
+    {
+      "uid": 1676,
+      "group": "follow-up wording",
+      "recommendations": [
+        {
+          "description": "Nodular densities projecting over right 5th and 6th ribs, may represent healing rib fracture; recommended to rule out underlying pulmonary nodule",
+          "recommendation": "Nodular densities projecting over right 5th and 6th ribs may healing rib fracture; XXXX recommended to rule-out underlying pulmonary nodule.",
+          "timing": "unspecified"
+        }
+      ],
+      "noFollowUp": false
+    },
+    {
+      "uid": 2935,
+      "group": "follow-up wording",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 292,
+      "group": "follow-up wording",
+      "recommendations": [
+        {
+          "description": "Vague area of focal airspace disease within the right midlung.",
+          "recommendation": "Recommend followup after appropriate treatment to document complete resolution.",
+          "timing": "conditional"
+        }
+      ],
+      "noFollowUp": false
+    },
+    {
+      "uid": 2942,
+      "group": "follow-up wording",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 2637,
+      "group": "follow-up wording",
+      "recommendations": [
+        {
+          "description": "Abnormal pulmonary opacities most suggestive of pulmonary edema, primary differential diagnosis includes infection and aspiration",
+          "recommendation": "clinical correlation recommended",
+          "timing": "unspecified"
+        }
+      ],
+      "noFollowUp": false
+    },
+    {
+      "uid": 3078,
+      "group": "follow-up wording",
+      "recommendations": [
+        {
+          "description": "Consider followup radiograph to document resolution.",
+          "recommendation": "Consider followup radiograph to document resolution.",
+          "timing": "unspecified"
+        }
+      ],
+      "noFollowUp": false
+    },
+    {
+      "uid": 481,
+      "group": "follow-up wording",
+      "recommendations": [
+        {
+          "description": "Left PICC line tip near junction of brachiocephalic vein and SVC",
+          "recommendation": "Left PICC line tip near junction of brachiocephalic vein and SVC; repositioning with a slight advancement may be helpful.",
+          "timing": "unspecified"
+        },
+        {
+          "description": "Large lung volumes with widened AP diameter of the chest, XXXX due to COPD",
+          "recommendation": "Large lung volumes with widened AP diameter of the chest, XXXX due to COPD; recommend clinical correlation.",
+          "timing": "unspecified"
+        }
+      ],
+      "noFollowUp": false
+    },
+    {
+      "uid": 2631,
+      "group": "follow-up wording",
+      "recommendations": [
+        {
+          "description": "Interval placement of right humeral orthopedic prosthesis, incompletely evaluated",
+          "recommendation": "If attention is desired to this area, consider dedicated shoulder x-XXXX.",
+          "timing": "conditional"
+        }
+      ],
+      "noFollowUp": false
+    },
+    {
+      "uid": 25,
+      "group": "follow-up wording",
+      "recommendations": [
+        {
+          "description": "Left lower lobe airspace disease and bilateral pleural effusions, left greater than right.",
+          "recommendation": "Recommend followup to ensure complete resolution.",
+          "timing": "unspecified"
+        }
+      ],
+      "noFollowUp": false
+    },
+    {
+      "uid": 3169,
+      "group": "follow-up wording",
+      "recommendations": [
+        {
+          "description": "Apical capping, slightly greater at the left",
+          "recommendation": "Recommend comparison with prior films or followup chest x-XXXX films to confirm stability and approximately 4 months in XXXX.",
+          "timing": "4 months"
+        }
+      ],
+      "noFollowUp": false
+    },
+    {
+      "uid": 2256,
+      "group": "follow-up wording",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 1386,
+      "group": "follow-up wording",
+      "recommendations": [
+        {
+          "description": "Prominent bilateral XXXX, right greater than left. This appears slightly increased from the prior studies.",
+          "recommendation": "If clinically indicated, further evaluation with contrast-enhanced CT of the thorax could be performed.",
+          "timing": "conditional"
+        }
+      ],
+      "noFollowUp": false
+    },
+    {
+      "uid": 3878,
+      "group": "follow-up wording",
+      "recommendations": [
+        {
+          "description": "There is an infiltrate in the right lower lobe.",
+          "recommendation": "Consider followup PA and lateral chest x-XXXX in 4-6 weeks to ensure resolution and exclude an underlying mass.",
+          "timing": "4 weeks"
+        }
+      ],
+      "noFollowUp": false
+    },
+    {
+      "uid": 3847,
+      "group": "follow-up wording",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 101,
+      "group": "follow-up wording",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 2783,
+      "group": "follow-up wording",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 2688,
+      "group": "follow-up wording",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 1040,
+      "group": "follow-up wording",
+      "recommendations": [
+        {
+          "description": "very mild anterior wedge deformity of a midthoracic vertebra, possibly T7, age-indeterminate",
+          "recommendation": "Correlate for midthoracic tenderness.",
+          "timing": "unspecified"
+        }
+      ],
+      "noFollowUp": false
+    },
+    {
+      "uid": 1265,
+      "group": "follow-up wording",
+      "recommendations": [
+        {
+          "description": "Circumscribed structure in the AP XXXX, could represent lymphadenopathy, mass, pulmonary arterial abnormality such as aneurysm, or enlargement of the left atrial appendage",
+          "recommendation": "As prior chest x-XXXX are not available online at this XXXX should be considered.",
+          "timing": "unspecified"
+        }
+      ],
+      "noFollowUp": false
+    },
+    {
+      "uid": 3058,
+      "group": "follow-up wording",
+      "recommendations": [
+        {
+          "description": "Left mid lung opacity noted, most compatible with atelectasis versus infiltrate.",
+          "recommendation": "Recommend clinical correlation.",
+          "timing": "unspecified"
+        }
+      ],
+      "noFollowUp": false
+    },
+    {
+      "uid": 3668,
+      "group": "follow-up wording",
+      "recommendations": [
+        {
+          "description": "3 cm nodular infiltrate in left midlung, could represent pneumonia or a tumor",
+          "recommendation": "Recommend followup radiology until clear.",
+          "timing": "conditional"
+        }
+      ],
+      "noFollowUp": false
+    },
+    {
+      "uid": 1785,
+      "group": "follow-up wording",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 2150,
+      "group": "follow-up wording",
+      "recommendations": [
+        {
+          "description": "Small nodule in the left upper lung, possibly granuloma",
+          "recommendation": "If none are available, followup imaging in 6 months is suggested.",
+          "timing": "6 months"
+        }
+      ],
+      "noFollowUp": false
+    },
+    {
+      "uid": 2334,
+      "group": "follow-up wording",
+      "recommendations": [
+        {
+          "description": "Left base opacity, may represent early infection or atelectasis",
+          "recommendation": "Recommend followup PA and lateral chest x-XXXX in 6 weeks to ensure resolution.",
+          "timing": "6 weeks"
+        }
+      ],
+      "noFollowUp": false
+    },
+    {
+      "uid": 836,
+      "group": "follow-up wording",
+      "recommendations": [
+        {
+          "description": "XXXX chest radiograph is recommended if XXXX is not XXXX.",
+          "recommendation": "XXXX chest radiograph is recommended if XXXX is not XXXX.",
+          "timing": "conditional"
+        }
+      ],
+      "noFollowUp": false
+    },
+    {
+      "uid": 3753,
+      "group": "follow-up wording",
+      "recommendations": [
+        {
+          "description": "There are small bilateral pulmonary nodules measure approximately 5 mm in size in the right midlung and left upper lung XXXX.",
+          "recommendation": "Correlation with history of primary malignancy is recommended. Further evaluation XXXX of the thorax could be performed, if clinically indicated.",
+          "timing": "conditional"
+        }
+      ],
+      "noFollowUp": false
+    },
+    {
+      "uid": 2265,
+      "group": "follow-up wording",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 664,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 744,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 2161,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 2552,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 1372,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 985,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 2611,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 1160,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 3246,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 3534,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 1903,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 1592,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 654,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 1131,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 2406,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 154,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 1347,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 1758,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 2963,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 2354,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 966,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 383,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 1736,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 2124,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 586,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 2062,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 1123,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 2183,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 2338,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 2070,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 2777,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 3805,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 133,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 548,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 3615,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 757,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 3263,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 2011,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 2212,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 2572,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 2287,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 755,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 345,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 28,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 870,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 1682,
+      "group": "random rest",
+      "recommendations": [
+        {
+          "description": "This may represent a vascular structure or enlarged lymph node and could be evaluated further with chest CT.",
+          "recommendation": "This may represent a vascular structure or enlarged lymph node and could be evaluated further with chest CT.",
+          "timing": "unspecified"
+        }
+      ],
+      "noFollowUp": false
+    },
+    {
+      "uid": 748,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 1650,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 99,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    },
+    {
+      "uid": 617,
+      "group": "random rest",
+      "recommendations": [],
+      "noFollowUp": false
+    }
+  ]
+}

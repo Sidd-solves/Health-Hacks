@@ -1,0 +1,23 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+Willow Creek Geriatrics
+Office Visit (chronic care)
+
+THORNBURY, AGNES  |  03/11/1941  |  FIC-733016
+DOS 05/14/2026  |  Roberta Ainsley, MD
+Accompanied by daughter Joan.
+
+Interval hx: ED visit 5/2 for fall at home, minor head injury. ED records + CT head reviewed today: no acute findings; small arachnoid cyst, incidental, radiology states no follow-up imaging needed. Scalp hematoma resolved. No further falls. Kitchen rug removed. She continues the home exercise program from PT last fall, does it "most days".
+
+ROS neg for HA, dizziness, vision change.
+
+Exam: BP 132/70 sitting, 128/68 standing. Timed up-and-go 13 sec w/ cane (stable from Nov). Neuro nonfocal.
+
+A/P:
+- s/p mechanical fall - no injury beyond hematoma. Fall risk moderate, stable. Cont HEP, cane. Vit D level was fine in Nov.
+- HTN - controlled
+- Osteoarthritis knees - tylenol 650 TID prn, ok
+- Arachnoid cyst - incidental, benign, no action needed (reviewed with pt/daughter)
+
+Next routine visit in Nov.
+R. Ainsley MD

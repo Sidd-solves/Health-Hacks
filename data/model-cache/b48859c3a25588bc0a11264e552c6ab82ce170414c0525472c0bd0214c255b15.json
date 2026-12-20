@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-12-12T15:18:14.943Z",
+ "output": {
+  "user_id": "usr_amara_chen",
+  "team": "Primary Care - Maple Street",
+  "reason": "Dr. Amara Chen authored the progress note and ordered the TSH (Plan: TSH, free T4). The same note records the TSH result as received and reviewed, so ownership of the original order is clear.",
+  "quote": "Plan: TSH, free T4."
+ }
+}

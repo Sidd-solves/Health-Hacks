@@ -1,0 +1,21 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-28T18:27:26.825Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_8a4b491a7adb3a6b",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "I called twice and they had no appointments available."
+    ],
+    "explanation": "Patient message says she received a reminder about the follow-up CT but could not get an appointment. No CT was performed or booked, so it is not scheduled_only and does not satisfy the task. The task remains open and the patient is asking for guidance.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

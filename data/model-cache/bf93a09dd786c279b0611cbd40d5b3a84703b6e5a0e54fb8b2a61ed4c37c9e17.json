@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-29T23:54:01.921Z",
+ "output": {
+  "user_id": "usr_evelyn_osei",
+  "team": "Brookside Heart & Vascular",
+  "reason": "The visit note is authored by Dr. Evelyn Osei, who documents she will contact the patient with the echo results, so she is the documented responsible clinician for the TTE follow-up.",
+  "quote": "Will contact pt with echo results"
+ }
+}

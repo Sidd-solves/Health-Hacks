@@ -1,0 +1,136 @@
+{
+ "contextualize_result|Diagnostic mammogram": {
+  "descriptor": {
+   "modality": "mammogram",
+   "body_site": "breast",
+   "laterality": "left",
+   "exam_date": "2026-02-04",
+   "exam_date_quote": "Exam date/time: 02/04/2026 17:20",
+   "order_reference": "MAMMOGRAM, DIAGNOSTIC",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; probably benign focal asymmetry, left breast (BI-RADS 3). Short-interval follow-up diagnostic mammogram of the left breast is recommended in 6 months.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. Probably benign focal asymmetry, left breast (BI-RADS 3). Short-interval follow-up diagnostic mammogram of the left breast is recommended in 6 months."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Diagnostic mammogram": {
+  "findings": [
+   {
+    "description": "probably benign focal asymmetry, left breast (BI-RADS 3)",
+    "quote": "Breast: probably benign focal asymmetry in the left breast, upper outer quadrant.",
+    "location": "breast",
+    "laterality": "left",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Short-interval follow-up diagnostic mammogram of the left breast is recommended in 6 months.",
+     "modality": "mammogram",
+     "body_site": "breast",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 6 months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 6,
+      "max_value": null,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "contextualize_result|Follow-up diagnostic mammogram": {
+  "descriptor": {
+   "modality": "mammogram",
+   "body_site": "breast",
+   "laterality": "left",
+   "exam_date": "2026-08-04",
+   "exam_date_quote": "Exam date/time: 08/04/2026 11:00",
+   "order_reference": "MAMMOGRAM, DIAGNOSTIC",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "The left breast focal asymmetry is stable. BI-RADS 2. No further follow-up is needed.",
+  "summary_quotes": [
+   "1. The left breast focal asymmetry is stable. BI-RADS 2. No further follow-up is needed."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Follow-up diagnostic mammogram": {
+  "findings": [
+   {
+    "description": "The left breast focal asymmetry is stable. BI-RADS 2",
+    "quote": "The left breast focal asymmetry is stable. BI-RADS 2.",
+    "location": "breast",
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "No further follow-up is needed.",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "review_completion|Follow-up diagnostic mammogram": {
+  "assessments": [
+   {
+    "task_id": "$TASK[mammogram]",
+    "relation": "satisfies",
+    "quotes": [
+     "MAMMOGRAM, DIAGNOSTIC",
+     "Exam date/time: 08/04/2026 11:00"
+    ],
+    "explanation": "The recommended mammogram was performed on 08/04/2026.",
+    "performed_date": "2026-08-04",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Diagnostic mammogram": "Patient: ABARA, ROSALIND MRN: FIC-181043 DOB: 11/21/1952 PINECREST REGIONAL MEDICAL CENTER - DEPARTMENT OF RADIOLOGY MAM",
+  "Follow-up diagnostic mammogram": "Patient: ABARA, ROSALIND MRN: FIC-181043 DOB: 11/21/1952 Exam date/time: 08/04/2026 11:00 PINECREST REGIONAL MEDICAL CEN"
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "caseId": "gen-060",
+ "labeledBy": "generator",
+ "concerns": [],
+ "orders": [],
+ "resultLinks": [],
+ "evidence": [
+  {
+   "taskKey": "fu",
+   "documentFixtureId": "gen-060-d2",
+   "supports": "against"
+  }
+ ],
+ "barriers": [],
+ "conflicts": [],
+ "documentIssues": [],
+ "missingInfo": [],
+ "hedgedPhrases": [],
+ "findings": [
+  {
+   "documentFixtureId": "gen-060-d1",
+   "descriptionIncludes": "nodule",
+   "incidental": true,
+   "recommendation": {
+    "quote": "Recommend ultrasound-guided FNA biopsy within 4-6 weeks.",
+    "timing": {
+     "kind": "interval",
+     "min": {
+      "value": 4,
+      "unit": "weeks"
+     },
+     "max": {
+      "value": 6,
+      "unit": "weeks"
+     },
+     "window": [
+      "2025-12-23",
+      "2026-01-06"
+     ]
+    }
+   }
+  }
+ ],
+ "tasks": [
+  {
+   "key": "fu",
+   "kind": "follow_up_recommendation",
+   "titleIncludes": "FNA",
+   "expectations": [
+    {
+     "at": "2025-12-02",
+     "afterDocuments": [
+      "gen-060-d1"
+     ],
+     "outcome": "open",
+     "dueState": "upcoming"
+    },
+    {
+     "at": "2025-12-26",
+     "afterDocuments": [
+      "gen-060-d2"
+     ],
+     "outcome": "open",
+     "dueState": "due"
+    },
+    {
+     "at": "2026-03-01",
+     "afterDocuments": [],
+     "outcome": "open",
+     "dueState": "overdue"
+    }
+   ]
+  }
+ ],
+ "expectNoAlerts": false
+}

@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-30T18:17:37.563Z",
+ "output": {
+  "detected_type": "visit_note",
+  "patient_name": "Marcus Bell",
+  "patient_name_quote": "Patient: Marcus Bell",
+  "patient_dob": "1962-02-11",
+  "patient_dob_quote": "DOB: 02/11/1962",
+  "occurred": {
+   "date": "2026-09-02",
+   "quote": "Date of visit: 09/02/2026"
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Amara Chen, MD",
+  "author_quote": "Signed: Amara Chen, MD",
+  "organization": null,
+  "organization_quote": null,
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

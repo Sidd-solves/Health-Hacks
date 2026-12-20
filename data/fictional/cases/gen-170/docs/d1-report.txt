@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: LARSEN, MEI     MRN: FIC-773655     DOB: 02/13/1973
+
+BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY
+CT CHEST WITHOUT CONTRAST
+Exam date/time: 02/19/2026 14:48
+Ordering: Daniel Brooks, MD
+Interpreting: Omar Farouk, MD
+
+CLINICAL INDICATION: Cough and fever, eval pneumonia.
+COMPARISON: None.
+
+FINDINGS:
+Lungs: 8 mm solid nodule in the left upper lobe (series 3, image 44). No consolidation.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 8 mm solid nodule, left upper lobe. Recommend follow-up chest CT in 6 months.
+
+Dictated/signed: Omar Farouk, MD   02/19/2026 14:34

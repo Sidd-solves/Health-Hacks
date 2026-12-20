@@ -1,0 +1,44 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-12-01T03:18:53.373Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_1474e61428d2df0b",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "Exam: US PELVIS TRANSABDOMINAL AND TRANSVAGINAL"
+    ],
+    "explanation": "The completed exam was a pelvic ultrasound; the task requires an MRI of the abdomen with and without contrast for a left hepatic lobe lesion. Different modality and body site.",
+    "performed_date": "2026-06-02",
+    "review_date": null
+   },
+   {
+    "task_id": "task_cc7e9e389b778eb4",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "Exam: US PELVIS TRANSABDOMINAL AND TRANSVAGINAL",
+     "Reason: Menorrhagia"
+    ],
+    "explanation": "The document is a pelvic ultrasound appointment summary, not a CBC or ferritin lab recheck. No lab results are mentioned.",
+    "performed_date": "2026-06-02",
+    "review_date": null
+   },
+   {
+    "task_id": "task_b677fb7a100d18a4",
+    "relation": "partially_satisfies",
+    "quotes": [
+     "Referring: Lisa Moreno, MD (Gynecology)",
+     "Status: COMPLETED (arrived 09:02, exam completed 09:48)",
+     "Report sent to referring provider."
+    ],
+    "explanation": "A pelvic ultrasound ordered by Dr. Lisa Moreno (Gynecology) was completed, which suggests contact with Gynecology. However, this is an imaging appointment summary, not a gynecology consult note, and it does not show a gynecology visit or consult report was received.",
+    "performed_date": "2026-06-02",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

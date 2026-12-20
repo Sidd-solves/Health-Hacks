@@ -1,0 +1,32 @@
+{
+ "step": "ask",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "ask@1",
+ "recordedAt": "2026-11-30T04:05:29.945Z",
+ "output": {
+  "headline": "Only one follow-up is tracked: the MRI liver, owned by Maria Alvarez, NP. It is completed and verified, so nothing is open.",
+  "answered": true,
+  "lines": [
+   {
+    "text": "CareThread lists Maria Alvarez, NP as owner of the MRI follow-up. It is verified complete with no further reminders.",
+    "document_id": "doc_e637423e70649c65",
+    "quote": "Reviewed MRI liver 7/8 with patient by phone. Benign hemangioma confirmed; radiology recommends no further imaging."
+   },
+   {
+    "text": "Maria Alvarez, NP was the ordering clinician for the MRI.",
+    "document_id": "doc_7820754af9b5b948",
+    "quote": "Ordering: Maria Alvarez, NP"
+   },
+   {
+    "text": "Radiology recommended the MRI follow-up after the ultrasound.",
+    "document_id": "doc_f8f896eb939ece76",
+    "quote": "Recommend MRI liver with contrast in 3 months for confirmation."
+   },
+   {
+    "text": "The results note says no further liver follow-up is needed, so no other follow-up owner is assigned.",
+    "document_id": "doc_e637423e70649c65",
+    "quote": "No further follow-up needed for the liver lesion."
+   }
+  ]
+ }
+}

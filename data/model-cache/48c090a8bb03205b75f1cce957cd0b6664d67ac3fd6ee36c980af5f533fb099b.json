@@ -1,0 +1,20 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-12-12T15:17:39.058Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "decision",
+    "quote": "Reviewed and discussed with patient by phone 09/06/2026. No further testing.",
+    "description": "Documented decision that no further testing is needed after normal thyroid results were reviewed with the patient by phone on 09/06/2026."
+   },
+   {
+    "kind": "finding",
+    "quote": "TSH 2.1 mIU/L (0.4-4.5), free T4 1.2 ng/dL. Normal.",
+    "description": "Thyroid results resulted 09/05/2026 and documented as normal; the ordered tests were completed and reviewed, so no follow-up is needed."
+   }
+  ]
+ }
+}

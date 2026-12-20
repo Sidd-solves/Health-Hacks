@@ -1,0 +1,20 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-29T23:58:06.291Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "decision",
+    "quote": "No, we'll put the order in and the imaging center will call you.",
+    "description": "Plan for MRI scheduling: the clinic places the order and the imaging center will contact the patient. The patient needs to do nothing, so follow-up is needed to confirm the call and the scheduling."
+   },
+   {
+    "kind": "date",
+    "quote": "We'll recheck your thyroid level in about three months",
+    "description": "Thyroid recheck timing is about three months after the 10/14/2026 visit (the patient confirmed 'Three months'). No exact date is given."
+   }
+  ]
+ }
+}

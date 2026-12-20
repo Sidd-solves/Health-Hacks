@@ -1,0 +1,30 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+EASTGATE PRIMARY CARE
+Office Visit
+
+Pt: MENDEZ, AURELIO   DOB 05/08/1964   MRN FIC-712039
+Date: 10/05/2026   Provider: Fatima Rahimi, MD
+Interpreter: none needed (pt prefers English)
+
+CC: chest tightness w/ exertion
+
+HPI: 62M w/ T2DM, HTN, HLD, former smoker. ~6 wks of central chest tightness when carrying boxes up stairs at work (warehouse), resolves w/ rest in 3-4 min. No rest pain, no syncope. Some DOE. Sx not worsening in frequency. Brother had stent at 58.
+
+Meds: metformin 1000 BID, losartan 50, atorvastatin 20 (admits missing doses).
+
+Exam: BP 146/88 HR 78 BMI 31. Heart RRR no murmur. Lungs CTA. No edema. Pulses 2+.
+ECG in office: NSR 76, nonspecific ST-T changes inferior leads, no prior for comparison.
+
+A/P:
+1. Exertional chest tightness - c/w stable angina, intermediate-high pretest probability. No high-risk features today.
+   - Exercise stress echocardiogram via referral to Westside Cardiology, ideally in the next 2-4 weeks
+   - Start ASA 81 daily
+   - SL nitroglycerin 0.4 mg prn, instructions given
+   - Increase atorvastatin to 80 mg
+   - ED/911 precautions reviewed in detail (rest pain, pain > 15 min, syncope)
+2. HTN - above goal, recheck at f/u.
+3. T2DM - A1c 7.4 in Aug, cont metformin.
+
+RTC 4 wks.
+F. Rahimi MD

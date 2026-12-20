@@ -1,0 +1,47 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-28T18:32:16.673Z",
+ "output": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "chest",
+   "laterality": "none",
+   "exam_date": "2026-01-12",
+   "exam_date_quote": "Exam date/time: 01/12/2026 14:35",
+   "order_reference": "CT CHEST WITHOUT CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Noncontrast chest CT states no acute abnormality to explain the presenting symptoms and reports a 6 mm solid nodule in the left upper lobe, with a recommendation for follow-up chest CT in 6-12 months. No comparison exams were available.",
+  "summary_quotes": [
+   "No acute abnormality to explain the presenting symptoms.",
+   "6 mm solid nodule, left upper lobe. Recommend follow-up chest CT in 6-12 months."
+  ],
+  "values": [
+   {
+    "name": "Left upper lobe solid nodule size",
+    "value": "6 mm",
+    "unit": "mm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Lungs: 6 mm solid nodule in the left upper lobe (series 3, image 66)."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "No acute abnormality to explain the presenting symptoms; 6 mm solid nodule, left upper lobe, with follow-up chest CT recommended in 6-12 months.",
+   "author": "Ingrid Halvorsen, MD",
+   "quote": "6 mm solid nodule, left upper lobe. Recommend follow-up chest CT in 6-12 months."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

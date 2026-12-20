@@ -1,0 +1,20 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-29T23:47:36.341Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "decision",
+    "quote": "Advance directive discussed, pt will bring copy.",
+    "description": "Patient agreed to bring a copy of his advance directive to the practice; no date given. Follow-up is needed to confirm the copy was received."
+   },
+   {
+    "kind": "date",
+    "quote": "Colonoscopy 2021 normal, next 2031.",
+    "description": "Next colonoscopy is due in 2031."
+   }
+  ]
+ }
+}

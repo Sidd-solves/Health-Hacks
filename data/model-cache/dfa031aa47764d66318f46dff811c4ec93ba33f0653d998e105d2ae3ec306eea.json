@@ -1,0 +1,35 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-29T23:57:21.715Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "Reported \"small spot\" on outside brain MRI",
+    "status": "unclear",
+    "status_words": "only verbal results by phone",
+    "quote": "Patient does not have a copy (only verbal results by phone).",
+    "confidence": {
+     "level": "low",
+     "uncertainty": [
+      "ambiguous_language",
+      "missing_source_info"
+     ],
+     "would_resolve": "Retrieval and review of the outside MRI report from Summit Ridge Imaging"
+    }
+   }
+  ],
+  "orders": [],
+  "appointments": [],
+  "suggested_reasons": [],
+  "awaited_records": [
+   {
+    "description": "outside brain MRI report (08/20/2026, Summit Ridge Imaging; ordering: QuickPath Urgent Care)",
+    "quote": "Plan: retry portal 09/10; if still down, ask QuickPath Urgent Care (ordering site) whether they received the report.",
+    "source": "Summit Ridge Imaging"
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

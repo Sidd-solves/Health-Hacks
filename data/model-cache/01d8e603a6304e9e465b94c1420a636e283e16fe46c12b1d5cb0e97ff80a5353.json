@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-28T22:45:39.248Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "Recommend ultrasound-guided FNA biopsy in 4-6 weeks.",
+    "description": "The report recommends an ultrasound-guided FNA biopsy of the left thyroid nodule in 4-6 weeks. The earlier extraction recorded this only as part of the finding, so it needs its own follow-up item with a timeframe."
+   }
+  ]
+ }
+}

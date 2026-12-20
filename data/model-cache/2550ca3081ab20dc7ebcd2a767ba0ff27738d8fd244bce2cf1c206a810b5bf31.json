@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-30T02:25:20.720Z",
+ "output": {
+  "detected_type": "unknown",
+  "patient_name": null,
+  "patient_name_quote": null,
+  "patient_dob": null,
+  "patient_dob_quote": null,
+  "occurred": {
+   "date": null,
+   "quote": null
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": null,
+  "author_quote": null,
+  "organization": null,
+  "organization_quote": null,
+  "readability": "unreadable",
+  "unreadable_reason": "No text could be extracted from the image upload (OCR not available in this build).",
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

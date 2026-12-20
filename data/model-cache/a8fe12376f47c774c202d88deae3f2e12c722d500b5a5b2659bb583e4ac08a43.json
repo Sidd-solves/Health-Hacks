@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-30T00:15:52.225Z",
+ "output": {
+  "user_id": "usr_tobias_engel",
+  "team": "Riverbend Women's & Family Clinic",
+  "reason": "Dr. Tobias Engel ordered the CBC w/ diff in clinic and documented that he would call the patient with results, so he is responsible for the follow-up.",
+  "quote": "Will call w/ results."
+ }
+}

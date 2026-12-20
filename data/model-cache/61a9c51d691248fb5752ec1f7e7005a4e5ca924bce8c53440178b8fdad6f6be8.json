@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-29T23:55:33.494Z",
+ "output": {
+  "user_id": "usr_amara_chen",
+  "team": "Primary Care - Maple Street",
+  "reason": "Dr. Amara Chen wrote the follow-up visit plan containing this recommendation and was the ordering provider for the CT chest and CBC.",
+  "quote": "Supportive care, honey/tea, return if cough persists beyond 8 more weeks or new fever."
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "id": "gen-002",
+ "title": "Generated: due now, cxr",
+ "scenarios": [],
+ "split": "heldout",
+ "demoStartClock": "2026-01-29T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen002_ivanova",
+  "name": "Samuel Ivanova",
+  "dob": "1954-05-16",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-002-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Chest x-ray, 2 views",
+   "author": "Omar Farouk, MD",
+   "organization": "Northgate Medical Center",
+   "occurredAt": "2025-12-17T08:20:00.000Z",
+   "documentedAt": "2025-12-17T08:20:00.000Z",
+   "availableAt": "2025-12-17T08:20:00.000Z",
+   "receivedAt": "2025-12-17T08:20:30.000Z",
+   "sourceName": "Northgate Medical Center (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: due_now. Follow-up kind: cxr."
+}

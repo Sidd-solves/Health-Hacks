@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-29T23:49:30.307Z",
+ "output": {
+  "detected_type": "visit_note",
+  "patient_name": "Agnes Thornbury",
+  "patient_name_quote": "Pt: Agnes Thornbury",
+  "patient_dob": "1941-03-11",
+  "patient_dob_quote": "DOB 3/11/1941",
+  "occurred": {
+   "date": "2026-05-02T18:52",
+   "quote": "Arrival 05/02/2026 18:52"
+  },
+  "documented": {
+   "date": "2026-05-02T22:30",
+   "quote": "M. Feld MD  05/02/2026 22:30"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Marcus Feld, MD",
+  "author_quote": "Provider: Marcus Feld, MD",
+  "organization": "Saint Kilian Hospital - Emergency Department",
+  "organization_quote": "Saint Kilian Hospital - Emergency Department",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

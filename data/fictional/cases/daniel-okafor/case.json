@@ -1,0 +1,43 @@
+{
+  "id": "daniel-okafor",
+  "title": "Restraint: liver lesion follow-up properly completed; no alert at any time",
+  "scenarios": [2, 7],
+  "split": "tuning",
+  "patient": {
+    "id": "pat_daniel_okafor",
+    "name": "Daniel Okafor",
+    "dob": "1979-11-02",
+    "careTeam": [
+      { "userId": "usr_maria_alvarez", "name": "Maria Alvarez, NP", "role": "clinician", "team": "Northgate Internal Medicine" },
+      { "userId": "usr_jordan_pike", "name": "Jordan Pike", "role": "coordinator", "team": "Care Coordination" }
+    ],
+    "caregivers": []
+  },
+  "documents": [
+    {
+      "fixtureId": "okafor-d1", "file": "docs/d1-visit-note.txt", "type": "visit_note",
+      "title": "Progress note: RUQ discomfort", "author": "Maria Alvarez, NP", "organization": "Northgate Internal Medicine",
+      "occurredAt": "2026-03-30", "documentedAt": "2026-03-30", "availableAt": "2026-03-30",
+      "receivedAt": "2026-03-30T20:00:00.000Z", "sourceName": "Northgate EHR (demo data)"
+    },
+    {
+      "fixtureId": "okafor-d2", "file": "docs/d2-ultrasound.txt", "type": "imaging_report",
+      "title": "Ultrasound abdomen RUQ", "author": "Helen Brandt, MD", "organization": "Northgate Radiology",
+      "occurredAt": "2026-04-06", "documentedAt": "2026-04-06", "availableAt": "2026-04-06",
+      "receivedAt": "2026-04-06T18:00:00.000Z", "sourceName": "Northgate Radiology (demo data)"
+    },
+    {
+      "fixtureId": "okafor-d3", "file": "docs/d3-mri.txt", "type": "imaging_report",
+      "title": "MRI liver with and without contrast", "author": "Helen Brandt, MD", "organization": "Northgate Radiology",
+      "occurredAt": "2026-07-08", "documentedAt": "2026-07-08", "availableAt": "2026-07-08",
+      "receivedAt": "2026-07-08T19:00:00.000Z", "sourceName": "Northgate Radiology (demo data)"
+    },
+    {
+      "fixtureId": "okafor-d4", "file": "docs/d4-results-note.txt", "type": "visit_note",
+      "title": "Results note: MRI liver reviewed", "author": "Maria Alvarez, NP", "organization": "Northgate Internal Medicine",
+      "occurredAt": "2026-07-15", "documentedAt": "2026-07-15", "availableAt": "2026-07-15",
+      "receivedAt": "2026-07-15T21:00:00.000Z", "sourceName": "Northgate EHR (demo data)"
+    }
+  ],
+  "notes": "Negative control. The ultrasound recommends MRI in 3 months; the MRI happened on time and states no further follow-up; the clinician documented review. CareThread must raise nothing at any clock time."
+}

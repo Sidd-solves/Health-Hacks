@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-30T03:59:17.222Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "finding",
+    "quote": "There is a 7 mm solid nodule in the left lower lobe (series 4, image 88), not seen on prior imaging.",
+    "description": "New 7 mm solid left lower lobe nodule, not on prior imaging, in a former smoker. It is not mentioned in the impression that was received, and no follow-up recommendation appears. The remainder of the report was not received, so the nodule may need follow-up or clarification."
+   }
+  ]
+ }
+}

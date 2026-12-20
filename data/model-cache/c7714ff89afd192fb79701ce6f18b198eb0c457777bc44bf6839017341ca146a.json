@@ -1,0 +1,89 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-29T23:48:42.031Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "Fatigue - shift-work sleep disruption",
+    "status": "suspected",
+    "status_words": "most likely shift-work sleep disruption",
+    "quote": "Fatigue - most likely shift-work sleep disruption; rule out thyroid/metabolic cause.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   },
+   {
+    "label": "Rule out thyroid/metabolic cause",
+    "status": "investigating",
+    "status_words": "rule out thyroid/metabolic cause",
+    "quote": "Fatigue - most likely shift-work sleep disruption; rule out thyroid/metabolic cause.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   },
+   {
+    "label": "Family hx of premature CAD - never screened",
+    "status": "established",
+    "status_words": "Family hx of premature CAD - never screened",
+    "quote": "Family hx of premature CAD - never screened.",
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language"
+     ],
+     "would_resolve": "Clarify whether this is a family-history risk factor only; no patient diagnosis of CAD is stated."
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "TSH",
+    "kind": "test",
+    "quote": "Labs: TSH, CMP, fasting lipid panel (pt will go Fri AM before shift)",
+    "reason_quote": "rule out thyroid/metabolic cause",
+    "reason": "rule out thyroid/metabolic cause of fatigue",
+    "concern_labels": [
+     "Rule out thyroid/metabolic cause"
+    ],
+    "ordered_date": "2026-06-03",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   },
+   {
+    "label": "CMP",
+    "kind": "test",
+    "quote": "Labs: TSH, CMP, fasting lipid panel (pt will go Fri AM before shift)",
+    "reason_quote": "rule out thyroid/metabolic cause",
+    "reason": "rule out thyroid/metabolic cause of fatigue",
+    "concern_labels": [
+     "Rule out thyroid/metabolic cause"
+    ],
+    "ordered_date": "2026-06-03",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   },
+   {
+    "label": "Fasting lipid panel",
+    "kind": "test",
+    "quote": "Labs: TSH, CMP, fasting lipid panel (pt will go Fri AM before shift)",
+    "reason_quote": "Family hx of premature CAD - never screened.",
+    "reason": "family history of premature CAD, never screened",
+    "concern_labels": [
+     "Family hx of premature CAD - never screened"
+    ],
+    "ordered_date": "2026-06-03",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ }
+}

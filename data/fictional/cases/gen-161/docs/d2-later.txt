@@ -1,0 +1,15 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: OKAFOR, MEI     MRN: FIC-181470     DOB: 05/13/1955
+Exam date/time: 12/27/2025 11:00
+
+RIVERBEND OUTPATIENT IMAGING - DEPARTMENT OF RADIOLOGY
+XR CHEST 2 VIEWS
+Ordering: Raj Patel, MD
+
+COMPARISON: XR CHEST 2 VIEWS 11/08/2025.
+
+FINDINGS:
+Interval resolution of the left lower lobe opacity.
+
+IMPRESSION:
+1. Interval resolution of the left lower lobe opacity. No further follow-up is needed.

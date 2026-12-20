@@ -1,0 +1,25 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-30T00:15:28.358Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "order",
+    "quote": "signed release today; records request faxed to Desert Vista Imaging for the March 2026 report and images",
+    "description": "Records request for outside March 2026 imaging report and images was sent; the response is pending and needs to be tracked and received."
+   },
+   {
+    "kind": "decision",
+    "quote": "Will decide on f/u once report reviewed.",
+    "description": "Follow-up plan for the possible pancreatic finding is deferred until the outside report is obtained and reviewed."
+   },
+   {
+    "kind": "finding",
+    "quote": "a little something on the pancreas to keep an eye on",
+    "description": "Patient-recalled statement from outside imaging that her home doctor should follow up. Report is unavailable, so the finding is unverified."
+   }
+  ]
+ }
+}

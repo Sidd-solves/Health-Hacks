@@ -1,0 +1,54 @@
+{
+ "contextualize_result|Ultrasound thyroid": {
+  "descriptor": {
+   "modality": "ultrasound",
+   "body_site": "thyroid",
+   "laterality": "left",
+   "exam_date": "2025-12-02",
+   "exam_date_quote": "Exam date/time: 12/02/2025 11:05",
+   "order_reference": "ULTRASOUND THYROID",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; 2.1 cm TI-RADS 4 nodule, left thyroid lobe. No follow-up needed.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. 2.1 cm TI-RADS 4 nodule, left thyroid lobe. No follow-up imaging is needed for this finding."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Ultrasound thyroid": {
+  "findings": [
+   {
+    "description": "2.1 cm TI-RADS 4 nodule, left thyroid lobe",
+    "quote": "Thyroid: 2.1 cm solid hypoechoic nodule in the left lobe (TI-RADS 4).",
+    "location": "thyroid",
+    "laterality": "left",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "No follow-up imaging is needed for this finding.",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Ultrasound thyroid": "Patient: MBEKI, TOMASZ MRN: FIC-226176 DOB: 11/19/1950 NORTHGATE MEDICAL CENTER - DEPARTMENT OF RADIOLOGY ULTRASOUND THY"
+ }
+}

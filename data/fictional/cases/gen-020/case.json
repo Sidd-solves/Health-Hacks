@@ -1,0 +1,56 @@
+{
+ "id": "gen-020",
+ "title": "Generated: wrong side, renal",
+ "scenarios": [],
+ "split": "heldout",
+ "demoStartClock": "2026-11-26T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen020_andersen",
+  "name": "Zainab Andersen",
+  "dob": "1983-03-10",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-020-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "CT abdomen and pelvis with contrast",
+   "author": "Marcus Webb, MD",
+   "organization": "Lakeview Imaging Center",
+   "occurredAt": "2026-04-20T12:48:00.000Z",
+   "documentedAt": "2026-04-20T12:34:00.000Z",
+   "availableAt": "2026-04-20T12:34:00.000Z",
+   "receivedAt": "2026-04-20T12:34:30.000Z",
+   "sourceName": "Lakeview Imaging Center (demo data)"
+  },
+  {
+   "fixtureId": "gen-020-d2",
+   "file": "docs/d2-later.txt",
+   "type": "imaging_report",
+   "title": "Renal ultrasound follow-up, right",
+   "author": "Samuel Okoro, MD",
+   "organization": "Lakeview Imaging Center",
+   "occurredAt": "2026-10-21T11:00:00.000Z",
+   "documentedAt": "2026-10-21T13:00:00.000Z",
+   "availableAt": "2026-10-21T13:00:00.000Z",
+   "receivedAt": "2026-10-21T13:30:00.000Z",
+   "sourceName": "Lakeview Imaging Center (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: wrong_side. Follow-up kind: renal."
+}

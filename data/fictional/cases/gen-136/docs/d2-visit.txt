@@ -1,0 +1,12 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: KAUR, PRIYA     MRN: FIC-211758     DOB: 06/11/1966
+Date of visit: 10/21/2026
+
+CEDAR HOLLOW HOSPITAL - OUTPATIENT CLINIC
+VISIT NOTE
+
+Reason for visit: blood pressure follow-up.
+
+Assessment: hypertension, controlled. Plan: continue lisinopril.
+
+Signed: Thomas Whitfield, MD

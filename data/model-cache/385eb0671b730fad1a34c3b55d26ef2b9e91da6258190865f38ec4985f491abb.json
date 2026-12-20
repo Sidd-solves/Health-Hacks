@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-30T02:17:15.690Z",
+ "output": {
+  "user_id": "usr_maria_alvarez",
+  "team": "Northgate Internal Medicine",
+  "reason": "Maria Alvarez, NP is documented as the ordering clinician on the MRI report that contains the adrenal CT recommendation. Her 07/15/2026 results note addresses only the liver lesion and does not mention the adrenal nodule, so no one else is documented as responsible.",
+  "quote": "Ordering: Maria Alvarez, NP"
+ }
+}

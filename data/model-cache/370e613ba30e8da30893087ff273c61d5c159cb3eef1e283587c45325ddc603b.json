@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-12-01T03:17:34.131Z",
+ "output": {
+  "detected_type": "lab_report",
+  "patient_name": "CARTER, DENISE",
+  "patient_name_quote": "Patient: CARTER, DENISE DOB: 07/22/1965",
+  "patient_dob": "1965-07-22",
+  "patient_dob_quote": "DOB: 07/22/1965",
+  "occurred": {
+   "date": "2026-04-07T07:55",
+   "quote": "Collected: 04/07/2026 07:55"
+  },
+  "documented": {
+   "date": "2026-04-07T15:20",
+   "quote": "Reported: 04/07/2026 15:20"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": null,
+  "author_quote": null,
+  "organization": "Lakeshore Clinical Laboratory",
+  "organization_quote": "LAKESHORE CLINICAL LABORATORY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": true,
+  "incomplete_reason": "Fax header shows page P.04/08, so this is page 4 of 8 and other pages are not included.",
+  "embedded_instructions": []
+ }
+}

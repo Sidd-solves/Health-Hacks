@@ -1,0 +1,47 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-29T23:48:18.413Z",
+ "output": {
+  "descriptor": {
+   "modality": "ultrasound",
+   "body_site": "right breast, targeted",
+   "laterality": "right",
+   "exam_date": "2026-08-18",
+   "exam_date_quote": "DATE OF EXAM: 08/18/2026",
+   "order_reference": "ULTRASOUND RIGHT BREAST, TARGETED",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Targeted right breast ultrasound at the site of a palpable lump (7 o'clock) shows an 11 x 8 x 9 mm structure described as consistent with a simple cyst, assessed as BI-RADS 2 - Benign. No solid mass or suspicious right axillary lymph nodes are described; no specific follow-up is recommended for the cyst.",
+  "summary_quotes": [
+   "ASSESSMENT: BI-RADS 2 - Benign. Simple cyst, right breast 7 o'clock, corresponding to the palpable lump.",
+   "RECOMMENDATION: No specific follow-up for this cyst. Aspiration can be performed if it remains symptomatic."
+  ],
+  "values": [
+   {
+    "name": "Cyst size, right breast 7 o'clock",
+    "value": "11 x 8 x 9 mm",
+    "unit": "mm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "11 x 8 x 9 mm anechoic, circumscribed oval structure with posterior acoustic enhancement and imperceptible wall, consistent with a simple cyst"
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "BI-RADS 2 - Benign. Simple cyst, right breast 7 o'clock, corresponding to the palpable lump.",
+   "author": "Thaddeus Moreau, MD",
+   "quote": "ASSESSMENT: BI-RADS 2 - Benign. Simple cyst, right breast 7 o'clock, corresponding to the palpable lump."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

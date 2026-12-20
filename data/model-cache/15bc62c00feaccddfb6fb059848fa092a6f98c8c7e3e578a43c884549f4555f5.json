@@ -1,0 +1,30 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-29T23:49:59.627Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "Amoxicillin-clavulanate 875 mg BID x 7d + doxycycline 100 mg BID x 7d",
+    "description": "Outpatient antibiotic treatment course for pneumonia: amoxicillin-clavulanate plus doxycycline, 7 days each."
+   },
+   {
+    "kind": "recommendation",
+    "quote": "ED precautions reviewed (SOB, confusion, SpO2 < 90 on home pulse ox)",
+    "description": "Return/ED precautions given: shortness of breath, confusion, or home SpO2 below 90 should prompt ED evaluation."
+   },
+   {
+    "kind": "decision",
+    "quote": "Safe for outpatient tx.",
+    "description": "Documented decision to treat pneumonia as an outpatient based on CURB-65 = 1."
+   },
+   {
+    "kind": "recommendation",
+    "quote": "PCP Dr. Goldfarb notified via fax",
+    "description": "PCP notified by fax; no follow-up visit or repeat imaging is documented, and receipt is not confirmed."
+   }
+  ]
+ }
+}

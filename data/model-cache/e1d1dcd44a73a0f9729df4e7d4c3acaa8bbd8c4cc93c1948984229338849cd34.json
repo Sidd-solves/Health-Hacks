@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-12-01T03:17:57.785Z",
+ "output": {
+  "user_id": "usr_amara_chen",
+  "team": "Primary Care - Maple Street",
+  "reason": "Dr. Amara Chen is documented as the ordering provider for the CT chest with contrast and authored the visit notes that requested it, so she is the clear owner of the follow-up on the missing result.",
+  "quote": "Ordering provider: Amara Chen, MD Order date: 04/06/2026 16:40"
+ }
+}

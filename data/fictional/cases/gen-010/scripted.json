@@ -1,0 +1,86 @@
+{
+ "contextualize_result|Ultrasound thyroid": {
+  "descriptor": {
+   "modality": "ultrasound",
+   "body_site": "thyroid",
+   "laterality": "left",
+   "exam_date": "2025-12-10",
+   "exam_date_quote": "Exam date/time: 12/10/2025 15:35",
+   "order_reference": "ULTRASOUND THYROID",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; 1.6 cm TI-RADS 4 nodule, left thyroid lobe. Recommend ultrasound-guided FNA biopsy within 4-6 weeks.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. 1.6 cm TI-RADS 4 nodule, left thyroid lobe. Recommend ultrasound-guided FNA biopsy within 4-6 weeks."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Ultrasound thyroid": {
+  "findings": [
+   {
+    "description": "1.6 cm TI-RADS 4 nodule, left thyroid lobe",
+    "quote": "Thyroid: 1.6 cm solid hypoechoic nodule in the left lobe (TI-RADS 4).",
+    "location": "thyroid",
+    "laterality": "left",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend ultrasound-guided FNA biopsy within 4-6 weeks.",
+     "modality": "biopsy",
+     "body_site": "thyroid",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "within 4-6 weeks",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 4,
+      "max_value": 6,
+      "unit": "weeks",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "find_barriers|Portal message: follow-up scan": {
+  "barriers": [
+   {
+    "kind": "language",
+    "quote": "The letter about the scan was in English and I could not read it.",
+    "speaker": "patient",
+    "task_id": "$TASK[FNA]",
+    "next_action": null
+   }
+  ],
+  "patient_says_already_done": [],
+  "patient_questions": [],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Ultrasound thyroid": "Patient: PARK, LUCIA MRN: FIC-557966 DOB: 03/05/1972 RIVERBEND OUTPATIENT IMAGING - DEPARTMENT OF RADIOLOGY ULTRASOUND T",
+  "Portal message: follow-up scan": "From: Lucia Park (patient, MRN FIC-557966) Sent: 01/07/2026 PATIENT PORTAL MESSAGE Subject: follow-up scan Hello, I got "
+ }
+}

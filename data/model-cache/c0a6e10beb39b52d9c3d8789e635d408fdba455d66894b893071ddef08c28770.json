@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-29T23:52:30.702Z",
+ "output": {
+  "user_id": "usr_nkechi_obi",
+  "team": "Clearwater Rheumatology",
+  "reason": "Dr. Nkechi Obi is documented as the referring clinician who ordered the HRCT chest; the report recommends the follow-up HRCT and PFTs. No document names anyone else as responsible for arranging it.",
+  "quote": "Referring: Nkechi Obi, MD (Rheumatology)"
+ }
+}

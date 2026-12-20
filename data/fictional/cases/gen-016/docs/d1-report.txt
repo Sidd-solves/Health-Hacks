@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: KAUR, RAUL     MRN: FIC-791466     DOB: 03/21/1981
+
+CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY
+CT ABDOMEN AND PELVIS WITH IV CONTRAST
+Exam date/time: 01/29/2026 16:48
+Ordering: Thomas Whitfield, MD
+Interpreting: Julia Tanaka, MD
+
+CLINICAL INDICATION: Right upper quadrant pain.
+COMPARISON: None.
+
+FINDINGS:
+Liver: 2.1 cm indeterminate hypodense lesion in hepatic segment 8.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 2.1 cm indeterminate hypodense liver lesion, segment 8. Recommend MRI of the liver in 3 months for characterization.
+
+Dictated/signed: Julia Tanaka, MD   01/29/2026 16:34

@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-28T18:32:08.779Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "JENSEN, ADAEZE",
+  "patient_name_quote": "Patient: JENSEN, ADAEZE",
+  "patient_dob": "1979-03-24",
+  "patient_dob_quote": "DOB: 03/24/1979",
+  "occurred": {
+   "date": "2025-11-09T14:48",
+   "quote": "Exam date/time: 11/09/2025 14:48"
+  },
+  "documented": {
+   "date": "2025-11-09T14:34",
+   "quote": "Dictated/signed: Marcus Webb, MD   11/09/2025 14:34"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Marcus Webb, MD",
+  "author_quote": "Interpreting: Marcus Webb, MD",
+  "organization": "CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY",
+  "organization_quote": "CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

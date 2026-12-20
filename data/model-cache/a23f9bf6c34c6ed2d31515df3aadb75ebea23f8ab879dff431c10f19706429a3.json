@@ -1,0 +1,50 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-30T00:14:29.809Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "order",
+    "quote": "Start ASA 81 daily",
+    "description": "New medication ordered: aspirin 81 mg daily"
+   },
+   {
+    "kind": "order",
+    "quote": "SL nitroglycerin 0.4 mg prn, instructions given",
+    "description": "Sublingual nitroglycerin prescribed as needed"
+   },
+   {
+    "kind": "order",
+    "quote": "Increase atorvastatin to 80 mg",
+    "description": "Statin dose increase from 20 mg to 80 mg"
+   },
+   {
+    "kind": "date",
+    "quote": "ideally in the next 2-4 weeks",
+    "description": "Target timeframe for the stress echocardiogram"
+   },
+   {
+    "kind": "date",
+    "quote": "RTC 4 wks.",
+    "description": "Return visit in 4 weeks"
+   },
+   {
+    "kind": "recommendation",
+    "quote": "HTN - above goal, recheck at f/u.",
+    "description": "BP above goal; recheck at follow-up visit"
+   },
+   {
+    "kind": "finding",
+    "quote": "nonspecific ST-T changes inferior leads, no prior for comparison",
+    "description": "ECG abnormality with no prior ECG available for comparison"
+   },
+   {
+    "kind": "barrier",
+    "quote": "atorvastatin 20 (admits missing doses)",
+    "description": "Patient admits missing statin doses (medication adherence concern)"
+   }
+  ]
+ }
+}

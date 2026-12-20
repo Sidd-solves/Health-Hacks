@@ -1,0 +1,45 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-12-01T01:22:53.638Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "Lung nodule, RML 6 mm (09/2025) - recommend follow-up CT in 6 months",
+    "description": "Follow-up CT for the RML 6 mm nodule was recommended at 6 months from 09/2025, so it appears overdue by the 08/12/2026 visit. The A/P does not address it and no order or date is documented."
+   },
+   {
+    "kind": "order",
+    "quote": "topical diclofenac",
+    "description": "Topical diclofenac was started for knee OA."
+   },
+   {
+    "kind": "recommendation",
+    "quote": "home quad-strengthening handout",
+    "description": "A home quad-strengthening exercise handout was given for knee OA."
+   },
+   {
+    "kind": "recommendation",
+    "quote": "limit oral NSAIDs given BP",
+    "description": "The patient was advised to limit oral NSAIDs because of blood pressure. He has been taking OTC naproxen."
+   },
+   {
+    "kind": "decision",
+    "quote": "X-ray if not improving.",
+    "description": "A conditional knee X-ray was planned if symptoms do not improve. No order has been placed."
+   },
+   {
+    "kind": "date",
+    "quote": "RTC 3 months.",
+    "description": "Return to clinic in 3 months."
+   },
+   {
+    "kind": "decision",
+    "quote": "HTN at goal-ish, continue amlodipine.",
+    "description": "Decision to continue amlodipine 5 mg for hypertension."
+   }
+  ]
+ }
+}

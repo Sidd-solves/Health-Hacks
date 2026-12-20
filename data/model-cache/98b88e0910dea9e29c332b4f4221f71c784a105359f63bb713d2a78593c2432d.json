@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-12-12T15:17:35.984Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "order",
+    "quote": "Start B12 1000 mcg daily.",
+    "description": "Medication start documented by A. Chen, MD: B12 1000 mcg daily. Not captured in the already extracted items (only the recheck was)."
+   }
+  ]
+ }
+}

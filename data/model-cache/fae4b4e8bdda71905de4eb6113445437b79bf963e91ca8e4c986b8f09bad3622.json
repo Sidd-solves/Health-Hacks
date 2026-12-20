@@ -1,0 +1,23 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-29T23:43:29.597Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_05c9b9070eac6050",
+    "relation": "satisfies",
+    "quotes": [
+     "CT CHEST WITHOUT CONTRAST - FOLLOW-UP",
+     "Exam date: 03/16/2026 09:05",
+     "The previously seen 6 mm RML nodule has completely resolved."
+    ],
+    "explanation": "A follow-up CT chest was performed on 03/16/2026, about 6 months after the 09/10/2025 CT. It re-imaged the same RML nodule and found it resolved. The radiologist's statement that no further imaging is needed is part of the radiology report and is not a separate clinician review, so this is satisfies rather than clinician_reviewed_complete.",
+    "performed_date": "2026-03-16",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

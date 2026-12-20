@@ -1,0 +1,26 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-12-01T03:34:48.665Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "Type 2 diabetes",
+    "status": "established",
+    "status_words": "Type 2 diabetes.",
+    "quote": "Type 2 diabetes. A1c on 4/2 was 9.4 %, above goal.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [],
+  "appointments": [],
+  "suggested_reasons": [],
+  "awaited_records": [],
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-29T23:49:55.050Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "Community-acquired pneumonia, RLL",
+    "status": "established",
+    "status_words": "Community-acquired pneumonia, RLL (clinical + CXR)",
+    "quote": "Assessment: Community-acquired pneumonia, RLL (clinical + CXR).",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "CXR 2 view (PA/lat)",
+    "kind": "imaging",
+    "quote": "Orders: CXR 2 view (PA/lat) - done in clinic, read by NorthStar Teleradiology",
+    "reason_quote": null,
+    "reason": null,
+    "concern_labels": [],
+    "ordered_date": "2026-04-07",
+    "status_words": "done in clinic",
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [],
+  "suggested_reasons": [
+   {
+    "order_label": "CXR 2 view (PA/lat)",
+    "text": "Likely to evaluate cough, fever and pleuritic chest pain for pneumonia (interpretation; not stated as the reason in the order)."
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

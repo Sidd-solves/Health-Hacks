@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: FRIEDMAN, PRIYA     MRN: FIC-433398     DOB: 05/27/1952
+
+LAKEVIEW IMAGING CENTER - DEPARTMENT OF RADIOLOGY
+MAMMOGRAM, DIAGNOSTIC
+Exam date/time: 09/03/2025 13:35
+Ordering: Thomas Whitfield, MD
+Interpreting: Omar Farouk, MD
+
+CLINICAL INDICATION: Callback from screening.
+COMPARISON: None.
+
+FINDINGS:
+Breast: probably benign focal asymmetry in the left breast, upper outer quadrant.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. Probably benign focal asymmetry, left breast (BI-RADS 3). Short-interval follow-up diagnostic mammogram of the left breast is recommended in 6 months.
+
+Dictated/signed: Omar Farouk, MD   09/03/2025 13:27

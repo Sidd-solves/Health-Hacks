@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-12-12T15:18:13.122Z",
+ "output": {
+  "user_id": null,
+  "team": null,
+  "reason": "The imaging report was signed by the radiologist (Owen Park, MD), who is not on the care team list. It recommends PET/CT but does not name an ordering clinician or anyone responsible for arranging it. The fax header mentions Maple St Primary Care as the sender, but that does not identify a responsible individual, so ownership is unclear.",
+  "quote": null
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-29T23:45:10.003Z",
+ "output": {
+  "descriptor": {
+   "modality": "colonoscopy",
+   "body_site": "colon",
+   "laterality": "none",
+   "exam_date": "2025-03-18",
+   "exam_date_quote": "Date of service: 03/18/2025",
+   "order_reference": null,
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Colonoscopy reached the cecum but bowel prep was POOR, and the report states the exam was inadequate. No polyps or masses were seen in the visualized mucosa, but small lesions cannot be excluded given prep quality. Repeat colonoscopy in 1 year with an extended prep is recommended.",
+  "summary_quotes": [
+   "Impression: Inadequate exam due to poor bowel preparation.",
+   "No polyps or masses seen in the visualized mucosa; small lesions cannot be excluded given prep quality.",
+   "Repeat colonoscopy in 1 year due to inadequate bowel preparation, with an extended (2-day) prep and anti-nausea medication."
+  ],
+  "values": [
+   {
+    "name": "Boston Bowel Prep Scale",
+    "value": "1-2-1 (total 4)",
+    "unit": null,
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Bowel prep: POOR. Boston Bowel Prep Scale 1-2-1 (total 4)."
+   },
+   {
+    "name": "Withdrawal time",
+    "value": "9",
+    "unit": "min",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Withdrawal time 9 min."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "Inadequate exam due to poor bowel preparation.",
+   "author": "Rafael Ostrowski, MD",
+   "quote": "Impression: Inadequate exam due to poor bowel preparation."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

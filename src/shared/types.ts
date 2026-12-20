@@ -38,7 +38,8 @@ export type AIStep =
   | "review_completion"
   | "propose_escalation"
   | "find_barriers"
-  | "prepare_action";
+  | "prepare_action"
+  | "judge_concern_status";
 
 /** Points at the exact text a statement came from. Powers click-to-source. */
 export interface Citation {
@@ -139,6 +140,15 @@ export interface Patient {
 
 export type ConcernStatus = "suspected" | "investigating" | "established" | "previously_considered" | "not_pursued" | "unclear";
 
+export interface ConcernStep {
+  documentId: ID;
+  at: ISODate; // when the document says it happened
+  status: ConcernStatus;
+  citation: Citation; // the words that set this status
+  reason: string; // plain-words rule that decided it
+  by: "rules" | "ai"; // rulebook decided, or the AI judge on a borderline case
+}
+
 export interface Concern {
   id: ID;
   label: string; // "Evaluate for pulmonary nodule", never upgraded to a diagnosis
@@ -146,6 +156,10 @@ export interface Concern {
   provenance: Provenance;
   citations: Citation[];
   confidence: Confidence;
+  /** Why the current status (optional; added 2026-11-30). */
+  statusReason?: { text: string; by: "rules" | "ai" };
+  /** How the question moved, one step per record that spoke to it (optional; added 2026-11-30). */
+  history?: ConcernStep[];
 }
 
 export interface Order {
@@ -301,6 +315,12 @@ export interface ProposedAction {
   /** Draft is not sent, sent is not delivered, delivered is not read. */
   state: "proposed" | "edited" | "approved" | "rejected" | "deferred" | "sent" | "delivered" | "acknowledged";
   delivery?: { system: string; at: ISODate; simulated: boolean };
+  /**
+   * A patient explanation written before its follow-up changed (proof arrived, a clinician decided,
+   * it was reopened, its timing or a cited report changed): why it no longer matches the case.
+   * It cannot be approved, and the patient view never shows it as current.
+   */
+  outdated?: string;
 }
 
 export type ActionDecision =
@@ -322,7 +342,7 @@ export interface ClarifyingQuestion {
 
 export type CaseEventType =
   | "document.received" | "document.confirmed" | "document.amended" | "document.failed"
-  | "extraction.completed" | "extraction.corrected"
+  | "extraction.completed" | "extraction.corrected" | "review.resolved"
   | "concern.added" | "concern.updated"
   | "result.linked" | "result.reviewed"
   | "finding.added"
@@ -418,7 +438,7 @@ export interface WorklistRow {
 /** What the patient/caregiver view gets. Filtered on the server: approved content only. */
 export interface PatientView {
   patientId: ID;
-  nextSteps: { title: string; why: string; timing?: string; appointment?: { at: ISODate; where: string }; instructions?: string }[];
+  nextSteps: { taskId?: ID; title: string; why: string; timing?: string; appointment?: { at: ISODate; where: string }; instructions?: string }[];
   contact: { name: string; how: string };
   documentsNeeded: string[];
 }

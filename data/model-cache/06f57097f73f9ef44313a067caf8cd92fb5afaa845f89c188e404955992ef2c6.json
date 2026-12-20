@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-29T23:42:51.052Z",
+ "output": {
+  "detected_type": "correspondence",
+  "patient_name": "Rafael Montenegro",
+  "patient_name_quote": "Patient: Rafael Montenegro",
+  "patient_dob": null,
+  "patient_dob_quote": "DOB 12/03/1990",
+  "occurred": {
+   "date": null,
+   "quote": null
+  },
+  "documented": {
+   "date": "2026-06-03T16:48",
+   "quote": "Date: 06/03/2026 16:48"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Darnell Brooks, Referral Coordinator",
+  "author_quote": "Staff: Darnell Brooks, Referral Coordinator",
+  "organization": "Brightwater Community Clinic",
+  "organization_quote": "Brightwater Community Clinic",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-29T23:43:49.725Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "RML nodule",
+    "status": "established",
+    "status_words": "Lung nodule, RML 6 mm (09/2025) - recommend follow-up CT in 6 months",
+    "quote": "4. Lung nodule, RML 6 mm (09/2025) - recommend follow-up CT in 6 months",
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "unclear_timing"
+     ],
+     "would_resolve": "Documentation of whether the follow-up CT was ordered or done"
+    }
+   },
+   {
+    "label": "R knee osteoarthritis",
+    "status": "suspected",
+    "status_words": "R knee OA, likely medial compartment",
+    "quote": "R knee OA, likely medial compartment: home quad-strengthening handout; topical diclofenac; limit oral NSAIDs given BP.",
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "ambiguous_language"
+     ],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [],
+  "appointments": [],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ }
+}

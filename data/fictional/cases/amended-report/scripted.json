@@ -1,0 +1,180 @@
+{
+ "extract_concerns|GYN problem visit: pelvic pressure, spotting": {
+  "concerns": [
+   {
+    "label": "Rule out ovarian cyst / structural cause",
+    "status": "investigating",
+    "status_words": "r/o ovarian cyst / structural cause",
+    "quote": "Pelvic pressure, adnexal fullness, IMB - perimenopausal changes most likely, r/o ovarian cyst / structural cause.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "Pelvic US, transabdominal + transvaginal",
+    "kind": "imaging",
+    "quote": "Pelvic US, transabdominal + transvaginal",
+    "reason_quote": "Pelvic pressure, adnexal fullness, IMB - perimenopausal changes most likely, r/o ovarian cyst / structural cause.",
+    "reason": "pelvic pressure, adnexal fullness, intermenstrual bleeding",
+    "concern_labels": [
+     "Rule out ovarian cyst / structural cause"
+    ],
+    "ordered_date": "2026-04-28",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ },
+ "contextualize_result|US pelvis (original report)": {
+  "descriptor": {
+   "modality": "ultrasound",
+   "body_site": "pelvis",
+   "laterality": "none",
+   "exam_date": "2026-05-04",
+   "exam_date_quote": "EXAM DATE: 05/04/2026",
+   "order_reference": "US PELVIS TRANSABDOMINAL AND TRANSVAGINAL",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "2.8 cm simple right ovarian cyst, almost certainly physiologic per the report; no follow-up imaging needed. Normal uterus and endometrium.",
+  "summary_quotes": [
+   "1. 2.8 cm simple right ovarian cyst. In a premenopausal patient this is almost certainly physiologic. No follow-up imaging is needed."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [
+   {
+    "concern_label": "Rule out ovarian cyst / structural cause",
+    "report_words": "2.8 cm simple right ovarian cyst."
+   }
+  ],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|US pelvis (original report)": {
+  "findings": [
+   {
+    "description": "2.8 cm simple right ovarian cyst",
+    "quote": "Contains a 2.8 x 2.4 x 2.5 cm anechoic, thin-walled cyst with posterior acoustic enhancement.",
+    "location": "right ovary",
+    "laterality": "right",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "No follow-up imaging is needed.",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "review_completion|Result note: pelvic ultrasound": {
+  "assessments": [
+   {
+    "task_id": "$TASK[MRI]",
+    "relation": "references_older_exam",
+    "quotes": [
+     "Pelvic US 5/4 reviewed: simple R ovarian cyst 2.8 cm, physiologic per radiology, no f/u imaging needed."
+    ],
+    "explanation": "This note reviewed the original (since superseded) ultrasound report; it does not address the MRI recommended in the amended report.",
+    "performed_date": "2026-05-12",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "contextualize_result|US pelvis (AMENDED report)": {
+  "descriptor": {
+   "modality": "ultrasound",
+   "body_site": "pelvis",
+   "laterality": "none",
+   "exam_date": "2026-05-04",
+   "exam_date_quote": "EXAM DATE: 05/04/2026",
+   "order_reference": "US PELVIS TRANSABDOMINAL AND TRANSVAGINAL",
+   "comparison_dates": [],
+   "is_amendment": true,
+   "amendment_quote": "This report supersedes the report signed 05/04/2026 16:02."
+  },
+  "summary": "Amended report: the 2.8 cm cystic lesion is in the left ovary and is not simple (O-RADS US 3); the report says a neoplasm cannot be excluded and recommends pelvic MRI in 3 months.",
+  "summary_quotes": [
+   "1. CORRECTION: the 2.8 cm cystic lesion is in the LEFT ovary, not the right.",
+   "2. The lesion is not simple: thin septation and a 4 mm nonvascular mural focus (O-RADS US 3). Possibly a hemorrhagic cyst with retracting clot, but a neoplasm cannot be excluded."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [
+   {
+    "concern_label": "Rule out ovarian cyst / structural cause",
+    "report_words": "The lesion is not simple: thin septation and a 4 mm nonvascular mural focus (O-RADS US 3)."
+   }
+  ],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|US pelvis (AMENDED report)": {
+  "findings": [
+   {
+    "description": "2.8 cm complex left ovarian cystic lesion with thin septation and 4 mm mural focus (O-RADS US 3)",
+    "quote": "Contains a 2.8 x 2.4 x 2.5 cm cystic lesion.",
+    "location": "left ovary",
+    "laterality": "left",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend pelvic MRI with and without contrast in 3 months from the date of this addendum.",
+     "modality": "pelvic MRI",
+     "body_site": "pelvis",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 3 months from the date of this addendum",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 3,
+      "max_value": null,
+      "unit": "months",
+      "anchor_words": "from the date of this addendum",
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "GYN problem visit: pelvic pressure, spotting": "Lakeshore OB/GYN Associates Problem Visit Patient: Ingrid Solberg DOB 02/05/1979 MRN FIC-391178 DOS: 04/28/2026 Provider",
+  "US pelvis (original report)": "LAKESHORE RADIOLOGY PARTNERS EXAM: US PELVIS TRANSABDOMINAL AND TRANSVAGINAL PATIENT: SOLBERG, INGRID DOB: 02/05/1979 MR",
+  "Result note: pelvic ultrasound": "Lakeshore OB/GYN Associates Result Note Solberg, Ingrid - MRN FIC-391178 - DOB 02/05/1979 05/12/2026 - H. Brightwater MD",
+  "US pelvis (AMENDED report)": "LAKESHORE RADIOLOGY PARTNERS *** AMENDED REPORT *** This report supersedes the report signed 05/04/2026 16:02. EXAM: US "
+ }
+}

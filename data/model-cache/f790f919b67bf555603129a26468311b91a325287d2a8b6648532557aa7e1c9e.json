@@ -1,0 +1,24 @@
+{
+ "step": "judge_concern_status",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "judge_concern_status@2",
+ "recordedAt": "2026-11-30T04:44:43.057Z",
+ "output": {
+  "judgements": [
+   {
+    "concern": "Closed head injury, minor",
+    "status": "not_pursued",
+    "status_words": "Scalp hematoma resolved. No further falls.",
+    "rule": "R2",
+    "reason": "CT showed no acute findings and the hematoma resolved, so nothing further is being pursued."
+   },
+   {
+    "concern": "Small arachnoid cyst",
+    "status": "not_pursued",
+    "status_words": "incidental, benign, no action needed",
+    "rule": "R2",
+    "reason": "The block says the cyst is incidental and benign and needs no action."
+   }
+  ]
+ }
+}

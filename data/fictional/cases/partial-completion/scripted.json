@@ -1,0 +1,189 @@
+{
+ "contextualize_result|HRCT chest": {
+  "descriptor": {
+   "modality": "high-resolution CT",
+   "body_site": "chest",
+   "laterality": "none",
+   "exam_date": "2026-01-20",
+   "exam_date_quote": "Date of exam: 01/20/2026",
+   "order_reference": "HIGH-RESOLUTION CT CHEST WITHOUT CONTRAST (with prone and expiratory images)",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Mild basilar-predominant fibrotic interstitial lung abnormality, pattern most suggestive of early NSIP; follow-up HRCT and PFTs in 3 months recommended.",
+  "summary_quotes": [
+   "1. Mild basilar-predominant fibrotic interstitial lung abnormality, pattern most suggestive of early NSIP; RA-associated ILD favored over drug toxicity, though methotrexate effect cannot be excluded."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|HRCT chest": {
+  "findings": [
+   {
+    "description": "Mild basilar-predominant fibrotic interstitial lung abnormality",
+    "quote": "1. Mild basilar-predominant fibrotic interstitial lung abnormality, pattern most suggestive of early NSIP; RA-associated ILD favored over drug toxicity, though methotrexate effect cannot be excluded.",
+    "location": "both lung bases",
+    "laterality": "bilateral",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "2. Recommend follow-up high-resolution CT chest and pulmonary function tests (PFTs) in 3 months to assess for progression.",
+     "modality": "high-resolution CT chest and pulmonary function tests (PFTs)",
+     "body_site": "chest",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 3 months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 3,
+      "max_value": null,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "extract_concerns|Rheumatology progress note: new ILD": {
+  "concerns": [
+   {
+    "label": "mild basilar ILD",
+    "status": "established",
+    "status_words": "mild basilar ILD, NSIP-ish pattern",
+    "quote": "HRCT 1/20 reviewed with pt (images + report): mild basilar ILD, NSIP-ish pattern.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "Repeat HRCT",
+    "kind": "imaging",
+    "quote": "- Per radiology: repeat HRCT + full PFTs w/ DLCO in 3 months; front desk to schedule both for late April",
+    "reason_quote": "HRCT 1/20 reviewed with pt (images + report): mild basilar ILD, NSIP-ish pattern.",
+    "reason": "mild basilar ILD",
+    "concern_labels": [
+     "mild basilar ILD"
+    ],
+    "ordered_date": "2026-02-03",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   },
+   {
+    "label": "Full PFTs w/ DLCO",
+    "kind": "test",
+    "quote": "- Per radiology: repeat HRCT + full PFTs w/ DLCO in 3 months; front desk to schedule both for late April",
+    "reason_quote": "HRCT 1/20 reviewed with pt (images + report): mild basilar ILD, NSIP-ish pattern.",
+    "reason": "mild basilar ILD",
+    "concern_labels": [
+     "mild basilar ILD"
+    ],
+    "ordered_date": "2026-02-03",
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ },
+ "contextualize_result|HRCT chest, 3-month follow-up": {
+  "descriptor": {
+   "modality": "high-resolution CT",
+   "body_site": "chest",
+   "laterality": "none",
+   "exam_date": "2026-04-27",
+   "exam_date_quote": "Date of exam: 04/27/2026",
+   "order_reference": "HIGH-RESOLUTION CT CHEST WITHOUT CONTRAST (with prone and expiratory images)",
+   "comparison_dates": [
+    "2026-01-20"
+   ],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Stable mild basilar fibrotic interstitial lung abnormality (NSIP pattern) compared with 01/20/2026; no radiographic progression.",
+  "summary_quotes": [
+   "Stable mild basilar fibrotic interstitial lung abnormality (NSIP pattern) compared with 01/20/2026. No radiographic progression."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [
+   {
+    "concern_label": "mild basilar ILD",
+    "report_words": "Stable mild basilar fibrotic interstitial lung abnormality (NSIP pattern) compared with 01/20/2026."
+   }
+  ],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|HRCT chest, 3-month follow-up": {
+  "findings": [
+   {
+    "description": "Stable mild basilar fibrotic interstitial lung abnormality (NSIP pattern)",
+    "quote": "Stable mild basilar fibrotic interstitial lung abnormality (NSIP pattern) compared with 01/20/2026.",
+    "location": "both lung bases",
+    "laterality": "bilateral",
+    "incidental": false,
+    "previously_documented": true,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "review_completion|HRCT chest, 3-month follow-up": {
+  "assessments": [
+   {
+    "task_id": "$TASK[PFT]",
+    "relation": "partially_satisfies",
+    "quotes": [
+     "Clinical: RA-associated ILD, 3-month follow-up.",
+     "Stable mild basilar fibrotic interstitial lung abnormality (NSIP pattern) compared with 01/20/2026."
+    ],
+    "explanation": "The follow-up HRCT was done on 04/27/2026; no pulmonary function test result is documented.",
+    "performed_date": "2026-04-27",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "HRCT chest": "CLEARWATER IMAGING ASSOCIATES HIGH-RESOLUTION CT CHEST WITHOUT CONTRAST (with prone and expiratory images) Pt name: VALD",
+  "Rheumatology progress note: new ILD": "Clearwater Rheumatology Progress Note Patient: Ernesto Valdivia | DOB 01/12/1960 | MRN FIC-338107 Date: 02/03/2026 | Nke",
+  "HRCT chest, 3-month follow-up": "CLEARWATER IMAGING ASSOCIATES HIGH-RESOLUTION CT CHEST WITHOUT CONTRAST (with prone and expiratory images) Pt name: VALD"
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "id": "gen-142",
+ "title": "Generated: no timing, renal",
+ "scenarios": [],
+ "split": "heldout",
+ "demoStartClock": "2026-01-15T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen142_reyes",
+  "name": "Priya Reyes",
+  "dob": "1972-04-22",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-142-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "CT abdomen and pelvis with contrast",
+   "author": "Ingrid Halvorsen, MD",
+   "organization": "Pinecrest Regional Medical Center",
+   "occurredAt": "2025-11-16T17:48:00.000Z",
+   "documentedAt": "2025-11-16T17:34:00.000Z",
+   "availableAt": "2025-11-16T17:34:00.000Z",
+   "receivedAt": "2025-11-16T17:34:30.000Z",
+   "sourceName": "Pinecrest Regional Medical Center (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: no_timing. Follow-up kind: renal."
+}

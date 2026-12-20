@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: HADDAD, RUTH     MRN: FIC-275576     DOB: 08/28/1979
+
+LAKEVIEW IMAGING CENTER - DEPARTMENT OF RADIOLOGY
+CT ABDOMEN WITH IV CONTRAST
+Exam date/time: 01/28/2026 09:48
+Ordering: Raj Patel, MD
+Interpreting: Ingrid Halvorsen, MD
+
+CLINICAL INDICATION: Epigastric pain.
+COMPARISON: None.
+
+FINDINGS:
+Adrenals: 0.8 cm indeterminate nodule of the right adrenal gland.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 0.8 cm indeterminate right adrenal nodule. Recommend dedicated adrenal protocol CT in 12 months.
+
+Dictated/signed: Ingrid Halvorsen, MD   01/28/2026 09:34

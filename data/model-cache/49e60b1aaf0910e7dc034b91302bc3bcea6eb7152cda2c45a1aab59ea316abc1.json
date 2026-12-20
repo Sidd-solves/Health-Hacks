@@ -1,0 +1,21 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-28T18:26:27.595Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_368045f50882e840",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "I can't afford the copay for another scan this month."
+    ],
+    "explanation": "Patient message acknowledges the reminder for the follow-up ultrasound but says she cannot afford the copay this month and asks what to do. No ultrasound was performed, scheduled, or formally declined or deferred by a documented decision, so the task remains open and the stated cost barrier is relevant.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

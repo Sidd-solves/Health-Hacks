@@ -1,0 +1,10 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+From: Andre Costa (patient, MRN FIC-633982)
+Sent: 02/07/2026
+
+PATIENT PORTAL MESSAGE
+Subject: follow-up scan
+
+Hello, I got the reminder about my follow-up x-ray. I can't afford the copay for another scan this month. What should I do?
+
+Andre

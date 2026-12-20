@@ -1,0 +1,15 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: GALLAGHER, HANNAH     MRN: FIC-708613     DOB: 03/27/1956
+Exam date/time: 10/28/2026 11:00
+
+BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY
+CT CHEST WITHOUT CONTRAST
+Ordering: Victor Lindgren, MD
+
+COMPARISON: CT CHEST WITHOUT CONTRAST 04/28/2026.
+
+FINDINGS:
+Previously noted 6 mm left upper lobe nodule is unchanged.
+
+IMPRESSION:
+1. Previously noted 6 mm left upper lobe nodule is unchanged. No further follow-up is needed.

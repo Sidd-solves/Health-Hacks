@@ -1,0 +1,72 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-29T23:41:40.075Z",
+ "output": {
+  "descriptor": {
+   "modality": "US",
+   "body_site": "pelvis, transabdominal and transvaginal",
+   "laterality": "bilateral",
+   "exam_date": "2026-05-04",
+   "exam_date_quote": "EXAM DATE: 05/04/2026",
+   "order_reference": "US PELVIS TRANSABDOMINAL AND TRANSVAGINAL",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Pelvic ultrasound reports a 2.8 cm simple right ovarian cyst, described as almost certainly physiologic in a premenopausal patient, with no follow-up imaging needed. Uterus and endometrium are described as normal.",
+  "summary_quotes": [
+   "1. 2.8 cm simple right ovarian cyst. In a premenopausal patient this is almost certainly physiologic. No follow-up imaging is needed.",
+   "2. Normal uterus and endometrium."
+  ],
+  "values": [
+   {
+    "name": "Endometrial thickness",
+    "value": "7",
+    "unit": "mm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Endometrium: 7 mm, homogeneous, appropriate for cycle phase."
+   },
+   {
+    "name": "Right ovarian cyst size",
+    "value": "2.8 x 2.4 x 2.5",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Contains a 2.8 x 2.4 x 2.5 cm anechoic, thin-walled cyst with posterior acoustic enhancement."
+   },
+   {
+    "name": "Uterus size",
+    "value": "8.4 x 4.6 x 5.0",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Uterus: Anteverted, 8.4 x 4.6 x 5.0 cm."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "2.8 cm simple right ovarian cyst, almost certainly physiologic in a premenopausal patient; no follow-up imaging needed; normal uterus and endometrium.",
+   "author": "Owen Castellano, MD",
+   "quote": "1. 2.8 cm simple right ovarian cyst. In a premenopausal patient this is almost certainly physiologic. No follow-up imaging is needed."
+  },
+  "answers_concerns": [
+   {
+    "concern_label": "ovarian cyst / structural cause",
+    "report_words": "2.8 cm simple right ovarian cyst. In a premenopausal patient this is almost certainly physiologic."
+   },
+   {
+    "concern_label": "ovarian cyst / structural cause",
+    "report_words": "Normal uterus and endometrium."
+   }
+  ],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

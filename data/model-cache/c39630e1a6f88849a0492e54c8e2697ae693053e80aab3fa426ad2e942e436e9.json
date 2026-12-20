@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-28T18:25:03.617Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "JENSEN, AISHA",
+  "patient_name_quote": "Patient: JENSEN, AISHA",
+  "patient_dob": "1980-12-22",
+  "patient_dob_quote": "DOB: 12/22/1980",
+  "occurred": {
+   "date": "2026-06-18T11:00",
+   "quote": "Exam date/time: 06/18/2026 11:00"
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": null,
+  "author_quote": null,
+  "organization": "LAKEVIEW IMAGING CENTER - DEPARTMENT OF RADIOLOGY",
+  "organization_quote": "LAKEVIEW IMAGING CENTER - DEPARTMENT OF RADIOLOGY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

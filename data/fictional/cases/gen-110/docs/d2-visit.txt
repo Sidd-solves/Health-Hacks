@@ -1,0 +1,12 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: JENSEN, HIROSHI     MRN: FIC-515987     DOB: 01/24/1951
+Date of visit: 01/26/2028
+
+PINECREST REGIONAL MEDICAL CENTER - OUTPATIENT CLINIC
+VISIT NOTE
+
+Reason for visit: sore throat for three days.
+
+Assessment: viral pharyngitis. Plan: fluids, rest, acetaminophen.
+
+Signed: Helen Osei, MD

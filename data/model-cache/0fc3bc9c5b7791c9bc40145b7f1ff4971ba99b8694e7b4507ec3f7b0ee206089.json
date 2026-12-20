@@ -1,0 +1,33 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-29T23:53:57.550Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_a4272b7cb0d32d5a",
+    "relation": "scheduled_only",
+    "quotes": [
+     "TTE not yet done - echo lab had no slot until 4/14 (first available).",
+     "Murmur - awaiting TTE 4/14."
+    ],
+    "explanation": "The visit note says the TTE has not been done and is awaiting a slot on 4/14. It is booked but not yet performed.",
+    "performed_date": null,
+    "review_date": null
+   },
+   {
+    "task_id": "task_8cbde5e9fe959388",
+    "relation": "partially_satisfies",
+    "quotes": [
+     "Pt brought BP log: avg 136/76, a few 150s in AM.",
+     "HTN - home avg near goal. Add low-dose chlorthalidone 12.5 mg daily."
+    ],
+    "explanation": "The patient brought the home BP log and it was reviewed, so the logging part was done. The clinician then changed the plan by adding chlorthalidone instead of 'increase nothing', so the original plan is not simply completed.",
+    "performed_date": "2026-04-10",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,25 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+BAYSIDE DIAGNOSTIC IMAGING
+ULTRASOUND THYROID
+
+Pt: Natarajan, Priya    DOB: 08/22/1974    MRN: FIC-318842
+Exam date: 02/18/2026 10:05
+Ordering: Thomas Whitfield, MD
+Reading radiologist: Ellen Marchetti, MD
+
+INDICATION: Palpable right thyroid nodule.
+COMPARISON: None.
+
+FINDINGS:
+Right lobe: 5.1 x 2.0 x 1.9 cm, heterogeneous. Solid hypoechoic nodule in the lower pole measuring 1.8 x 1.5 x 1.4 cm, taller-than-wide, with lobulated margins and a few punctate echogenic foci.
+  ACR TI-RADS: solid (2) + hypoechoic (2) + taller-than-wide (3) + lobulated margin (2) + punctate echogenic foci (3) = 12 points, TR5.
+Left lobe: 4.6 x 1.7 x 1.6 cm. Two subcentimeter spongiform nodules (TR1). No follow-up needed for these.
+Isthmus: 3 mm.
+Lymph nodes: No sonographically abnormal cervical lymph nodes.
+
+IMPRESSION:
+1. 1.8 cm TR5 (highly suspicious) solid nodule, right lower pole. Recommend ultrasound-guided FNA biopsy within 4-6 weeks.
+2. Subcentimeter spongiform nodules in the left lobe, benign appearing (TR1).
+
+Electronically signed: Ellen Marchetti, MD  02/18/2026 13:51

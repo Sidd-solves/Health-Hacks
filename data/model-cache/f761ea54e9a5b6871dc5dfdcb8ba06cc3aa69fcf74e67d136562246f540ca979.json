@@ -1,0 +1,22 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-12-12T15:18:36.900Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_9151c510f82792a2",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "I can't pay that right now.",
+     "Can it wait until I have insurance again?"
+    ],
+    "explanation": "The patient is asking whether the colposcopy can wait because of cost. This is a question, not a documented clinician decision to defer, and no colposcopy was performed or scheduled. The task stays open, and the stated cost barrier is relevant.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

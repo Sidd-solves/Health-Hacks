@@ -1,0 +1,103 @@
+{
+ "contextualize_result|Diagnostic mammogram and ultrasound, left breast": {
+  "descriptor": {
+   "modality": "diagnostic mammogram and ultrasound",
+   "body_site": "left breast",
+   "laterality": "left",
+   "exam_date": "2026-01-20",
+   "exam_date_quote": "Exam Date: 01/20/2026",
+   "order_reference": "DIAGNOSTIC MAMMOGRAM LEFT WITH TOMOSYNTHESIS; US LEFT BREAST LIMITED",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Left breast 2 o'clock mass, probably benign, likely fibroadenoma (BI-RADS 3); short-interval follow-up in 6 months recommended.",
+  "summary_quotes": [
+   "Left breast 2 o'clock mass, probably benign, likely fibroadenoma.",
+   "BI-RADS 3: Probably Benign."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Diagnostic mammogram and ultrasound, left breast": {
+  "findings": [
+   {
+    "description": "8 mm circumscribed oval mass, left breast 2 o'clock, probably benign (BI-RADS 3)",
+    "quote": "Spot compression and tomosynthesis views of the left breast demonstrate that the screening asymmetry persists as an 8 mm circumscribed oval mass at 2 o'clock, 6 cm from the nipple.",
+    "location": "left breast, 2 o'clock",
+    "laterality": "left",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "RECOMMENDATION: Short-interval follow-up diagnostic mammogram and ultrasound of the left breast in 6 months.",
+     "modality": "diagnostic mammogram and ultrasound",
+     "body_site": "left breast",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 6 months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 6,
+      "max_value": null,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "find_barriers|Portal message: follow-up mammogram done in Tucson": {
+  "barriers": [],
+  "patient_says_already_done": [
+   {
+    "quote": "Just letting you know I got my follow up mammogram done at St. Brigid's Hospital in Tucson while I was out there visiting my sister in July.",
+    "task_id": "$TASK[mammogram]"
+   }
+  ],
+  "patient_questions": [
+   {
+    "quote": "Can you let me know if you got it."
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "review_completion|Portal message: follow-up mammogram done in Tucson": {
+  "assessments": [
+   {
+    "task_id": "$TASK[mammogram]",
+    "relation": "patient_reports_done",
+    "quotes": [
+     "Just letting you know I got my follow up mammogram done at St. Brigid's Hospital in Tucson while I was out there visiting my sister in July.",
+     "I don't have a copy of the report, they said they would send it to you."
+    ],
+    "explanation": "The patient reports the follow-up mammogram and ultrasound were done at St. Brigid's Hospital in July; no report from that hospital has arrived.",
+    "performed_date": "2026-07-01",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Diagnostic mammogram and ultrasound, left breast": "HARMON WOMEN'S IMAGING Breast Imaging Report Patient Name: FERREIRA, LUCIA M DOB: 06/03/1971 MRN: FIC-627105 Exam Date: ",
+  "Portal message: follow-up mammogram done in Tucson": "Elm Park Women's Health - Patient Portal Message from: Lucia Ferreira To: Nadia Kowalczyk, MD Sent: 08/04/2026 7:18 PM S"
+ }
+}

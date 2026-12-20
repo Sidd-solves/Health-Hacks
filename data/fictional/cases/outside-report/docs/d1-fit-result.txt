@@ -1,0 +1,16 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+MERIDIAN CLINICAL LABS
+Patient Report
+
+Patient: Quintero-Vega, Marisol     DOB: 10/09/1966     Sex: F
+MRN: FIC-472290
+Ordering: Adeyemi, Oluwaseun MD - Southbank Community Health
+Specimen: Stool (FIT kit, mailed)
+Received at lab: 02/02/2026      Reported: 02/03/2026 14:20
+
+Test                                   Result        Reference
+Fecal immunochemical test (FIT)        POSITIVE  A   Negative
+
+A = abnormal
+Comment: Screening test only. Not diagnostic.

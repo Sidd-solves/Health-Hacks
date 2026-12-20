@@ -1,0 +1,25 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-12-01T03:46:17.448Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "order",
+    "quote": "Start ferrous sulfate 325 mg PO daily w/ vit C.",
+    "description": "New medication started for iron deficiency anemia: ferrous sulfate 325 mg PO daily with vitamin C."
+   },
+   {
+    "kind": "recommendation",
+    "quote": "RTC 3 months.",
+    "description": "Return to clinic in 3 months; no specific date given."
+   },
+   {
+    "kind": "decision",
+    "quote": "CT negative for pneumonia. No further w/u.",
+    "description": "Documented decision that no further workup is needed for the cough/bronchitis (acute bronchitis, resolving). The extracted concern 'Evaluate for community-acquired pneumonia' is not supported by this note."
+   }
+  ]
+ }
+}

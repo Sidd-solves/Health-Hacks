@@ -1,0 +1,19 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-12-11T18:32:52.822Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_633f8c0f78fce59a",
+    "relation": "no_relation",
+    "quotes": [],
+    "explanation": "The transcript mentions a left knee MRI, an orthopedic surgeon referral, and blood work. It does not mention physical therapy or Lakeside Physical Therapy, and it contains no consult report from them.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

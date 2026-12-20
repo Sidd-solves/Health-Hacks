@@ -1,0 +1,43 @@
+{
+ "id": "gen-011",
+ "title": "Generated: no followup, liver",
+ "scenarios": [],
+ "split": "tuning",
+ "demoStartClock": "2026-04-28T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen011_diallo",
+  "name": "James Diallo",
+  "dob": "1957-11-15",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-011-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "CT abdomen and pelvis with contrast",
+   "author": "Marcus Webb, MD",
+   "organization": "Bayside Diagnostic Imaging",
+   "occurredAt": "2026-03-29T14:05:00.000Z",
+   "documentedAt": "2026-03-29T14:12:00.000Z",
+   "availableAt": "2026-03-29T14:12:00.000Z",
+   "receivedAt": "2026-03-29T14:12:30.000Z",
+   "sourceName": "Bayside Diagnostic Imaging (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: no_followup. Follow-up kind: liver."
+}

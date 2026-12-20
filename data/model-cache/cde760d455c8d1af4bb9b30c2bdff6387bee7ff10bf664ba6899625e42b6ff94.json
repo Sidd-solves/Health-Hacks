@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-29T23:56:34.078Z",
+ "output": {
+  "detected_type": "referral",
+  "patient_name": "Aurelio Mendez",
+  "patient_name_quote": "Patient: Aurelio Mendez",
+  "patient_dob": "1964-05-08",
+  "patient_dob_quote": "DOB: 05/08/1964",
+  "occurred": {
+   "date": null,
+   "quote": null
+  },
+  "documented": {
+   "date": "2026-10-05",
+   "quote": "Date: 10/05/2026"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Fatima Rahimi, MD",
+  "author_quote": "Referring provider: Fatima Rahimi, MD",
+  "organization": "Eastgate Primary Care",
+  "organization_quote": "EASTGATE PRIMARY CARE - OUTGOING REFERRAL",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

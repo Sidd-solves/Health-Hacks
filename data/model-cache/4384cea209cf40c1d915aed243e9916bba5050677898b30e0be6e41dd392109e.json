@@ -1,0 +1,35 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-12-01T03:34:21.883Z",
+ "output": {
+  "concerns": [],
+  "orders": [],
+  "appointments": [
+   {
+    "quote": "06/02/2026 09:30  Dermatology new patient, skin lesion check  Status: CANCELED by clinic. Rebooked 06/16/2026.",
+    "date": "2026-06-02T09:30",
+    "status": "canceled",
+    "status_quote": "Status: CANCELED by clinic.",
+    "purpose": "Dermatology new patient, skin lesion check",
+    "purpose_quote": "Dermatology new patient, skin lesion check",
+    "department": "Dermatology",
+    "procedure_performed": null
+   },
+   {
+    "quote": "Rebooked 06/16/2026.",
+    "date": "2026-06-16",
+    "status": "scheduled",
+    "status_quote": "Rebooked 06/16/2026.",
+    "purpose": "skin lesion check",
+    "purpose_quote": "skin lesion check",
+    "department": "Dermatology",
+    "procedure_performed": null
+   }
+  ],
+  "suggested_reasons": [],
+  "awaited_records": [],
+  "embedded_instructions": []
+ }
+}

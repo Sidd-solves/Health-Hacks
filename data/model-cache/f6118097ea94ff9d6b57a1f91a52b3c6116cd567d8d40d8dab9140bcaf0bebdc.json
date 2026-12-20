@@ -1,0 +1,38 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-28T18:24:18.213Z",
+ "output": {
+  "descriptor": {
+   "modality": "X-ray",
+   "body_site": "chest",
+   "laterality": "none",
+   "exam_date": "2026-01-06",
+   "exam_date_quote": "Exam date/time: 01/06/2026 12:35",
+   "order_reference": "XR CHEST 2 VIEWS",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Two-view chest x-ray for cough and fever describes a patchy airspace opacity in the left lower lobe. The impression states 'No acute abnormality to explain the presenting symptoms' and recommends a follow-up chest radiograph in 8 weeks to ensure resolution.",
+  "summary_quotes": [
+   "No acute abnormality to explain the presenting symptoms.",
+   "Left lower lobe airspace opacity. Recommend follow-up chest radiograph in 8 weeks to ensure resolution."
+  ],
+  "values": [],
+  "clinician_interpretation": {
+   "text": "No acute abnormality to explain the presenting symptoms. Left lower lobe airspace opacity. Recommend follow-up chest radiograph in 8 weeks to ensure resolution.",
+   "author": "Omar Farouk, MD",
+   "quote": "Left lower lobe airspace opacity. Recommend follow-up chest radiograph in 8 weeks to ensure resolution."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

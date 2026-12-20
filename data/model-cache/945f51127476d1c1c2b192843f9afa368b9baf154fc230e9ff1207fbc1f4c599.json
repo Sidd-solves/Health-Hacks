@@ -1,0 +1,45 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-30T00:15:17.263Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_633f8c0f78fce59a",
+    "relation": "patient_reports_done",
+    "quotes": [
+     "Yes, I already had my first physical therapy session at Lakeside Physical Therapy last Thursday. I go again next week."
+    ],
+    "explanation": "The patient says by phone that he attended his first PT session at Lakeside Physical Therapy. This is patient report only; no visit record or consult note from Lakeside is in the document, and the care team plans to request it.",
+    "performed_date": null,
+    "review_date": null
+   },
+   {
+    "task_id": "task_30a9dda389a1177f",
+    "relation": "no_relation",
+    "quotes": [],
+    "explanation": "The call concerns the PT referral and does not mention a thyroid recheck.",
+    "performed_date": null,
+    "review_date": null
+   },
+   {
+    "task_id": "task_db4002ac398f2447",
+    "relation": "no_relation",
+    "quotes": [],
+    "explanation": "The call is about physical therapy for the shoulder; no MRI of the right shoulder is mentioned.",
+    "performed_date": null,
+    "review_date": null
+   },
+   {
+    "task_id": "task_0e5c6e3cf9ac3c9b",
+    "relation": "no_relation",
+    "quotes": [],
+    "explanation": "No thyroid recheck is discussed in this call.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

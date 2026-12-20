@@ -1,0 +1,43 @@
+{
+ "id": "gen-014",
+ "title": "Generated: overdue, cxr",
+ "scenarios": [],
+ "split": "heldout",
+ "demoStartClock": "2026-05-25T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen014_okonkwo",
+  "name": "Beatriz Okonkwo",
+  "dob": "1973-07-22",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-014-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Chest x-ray, 2 views",
+   "author": "Renee Dubois, MD",
+   "organization": "Northgate Medical Center",
+   "occurredAt": "2026-01-29T15:05:00.000Z",
+   "documentedAt": "2026-01-29T15:12:00.000Z",
+   "availableAt": "2026-01-29T15:12:00.000Z",
+   "receivedAt": "2026-01-29T15:12:30.000Z",
+   "sourceName": "Northgate Medical Center (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: overdue. Follow-up kind: cxr."
+}

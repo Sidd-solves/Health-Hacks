@@ -1,0 +1,56 @@
+{
+ "id": "gen-004",
+ "title": "Generated: completed, ovary",
+ "scenarios": [],
+ "split": "heldout",
+ "demoStartClock": "2026-06-28T15:00:00.000Z",
+ "patient": {
+  "id": "pat_gen004_jensen",
+  "name": "Aisha Jensen",
+  "dob": "1980-12-22",
+  "careTeam": [
+   {
+    "userId": "usr_amara_chen",
+    "name": "Dr. Amara Chen",
+    "role": "clinician",
+    "team": "Primary Care"
+   },
+   {
+    "userId": "usr_jordan_pike",
+    "name": "Jordan Pike",
+    "role": "coordinator",
+    "team": "Care Coordination"
+   }
+  ],
+  "caregivers": []
+ },
+ "documents": [
+  {
+   "fixtureId": "gen-004-d1",
+   "file": "docs/d1-report.txt",
+   "type": "imaging_report",
+   "title": "Ultrasound pelvis",
+   "author": "Ingrid Halvorsen, MD",
+   "organization": "Lakeview Imaging Center",
+   "occurredAt": "2026-04-05T17:35:00.000Z",
+   "documentedAt": "2026-04-05T17:27:00.000Z",
+   "availableAt": "2026-04-05T17:27:00.000Z",
+   "receivedAt": "2026-04-05T17:27:30.000Z",
+   "sourceName": "Lakeview Imaging Center (demo data)"
+  },
+  {
+   "fixtureId": "gen-004-d2",
+   "file": "docs/d2-later.txt",
+   "type": "imaging_report",
+   "title": "Follow-up pelvic ultrasound",
+   "author": "Ingrid Halvorsen, MD",
+   "organization": "Lakeview Imaging Center",
+   "occurredAt": "2026-06-18T11:00:00.000Z",
+   "documentedAt": "2026-06-18T13:00:00.000Z",
+   "availableAt": "2026-06-18T13:00:00.000Z",
+   "receivedAt": "2026-06-18T13:30:00.000Z",
+   "sourceName": "Lakeview Imaging Center (demo data)"
+  }
+ ],
+ "notes": "Generated case. Family: completed. Follow-up kind: ovary."
+}

@@ -1,0 +1,47 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-12-01T22:04:27.954Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Small indeterminate nodular opacities projecting over the right base, right costophrenic sulcus, posterior right 9th rib and anterior T10 vertebral body; may be granulomas or bone islands",
+    "quote": "There are small nodular opacities projecting over the right base in the right costophrenic sulcus, posterior right 9th rib and the anterior T10 vertebral body.",
+    "location": "right base, right costophrenic sulcus, posterior right 9th rib, anterior T10 vertebral body",
+    "laterality": "right",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "However, XXXX is recommended given the history of malignancy.",
+     "modality": null,
+     "body_site": null,
+     "timing": {
+      "kind": "unspecified",
+      "timing_words": null,
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "missing_source_info",
+      "ambiguous_language"
+     ],
+     "would_resolve": "The recommended exam or action is redacted as XXXX in the report; the original text would show what is recommended."
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-28T22:41:29.201Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_314b8ef33d20a617",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "Reason for visit: sore throat for three days.",
+     "Assessment: viral pharyngitis. Plan: fluids, rest, acetaminophen."
+    ],
+    "explanation": "Visit was an outpatient/urgent care visit for sore throat (viral pharyngitis); the task requires a surveillance aortic ultrasound for an abdominal aortic aneurysm. No aortic imaging was performed or mentioned.",
+    "performed_date": "2029-02-23",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

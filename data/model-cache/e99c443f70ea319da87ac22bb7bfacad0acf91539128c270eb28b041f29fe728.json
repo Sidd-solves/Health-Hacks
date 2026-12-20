@@ -1,0 +1,21 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-28T18:31:01.688Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_44a70ed45012e7e4",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "I got the reminder about my follow-up ultrasound. Nobody ever called me to schedule it."
+    ],
+    "explanation": "Patient message says a reminder was received but nobody called to schedule the follow-up ultrasound. It does not show the aortic ultrasound was performed or booked, and it does not name the body site. It does not complete the task.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,9 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+
+CareThread phone call (simulated) - transcript
+Patient: Dennis Kowalski   DOB 03/11/1968
+Call about: physical therapy referral from 10/14/2026
+
+CareThread: Hi Dennis, this is the care team at Maple Street Primary Care. Dr. Chen referred you to physical therapy for your shoulder. Have you been able to schedule it?
+Dennis: No. Nobody from physical therapy ever called me. I didn't even know where I was supposed to go.
+CareThread: Thank you. We'll let your care coordinator know so they can help you get it scheduled.

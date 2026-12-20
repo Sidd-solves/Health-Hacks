@@ -1,0 +1,51 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-12-12T15:16:48.231Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "suspected obstructive sleep apnea",
+    "status": "suspected",
+    "status_words": "suspected obstructive sleep apnea",
+    "quote": "in-lab polysomnography,\nsuspected obstructive sleep apnea.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "in-lab polysomnography",
+    "kind": "test",
+    "quote": "Referral received 06/05/2026 from Amara Chen, MD: in-lab polysomnography,",
+    "reason_quote": "suspected obstructive sleep apnea.",
+    "reason": "suspected obstructive sleep apnea",
+    "concern_labels": [
+     "suspected obstructive sleep apnea"
+    ],
+    "ordered_date": "2026-06-05",
+    "status_words": "Referral received",
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [
+   {
+    "quote": "Appointment 07/21/2026 20:00 - NO SHOW.",
+    "date": "2026-07-21T20:00",
+    "status": "no_show",
+    "status_quote": "NO SHOW",
+    "purpose": "in-lab polysomnography",
+    "purpose_quote": "in-lab polysomnography,",
+    "department": "NORTHGATE SLEEP CENTER",
+    "procedure_performed": null
+   }
+  ],
+  "suggested_reasons": [],
+  "awaited_records": [],
+  "embedded_instructions": []
+ }
+}

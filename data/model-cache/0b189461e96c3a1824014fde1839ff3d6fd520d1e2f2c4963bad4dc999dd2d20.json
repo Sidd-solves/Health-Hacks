@@ -1,0 +1,31 @@
+{
+ "step": "judge_concern_status",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "judge_concern_status@2",
+ "recordedAt": "2026-11-30T04:39:19.551Z",
+ "output": {
+  "judgements": [
+   {
+    "concern": "Lung-RADS 4A nodule",
+    "status": "unclear",
+    "status_words": "11 mm RUL posterior segment solid nodule, spiculated. Brock model malignancy risk approx 25%.",
+    "rule": "R6",
+    "reason": "A finding with no hedged diagnosis is described, but no test or referral is ordered in the note to answer it, so no rule gives a firm status."
+   },
+   {
+    "concern": "Tobacco use",
+    "status": "established",
+    "status_words": "Tobacco use - 15 min counseling. Started varenicline.",
+    "rule": "R5",
+    "reason": "Tobacco use is stated as a fact and treated with counseling and varenicline."
+   },
+   {
+    "concern": "COPD",
+    "status": "established",
+    "status_words": "COPD - add tiotropium.",
+    "rule": "R5",
+    "reason": "COPD is stated as fact with no hedging and is being treated."
+   }
+  ]
+ }
+}

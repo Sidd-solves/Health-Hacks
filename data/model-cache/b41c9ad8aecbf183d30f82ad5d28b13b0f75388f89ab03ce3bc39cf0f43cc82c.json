@@ -1,0 +1,27 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-29T23:44:45.278Z",
+ "output": {
+  "findings": [
+   {
+    "description": "1.6 cm T2 hyperintense lesion in segment 6 with peripheral nodular discontinuous enhancement and progressive centripetal fill-in on delayed phases; typical benign hemangioma",
+    "quote": "Segment 6 lesion is a typical benign hemangioma.",
+    "location": "segment 6, liver",
+    "laterality": "none",
+    "incidental": false,
+    "previously_documented": true,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "No further imaging follow-up is recommended.",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

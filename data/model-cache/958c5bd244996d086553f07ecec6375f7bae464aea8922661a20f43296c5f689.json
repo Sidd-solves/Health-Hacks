@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-28T18:28:42.267Z",
+ "output": {
+  "user_id": null,
+  "team": null,
+  "reason": "The CT was ordered by Daniel Brooks, MD, who is not on the care team list. No document names Dr. Chen or Jordan Pike as responsible for arranging the follow-up CT, so ownership is unclear and should go to ownership review.",
+  "quote": "Ordering: Daniel Brooks, MD"
+ }
+}

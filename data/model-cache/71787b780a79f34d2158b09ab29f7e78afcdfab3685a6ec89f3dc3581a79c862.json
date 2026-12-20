@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-28T22:42:39.573Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "LINDQVIST, JAMES",
+  "patient_name_quote": "Patient: LINDQVIST, JAMES",
+  "patient_dob": "1967-04-12",
+  "patient_dob_quote": "DOB: 04/12/1967",
+  "occurred": {
+   "date": "2025-12-25T11:20",
+   "quote": "Exam date/time: 12/25/2025 11:20"
+  },
+  "documented": {
+   "date": "2025-12-25T11:20",
+   "quote": "Dictated/signed: Marcus Webb, MD   12/25/2025 11:20"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Marcus Webb, MD",
+  "author_quote": "Interpreting: Marcus Webb, MD",
+  "organization": "CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY",
+  "organization_quote": "CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

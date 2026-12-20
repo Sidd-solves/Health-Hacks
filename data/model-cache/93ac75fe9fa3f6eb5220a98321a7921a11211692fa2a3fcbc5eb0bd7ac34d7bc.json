@@ -1,0 +1,24 @@
+{
+ "step": "find_barriers",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_barriers@4",
+ "recordedAt": "2026-11-28T18:35:01.758Z",
+ "output": {
+  "barriers": [
+   {
+    "kind": "financial",
+    "quote": "I can't afford the copay for another scan this month.",
+    "speaker": "patient",
+    "task_id": "task_84ab347cd72db554",
+    "next_action": "Contact the patient to discuss copay concerns and options for scheduling the follow-up chest radiograph"
+   }
+  ],
+  "patient_says_already_done": [],
+  "patient_questions": [
+   {
+    "quote": "What should I do?"
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

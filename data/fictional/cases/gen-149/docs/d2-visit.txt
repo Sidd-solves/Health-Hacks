@@ -1,0 +1,12 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: OKAFOR, DIEGO     MRN: FIC-152332     DOB: 05/16/1967
+Date of visit: 09/16/2025
+
+BAYSIDE DIAGNOSTIC IMAGING - OUTPATIENT CLINIC
+VISIT NOTE
+
+Reason for visit: sore throat for three days.
+
+Assessment: viral pharyngitis. Plan: fluids, rest, acetaminophen.
+
+Signed: Thomas Whitfield, MD

@@ -41,3 +41,13 @@ yarn-error.log*
 next-env.d.ts
 
 !.env.example
+
+# CareThread local dev store (fictional data, never committed)
+/.data/
+
+# Eval run outputs (latest.json is committed; per-run files are local)
+/evals/results/
+
+# local live-model spend log
+.cost-ledger.jsonl
+.p1/

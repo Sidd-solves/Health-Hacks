@@ -1,0 +1,60 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@5",
+ "recordedAt": "2026-11-30T00:13:19.269Z",
+ "output": {
+  "findings": [
+   {
+    "description": "1.8 x 1.5 x 1.4 cm solid hypoechoic nodule, right lower pole, TR5 (highly suspicious), taller-than-wide, lobulated margins, punctate echogenic foci",
+    "quote": "1.8 cm TR5 (highly suspicious) solid nodule, right lower pole.",
+    "location": "right thyroid lobe, lower pole",
+    "laterality": "right",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend ultrasound-guided FNA biopsy within 4-6 weeks.",
+     "modality": "ultrasound-guided FNA biopsy",
+     "body_site": "right thyroid lobe, lower pole nodule",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "within 4-6 weeks",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 4,
+      "max_value": 6,
+      "unit": "weeks",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   },
+   {
+    "description": "Two subcentimeter spongiform nodules, left lobe (TR1), benign appearing",
+    "quote": "Two subcentimeter spongiform nodules (TR1). No follow-up needed for these.",
+    "location": "left thyroid lobe",
+    "laterality": "left",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "No follow-up needed for these.",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-29T23:58:41.038Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Indeterminate 3.1 cm arterially enhancing hepatic lesion, segment 7, incidental on CT",
+    "quote": "CT A/P w/ contrast (8/11, to assess pancreatitis severity) incidentally showed a 3.1 cm arterially enhancing lesion in hepatic segment 7 with washout not well characterized on this single-phase-dominant study; radiology recommends dedicated multiphase liver MRI.",
+    "location": "hepatic segment 7",
+    "laterality": "none",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Liver lesion: Recommend outpatient GI follow-up in 2 weeks for further evaluation of the liver lesion, including multiphase MRI liver.",
+     "modality": "outpatient GI follow-up including multiphase MRI liver",
+     "body_site": "liver",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 2 weeks",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 2,
+      "max_value": null,
+      "unit": "weeks",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

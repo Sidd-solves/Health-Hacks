@@ -1,0 +1,25 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-30T00:15:50.755Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "if anemic -> add ferritin/iron studies, start iron, pelvic US",
+    "description": "Conditional plan if CBC shows anemia: ferritin/iron studies, start iron, and pelvic ultrasound. Contingent on lab result."
+   },
+   {
+    "kind": "decision",
+    "quote": "Will revisit once labs back.",
+    "description": "Decision on HMB treatment options (TXA, LNG-IUD) deferred until lab results are available."
+   },
+   {
+    "kind": "recommendation",
+    "quote": "Will call w/ results.",
+    "description": "Clinician plans to call the patient with CBC results; no date given."
+   }
+  ]
+ }
+}

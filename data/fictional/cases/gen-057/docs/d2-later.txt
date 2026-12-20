@@ -1,0 +1,15 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: KAUR, LUCIA     MRN: FIC-544064     DOB: 04/19/1960
+Exam date/time: 04/01/2026 11:00
+
+LAKEVIEW IMAGING CENTER - DEPARTMENT OF RADIOLOGY
+XR CHEST 2 VIEWS
+Ordering: Helen Osei, MD
+
+COMPARISON: XR CHEST 2 VIEWS 02/15/2026.
+
+FINDINGS:
+Interval resolution of the left lower lobe opacity.
+
+IMPRESSION:
+1. Interval resolution of the left lower lobe opacity. No further follow-up is needed.

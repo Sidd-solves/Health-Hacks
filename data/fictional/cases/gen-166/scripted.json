@@ -1,0 +1,86 @@
+{
+ "contextualize_result|Chest CT, noncontrast": {
+  "descriptor": {
+   "modality": "CT",
+   "body_site": "chest",
+   "laterality": "right",
+   "exam_date": "2025-12-25",
+   "exam_date_quote": "Exam date/time: 12/25/2025 11:20",
+   "order_reference": "CT CHEST WITHOUT CONTRAST",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "No acute abnormality; 5 mm solid nodule, right upper lobe. Recommend follow-up chest CT in 12 months.",
+  "summary_quotes": [
+   "1. No acute abnormality to explain the presenting symptoms.",
+   "2. 5 mm solid nodule, right upper lobe. Recommend follow-up chest CT in 12 months."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ },
+ "find_incidental|Chest CT, noncontrast": {
+  "findings": [
+   {
+    "description": "5 mm solid nodule, right upper lobe",
+    "quote": "Lungs: 5 mm solid nodule in the right upper lobe (series 3, image 68). No consolidation.",
+    "location": "chest",
+    "laterality": "right",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Recommend follow-up chest CT in 12 months.",
+     "modality": "CT",
+     "body_site": "chest",
+     "timing": {
+      "kind": "interval",
+      "timing_words": "in 12 months",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": 12,
+      "max_value": null,
+      "unit": "months",
+      "anchor_words": null,
+      "condition": null
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ },
+ "find_barriers|Portal message: follow-up scan": {
+  "barriers": [
+   {
+    "kind": "language",
+    "quote": "The letter about the scan was in English and I could not read it.",
+    "speaker": "patient",
+    "task_id": "$TASK[chest CT]",
+    "next_action": null
+   }
+  ],
+  "patient_says_already_done": [],
+  "patient_questions": [],
+  "embedded_instructions": []
+ },
+ "__fingerprints__": {
+  "Chest CT, noncontrast": "Patient: LINDQVIST, JAMES MRN: FIC-183668 DOB: 04/12/1967 CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY CT CHEST WITHO",
+  "Portal message: follow-up scan": "From: James Lindqvist (patient, MRN FIC-183668) Sent: 01/01/2027 PATIENT PORTAL MESSAGE Subject: follow-up scan Hello, I"
+ }
+}

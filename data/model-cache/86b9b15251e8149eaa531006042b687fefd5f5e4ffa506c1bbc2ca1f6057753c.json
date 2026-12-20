@@ -1,0 +1,24 @@
+{
+ "step": "find_barriers",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_barriers@4",
+ "recordedAt": "2026-11-29T23:34:41.104Z",
+ "output": {
+  "barriers": [
+   {
+    "kind": "transportation",
+    "quote": "I don't have a way to get to the imaging center right now.",
+    "speaker": "patient",
+    "task_id": "task_8fec5c4ed76524b2",
+    "next_action": "Arrange transportation for the patient to attend the follow-up chest CT"
+   }
+  ],
+  "patient_says_already_done": [],
+  "patient_questions": [
+   {
+    "quote": "What should I do?"
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

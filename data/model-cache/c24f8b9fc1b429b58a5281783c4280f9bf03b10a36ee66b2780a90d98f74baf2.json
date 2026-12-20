@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-12-12T15:13:47.937Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "Priya Natarajan",
+  "patient_name_quote": "Name: Priya Natarajan",
+  "patient_dob": "1983-07-19",
+  "patient_dob_quote": "Date of birth: 07/19/1983",
+  "occurred": {
+   "date": "2026-03-03",
+   "quote": "Date of service: March 3, 2026"
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Owen Park, MD",
+  "author_quote": "Interpreting radiologist: Owen Park, MD",
+  "organization": "Northgate Breast Imaging",
+  "organization_quote": "NORTHGATE BREAST IMAGING",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": true,
+  "incomplete_reason": "Fax header shows page P.03/26, so this is one page of a larger transmission; the report itself appears to lack a signature or report date.",
+  "embedded_instructions": []
+ }
+}

@@ -1,0 +1,15 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: WHITFIELD, ADAEZE     MRN: FIC-149278     DOB: 12/09/1963
+Exam date/time: 03/24/2026 11:00
+
+BAYSIDE DIAGNOSTIC IMAGING - DEPARTMENT OF RADIOLOGY
+ULTRASOUND-GUIDED FNA, THYROID
+Ordering: Thomas Whitfield, MD
+
+COMPARISON: ULTRASOUND THYROID 02/23/2026.
+
+FINDINGS:
+Ultrasound-guided fine needle aspiration of the right thyroid nodule performed without complication.
+
+IMPRESSION:
+1. Ultrasound-guided fine needle aspiration of the right thyroid nodule performed without complication. No further follow-up is needed.

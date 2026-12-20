@@ -1,0 +1,24 @@
+{
+ "step": "find_barriers",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_barriers@4",
+ "recordedAt": "2026-11-28T18:34:51.727Z",
+ "output": {
+  "barriers": [
+   {
+    "kind": "financial",
+    "quote": "I can't afford the copay for another scan this month.",
+    "speaker": "patient",
+    "task_id": "task_e3a29581365927ed",
+    "next_action": "Discuss copay concern with patient and review cost assistance or scheduling options for the follow-up pelvic ultrasound"
+   }
+  ],
+  "patient_says_already_done": [],
+  "patient_questions": [
+   {
+    "quote": "What should I do?"
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

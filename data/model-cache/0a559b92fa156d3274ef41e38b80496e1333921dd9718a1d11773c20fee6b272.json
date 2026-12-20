@@ -1,0 +1,47 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-28T22:43:00.442Z",
+ "output": {
+  "descriptor": {
+   "modality": "Ultrasound",
+   "body_site": "thyroid",
+   "laterality": "left",
+   "exam_date": "2025-12-02",
+   "exam_date_quote": "Exam date/time: 12/02/2025 11:05",
+   "order_reference": "ULTRASOUND THYROID",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Thyroid ultrasound for a palpable neck lump shows a 2.1 cm solid hypoechoic nodule in the left lobe (TI-RADS 4). The impression states no acute abnormality to explain the presenting symptoms and that no follow-up imaging is needed for this finding.",
+  "summary_quotes": [
+   "No acute abnormality to explain the presenting symptoms.",
+   "2.1 cm TI-RADS 4 nodule, left thyroid lobe. No follow-up imaging is needed for this finding."
+  ],
+  "values": [
+   {
+    "name": "Thyroid nodule size, left lobe",
+    "value": "2.1",
+    "unit": "cm",
+    "ref_range": null,
+    "collected_at": null,
+    "quote": "Thyroid: 2.1 cm solid hypoechoic nodule in the left lobe (TI-RADS 4)."
+   }
+  ],
+  "clinician_interpretation": {
+   "text": "No acute abnormality to explain the presenting symptoms; 2.1 cm TI-RADS 4 nodule, left thyroid lobe; no follow-up imaging is needed for this finding.",
+   "author": "Naveen Rao, MD",
+   "quote": "2.1 cm TI-RADS 4 nodule, left thyroid lobe. No follow-up imaging is needed for this finding."
+  },
+  "answers_concerns": [],
+  "inconsistencies": [],
+  "confidence": {
+   "level": "high",
+   "uncertainty": [],
+   "would_resolve": null
+  },
+  "embedded_instructions": []
+ }
+}

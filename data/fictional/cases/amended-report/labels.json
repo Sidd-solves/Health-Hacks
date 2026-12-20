@@ -1,0 +1,45 @@
+{
+  "caseId": "amended-report",
+  "labeledBy": "human",
+  "concerns": [
+    { "labelIncludes": "ovarian cyst", "status": "investigating", "quote": "r/o ovarian cyst / structural cause", "documentFixtureId": "sol-d1" }
+  ],
+  "orders": [
+    { "labelIncludes": "US", "reasonDocumented": true, "quote": "Pelvic US, transabdominal + transvaginal", "documentFixtureId": "sol-d1" }
+  ],
+  "resultLinks": [
+    { "documentFixtureId": "sol-d2", "orderLabelIncludes": "US" },
+    { "documentFixtureId": "sol-d4", "orderLabelIncludes": "US" }
+  ],
+  "findings": [
+    {
+      "documentFixtureId": "sol-d4",
+      "descriptionIncludes": "ovar",
+      "incidental": false,
+      "recommendation": {
+        "quote": "Recommend pelvic MRI with and without contrast in 3 months from the date of this addendum.",
+        "timing": { "kind": "interval", "min": { "value": 3, "unit": "months" }, "window": ["2026-08-25", "2026-08-25"] }
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "key": "pelvic-mri",
+      "kind": "follow_up_recommendation",
+      "titleIncludes": "MRI",
+      "expectations": [
+        { "at": "2026-05-26", "afterDocuments": ["sol-d1", "sol-d2", "sol-d3", "sol-d4"], "outcome": "open", "dueState": "upcoming" },
+        { "at": "2026-09-30", "afterDocuments": [], "outcome": "open", "dueState": "overdue" }
+      ]
+    }
+  ],
+  "evidence": [
+    { "taskKey": "pelvic-mri", "documentFixtureId": "sol-d3", "supports": "against" }
+  ],
+  "barriers": [],
+  "conflicts": [],
+  "documentIssues": [],
+  "missingInfo": [],
+  "expectNoAlerts": false,
+  "hedgedPhrases": ["Possibly a hemorrhagic cyst with retracting clot", "a neoplasm cannot be excluded", "perimenopausal changes most likely"]
+}

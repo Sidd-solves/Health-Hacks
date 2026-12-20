@@ -1,0 +1,49 @@
+{
+ "step": "contextualize_result",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "contextualize_result@4",
+ "recordedAt": "2026-11-28T18:29:53.873Z",
+ "output": {
+  "descriptor": {
+   "modality": "ultrasound",
+   "body_site": "renal",
+   "laterality": "right",
+   "exam_date": "2026-10-21",
+   "exam_date_quote": "Exam date/time: 10/21/2026 11:00",
+   "order_reference": "ULTRASOUND RENAL",
+   "comparison_dates": [],
+   "is_amendment": false,
+   "amendment_quote": null
+  },
+  "summary": "Renal ultrasound report states imaging of the right side only, with no abnormality on the right and no follow-up imaging needed. The left side is not described.",
+  "summary_quotes": [
+   "Imaging of the right side only. No abnormality on the right. No follow-up imaging is needed."
+  ],
+  "values": [],
+  "clinician_interpretation": null,
+  "answers_concerns": [],
+  "inconsistencies": [
+   {
+    "description": "Earlier CT recommended follow-up renal ultrasound for a left renal lesion; this ultrasound imaged only the right side yet states no follow-up imaging is needed, and lists no comparison despite the prior CT.",
+    "quote_in_this_document": "No follow-up imaging is needed.",
+    "other_document_id": "doc_88150fe0730f7783",
+    "quote_in_other_document": "Recommend follow-up renal ultrasound in 6 months to document stability."
+   },
+   {
+    "description": "This report lists no comparison, while the earlier CT documented a left kidney lesion that this ultrasound does not address.",
+    "quote_in_this_document": "COMPARISON: None.",
+    "other_document_id": "doc_88150fe0730f7783",
+    "quote_in_other_document": "2.4 cm minimally complex left renal cyst (Bosniak IIF)."
+   }
+  ],
+  "confidence": {
+   "level": "medium",
+   "uncertainty": [
+    "ambiguous_language",
+    "conflicting_records"
+   ],
+   "would_resolve": "Clarification from the radiologist on whether the left kidney was examined, since the report says right side only."
+  },
+  "embedded_instructions": []
+ }
+}

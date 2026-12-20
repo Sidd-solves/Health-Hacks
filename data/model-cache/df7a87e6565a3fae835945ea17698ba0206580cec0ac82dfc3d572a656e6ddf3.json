@@ -1,0 +1,12 @@
+{
+ "step": "propose_owner",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_owner@2",
+ "recordedAt": "2026-11-29T23:50:34.482Z",
+ "output": {
+  "user_id": "usr_miriam_goldfarb",
+  "team": "Fulton Internal Medicine",
+  "reason": "Dr. Goldfarb wrote the plan to give the pneumococcal vaccine at the next visit, so she is documented as responsible for this follow-up.",
+  "quote": "Health maintenance - due for pneumococcal vaccine, will give at next visit once fully recovered."
+ }
+}

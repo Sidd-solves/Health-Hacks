@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: KAUR, PRIYA     MRN: FIC-211758     DOB: 06/11/1966
+
+CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY
+CT CHEST WITHOUT CONTRAST
+Exam date/time: 11/07/2025 13:48
+Ordering: Thomas Whitfield, MD
+Interpreting: Samuel Okoro, MD
+
+CLINICAL INDICATION: Cough and fever, eval pneumonia.
+COMPARISON: None.
+
+FINDINGS:
+Lungs: 7 mm solid nodule in the right upper lobe (series 3, image 67). No consolidation.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 7 mm solid nodule, right upper lobe. Recommend follow-up chest CT in 12 months.
+
+Dictated/signed: Samuel Okoro, MD   11/07/2025 13:34

@@ -1,0 +1,21 @@
+FICTIONAL RECORD - SYNTHETIC DEMO DATA - NOT A REAL PATIENT
+Patient: JENSEN, ADAEZE     MRN: FIC-706587     DOB: 05/02/1962
+
+CEDAR HOLLOW HOSPITAL - DEPARTMENT OF RADIOLOGY
+CT ABDOMEN AND PELVIS WITH IV CONTRAST
+Exam date/time: 09/18/2025 18:35
+Ordering: Victor Lindgren, MD
+Interpreting: Marcus Webb, MD
+
+CLINICAL INDICATION: Right upper quadrant pain.
+COMPARISON: None.
+
+FINDINGS:
+Liver: 2.1 cm indeterminate hypodense lesion in hepatic segment 6.
+Other structures: Unremarkable for age.
+
+IMPRESSION:
+1. No acute abnormality to explain the presenting symptoms.
+2. 2.1 cm indeterminate hypodense liver lesion, segment 6. Recommend MRI of the liver in 1-3 months for characterization.
+
+Dictated/signed: Marcus Webb, MD   09/18/2025 18:27

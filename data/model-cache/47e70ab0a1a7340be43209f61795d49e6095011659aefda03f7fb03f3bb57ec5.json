@@ -1,0 +1,57 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-12-11T18:32:44.030Z",
+ "output": {
+  "concerns": [],
+  "orders": [
+   {
+    "label": "MRI of your left knee",
+    "kind": "imaging",
+    "quote": "You need an MRI of your left knee in one month",
+    "reason_quote": null,
+    "reason": null,
+    "concern_labels": [],
+    "ordered_date": null,
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   },
+   {
+    "label": "orthopedic surgeon",
+    "kind": "referral",
+    "quote": "I want you to see an orthopedic surgeon after that.",
+    "reason_quote": null,
+    "reason": null,
+    "concern_labels": [],
+    "ordered_date": null,
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   },
+   {
+    "label": "blood work",
+    "kind": "test",
+    "quote": "let's do blood work next week to check your sugar.",
+    "reason_quote": "to check your sugar",
+    "reason": "check sugar",
+    "concern_labels": [],
+    "ordered_date": null,
+    "status_words": null,
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [],
+  "suggested_reasons": [
+   {
+    "order_label": "MRI of your left knee",
+    "text": "Possibly to evaluate a left knee problem, but no reason is written in the transcript."
+   },
+   {
+    "order_label": "orthopedic surgeon",
+    "text": "Possibly for evaluation of the left knee after MRI, but no reason is written in the transcript."
+   }
+  ],
+  "awaited_records": [],
+  "embedded_instructions": []
+ }
+}

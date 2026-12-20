@@ -1,0 +1,30 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-30T00:10:52.545Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "recommendation",
+    "quote": "Lung nodule, RML 6 mm (09/2025) - recommend follow-up CT in 6 months",
+    "description": "Follow-up CT for the RML nodule was recommended for about 03/2026. The note does not say it was done, and it is not addressed in the A/P."
+   },
+   {
+    "kind": "order",
+    "quote": "X-ray if not improving.",
+    "description": "Conditional plan for a knee X-ray if the R knee OA does not improve. No order has been placed."
+   },
+   {
+    "kind": "date",
+    "quote": "RTC 3 months.",
+    "description": "Return visit planned in 3 months. No specific date is given."
+   },
+   {
+    "kind": "decision",
+    "quote": "HTN at goal-ish, continue amlodipine.",
+    "description": "Decision to continue amlodipine 5 mg for hypertension."
+   }
+  ]
+ }
+}

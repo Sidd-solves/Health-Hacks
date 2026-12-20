@@ -1,0 +1,30 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-29T23:38:49.959Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Probably benign focal asymmetry, left breast, upper outer quadrant (BI-RADS 3)",
+    "quote": "Probably benign focal asymmetry, left breast (BI-RADS 3). No follow-up imaging is needed for this finding.",
+    "location": "left breast, upper outer quadrant",
+    "laterality": "left",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "No follow-up imaging is needed for this finding.",
+    "recommendation": null,
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "conflicting_records",
+      "ambiguous_language"
+     ],
+     "would_resolve": "Clarification from the interpreting radiologist, since BI-RADS 3 typically carries a short-interval follow-up recommendation, which conflicts with the stated 'No follow-up imaging is needed'."
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

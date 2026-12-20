@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-28T18:25:29.065Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "WHITFIELD, MALIK",
+  "patient_name_quote": "Patient: WHITFIELD, MALIK",
+  "patient_dob": "1982-07-22",
+  "patient_dob_quote": "DOB: 07/22/1982",
+  "occurred": {
+   "date": "2025-11-13T16:35",
+   "quote": "Exam date/time: 11/13/2025 16:35"
+  },
+  "documented": {
+   "date": "2025-11-13T16:27",
+   "quote": "Dictated/signed: Samuel Okoro, MD   11/13/2025 16:27"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Samuel Okoro, MD",
+  "author_quote": "Interpreting: Samuel Okoro, MD",
+  "organization": "PINECREST REGIONAL MEDICAL CENTER",
+  "organization_quote": "PINECREST REGIONAL MEDICAL CENTER - DEPARTMENT OF RADIOLOGY",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

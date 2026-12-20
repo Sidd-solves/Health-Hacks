@@ -1,0 +1,22 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-30T00:14:33.286Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_2c3b6d71276f9991",
+    "relation": "unrelated_or_against",
+    "quotes": [
+     "Service requested: Exercise stress echocardiogram + cardiology consult",
+     "Prior authorization required by plan: YES - submitted 10/05/2026"
+    ],
+    "explanation": "The document is the outgoing referral that requests the exercise stress echocardiogram at Westside Cardiology. It does not show the exam was scheduled or performed, and no consult result was received. It is the order itself, so the task stays open.",
+    "performed_date": null,
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

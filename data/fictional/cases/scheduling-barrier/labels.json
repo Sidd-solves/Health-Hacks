@@ -1,0 +1,33 @@
+{
+  "caseId": "scheduling-barrier",
+  "labeledBy": "human",
+  "concerns": [
+    { "labelIncludes": "angina", "status": "suspected", "quote": "Exertional chest tightness - c/w stable angina", "documentFixtureId": "men-d1" }
+  ],
+  "orders": [
+    { "labelIncludes": "stress echo", "reasonDocumented": true, "quote": "Exercise stress echocardiogram via referral to Westside Cardiology, ideally in the next 2-4 weeks", "documentFixtureId": "men-d1" }
+  ],
+  "resultLinks": [],
+  "findings": [],
+  "tasks": [
+    {
+      "key": "stress-echo",
+      "kind": "missing_result",
+      "titleIncludes": "stress",
+      "expectations": [
+        { "at": "2026-10-12", "afterDocuments": ["men-d1", "men-d2"], "outcome": "open" },
+        { "at": "2026-10-21", "afterDocuments": ["men-d3"], "outcome": "open" }
+      ]
+    }
+  ],
+  "evidence": [],
+  "barriers": [
+    { "kind": "insurance", "provenance": "documented_fact", "quote": "referral pending insurance prior authorization", "documentFixtureId": "men-d3" },
+    { "kind": "no_appointment", "provenance": "documented_fact", "quote": "no appointments available at Westside Cardiology until March", "documentFixtureId": "men-d3" }
+  ],
+  "conflicts": [],
+  "documentIssues": [],
+  "missingInfo": [],
+  "expectNoAlerts": false,
+  "hedgedPhrases": ["c/w stable angina", "nonspecific ST-T changes"]
+}

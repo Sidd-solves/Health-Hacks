@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-28T18:24:56.352Z",
+ "output": {
+  "detected_type": "visit_note",
+  "patient_name": "DUARTE, TERESA",
+  "patient_name_quote": "Patient: DUARTE, TERESA",
+  "patient_dob": "1973-03-11",
+  "patient_dob_quote": "DOB: 03/11/1973",
+  "occurred": {
+   "date": "2025-10-08",
+   "quote": "Date of visit: 10/08/2025"
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Daniel Brooks, MD",
+  "author_quote": "Signed: Daniel Brooks, MD",
+  "organization": "RIVERBEND OUTPATIENT IMAGING - OUTPATIENT CLINIC",
+  "organization_quote": "RIVERBEND OUTPATIENT IMAGING - OUTPATIENT CLINIC",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

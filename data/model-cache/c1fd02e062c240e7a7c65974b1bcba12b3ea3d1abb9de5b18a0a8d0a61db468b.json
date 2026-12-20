@@ -1,0 +1,23 @@
+{
+ "step": "review_completion",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "review_completion@4",
+ "recordedAt": "2026-11-28T18:26:41.284Z",
+ "output": {
+  "assessments": [
+   {
+    "task_id": "task_4e1bc0bb0e8c0747",
+    "relation": "satisfies",
+    "quotes": [
+     "CT ADRENAL PROTOCOL",
+     "The 2.4 cm left adrenal nodule is stable, consistent with adenoma.",
+     "Exam date/time: 11/22/2026 11:00"
+    ],
+    "explanation": "A dedicated adrenal protocol CT was performed on 11/22/2026, about 12 months after the 11/21/2025 comparison CT, and it addresses the same 2.4 cm left adrenal nodule. The radiologist's statement that no further follow-up is needed is not a documented clinician review, so this is 'satisfies' rather than 'clinician_reviewed_complete'.",
+    "performed_date": "2026-11-22",
+    "review_date": null
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

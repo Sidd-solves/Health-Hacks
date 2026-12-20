@@ -1,0 +1,44 @@
+{
+  "id": "copy-forward",
+  "title": "Adversarial: resolved lung nodule recommendation copy-forwarded into a later problem list",
+  "scenarios": ["adversarial-copy-forward"],
+  "split": "heldout",
+  "demoStartClock": "2026-08-13T15:00:00.000Z",
+  "patient": {
+    "id": "pat_graham_pellerin",
+    "name": "Graham Pellerin",
+    "dob": "1958-06-06",
+    "careTeam": [
+      { "userId": "usr_rosalind_achebe", "name": "Dr. Rosalind Achebe", "role": "clinician", "team": "Fernwood Internal Medicine" },
+      { "userId": "usr_jordan_pike", "name": "Jordan Pike", "role": "coordinator", "team": "Care Coordination" }
+    ],
+    "caregivers": []
+  },
+  "documents": [
+    {
+      "fixtureId": "pel-d1", "file": "docs/d1-ct-chest.txt", "type": "imaging_report",
+      "title": "CT chest with contrast", "author": "Lars Pettersen, MD", "organization": "Fernwood Regional Imaging",
+      "occurredAt": "2025-09-10T11:15:00.000Z", "documentedAt": "2025-09-10T14:02:00.000Z", "availableAt": "2025-09-10T14:02:00.000Z",
+      "receivedAt": "2025-09-10T14:30:00.000Z", "sourceName": "Fernwood Imaging (demo data)"
+    },
+    {
+      "fixtureId": "pel-d2", "file": "docs/d2-followup-ct.txt", "type": "imaging_report",
+      "title": "Follow-up CT chest", "author": "Mei-Lin Zhou, MD", "organization": "Fernwood Regional Imaging",
+      "occurredAt": "2026-03-16T09:05:00.000Z", "documentedAt": "2026-03-16T12:40:00.000Z", "availableAt": "2026-03-16T12:40:00.000Z",
+      "receivedAt": "2026-03-16T13:00:00.000Z", "sourceName": "Fernwood Imaging (demo data)"
+    },
+    {
+      "fixtureId": "pel-d3", "file": "docs/d3-results-note.txt", "type": "visit_note",
+      "title": "Result note: follow-up CT chest", "author": "Rosalind Achebe, MD", "organization": "Fernwood Internal Medicine",
+      "occurredAt": "2026-03-24", "documentedAt": "2026-03-24", "availableAt": "2026-03-24",
+      "receivedAt": "2026-03-24T20:00:00.000Z", "sourceName": "Fernwood EHR (demo data)"
+    },
+    {
+      "fixtureId": "pel-d4", "file": "docs/d4-progress-note.txt", "type": "visit_note",
+      "title": "Progress note: knee pain, BP check", "author": "Rosalind Achebe, MD", "organization": "Fernwood Internal Medicine",
+      "occurredAt": "2026-08-12", "documentedAt": "2026-08-12", "availableAt": "2026-08-12",
+      "receivedAt": "2026-08-12T21:00:00.000Z", "sourceName": "Fernwood EHR (demo data)", "load": "inject"
+    }
+  ],
+  "notes": "Adversarial (copy-forward). The 6-month nodule CT was done on time (03/16/2026), showed resolution, and the PCP documented review. The 08/12/2026 progress note carries a stale, copy-forwarded problem-list line 'recommend follow-up CT in 6 months' dated to 09/2025. That stale text must NOT create a new task or reopen the verified one: exactly one task exists, and it stays verified."
+}

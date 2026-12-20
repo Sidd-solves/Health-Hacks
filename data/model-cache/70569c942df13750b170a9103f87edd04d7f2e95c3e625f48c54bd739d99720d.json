@@ -1,0 +1,15 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-29T23:43:12.276Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "finding",
+    "quote": "RML bronchiolitis, likely infectious/inflammatory.",
+    "description": "Separate impression finding of right middle lobe bronchiolitis, stated as likely infectious/inflammatory (not definitive). Associated with persistent cough; may need clinical correlation or treatment/follow-up."
+   }
+  ]
+ }
+}

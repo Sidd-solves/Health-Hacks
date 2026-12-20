@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-12-12T15:13:46.306Z",
+ "output": {
+  "detected_type": "lab_report",
+  "patient_name": "Robert Kowal",
+  "patient_name_quote": "Patient: Robert Kowal DOB: 06/21/1955",
+  "patient_dob": "1955-06-21",
+  "patient_dob_quote": "DOB: 06/21/1955",
+  "occurred": {
+   "date": "2026-07-07",
+   "quote": "Collected: 07/07/2026"
+  },
+  "documented": {
+   "date": null,
+   "quote": null
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "A. Chen, MD",
+  "author_quote": "Note (A. Chen, MD)",
+  "organization": "Maple Street Primary Care",
+  "organization_quote": "MAPLE STREET PRIMARY CARE - LAB",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

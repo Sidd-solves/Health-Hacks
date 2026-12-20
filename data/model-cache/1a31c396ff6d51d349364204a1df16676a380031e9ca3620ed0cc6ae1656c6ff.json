@@ -1,0 +1,27 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-11-28T18:30:26.715Z",
+ "output": {
+  "findings": [
+   {
+    "description": "2.4 cm indeterminate hypodense liver lesion, segment 4",
+    "quote": "2.4 cm indeterminate hypodense liver lesion, segment 4. No follow-up imaging is needed for this finding.",
+    "location": "hepatic segment 4",
+    "laterality": "none",
+    "incidental": true,
+    "previously_documented": null,
+    "no_follow_up_needed": true,
+    "no_follow_up_quote": "No follow-up imaging is needed for this finding.",
+    "recommendation": null,
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

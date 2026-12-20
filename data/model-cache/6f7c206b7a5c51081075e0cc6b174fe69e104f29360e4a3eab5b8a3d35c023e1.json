@@ -1,0 +1,34 @@
+{
+ "step": "validate_input",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "validate_input@3",
+ "recordedAt": "2026-11-29T23:45:45.190Z",
+ "output": {
+  "detected_type": "imaging_report",
+  "patient_name": "OYELARAN, FRANKLIN T.",
+  "patient_name_quote": "NAME: OYELARAN, FRANKLIN T.",
+  "patient_dob": "1957-04-25",
+  "patient_dob_quote": "DOB: 04/25/1957",
+  "occurred": {
+   "date": "2026-02-09T08:30",
+   "quote": "EXAM DATE: 02/09/2026 08:30"
+  },
+  "documented": {
+   "date": "2026-02-09T12:47",
+   "quote": "Electronically signed: Celeste Ivanova, MD  02/09/2026 12:47"
+  },
+  "available": {
+   "date": null,
+   "quote": null
+  },
+  "author": "Celeste Ivanova, MD",
+  "author_quote": "RADIOLOGIST: Celeste Ivanova, MD",
+  "organization": "Harbor Point Medical Center",
+  "organization_quote": "HARBOR POINT MEDICAL CENTER",
+  "readability": "clear",
+  "unreadable_reason": null,
+  "incomplete": false,
+  "incomplete_reason": null,
+  "embedded_instructions": []
+ }
+}

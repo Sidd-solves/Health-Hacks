@@ -1,0 +1,30 @@
+{
+ "step": "check_completeness",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "check_completeness@2",
+ "recordedAt": "2026-11-30T00:13:28.188Z",
+ "output": {
+  "missed": [
+   {
+    "kind": "order",
+    "quote": "Taper off MTX over 4 wks -> transition to abatacept (prior auth submitted)",
+    "description": "Medication change: taper off methotrexate over 4 weeks and transition to abatacept; prior authorization submitted and its outcome is pending and needs follow-up."
+   },
+   {
+    "kind": "date",
+    "quote": "front desk to schedule both for late April",
+    "description": "Repeat HRCT and PFTs with DLCO are targeted for late April (3 months), with scheduling assigned to the front desk."
+   },
+   {
+    "kind": "decision",
+    "quote": "pt prefers to wait until after repeat testing, will revisit",
+    "description": "The patient prefers to defer the pulmonology referral until after repeat testing; the plan is to revisit it, so the referral decision is pending."
+   },
+   {
+    "kind": "finding",
+    "quote": "SpO2 96% RA at rest, 93% after walking hallway",
+    "description": "Exertional desaturation with fine bibasilar velcro crackles, together with the new cough and dyspnea, supports the ILD concern and needs monitoring."
+   }
+  ]
+ }
+}

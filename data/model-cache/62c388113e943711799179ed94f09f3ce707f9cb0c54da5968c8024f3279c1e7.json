@@ -1,0 +1,11 @@
+{
+ "step": "propose_escalation",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "propose_escalation@2",
+ "recordedAt": "2026-12-12T14:17:38.485Z",
+ "output": {
+  "what": "Ask Dr. Anjali Mehta-Rhodes to confirm whether she owns follow-up of the outstanding PET-CT (skull base to mid-thigh) result, or to name the correct owner.",
+  "why": "PET-CT was ordered 2026-02-24 as a change of plan and no result has been received; the expected 35-day window is a CareThread administrative policy. Dr. Mehta-Rhodes is only a suggested owner, not a confirmed one.",
+  "draft": "Dr. Mehta-Rhodes, our tracking shows a PET-CT (skull base to mid-thigh) ordered 2026-02-24 as a change of plan, with no result received yet. You are listed as the suggested owner for follow-up, but ownership has not been confirmed. Could you please confirm whether you are responsible for following up on this result, or let us know who should be? For reference, CareThread's administrative policy expects results within 35 days of ordering. Thank you."
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "step": "find_incidental",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "find_incidental@4",
+ "recordedAt": "2026-12-01T22:07:31.326Z",
+ "output": {
+  "findings": [
+   {
+    "description": "Patchy right middle lobe airspace disease, may represent pneumonia",
+    "quote": "Patchy right middle lobe airspace disease. May represent pneumonia.",
+    "location": "right middle lobe",
+    "laterality": "right",
+    "incidental": false,
+    "previously_documented": null,
+    "no_follow_up_needed": false,
+    "no_follow_up_quote": null,
+    "recommendation": {
+     "text": "Followup examination is suggested following treatment to confirm clearing of the opacities.",
+     "modality": "follow-up chest x-ray",
+     "body_site": "chest",
+     "timing": {
+      "kind": "conditional",
+      "timing_words": "following treatment",
+      "date": null,
+      "range_from": null,
+      "range_to": null,
+      "min_value": null,
+      "max_value": null,
+      "unit": null,
+      "anchor_words": "following treatment",
+      "condition": "following treatment"
+     },
+     "conditions": []
+    },
+    "confidence": {
+     "level": "medium",
+     "uncertainty": [
+      "unclear_timing",
+      "poor_readability"
+     ],
+     "would_resolve": "The unit of the '4 to 6' post-treatment interval is redacted (XXXX), so it is not clear whether it means weeks or months."
+    }
+   }
+  ],
+  "embedded_instructions": []
+ }
+}

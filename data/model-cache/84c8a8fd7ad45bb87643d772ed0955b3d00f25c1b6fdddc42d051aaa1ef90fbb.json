@@ -1,0 +1,50 @@
+{
+ "step": "extract_concerns",
+ "model": "claude-sonnet-5-5",
+ "promptVersion": "extract_concerns@5",
+ "recordedAt": "2026-11-29T23:45:23.137Z",
+ "output": {
+  "concerns": [
+   {
+    "label": "Colon cancer screening after inadequate colonoscopy",
+    "status": "investigating",
+    "status_words": "colonoscopy 3/2025 had poor prep; GI recommended repeat in 1 yr with 2-day prep",
+    "quote": "Colon cancer screening: colonoscopy 3/2025 had poor prep; GI recommended repeat in 1 yr with 2-day prep.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   },
+   {
+    "label": "Osteopenia",
+    "status": "established",
+    "status_words": "Osteopenia - Ca/vit D, weight-bearing exercise.",
+    "quote": "Osteopenia - Ca/vit D, weight-bearing exercise.",
+    "confidence": {
+     "level": "high",
+     "uncertainty": [],
+     "would_resolve": null
+    }
+   }
+  ],
+  "orders": [
+   {
+    "label": "mt-sDNA (stool DNA-FIT) kit",
+    "kind": "test",
+    "quote": "mt-sDNA (stool DNA-FIT) kit ordered, to be mailed to home",
+    "reason_quote": "She prefers a stool-based test.",
+    "reason": "colon cancer screening; patient declines repeat colonoscopy and prefers stool test",
+    "concern_labels": [
+     "Colon cancer screening after inadequate colonoscopy"
+    ],
+    "ordered_date": "2026-04-02",
+    "status_words": "ordered, to be mailed to home",
+    "canceled_or_replaced": "no"
+   }
+  ],
+  "appointments": [],
+  "suggested_reasons": [],
+  "embedded_instructions": []
+ }
+}
